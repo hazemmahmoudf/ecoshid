@@ -1,0 +1,19 @@
+import 'package:ecoshid/core/routing/app_routes.dart';
+import 'package:ecoshid/feature/onboarding/presentation/ui/onboarding_screen.dart';
+import 'package:flutter/material.dart';
+
+import '../../feature/splash/presentation/ui/splash_screen.dart';
+
+class AppRouter {
+  static Route<dynamic> onGenerate(RouteSettings settings){
+    switch(settings.name){
+      case AppRoutes.splash:
+        return MaterialPageRoute(builder: (_) => const SplashScreen());
+      case AppRoutes.onboarding:
+        return MaterialPageRoute(builder: (_) => const OnboardingScreen());
+
+    default:
+      return MaterialPageRoute(builder: (_) => const SplashScreen());
+  }
+  }
+}
