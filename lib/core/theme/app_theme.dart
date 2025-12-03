@@ -74,6 +74,7 @@ class AppTheme {
       ),
       bodyMedium: TextStyle(
         fontSize: 16.sp,
+        fontWeight: FontWeight.w400,
         color: AppColors.secondaryTextColor
       ),
       bodySmall: TextStyle(
