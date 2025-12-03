@@ -4,7 +4,7 @@ import 'package:flutter_svg/svg.dart';
 import '../../../../../core/constants/app_colors.dart';
 import '../../../../../core/constants/app_icons.dart';
 import '../../../../../core/theme/app_theme.dart';
-import 'present_indicator.dart';
+import 'plan_progress_card.dart';
 
 class MonthlyPlanCard extends StatelessWidget {
   const MonthlyPlanCard({super.key});
@@ -36,44 +36,7 @@ class MonthlyPlanCard extends StatelessWidget {
               ],
             ),
             SizedBox(height: 32.h),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-              children: [
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                    Text(
-                      'Limit:',
-                      style: AppTheme.darkTheme.textTheme.bodyMedium,
-                    ),
-                    Text(
-                      '350 kWh',
-                      style: AppTheme.darkTheme.textTheme.headlineMedium,
-                    ),
-                    SizedBox(height: 16.h),
-                    Text(
-                      'Used:',
-                      style: AppTheme.darkTheme.textTheme.bodyMedium,
-                    ),
-                    Text(
-                      '245 kWh',
-                      style: AppTheme.darkTheme.textTheme.headlineMedium,
-                    ),
-                    SizedBox(height: 16.h),
-                    Text(
-                      'Remaining:',
-                      style: AppTheme.darkTheme.textTheme.bodyMedium,
-                    ),
-                    Text(
-                      '145 kWh',
-                      style: AppTheme.darkTheme.textTheme.headlineMedium,
-                    ),
-                  ],
-                ),
-                SizedBox(width: 50.w),
-                PresentIndicator(),
-              ],
-            ),
+            PlanProgressCard(),
             SizedBox(height: 24.h),
             Align(
               alignment: Alignment.centerLeft,
@@ -92,10 +55,10 @@ class MonthlyPlanCard extends StatelessWidget {
                 ],
               ),
             ),
-            
           ],
         ),
       ),
     );
   }
 }
+
