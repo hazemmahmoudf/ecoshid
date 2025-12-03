@@ -5,6 +5,7 @@ import '../../../../../core/constants/app_colors.dart';
 import '../../../../../core/constants/app_icons.dart';
 import '../../../../../core/theme/app_theme.dart';
 import 'plan_progress_card.dart';
+import 'usage_tips_card.dart';
 
 class MonthlyPlanCard extends StatelessWidget {
   const MonthlyPlanCard({super.key});
@@ -38,23 +39,7 @@ class MonthlyPlanCard extends StatelessWidget {
             SizedBox(height: 32.h),
             PlanProgressCard(),
             SizedBox(height: 24.h),
-            Align(
-              alignment: Alignment.centerLeft,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    'You’ve used 70% of your monthly limit.',
-                    style: AppTheme.darkTheme.textTheme.bodySmall,
-                  ),
-                  SizedBox(height: 16),
-                  Text(
-                    'Keep saving to avoid extra charges.',
-                    style: AppTheme.darkTheme.textTheme.bodySmall,
-                  ),
-                ],
-              ),
-            ),
+            UsageTipsCard(),
           ],
         ),
       ),
