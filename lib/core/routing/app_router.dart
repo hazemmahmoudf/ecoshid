@@ -1,7 +1,6 @@
 import 'package:ecoshid/core/routing/app_routes.dart';
 import 'package:ecoshid/feature/onboarding/presentation/ui/onboarding_screen.dart';
 import 'package:flutter/material.dart';
-
 import '../../feature/splash/presentation/ui/splash_screen.dart';
 
 class AppRouter {
