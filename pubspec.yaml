@@ -14,6 +14,7 @@ dependencies:
   cupertino_icons: ^1.0.8
   gap: ^3.0.1
   flutter_screenutil: ^5.9.3
+  font_awesome_flutter: ^10.12.0
 
 dev_dependencies:
   flutter_test:
