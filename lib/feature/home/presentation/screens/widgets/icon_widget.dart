@@ -1,5 +1,7 @@
+import 'package:ecoshid/core/constants/app_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import '../../../../../core/constants/app_colors.dart';
 
 class IconWidget extends StatelessWidget {
@@ -14,7 +16,7 @@ class IconWidget extends StatelessWidget {
         borderRadius: BorderRadius.circular(12),
         border: Border.all(color: AppColors.borderLineColor, width: 1.5.w),
       ),
-      child: Icon(Icons.notifications_none, color: Colors.white, size: 30.w),
+      child: SvgPicture.asset(AppIcons.notification, width: 30, height: 30),
     );
   }
 }

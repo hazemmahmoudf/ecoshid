@@ -1,7 +1,9 @@
+import 'package:ecoshid/core/constants/app_icons.dart';
 import 'package:ecoshid/core/widgets/app_background.dart';
 import 'package:ecoshid/feature/home/presentation/screens/widgets/home_body.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -17,32 +19,49 @@ class HomeScreen extends StatelessWidget {
           ),
         ),
       ),
-    bottomNavigationBar: BottomNavigationBar(
-        currentIndex: 0,
-        onTap: (_) {},  
-        backgroundColor: Colors.white,
-        selectedItemColor: Colors.green,
-        unselectedItemColor: Colors.grey,
-        showUnselectedLabels: false,
-        items: const [
-          BottomNavigationBarItem(
-            icon: Icon(Icons.home),
-            label: '',
+      bottomNavigationBar: NavigationBar(),
+    );
+  }
+}
+
+class NavigationBar extends StatelessWidget {
+  const NavigationBar({super.key});
+
+  final List<String> _labels = const [
+    'Home',
+    'Reports',
+    'Plan',
+    'Devices',
+    'Profile',
+  ];
+
+  final List<String> _icons = const [
+    AppIcons.home,
+    AppIcons.reports,
+    AppIcons.plan2,
+    AppIcons.devices,
+    AppIcons.profile,
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    return BottomNavigationBar(
+      currentIndex: 0,
+      onTap: (_) {},
+      backgroundColor: Colors.white,
+      selectedItemColor: Colors.green,
+      unselectedItemColor: Colors.grey,
+      showUnselectedLabels: true,
+      items: List.generate(_labels.length, (index) {
+        return BottomNavigationBarItem(
+          icon: SvgPicture.asset(
+            _icons[index],
+            width: 30,
+            height: 30,
           ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.report),
-            label: '',
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.favorite),
-            label: '',
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.person),
-            label: '',
-          ),
-        ],
-      ),
+          label: _labels[index],
+        );
+      }),
     );
   }
 }
