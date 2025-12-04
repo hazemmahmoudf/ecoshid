@@ -1,22 +1,41 @@
-import 'package:ecoshid/core/constants/app_icons.dart';
+// ignore_for_file: deprecated_member_use
+
+import 'package:ecoshid/core/constants/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import '../../../../../core/constants/app_colors.dart';
 
 class IconWidget extends StatelessWidget {
-  const IconWidget({super.key});
+  const IconWidget({
+    super.key,
+    required this.icon,
+    required this.borderRadius,
+    required this.width,
+    required this.height,
+    this.iconColor = Colors.white,
+  });
+
+  final String icon;
+  final double borderRadius;
+  final double width;
+  final double height;
+  final Color iconColor;
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: EdgeInsets.all(8),
+      padding: EdgeInsets.all(8.w),
       decoration: BoxDecoration(
         color: Colors.white.withAlpha(20),
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(borderRadius.r),
         border: Border.all(color: AppColors.borderLineColor, width: 1.w),
       ),
-      child: SvgPicture.asset(AppIcons.notification, width: 30.w, height: 30.h),
+      child: SvgPicture.asset(
+        icon,
+        width: width.w,
+        height: height.h,
+        color: iconColor,
+      ),
     );
   }
 }

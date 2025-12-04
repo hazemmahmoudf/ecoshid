@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../../../core/constants/app_icons.dart';
 import '../../../../../core/constants/app_images.dart';
 import '../../../../../core/theme/app_theme.dart';
 import 'icon_widget.dart';
@@ -31,7 +32,12 @@ class WelcomeCard extends StatelessWidget {
             ),
           ],
         ),
-        IconWidget(),
+        IconWidget(
+          icon: AppIcons.notification,
+          borderRadius: 12,
+          width: 24,
+          height: 24,
+        ),
       ],
     );
   }
