@@ -14,9 +14,9 @@ class IconWidget extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white.withAlpha(20),
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: AppColors.borderLineColor, width: 1.5.w),
+        border: Border.all(color: AppColors.borderLineColor, width: 1.w),
       ),
-      child: SvgPicture.asset(AppIcons.notification, width: 30, height: 30),
+      child: SvgPicture.asset(AppIcons.notification, width: 30.w, height: 30.h),
     );
   }
 }

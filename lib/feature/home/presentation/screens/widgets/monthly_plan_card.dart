@@ -30,7 +30,7 @@ class MonthlyPlanCard extends StatelessWidget {
               children: [
                 Text(
                   'Monthly Plan – september 2025',
-                  style: AppTheme.darkTheme.textTheme.labelMedium,
+                  style: AppTheme.darkTheme.textTheme.headlineSmall,
                 ),
                 SizedBox(width: 8.w),
                 SvgPicture.asset(AppIcons.arrowDown, width: 20.w, height: 20.h),

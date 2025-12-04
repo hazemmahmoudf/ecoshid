@@ -15,9 +15,10 @@ class UsageTipsCard extends StatelessWidget {
             children: [
               Icon(
                 Icons.circle,
-                size: 8, // حجم النقطة
-                color: Colors.white, // لون النقطة
+                size: 6,
+                color: Colors.white,
               ),
+              SizedBox(width: 6,),
               Text(
                 'You’ve used 70% of your monthly limit.',
                 style: AppTheme.darkTheme.textTheme.bodySmall,
@@ -29,9 +30,10 @@ class UsageTipsCard extends StatelessWidget {
             children: [
               Icon(
                 Icons.circle,
-                size: 8, // حجم النقطة
-                color: Colors.black, // لون النقطة
+                size: 6,
+                color: Colors.white,
               ),
+              SizedBox(width: 6,),
               Text(
                 'Keep saving to avoid extra charges.',
                 style: AppTheme.darkTheme.textTheme.bodySmall,
