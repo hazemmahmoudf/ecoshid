@@ -9,23 +9,21 @@ class HomeBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SingleChildScrollView(
-      child: Column(
-        children: [
-          Container(
-            decoration: BoxDecoration(borderRadius: BorderRadius.circular(16)),
-            child: Column(
-              children: [
-                WelcomeCard(),
-                SizedBox(height: 32.h),
-                DailyConsumptionCard(),
-                SizedBox(height: 32.h),
-                MonthlyPlanCard(),
-              ],
-            ),
+    return Column(
+      children: [
+        Container(
+          decoration: BoxDecoration(borderRadius: BorderRadius.circular(16)),
+          child: Column(
+            children: [
+              WelcomeCard(),
+              SizedBox(height: 32.h),
+              DailyConsumptionCard(),
+              SizedBox(height: 32.h),
+              MonthlyPlanCard(),
+            ],
           ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 }

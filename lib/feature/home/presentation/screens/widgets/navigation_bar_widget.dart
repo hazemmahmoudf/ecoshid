@@ -23,23 +23,29 @@ class NavigationBarWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BottomNavigationBar(
-      currentIndex: 0,
-      onTap: (_) {},
-      backgroundColor: Colors.white,
-      selectedItemColor: Colors.green,
-      unselectedItemColor: Colors.grey,
-      showUnselectedLabels: true,
-      items: List.generate(_labels.length, (index) {
-        return BottomNavigationBarItem(
-          icon: SvgPicture.asset(
-            _icons[index],
-            width: 30,
-            height: 30,
-          ),
-          label: _labels[index],
-        );
-      }),
-    );
+    return ClipRRect(
+    borderRadius: const BorderRadius.only(
+      topLeft: Radius.circular(26),
+      topRight: Radius.circular(26),
+    ),
+        child: BottomNavigationBar(
+          currentIndex: 0,
+          onTap: (_) {},
+          backgroundColor: Colors.white,
+          selectedItemColor: Colors.green,
+          unselectedItemColor: Colors.grey,
+          showUnselectedLabels: true,
+          items: List.generate(_labels.length, (index) {
+            return BottomNavigationBarItem(
+              icon: SvgPicture.asset(
+                _icons[index],
+                width: 30,
+                height: 30,
+              ),
+              label: _labels[index],
+            );
+          }),
+        ),
+      );
   }
 }
