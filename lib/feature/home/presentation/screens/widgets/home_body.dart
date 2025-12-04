@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'daily_consumption_card.dart';
+import 'device_usage_header.dart';
 import 'monthly_plan_card.dart';
 import 'welcome_card.dart';
 
@@ -20,6 +21,8 @@ class HomeBody extends StatelessWidget {
               DailyConsumptionCard(),
               SizedBox(height: 32.h),
               MonthlyPlanCard(),
+              SizedBox(height: 22.h),
+              DeviceUsageHeader(),
             ],
           ),
         ),
@@ -27,4 +30,3 @@ class HomeBody extends StatelessWidget {
     );
   }
 }
-

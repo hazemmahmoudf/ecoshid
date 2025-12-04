@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import '../../../../../core/constants/app_colors.dart';
 
 class CustomButton extends StatelessWidget {
@@ -39,7 +38,7 @@ class CustomButton extends StatelessWidget {
         child: Container(
           height: height,
           alignment: Alignment.center,
-          child: child, // هنا بقى تحط: Text / Icon / Row …
+          child: child,
         ),
       ),
     );
