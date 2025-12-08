@@ -9,4 +9,6 @@ class AppImages {
   static const String person="assets/images/person.png";
   static const String onNotifications="assets/images/on_notifications.png";
   static const String flagOfEgypt="assets/images/flag_of_egypt.png";
+  static const String arrowIcon="assets/images/arrow_icon.png";
+  static const String checkMarkSuccess="assets/images/Check Mark - Success.gif";
 }

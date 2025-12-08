@@ -1,8 +1,7 @@
 import 'package:bloc/bloc.dart';
 import 'package:meta/meta.dart';
 
-import '../ui/widgets/gender_selector.dart';
-
+import '../../ui/widgets/gender_selector.dart';
 part 'register_state.dart';
 
 class RegisterCubit extends Cubit<RegisterState> {

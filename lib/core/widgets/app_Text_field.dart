@@ -43,6 +43,7 @@ class _AppTextFieldState extends State<AppTextField> {
         ),
         Gap(8.h),
         TextFormField(
+
           onTapOutside: (_) {
             FocusScope.of(context).unfocus();
           },
@@ -53,6 +54,10 @@ class _AppTextFieldState extends State<AppTextField> {
           validator: widget.validator,
           onChanged: widget.onChanged,
           decoration: InputDecoration(
+            errorStyle: TextStyle(
+              fontSize: 12.sp,
+              color: AppColors.errorColor
+            ),
             suffixIcon: (widget.isPassword)
                 ? IconButton(
                     icon: Icon(

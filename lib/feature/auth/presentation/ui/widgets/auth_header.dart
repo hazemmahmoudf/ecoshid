@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
 
-import '../../../../core/constants/app_images.dart';
+import '../../../../../../core/constants/app_images.dart';
 
 class AuthHeader extends StatelessWidget {
   final String title;
@@ -15,7 +15,7 @@ class AuthHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        Gap(27.h),
+        Gap(17.h),
         Image.asset(AppImages.logo, height: 70.h),
         Text(
           title,
