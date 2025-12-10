@@ -2,7 +2,7 @@ import 'package:ecoshid/feature/all_devices/presentation/screens/widgets/all_dev
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'card_item_list_view.dart';
-import 'pill_select_table.dart';
+import 'pill_selector_widget.dart';
 
 class AllDevicesBody extends StatefulWidget {
   const AllDevicesBody({super.key});
@@ -32,31 +32,14 @@ class _AllDevicesBodyState extends State<AllDevicesBody> {
       children: [
         AllDevicesAppBar(),
         SizedBox(height: 60.h),
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            PillSelectable(
-              label: 'Location',
-              selected: showLocation,
-              onTap: () {
-                setState(() {
-                  showLocation = true;
-                  selectedCardIndex = 0;
-                });
-              },
-            ),
-            SizedBox(width: 16.w),
-            PillSelectable(
-              label: 'Category',
-              selected: !showLocation,
-              onTap: () {
-                setState(() {
-                  showLocation = false;
-                  selectedCardIndex = 0;
-                });
-              },
-            ),
-          ],
+        PillSelectorWidget(
+          showLocation: showLocation,
+          onSelect: (isLocation) {
+            setState(() {
+              showLocation = isLocation;
+              selectedCardIndex = 0;
+            });
+          },
         ),
         SizedBox(height: 20.h),
         Padding(
