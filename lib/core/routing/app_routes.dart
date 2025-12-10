@@ -5,4 +5,8 @@ class AppRoutes {
   static const register="/register";
   static const home="/home";
   static const allDevices="/allDevices";
+  static const reports="/reports";
+  static const plan="/plan";
+  static const profile="/profile";
+  static const addNewDevice="/addNewDevice";
 }

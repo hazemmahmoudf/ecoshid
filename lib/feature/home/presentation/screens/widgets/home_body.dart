@@ -1,6 +1,7 @@
 import 'package:ecoshid/feature/home/presentation/screens/widgets/custom_buttom.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import '../../../../../core/routing/app_routes.dart';
 import 'daily_consumption_card.dart';
 import 'device_card_list_view.dart';
 import 'device_usage_header.dart';
@@ -29,7 +30,12 @@ class HomeBody extends StatelessWidget {
               DeviceCardListView(),
               SizedBox(height: 24.h),
               CustomButton(
-                onPressed: () {},
+                onPressed: () {
+                  Navigator.of(context).pushNamedAndRemoveUntil(
+                    AppRoutes.addNewDevice,
+                    (route) => false,
+                  );
+                },
                 child: Text(
                   'Add New Device',
                   style: Theme.of(context).textTheme.labelLarge,

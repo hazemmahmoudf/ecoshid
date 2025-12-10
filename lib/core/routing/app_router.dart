@@ -1,4 +1,5 @@
 import 'package:ecoshid/core/routing/app_routes.dart';
+import 'package:ecoshid/feature/add_new_device/presentation/screens/add_new_device_screen.dart';
 import 'package:ecoshid/feature/all_devices/presentation/screens/all_devices_screen.dart';
 import 'package:ecoshid/feature/home/presentation/screens/home_screen.dart';
 import 'package:ecoshid/feature/onboarding/presentation/ui/onboarding_screen.dart';
@@ -15,7 +16,10 @@ class AppRouter {
       case AppRoutes.home:
         return MaterialPageRoute(builder: (_) => const HomeScreen());
       case AppRoutes.allDevices:
-        return MaterialPageRoute(builder: (_) => const AllDevicesScreen());    default:
+        return MaterialPageRoute(builder: (_) => const AllDevicesScreen());
+      case AppRoutes.addNewDevice:
+        return MaterialPageRoute(builder: (_) => const AddNewDeviceScreen());
+        default:
       return MaterialPageRoute(builder: (_) => const SplashScreen());
   }
   }

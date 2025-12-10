@@ -1,4 +1,4 @@
-import 'package:ecoshid/feature/all_devices/presentation/screens/widgets/all_devices_app_bar.dart';
+import 'package:ecoshid/feature/all_devices/presentation/screens/widgets/custom_app_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../home/presentation/screens/widgets/custom_buttom.dart';
@@ -32,7 +32,7 @@ class _AllDevicesBodyState extends State<AllDevicesBody> {
 
     return Column(
       children: [
-        AllDevicesAppBar(),
+        CustomAppBar(label: 'Devices',),
         SizedBox(height: 60.h),
         PillSelectorWidget(
           showLocation: showLocation,

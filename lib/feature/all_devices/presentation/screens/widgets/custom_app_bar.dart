@@ -5,11 +5,12 @@ import '../../../../../core/routing/app_routes.dart';
 import '../../../../../core/theme/app_theme.dart';
 import '../../../../home/presentation/screens/widgets/icon_widget.dart';
 
-class AllDevicesAppBar extends StatelessWidget {
-  const AllDevicesAppBar({
+class CustomAppBar extends StatelessWidget {
+  const CustomAppBar({
+    required this.label,
     super.key,
   });
-
+final String label;
   @override
   Widget build(BuildContext context) {
     return Row(
@@ -33,7 +34,7 @@ class AllDevicesAppBar extends StatelessWidget {
         Expanded(
           child: Center(
             child: Text(
-              'Devices',
+              label,
               style: AppTheme.darkTheme.textTheme.headlineMedium,
             ),
           ),
