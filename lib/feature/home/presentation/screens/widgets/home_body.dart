@@ -1,8 +1,7 @@
-import 'package:ecoshid/core/constants/app_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'daily_consumption_card.dart';
-import 'device_card.dart';
+import 'device_card_list_view.dart';
 import 'device_usage_header.dart';
 import 'monthly_plan_card.dart';
 import 'welcome_card.dart';
@@ -26,15 +25,8 @@ class HomeBody extends StatelessWidget {
               SizedBox(height: 22.h),
               DeviceUsageHeader(),
               SizedBox(height: 16.h),
-                DeviceCard(
-              title: "Smart TV",
-              consumption: "1.7Kwh",
-              location: "Living Room",
-             leftIcon: AppIcons.tvNews,
-              rightIcon: AppIcons.bluetooth,
-              isOn: true,
-            ),
-            SizedBox(height: 116.h),
+              DeviceCardListView(),
+              SizedBox(height: 116.h),
             ],
           ),
         ),
@@ -42,3 +34,4 @@ class HomeBody extends StatelessWidget {
     );
   }
 }
+

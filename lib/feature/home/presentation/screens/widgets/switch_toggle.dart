@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:ecoshid/core/constants/app_colors.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-
 class ToggleSwitch extends StatefulWidget {
   const ToggleSwitch({
     super.key,

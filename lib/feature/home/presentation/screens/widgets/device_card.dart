@@ -1,6 +1,5 @@
 import 'package:ecoshid/core/constants/app_colors.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'device_card_icons.dart';
 import 'device_card_text.dart';
 import 'switch_toggle.dart';
@@ -41,7 +40,7 @@ class _DeviceCardState extends State<DeviceCard> {
     final green = AppColors.secondaryColorLight;
 
     return Container(
-      width: 180.w,
+     // width: 280.w,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(16),
         gradient: const LinearGradient(
