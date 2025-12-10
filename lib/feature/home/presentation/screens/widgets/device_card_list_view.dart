@@ -20,7 +20,7 @@ class DeviceCardListView extends StatelessWidget {
         mainAxisSpacing: 16.h, // مسافة عمودية بين الصفوف
         childAspectRatio: 210 / 280, // نسبة العرض/الارتفاع للكارت
       ),
-      itemCount: 10,
+      itemCount: 4,
       itemBuilder: (context, index) {
         return DeviceCard(
           title: 'Smart Light',

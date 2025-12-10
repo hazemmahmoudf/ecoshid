@@ -1,3 +1,4 @@
+import 'package:ecoshid/feature/home/presentation/screens/widgets/custom_buttom.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'daily_consumption_card.dart';
@@ -26,7 +27,15 @@ class HomeBody extends StatelessWidget {
               DeviceUsageHeader(),
               SizedBox(height: 16.h),
               DeviceCardListView(),
-              SizedBox(height: 116.h),
+              SizedBox(height: 24.h),
+              CustomButton(
+                onPressed: () {},
+                child: Text(
+                  'Add New Device',
+                  style: Theme.of(context).textTheme.labelLarge,
+                ),
+              ),
+              SizedBox(height: 70.h),
             ],
           ),
         ),
@@ -34,4 +43,3 @@ class HomeBody extends StatelessWidget {
     );
   }
 }
-
