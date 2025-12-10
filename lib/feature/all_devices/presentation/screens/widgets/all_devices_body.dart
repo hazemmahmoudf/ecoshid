@@ -1,6 +1,8 @@
 import 'package:ecoshid/feature/all_devices/presentation/screens/widgets/all_devices_app_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import '../../../../home/presentation/screens/widgets/custom_buttom.dart';
+import '../../../../home/presentation/screens/widgets/device_card_list_view.dart';
 import 'card_item_list_view.dart';
 import 'pill_selector_widget.dart';
 
@@ -53,6 +55,16 @@ class _AllDevicesBodyState extends State<AllDevicesBody> {
             },
           ),
         ),
+         DeviceCardListView(),
+              SizedBox(height: 24.h),
+              CustomButton(
+                onPressed: () {},
+                child: Text(
+                  'Add New Device',
+                  style: Theme.of(context).textTheme.labelLarge,
+                ),
+              ),
+              SizedBox(height: 70.h),
       ],
     );
   }
