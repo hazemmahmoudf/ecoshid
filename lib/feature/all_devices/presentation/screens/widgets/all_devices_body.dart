@@ -41,9 +41,8 @@ class _AllDevicesBodyState extends State<AllDevicesBody> {
             });
           },
         ),
-        SizedBox(height: 20.h),
         Padding(
-          padding: const EdgeInsets.symmetric(vertical: 10.0),
+          padding: const EdgeInsets.symmetric(vertical: 30.0),
           child: CardItemListView(
             items: items,
             selectedIndex: selectedCardIndex,

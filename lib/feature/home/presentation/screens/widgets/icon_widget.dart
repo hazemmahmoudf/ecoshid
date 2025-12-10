@@ -13,6 +13,7 @@ class IconWidget extends StatelessWidget {
     required this.width,
     required this.height,
     this.iconColor = Colors.white,
+    this.onTap,
   });
 
   final String icon;
@@ -20,28 +21,32 @@ class IconWidget extends StatelessWidget {
   final double width;
   final double height;
   final Color iconColor;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: EdgeInsets.all(8.w),
-      decoration: BoxDecoration(
-        color: Colors.white.withAlpha(20),
-        borderRadius: BorderRadius.circular(borderRadius.r),
-        border: Border.all(color: AppColors.borderLineColor, width: 1.w),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.white.withOpacity(0.1),
-            blurRadius: 4.r,
-            offset: Offset(0, 2.h),
-          ),
-        ],
-      ),
-      child: SvgPicture.asset(
-        icon,
-        width: width.w,
-        height: height.h,
-        color: iconColor,
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        padding: EdgeInsets.all(8.w),
+        decoration: BoxDecoration(
+          color: Colors.white.withAlpha(20),
+          borderRadius: BorderRadius.circular(borderRadius.r),
+          border: Border.all(color: AppColors.borderLineColor, width: 1.w),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.white.withOpacity(0.1),
+              blurRadius: 4.r,
+              offset: Offset(0, 2.h),
+            ),
+          ],
+        ),
+        child: SvgPicture.asset(
+          icon,
+          width: width.w,
+          height: height.h,
+          color: iconColor,
+        ),
       ),
     );
   }
