@@ -1,4 +1,5 @@
 import 'package:ecoshid/core/routing/app_routes.dart';
+import 'package:ecoshid/feature/all_devices/presentation/screens/all_devices_screen.dart';
 import 'package:ecoshid/feature/home/presentation/screens/home_screen.dart';
 import 'package:ecoshid/feature/onboarding/presentation/ui/onboarding_screen.dart';
 import 'package:flutter/material.dart';
@@ -13,8 +14,8 @@ class AppRouter {
         return MaterialPageRoute(builder: (_) => const OnboardingScreen());
       case AppRoutes.home:
         return MaterialPageRoute(builder: (_) => const HomeScreen());
-    
-    default:
+      case AppRoutes.allDevices:
+        return MaterialPageRoute(builder: (_) => const AllDevicesScreen());    default:
       return MaterialPageRoute(builder: (_) => const SplashScreen());
   }
   }
