@@ -33,10 +33,11 @@ class WelcomeCard extends StatelessWidget {
           ],
         ),
         IconWidget(
+          isDevice: false,
           icon: AppIcons.notification,
           borderRadius: 12,
-          width: 24,
-          height: 24,
+          width: 28,
+          height: 28,
         ),
       ],
     );

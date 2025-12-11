@@ -26,6 +26,7 @@ final String label;
               );
             }
           },
+          isDevice: false,
           icon: AppIcons.lightArrowLeft,
           borderRadius: 12,
           width: 20.w,

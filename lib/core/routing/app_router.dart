@@ -1,7 +1,7 @@
 import 'package:ecoshid/core/routing/app_routes.dart';
 import 'package:ecoshid/feature/add_new_device/presentation/screens/add_new_device_screen.dart';
 import 'package:ecoshid/feature/all_devices/presentation/screens/all_devices_screen.dart';
-import 'package:ecoshid/feature/device_details/presentation/screens/widgets/device_details_screen.dart';
+import 'package:ecoshid/feature/device_details/presentation/screens/device_details_screen.dart';
 import 'package:ecoshid/feature/home/presentation/screens/home_screen.dart';
 import 'package:ecoshid/feature/onboarding/presentation/ui/onboarding_screen.dart';
 import 'package:flutter/material.dart';

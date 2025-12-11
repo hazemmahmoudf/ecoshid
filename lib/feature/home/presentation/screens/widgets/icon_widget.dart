@@ -14,6 +14,8 @@ class IconWidget extends StatelessWidget {
     required this.height,
     this.iconColor = Colors.white,
     this.onTap,
+    this.isActive = false,
+    this.isDevice = true,
   });
 
   final String icon;
@@ -22,6 +24,8 @@ class IconWidget extends StatelessWidget {
   final double height;
   final Color iconColor;
   final VoidCallback? onTap;
+  final bool isActive;
+  final bool isDevice;
 
   @override
   Widget build(BuildContext context) {
@@ -30,22 +34,32 @@ class IconWidget extends StatelessWidget {
       child: Container(
         padding: EdgeInsets.all(8.w),
         decoration: BoxDecoration(
-          color: Colors.white.withAlpha(20),
+          color: AppColors.labelsColor.withOpacity(0.2),
           borderRadius: BorderRadius.circular(borderRadius.r),
-          border: Border.all(color: AppColors.borderLineColor, width: 1.w),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.white.withOpacity(0.1),
-              blurRadius: 4.r,
-              offset: Offset(0, 2.h),
-            ),
-          ],
+          //border: Border.all(color: AppColors.secondaryTextColor, width: 0.5.w),
+          boxShadow: isDevice
+              ? [
+                  isActive
+                      ? BoxShadow(
+                          color: AppColors.primaryColor.withOpacity(0.2),
+                          blurRadius: 6.r,
+                          offset: Offset(0, 5.h),
+                        )
+                      : BoxShadow(
+                          color: AppColors.secondaryTextColor.withOpacity(0.2),
+                          blurRadius: 6.r,
+                          offset: Offset(0, 1.h),
+                        ),
+                ]
+              : [],
         ),
         child: SvgPicture.asset(
           icon,
           width: width.w,
           height: height.h,
-          color: iconColor,
+          color: isActive
+              ? AppColors.primaryColor
+              : AppColors.secondaryTextColor,
         ),
       ),
     );

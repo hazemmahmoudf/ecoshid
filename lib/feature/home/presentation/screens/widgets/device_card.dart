@@ -39,7 +39,6 @@ class _DeviceCardState extends State<DeviceCard> {
 
   @override
   Widget build(BuildContext context) {
-    final green = AppColors.secondaryColorLight;
 
     return InkWell(
       onTap: widget.onTap,
@@ -62,15 +61,13 @@ class _DeviceCardState extends State<DeviceCard> {
                 leftIcon: widget.leftIcon,
                 rightIcon: widget.rightIcon,
                 isOn: isOn,
-                activeColor: green,
               ),
               //const SizedBox(height: 20),
               DeviceCardText(
                 title: widget.title,
                 consumption: widget.consumption,
-                location: widget.location,
-                isOn: isOn,
-                activeColor: green,
+                location: widget.location, isOn: isOn,
+                
               ),
               const Padding(
                 padding: EdgeInsets.symmetric(vertical: 6.0),

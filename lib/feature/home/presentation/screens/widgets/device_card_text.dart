@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../../../core/constants/app_colors.dart';
 import '../../../../../core/theme/app_theme.dart';
 class DeviceCardText extends StatelessWidget {
   const DeviceCardText({
@@ -7,14 +8,12 @@ class DeviceCardText extends StatelessWidget {
     required this.consumption,
     required this.location,
     required this.isOn,
-    required this.activeColor,
   });
 
   final String title;
   final String consumption;
   final String location;
   final bool isOn;
-  final Color activeColor;
 
   @override
   Widget build(BuildContext context) {
@@ -32,7 +31,7 @@ class DeviceCardText extends StatelessWidget {
           Text(
             consumption,
             style: AppTheme.darkTheme.textTheme.headlineMedium?.copyWith(
-              color: isOn ? activeColor : Colors.white,
+              color: isOn ? AppColors.secondaryColorLight : AppColors.background2Color,
             ),
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
