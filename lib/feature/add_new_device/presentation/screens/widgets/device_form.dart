@@ -1,6 +1,7 @@
-import 'package:ecoshid/core/theme/app_theme.dart';
 import 'package:flutter/material.dart';
-import 'custom_drop_down_field.dart';
+
+import 'LabeledDropdownField.dart';
+import 'LabeledTextField.dart';
 
 class DeviceForm extends StatefulWidget {
   final void Function(String deviceName, String room, String category)? onSubmit;
@@ -52,7 +53,6 @@ class _DeviceFormState extends State<DeviceForm> {
     );
   }
 
-  /// طريقة للتحكم في الفورم من داخل أو من parent
   void submitForm() {
     if (_formKey.currentState!.validate()) {
       if (widget.onSubmit != null) {
@@ -72,38 +72,36 @@ class _DeviceFormState extends State<DeviceForm> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Device name', style: AppTheme.darkTheme.textTheme.labelMedium),
-          const SizedBox(height: 8),
-          TextFormField(
+          LabeledTextField(
+            label: 'Device name',
             controller: _deviceNameController,
-            style: TextStyle(color: textColor),
-            decoration: _fieldDecoration(hint: 'ex. Living Room TV'),
+            hint: 'ex. Living Room TV',
             validator: (v) => (v == null || v.trim().isEmpty) ? 'Please enter device name' : null,
+            decoration: _fieldDecoration(hint: 'ex. Living Room TV'),
+            textStyle: TextStyle(color: textColor),
           ),
           const SizedBox(height: 16),
-          Text('Select Room', style: AppTheme.darkTheme.textTheme.labelMedium),
-          const SizedBox(height: 6),
-          CustomDropdownField(
+          LabeledDropdownField(
+            label: 'Select Room',
             hint: 'Room',
             items: rooms,
             value: selectedRoom,
             onChanged: (val) => setState(() => selectedRoom = val),
             validator: (v) => v == null ? 'Please select a room' : null,
-            dropdownColor: darkFill,
             decoration: _fieldDecoration(hint: 'Room'),
+            dropdownColor: darkFill,
             textStyle: TextStyle(color: textColor),
           ),
           const SizedBox(height: 16),
-          Text('Select Category', style: AppTheme.darkTheme.textTheme.labelMedium),
-          const SizedBox(height: 6),
-          CustomDropdownField(
+          LabeledDropdownField(
+            label: 'Select Category',
             hint: 'Category',
             items: categories,
             value: selectedCategory,
             onChanged: (val) => setState(() => selectedCategory = val),
             validator: (v) => v == null ? 'Please select a category' : null,
-            dropdownColor: darkFill,
             decoration: _fieldDecoration(hint: 'Category'),
+            dropdownColor: darkFill,
             textStyle: TextStyle(color: textColor),
           ),
         ],
