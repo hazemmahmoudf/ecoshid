@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import 'LabeledDropdownField.dart';
-import 'LabeledTextField.dart';
+import 'labeled_dropdown_field.dart';
+import 'labeled_textfield.dart';
 
 class DeviceForm extends StatefulWidget {
   final void Function(String deviceName, String room, String category)? onSubmit;

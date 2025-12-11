@@ -28,29 +28,42 @@ class CustomDropdownField extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding:  EdgeInsets.symmetric(horizontal: 6.w),
+      padding: EdgeInsets.symmetric(horizontal: 4.w),
       child: DropdownButtonFormField<String>(
         isExpanded: true,
-        initialValue: value,
-        items: items
-            .map(
-              (item) => DropdownMenuItem<String>(
-                value: item,
-                child: Text(item, style: textStyle),
+      initialValue: value,
+      items: items
+          .map(
+            (item) => DropdownMenuItem<String>(
+              value: item,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: Text(item, style: textStyle),
+                  ),
+
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 8.0),
+                    child: Divider(
+                      color: Colors.white70,
+                      height: 1,
+                      thickness: 0.5,
+                    ),
+                  ),
+                ],
               ),
-            )
-            .toList(),
-        onChanged: onChanged,
-        validator: validator,
-        dropdownColor: dropdownColor,
-        icon: icon ?? const Icon(Icons.keyboard_arrow_down, color: Colors.white70),
-        decoration: decoration.copyWith(
-          border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(12),
-            borderSide: BorderSide(color: Colors.grey.shade700),
-          ),
-        ),
-      ),
+            ),
+          )
+          .toList(),
+      onChanged: onChanged,
+      validator: validator,
+      dropdownColor: dropdownColor,
+      icon: icon ?? const Icon(Icons.keyboard_arrow_down, color: Colors.white70),
+      decoration: decoration,
+      style: textStyle,
+    )
     );
   }
 }
