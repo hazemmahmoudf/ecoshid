@@ -1,6 +1,7 @@
 import 'package:ecoshid/feature/all_devices/presentation/screens/widgets/custom_app_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import '../../../../../core/routing/app_routes.dart';
 import '../../../../home/presentation/screens/widgets/custom_buttom.dart';
 import '../../../../home/presentation/screens/widgets/device_card_list_view.dart';
 import 'card_item_list_view.dart';
@@ -58,7 +59,11 @@ class _AllDevicesBodyState extends State<AllDevicesBody> {
          DeviceCardListView(),
               SizedBox(height: 24.h),
               CustomButton(
-                onPressed: () {},
+                onPressed: () {
+                   Navigator.of(context).pushNamed(
+                    AppRoutes.addNewDevice,
+                  );
+                },
                 child: Text(
                   'Add New Device',
                   style: Theme.of(context).textTheme.labelLarge,

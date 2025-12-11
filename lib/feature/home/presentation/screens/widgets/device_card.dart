@@ -13,6 +13,7 @@ class DeviceCard extends StatefulWidget {
     required this.leftIcon,
     required this.rightIcon,
     this.isOn = false,
+    this.onTap,
   });
 
   final String title;
@@ -21,6 +22,7 @@ class DeviceCard extends StatefulWidget {
   final String leftIcon;
   final String rightIcon;
   final bool isOn;
+  final VoidCallback? onTap;
 
   @override
   State<DeviceCard> createState() => _DeviceCardState();
@@ -39,48 +41,51 @@ class _DeviceCardState extends State<DeviceCard> {
   Widget build(BuildContext context) {
     final green = AppColors.secondaryColorLight;
 
-    return Container(
-     // width: 280.w,
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(16),
-        gradient: const LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [AppColors.kColor, AppColors.backGroundColor],
+    return InkWell(
+      onTap: widget.onTap,
+      child: Container(
+       // width: 280.w,
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(16),
+          gradient: const LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [AppColors.kColor, AppColors.backGroundColor],
+          ),
         ),
-      ),
-      child: Padding(
-        padding: const EdgeInsets.all(12),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            DeviceCardIcons(
-              leftIcon: widget.leftIcon,
-              rightIcon: widget.rightIcon,
-              isOn: isOn,
-              activeColor: green,
-            ),
-            //const SizedBox(height: 20),
-            DeviceCardText(
-              title: widget.title,
-              consumption: widget.consumption,
-              location: widget.location,
-              isOn: isOn,
-              activeColor: green,
-            ),
-            const Padding(
-              padding: EdgeInsets.symmetric(vertical: 6.0),
-              child: Divider(color: Colors.white, thickness: 1.5),
-            ),
-            ToggleSwitch(
-              isOn: isOn,
-              onChanged: (value) {
-                setState(() {
-                  isOn = value;
-                });
-              },
-            ),
-          ],
+        child: Padding(
+          padding: const EdgeInsets.all(12),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              DeviceCardIcons(
+                leftIcon: widget.leftIcon,
+                rightIcon: widget.rightIcon,
+                isOn: isOn,
+                activeColor: green,
+              ),
+              //const SizedBox(height: 20),
+              DeviceCardText(
+                title: widget.title,
+                consumption: widget.consumption,
+                location: widget.location,
+                isOn: isOn,
+                activeColor: green,
+              ),
+              const Padding(
+                padding: EdgeInsets.symmetric(vertical: 6.0),
+                child: Divider(color: Colors.white, thickness: 1.5),
+              ),
+              ToggleSwitch(
+                isOn: isOn,
+                onChanged: (value) {
+                  setState(() {
+                    isOn = value;
+                  });
+                },
+              ),
+            ],
+          ),
         ),
       ),
     );
