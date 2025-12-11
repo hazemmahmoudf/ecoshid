@@ -20,7 +20,7 @@ class AppIcons {
   static const String off2 = "assets/icons/off_2.svg";
   static const String plan2 = "assets/icons/plan2.svg";
   static const String reports = "assets/icons/Reports.svg";
-  static const String timer2 = "assets/icons/timer_2.svg";
+  static const String timer2 = "assets/icons/Timer_2.svg";
   static const String washingMachine = "assets/icons/washing_machine.svg";
 
   static const String arrowRightRound = "assets/icons/arrow_right-01_round.svg";
@@ -28,7 +28,7 @@ class AppIcons {
   static const String eyeShow = "assets/icons/eye_show.svg";
   static const String help = "assets/icons/help.svg";
   static const String lightModes = "assets/icons/light_modes.svg";
-  static const String money = "assets/icons/money.svg";
+  static const String money = "assets/icons/Money.svg";
   static const String payment = "assets/icons/payment.svg";
   static const String power = "assets/icons/power.svg";
   static const String settings = "assets/icons/settings.svg";

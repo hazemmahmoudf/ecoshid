@@ -5,14 +5,23 @@ import '../../../../../core/theme/app_theme.dart';
 class PresentIndicator extends StatelessWidget {
   const PresentIndicator({
     super.key,
+    required this.percent,
+    required this.label,
+    required this.value,
+    this.radius = 95.0,
   });
+final double percent;
+final String label;
+final String value;
+final double radius;
+
 
   @override
   Widget build(BuildContext context) {
     return CircularPercentIndicator(
-      radius: 95.0,
+      radius: radius,
       lineWidth: 20.0,
-      percent: 0.3,
+      percent: percent,
       circularStrokeCap:
           CircularStrokeCap.round,
       backgroundColor: Colors.white,
@@ -21,12 +30,12 @@ class PresentIndicator extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Text(
-            'Complete:',
+            '$label:',
             style: AppTheme.darkTheme.textTheme.bodyMedium,
           ),
           SizedBox(height: 4),
           Text(
-            '70%',
+            value,
             style: AppTheme.darkTheme.textTheme.headlineMedium,
           ),
         ],

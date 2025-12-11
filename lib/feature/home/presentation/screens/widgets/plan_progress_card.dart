@@ -45,7 +45,7 @@ class PlanProgressCard extends StatelessWidget {
           ],
         ),
         SizedBox(width: 50.w),
-        PresentIndicator(),
+        PresentIndicator(percent: 0.3, label: 'Complete', value: '70%',),
       ],
     );
   }
