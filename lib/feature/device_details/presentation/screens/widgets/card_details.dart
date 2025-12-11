@@ -12,7 +12,10 @@ class CardDetails extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      decoration: kBoxDecoration(AppColors.secondaryTextColor.withOpacity(0.1)),
+      decoration: kBoxDecoration(
+        boxShadowColor: AppColors.primaryTextColor.withOpacity(0.1),
+        hasBoxShadow: true,
+      ),
       child: Padding(
         padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 8.h),
         child: Row(
@@ -28,7 +31,6 @@ class CardDetails extends StatelessWidget {
                   borderRadius: 50.r,
                   width: 38.w,
                   height: 38.h,
-                  iconColor: AppColors.kColor,
                 ),
                 SizedBox(width: 18.w),
                 Column(

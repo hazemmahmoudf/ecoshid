@@ -14,7 +14,10 @@ class UsageSummary extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
-      decoration: kBoxDecoration(AppColors.primaryColor.withOpacity(0.1)),
+      decoration: kBoxDecoration(
+      boxShadowColor: AppColors.primaryColor.withOpacity(0.1),
+    hasBoxShadow: true,
+      ),
       child: Padding(
         padding: EdgeInsets.symmetric(vertical: 16.0.h, horizontal: 8.w),
         child: Column(

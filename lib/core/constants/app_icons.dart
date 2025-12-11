@@ -4,6 +4,7 @@ class AppIcons {
   static const String egypt = "assets/icons/egypt.svg";
   static const String fridge = "assets/icons/fridge.svg";
   static const String lamp3 = "assets/icons/lamp_3.svg";
+  static const String lamp = "assets/icons/lamp.svg";
   static const String logout = "assets/icons/logout.svg";
   static const String notification = "assets/icons/notification.svg";
   static const String phone = "assets/icons/phone.svg";

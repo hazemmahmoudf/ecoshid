@@ -10,11 +10,10 @@ class PresentIndicator extends StatelessWidget {
     required this.value,
     this.radius = 95.0,
   });
-final double percent;
-final String label;
-final String value;
-final double radius;
-
+  final double percent;
+  final String label;
+  final String value;
+  final double radius;
 
   @override
   Widget build(BuildContext context) {
@@ -22,8 +21,7 @@ final double radius;
       radius: radius,
       lineWidth: 20.0,
       percent: percent,
-      circularStrokeCap:
-          CircularStrokeCap.round,
+      circularStrokeCap: CircularStrokeCap.round,
       backgroundColor: Colors.white,
       progressColor: Colors.green,
       center: Column(
@@ -31,12 +29,30 @@ final double radius;
         children: [
           Text(
             '$label:',
-            style: AppTheme.darkTheme.textTheme.bodyMedium,
+            style: AppTheme.darkTheme.textTheme.bodyMedium!.copyWith(
+              color: Colors.white,
+              shadows: [
+                Shadow(
+                  color: Colors.greenAccent.withOpacity(0.7), // لون التوهج
+                  blurRadius: 8, // مدى الانتشار
+                  offset: Offset(0, 0), // بدون إزاحة
+                ),
+              ],
+            ),
           ),
           SizedBox(height: 4),
           Text(
             value,
-            style: AppTheme.darkTheme.textTheme.headlineMedium,
+            style: AppTheme.darkTheme.textTheme.headlineMedium!.copyWith(
+              color: Colors.white,
+              shadows: [
+                Shadow(
+                  color: Colors.greenAccent.withOpacity(0.7), // لون التوهج
+                  blurRadius: 8, // مدى الانتشار
+                  offset: Offset(0, 0), // بدون إزاحة
+                ),
+              ],
+            ),
           ),
         ],
       ),

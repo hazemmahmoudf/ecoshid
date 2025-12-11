@@ -2,16 +2,22 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../constants/app_colors.dart';
 
-BoxDecoration kBoxDecoration(Color boxShadoColor) {
-    return BoxDecoration(
-      color: AppColors.backGroundColor.withOpacity(00.15),
-      borderRadius: BorderRadius.circular(22),
-      boxShadow: [
-        BoxShadow(
-          color: boxShadoColor,
-          blurRadius: 12.r,
-          offset: Offset(0, 10.h),
-        ),
-      ],
-    );
-  }
+BoxDecoration kBoxDecoration({
+  Color? backgroundColor, // ← لون الخلفية
+  Color? boxShadowColor, // ← لون الشادو
+  bool hasBoxShadow = true, // ← هل في شادو ولا لأ
+}) {
+  return BoxDecoration(
+    color: backgroundColor ?? AppColors.backGroundColor.withOpacity(0.15),
+    borderRadius: BorderRadius.circular(22.r),
+    boxShadow: hasBoxShadow
+        ? [
+            BoxShadow(
+              color: boxShadowColor ?? Colors.black.withOpacity(0.2),
+              blurRadius: 12.r,
+              offset: Offset(0, 3.h),
+            ),
+          ]
+        : [],
+  );
+}

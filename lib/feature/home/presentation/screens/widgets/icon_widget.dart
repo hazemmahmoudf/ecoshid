@@ -12,20 +12,20 @@ class IconWidget extends StatelessWidget {
     required this.borderRadius,
     required this.width,
     required this.height,
-    this.iconColor = Colors.white,
     this.onTap,
     this.isActive = false,
     this.isDevice = true,
+    this.bgColor =AppColors.labelsColor,
   });
 
   final String icon;
   final double borderRadius;
   final double width;
   final double height;
-  final Color iconColor;
   final VoidCallback? onTap;
   final bool isActive;
   final bool isDevice;
+  final Color bgColor; 
 
   @override
   Widget build(BuildContext context) {
@@ -34,7 +34,7 @@ class IconWidget extends StatelessWidget {
       child: Container(
         padding: EdgeInsets.all(8.w),
         decoration: BoxDecoration(
-          color: AppColors.labelsColor.withOpacity(0.2),
+          color: bgColor.withOpacity(0.1),
           borderRadius: BorderRadius.circular(borderRadius.r),
           //border: Border.all(color: AppColors.secondaryTextColor, width: 0.5.w),
           boxShadow: isDevice
@@ -57,9 +57,12 @@ class IconWidget extends StatelessWidget {
           icon,
           width: width.w,
           height: height.h,
-          color: isActive
-              ? AppColors.primaryColor
-              : AppColors.secondaryTextColor,
+         color: isDevice 
+    ? (isActive 
+        ? AppColors.primaryColor 
+        : AppColors.secondaryTextColor)
+    : null,
+
         ),
       ),
     );
