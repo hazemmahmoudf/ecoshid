@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class CustomDropdownField extends StatelessWidget {
   final String hint;
@@ -26,21 +27,30 @@ class CustomDropdownField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return DropdownButtonFormField<String>(
-      value: value,
-      items: items
-          .map(
-            (item) => DropdownMenuItem<String>(
-              value: item,
-              child: Text(item, style: textStyle),
-            ),
-          )
-          .toList(),
-      onChanged: onChanged,
-      validator: validator,
-      dropdownColor: dropdownColor,
-      icon: icon ?? const Icon(Icons.keyboard_arrow_down, color: Colors.white70),
-      decoration: decoration,
+    return Padding(
+      padding:  EdgeInsets.symmetric(horizontal: 6.w),
+      child: DropdownButtonFormField<String>(
+        isExpanded: true,
+        initialValue: value,
+        items: items
+            .map(
+              (item) => DropdownMenuItem<String>(
+                value: item,
+                child: Text(item, style: textStyle),
+              ),
+            )
+            .toList(),
+        onChanged: onChanged,
+        validator: validator,
+        dropdownColor: dropdownColor,
+        icon: icon ?? const Icon(Icons.keyboard_arrow_down, color: Colors.white70),
+        decoration: decoration.copyWith(
+          border: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(12),
+            borderSide: BorderSide(color: Colors.grey.shade700),
+          ),
+        ),
+      ),
     );
   }
 }
