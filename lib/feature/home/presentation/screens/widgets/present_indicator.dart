@@ -1,4 +1,6 @@
+// ignore_for_file: deprecated_member_use
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:percent_indicator/flutter_percent_indicator.dart';
 import '../../../../../core/theme/app_theme.dart';
 
@@ -34,13 +36,13 @@ class PresentIndicator extends StatelessWidget {
               shadows: [
                 Shadow(
                   color: Colors.greenAccent.withOpacity(0.7), // لون التوهج
-                  blurRadius: 8, // مدى الانتشار
+                  blurRadius: 8.r, // مدى الانتشار
                   offset: Offset(0, 0), // بدون إزاحة
                 ),
               ],
             ),
           ),
-          SizedBox(height: 4),
+          SizedBox(height: 4.h),
           Text(
             value,
             style: AppTheme.darkTheme.textTheme.headlineMedium!.copyWith(
