@@ -4,7 +4,7 @@ import '../../../../../core/constants/app_colors.dart';
 import '../../../../../core/constants/app_icons.dart';
 import '../../../../../core/helper/functions/box_decoation.dart';
 import '../../../../../core/theme/app_theme.dart';
-import '../../../../home/presentation/screens/widgets/icon_widget.dart';
+import '../../../../../core/widgets/icon_widget.dart';
 
 class TipsWidget extends StatelessWidget {
   const TipsWidget({

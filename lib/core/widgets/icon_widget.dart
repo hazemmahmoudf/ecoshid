@@ -38,7 +38,7 @@ class IconWidget extends StatelessWidget {
         decoration: BoxDecoration(
           color: bgColor.withOpacity(0.1),
           borderRadius: BorderRadius.circular(borderRadius.r),
-          border: Border.all(color: AppColors.secondaryTextColor, width: 1.w),
+          border: !isDevice? Border.all(color: AppColors.secondaryTextColor, width: 1.w) : null,
           boxShadow: isDevice
               ? [
                   isActive

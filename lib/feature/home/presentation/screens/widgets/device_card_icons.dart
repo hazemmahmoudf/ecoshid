@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'icon_widget.dart';
+import '../../../../../core/widgets/icon_widget.dart';
 
 class DeviceCardIcons extends StatelessWidget {
   const DeviceCardIcons({

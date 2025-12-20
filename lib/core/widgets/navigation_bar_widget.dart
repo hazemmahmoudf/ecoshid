@@ -2,9 +2,9 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
-import '../../../../../core/constants/app_icons.dart';
-import '../../../../../core/routing/app_routes.dart';
-import '../../../../../core/utils/navigator_extentions.dart';
+import '../constants/app_icons.dart';
+import '../routing/app_routes.dart';
+import '../utils/navigator_extentions.dart';
 
 class NavigationBarWidget extends StatefulWidget {
   const NavigationBarWidget({super.key});

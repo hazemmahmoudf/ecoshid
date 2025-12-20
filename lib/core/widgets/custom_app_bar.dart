@@ -3,7 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../constants/app_icons.dart';
 import '../routing/app_routes.dart';
 import '../theme/app_theme.dart';
-import '../../feature/home/presentation/screens/widgets/icon_widget.dart';
+import 'icon_widget.dart';
 
 class CustomAppBar extends StatelessWidget {
   const CustomAppBar({

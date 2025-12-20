@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:ecoshid/core/widgets/app_background.dart';
-import '../../feature/home/presentation/screens/widgets/navigation_bar_widget.dart';
+import 'navigation_bar_widget.dart';
 
 class MainLayout extends StatelessWidget {
   final Widget child;

@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import '../../../../../core/constants/app_icons.dart';
 import '../../../../../core/constants/app_images.dart';
 import '../../../../../core/theme/app_theme.dart';
-import 'icon_widget.dart';
+import '../../../../../core/widgets/icon_widget.dart';
 
 class WelcomeCard extends StatelessWidget {
   const WelcomeCard({super.key});
