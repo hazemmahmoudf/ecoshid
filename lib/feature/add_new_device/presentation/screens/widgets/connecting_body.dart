@@ -14,6 +14,7 @@ class ConnectingBody extends StatelessWidget {
       children: [
         CustomAppBar(label: 'Connecting'),
         SizedBox(height: 170.h),
+        //will add loading animation here
         SvgPicture.asset(
           AppIcons.wifi,
           width: 160.w,

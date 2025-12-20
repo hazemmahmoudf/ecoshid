@@ -13,4 +13,5 @@ class AppRoutes {
   static const searchForSensors="/searchForSensors";
   static const deviceNearby="/deviceNearby";
   static const connecting="/connecting";
+  static const addedDevice="/addedDevice";
 }

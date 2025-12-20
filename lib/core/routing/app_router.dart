@@ -7,6 +7,7 @@ import 'package:ecoshid/feature/device_details/presentation/screens/device_detai
 import 'package:ecoshid/feature/home/presentation/screens/home_screen.dart';
 import 'package:ecoshid/feature/onboarding/presentation/ui/onboarding_screen.dart';
 import 'package:flutter/material.dart';
+import '../../feature/add_new_device/presentation/screens/added_device_screen.dart';
 import '../../feature/add_new_device/presentation/screens/connecting_screen.dart';
 import '../../feature/splash/presentation/ui/splash_screen.dart';
 
@@ -31,6 +32,8 @@ class AppRouter {
         return MaterialPageRoute(builder: (_) => const DeviceNearbyScreen());  
       case AppRoutes.connecting:
         return MaterialPageRoute(builder: (_) => const ConnectingScreen());  
+      case AppRoutes.addedDevice:
+        return MaterialPageRoute(builder: (_) => const AddedDeviceScreen());  
         default:
       return MaterialPageRoute(builder: (_) => const SplashScreen());
   }
