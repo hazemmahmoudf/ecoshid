@@ -1,3 +1,5 @@
+// ignore_for_file: deprecated_member_use
+
 import 'package:ecoshid/core/constants/app_icons.dart';
 import 'package:ecoshid/core/theme/app_theme.dart';
 import 'package:ecoshid/core/widgets/custom_app_bar.dart';
