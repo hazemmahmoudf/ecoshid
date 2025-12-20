@@ -1,6 +1,7 @@
 import 'package:ecoshid/core/routing/app_routes.dart';
 import 'package:ecoshid/feature/add_new_device/presentation/screens/add_new_device_screen.dart';
-import 'package:ecoshid/feature/add_new_device/presentation/screens/widgets/search_for_sensors.dart';
+import 'package:ecoshid/feature/add_new_device/presentation/screens/device_nearby_screen.dart';
+import 'package:ecoshid/feature/add_new_device/presentation/screens/search_for_sensors_screen.dart';
 import 'package:ecoshid/feature/all_devices/presentation/screens/all_devices_screen.dart';
 import 'package:ecoshid/feature/device_details/presentation/screens/device_details_screen.dart';
 import 'package:ecoshid/feature/home/presentation/screens/home_screen.dart';
@@ -24,7 +25,9 @@ class AppRouter {
       case AppRoutes.deviceDetails:
         return MaterialPageRoute(builder: (_) => const DeviceDetailsScreen());
       case AppRoutes.searchForSensors:
-        return MaterialPageRoute(builder: (_) => const SearchForSensors()); 
+        return MaterialPageRoute(builder: (_) => const SearchForSensorsScreen()); 
+      case AppRoutes.deviceNearby:
+        return MaterialPageRoute(builder: (_) => const DeviceNearbyScreen());  
         default:
       return MaterialPageRoute(builder: (_) => const SplashScreen());
   }
