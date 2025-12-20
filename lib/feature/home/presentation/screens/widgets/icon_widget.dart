@@ -63,7 +63,7 @@ class IconWidget extends StatelessWidget {
     ? (isActive 
         ? AppColors.primaryColor 
         : AppColors.secondaryTextColor)
-    : null,
+    : AppColors.background2Color,
 
         ),
       ),
