@@ -8,16 +8,16 @@ class CustomButton extends StatelessWidget {
     required this.child,
     this.height = 52,
     this.borderRadius = 16,
-    this.gradient,
     this.expand = true,
+    this.isActive = true,
   });
 
   final VoidCallback onPressed;
   final Widget child;
   final double height;
   final double borderRadius;
-  final Gradient? gradient;
   final bool expand;
+  final bool isActive;
 
   @override
   Widget build(BuildContext context) {
@@ -29,7 +29,8 @@ class CustomButton extends StatelessWidget {
 
     final button = DecoratedBox(
       decoration: BoxDecoration(
-        gradient: gradient ?? defaultGradient,
+        color: isActive ? null : Colors.grey.shade700,
+        gradient: isActive ? defaultGradient : null,
         borderRadius: BorderRadius.circular(borderRadius),
       ),
       child: InkWell(

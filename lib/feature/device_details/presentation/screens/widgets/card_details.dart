@@ -8,8 +8,8 @@ import '../../../../../core/theme/app_theme.dart';
 import '../../../../home/presentation/screens/widgets/icon_widget.dart';
 
 class CardDetails extends StatelessWidget {
-  const CardDetails({super.key});
-
+  const CardDetails({super.key,required this.isActive});
+final bool isActive;
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -27,7 +27,7 @@ class CardDetails extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
                 IconWidget(
-                  isActive: true,
+                  isActive: isActive,
                   icon: AppIcons.tvNews,
                   borderRadius: 50.r,
                   width: 38.w,
@@ -51,7 +51,7 @@ class CardDetails extends StatelessWidget {
                       style: AppTheme.darkTheme.textTheme.bodyMedium!.copyWith(
                         fontSize: 14.sp,
                         fontWeight: FontWeight.bold,
-                        color: AppColors.secondaryColor,
+                        color: isActive? AppColors.secondaryColor : AppColors.labelsColor,
                       ),
                     ),
                   ],
@@ -59,7 +59,7 @@ class CardDetails extends StatelessWidget {
               ],
             ),
             IconWidget(
-              isActive: false,
+              isActive: isActive,
               icon: AppIcons.bluetooth,
               borderRadius: 50.r,
               width: 38.w,

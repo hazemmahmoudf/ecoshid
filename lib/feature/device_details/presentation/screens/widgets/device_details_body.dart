@@ -8,24 +8,38 @@ import 'card_details.dart';
 import 'tips_widget.dart';
 import 'usage_summary.dart';
 
-class DeviceDetailsBody extends StatelessWidget {
+class DeviceDetailsBody extends StatefulWidget {
   const DeviceDetailsBody({super.key});
 
+  @override
+  State<DeviceDetailsBody> createState() => _DeviceDetailsBodyState();
+}
+
+class _DeviceDetailsBodyState extends State<DeviceDetailsBody> {
+  bool isActive = true;
   @override
   Widget build(BuildContext context) {
     return Column(
       children: [
         CustomAppBar(label: 'Smart Light'),
         SizedBox(height: 32.h),
-        CardDetails(),
+        CardDetails(isActive: isActive),
         SizedBox(height: 24.h),
         UsageSummary(),
         TipsWidget(),
-        SizedBox(height: 6.h,),
-        CustomButton(onPressed: (){},borderRadius: 32, child: SvgPicture.asset(AppIcons.off2),),
-        SizedBox(height: 60.h,),
+        SizedBox(height: 6.h),
+        CustomButton(
+          isActive: isActive,
+          onPressed: () {
+            setState(() {
+              isActive = !isActive;
+            });
+          },
+          borderRadius: 32,
+          child: SvgPicture.asset(AppIcons.off2),
+        ),
+        SizedBox(height: 60.h),
       ],
     );
   }
 }
-
