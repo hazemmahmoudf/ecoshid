@@ -1,3 +1,5 @@
+// ignore_for_file: deprecated_member_use
+
 import 'package:ecoshid/core/constants/app_colors.dart';
 import 'package:ecoshid/core/constants/app_icons.dart';
 import 'package:ecoshid/core/helper/functions/box_decoation.dart';

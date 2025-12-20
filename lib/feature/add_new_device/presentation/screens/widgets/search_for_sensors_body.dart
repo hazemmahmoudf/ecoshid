@@ -17,7 +17,9 @@ class SearchForSensorsBody extends StatelessWidget {
         SizedBox(height: 30.h),
         Text('Make sure bluetooth and wi-fi are enabled',style: AppTheme.darkTheme.textTheme.bodySmall!.copyWith(color: Colors.white),),
         SizedBox(height: 69.h,),
-        CustomButton(onPressed: (){}, child: Text('cancel',style: AppTheme.darkTheme.textTheme.labelLarge,)), 
+        CustomButton(onPressed: (){
+          Navigator.of(context).pop();
+        }, child: Text('cancel',style: AppTheme.darkTheme.textTheme.labelLarge,)), 
       ],
     );
   }
