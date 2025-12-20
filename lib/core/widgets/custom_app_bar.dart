@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import '../../../../../core/constants/app_icons.dart';
-import '../../../../../core/routing/app_routes.dart';
-import '../../../../../core/theme/app_theme.dart';
-import '../../../../home/presentation/screens/widgets/icon_widget.dart';
+import '../constants/app_icons.dart';
+import '../routing/app_routes.dart';
+import '../theme/app_theme.dart';
+import '../../feature/home/presentation/screens/widgets/icon_widget.dart';
 
 class CustomAppBar extends StatelessWidget {
   const CustomAppBar({

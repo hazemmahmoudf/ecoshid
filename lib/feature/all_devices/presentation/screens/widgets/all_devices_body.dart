@@ -1,4 +1,4 @@
-import 'package:ecoshid/feature/all_devices/presentation/screens/widgets/custom_app_bar.dart';
+import 'package:ecoshid/core/widgets/custom_app_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../../core/routing/app_routes.dart';

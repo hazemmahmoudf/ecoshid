@@ -1,6 +1,6 @@
 import 'package:ecoshid/core/helper/functions/handel_device_submit.dart';
 import 'package:ecoshid/feature/add_new_device/presentation/screens/widgets/device_form.dart';
-import 'package:ecoshid/feature/all_devices/presentation/screens/widgets/custom_app_bar.dart';
+import 'package:ecoshid/core/widgets/custom_app_bar.dart';
 import 'package:ecoshid/feature/home/presentation/screens/widgets/custom_buttom.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
