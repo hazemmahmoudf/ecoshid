@@ -29,7 +29,7 @@ class PillSelectable extends StatelessWidget {
           curve: Curves.easeInOut,
           padding: EdgeInsets.symmetric(
             vertical: 8.h,   
-            horizontal: 38.w,
+            horizontal: 34.w,
           ),
           decoration: BoxDecoration(
             color: bgColor,

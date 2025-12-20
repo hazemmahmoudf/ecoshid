@@ -34,7 +34,7 @@ class TipsWidget extends StatelessWidget {
           Expanded(
             child: Text(
               'Ai Tip: Turning off unused devices can help reduce your total energy cost.',
-              style: AppTheme.darkTheme.textTheme.headlineSmall,
+              style: AppTheme.darkTheme.textTheme.bodySmall,
               //overflow: TextOverflow.ellipsis,
               //maxLines: 2,
               softWrap: true,

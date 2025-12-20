@@ -31,7 +31,7 @@ class PresentIndicator extends StatelessWidget {
         children: [
           Text(
             '$label:',
-            style: AppTheme.darkTheme.textTheme.bodyMedium!.copyWith(
+            style: AppTheme.darkTheme.textTheme.bodySmall!.copyWith(
               color: Colors.white,
               shadows: [
                 Shadow(

@@ -91,7 +91,7 @@ class UsageSummary extends StatelessWidget {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.start,
                       children: [
-                        SvgPicture.asset(AppIcons.money, width: 18, height: 18),
+                        SvgPicture.asset(AppIcons.money, width: 22, height: 22),
                         Text(
                           'Estimated Cost :',
                           style: AppTheme.darkTheme.textTheme.bodySmall,
@@ -107,8 +107,8 @@ class UsageSummary extends StatelessWidget {
                 Spacer(),
                 PresentIndicator(
                   percent: 0.3,
-                  label: 'Today’s Usage',
-                  value: '1.2KWh',
+                  label: 'Today’s Usage ',
+                  value: '1.2 KWh',
                   radius: 90,
                 ),
               ],
