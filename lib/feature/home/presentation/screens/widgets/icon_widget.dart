@@ -15,6 +15,7 @@ class IconWidget extends StatelessWidget {
     this.onTap,
     this.isActive = false,
     this.isDevice = true,
+    this.padding = 8,
     this.bgColor =AppColors.labelsColor,
   });
 
@@ -26,13 +27,14 @@ class IconWidget extends StatelessWidget {
   final bool isActive;
   final bool isDevice;
   final Color bgColor; 
+  final double padding;
 
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        padding: EdgeInsets.all(8.w),
+        padding: EdgeInsets.all(padding.w),
         decoration: BoxDecoration(
           color: bgColor.withOpacity(0.1),
           borderRadius: BorderRadius.circular(borderRadius.r),

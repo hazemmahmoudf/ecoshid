@@ -47,10 +47,12 @@ class UsageSummary extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
                     Row(
+                      mainAxisAlignment: MainAxisAlignment.start,
                       children: [
                         SvgPicture.asset(AppIcons.power, width: 22, height: 22),
+                       // SizedBox(width: 18.w,),
                         Text(
-                          'Current Power :',
+                          ' Current Power :',
                           style: AppTheme.darkTheme.textTheme.bodySmall,
                         ),
                       ],
@@ -78,8 +80,10 @@ class UsageSummary extends StatelessWidget {
                           height: 18,
                         ),
                         Text(
-                          'Usage Time Today :',
-                          style: AppTheme.darkTheme.textTheme.bodySmall,
+                          ' Usage Time Today :',
+                          style: AppTheme.darkTheme.textTheme.bodySmall!.copyWith(
+                            fontSize: 13.sp,
+                          ),
                         ),
                       ],
                     ),
@@ -92,8 +96,9 @@ class UsageSummary extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.start,
                       children: [
                         SvgPicture.asset(AppIcons.money, width: 22, height: 22),
+                        //SizedBox(width: 20.w,),
                         Text(
-                          'Estimated Cost :',
+                          ' Estimated Cost :',
                           style: AppTheme.darkTheme.textTheme.bodySmall,
                         ),
                       ],

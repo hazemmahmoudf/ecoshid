@@ -25,9 +25,10 @@ class TipsWidget extends StatelessWidget {
           IconWidget(
             bgColor: AppColors.secondaryColorLight,
             icon: AppIcons.lamp,
-            borderRadius: 50.r,
-            width: 25.w,
-            height: 25.h,
+            borderRadius: 100.r,
+            padding: 14,
+            width: 40.w,
+            height: 20.h,
             isDevice: false,
           ),
           SizedBox(width: 8.w),
