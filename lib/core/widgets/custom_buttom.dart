@@ -7,6 +7,7 @@ class CustomButton extends StatelessWidget {
     required this.onPressed,
     required this.child,
     this.height = 52,
+    this.color = AppColors.borderLineColor,
     this.borderRadius = 16,
     this.expand = true,
     this.isActive = true,
@@ -20,6 +21,7 @@ class CustomButton extends StatelessWidget {
   final double borderRadius;
   final bool expand;
   final bool isActive;
+  final Color color;
 
   final EdgeInsetsGeometry padding;
 
@@ -38,12 +40,12 @@ class CustomButton extends StatelessWidget {
       borderRadius: BorderRadius.circular(borderRadius),
       child: Ink(
         decoration: BoxDecoration(
-          color: isActive ? null : Colors.grey.shade700,
+          color: isActive ? null : color,
           gradient: isActive ? defaultGradient : null,
           borderRadius: BorderRadius.circular(borderRadius),
         ),
         child: InkWell(
-          onTap: isActive ? onPressed : null,
+          onTap: onPressed,
           borderRadius: BorderRadius.circular(borderRadius),
           child: Container(
             height: height,
