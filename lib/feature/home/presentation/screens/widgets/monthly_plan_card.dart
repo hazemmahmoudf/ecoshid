@@ -4,7 +4,7 @@ import 'package:flutter_svg/svg.dart';
 import '../../../../../core/constants/app_colors.dart';
 import '../../../../../core/constants/app_icons.dart';
 import '../../../../../core/theme/app_theme.dart';
-import 'custom_buttom.dart';
+import '../../../../../core/widgets/custom_buttom.dart';
 import 'plan_progress_card.dart';
 import 'usage_tips_card.dart';
 

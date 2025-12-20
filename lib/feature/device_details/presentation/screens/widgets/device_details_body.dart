@@ -1,6 +1,6 @@
 import 'package:ecoshid/core/constants/app_icons.dart';
 import 'package:ecoshid/core/widgets/custom_app_bar.dart';
-import 'package:ecoshid/feature/home/presentation/screens/widgets/custom_buttom.dart';
+import 'package:ecoshid/core/widgets/custom_buttom.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';

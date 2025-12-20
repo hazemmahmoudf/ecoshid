@@ -2,7 +2,7 @@ import 'package:ecoshid/core/widgets/custom_app_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../../core/routing/app_routes.dart';
-import '../../../../home/presentation/screens/widgets/custom_buttom.dart';
+import '../../../../../core/widgets/custom_buttom.dart';
 import '../../../../home/presentation/screens/widgets/device_card_list_view.dart';
 import 'card_item_list_view.dart';
 import 'pill_selector_widget.dart';
