@@ -29,6 +29,7 @@ class AddNewDeviceBody extends StatelessWidget {
             final formState = _deviceFormKey.currentState;
             if (formState != null && formState.validate()) {
               formState.save();
+              Navigator.pushNamed(context, '/searchForSensors');
             }
           },
           child: Text(

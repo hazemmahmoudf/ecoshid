@@ -31,39 +31,52 @@ class CustomDropdownField extends StatelessWidget {
       padding: EdgeInsets.symmetric(horizontal: 4.w),
       child: DropdownButtonFormField<String>(
         isExpanded: true,
-      initialValue: value,
-      items: items
-          .map(
-            (item) => DropdownMenuItem<String>(
-              value: item,
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Align(
-                    alignment: Alignment.centerLeft,
-                    child: Text(item, style: textStyle),
-                  ),
-
-                  Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 8.0),
-                    child: Divider(
-                      color: Colors.white70,
-                      height: 1,
-                      thickness: 0.5,
+        initialValue: value, 
+        items: items
+            .map(
+              (item) => DropdownMenuItem<String>(
+                value: item,
+                // inside the dropdown menu (with Divider)
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Align(
+                      alignment: Alignment.centerLeft,
+                      child: Text(item, style: textStyle),
                     ),
-                  ),
-                ],
+                    const Padding(
+                      padding: EdgeInsets.symmetric(vertical: 8.0),
+                      child: Divider(
+                        color: Colors.white70,
+                        height: 1,
+                        thickness: 0.5,
+                      ),
+                    ),
+                  ],
+                ),
               ),
-            ),
-          )
-          .toList(),
-      onChanged: onChanged,
-      validator: validator,
-      dropdownColor: dropdownColor,
-      icon: icon ?? const Icon(Icons.keyboard_arrow_down, color: Colors.white70),
-      decoration: decoration,
-      style: textStyle,
-    )
+            )
+            .toList(),
+        //inside the field when not expanded
+        selectedItemBuilder: (context) {
+          return items.map((item) {
+            return Align(
+              alignment: Alignment.centerLeft,
+              child: Text(item, style: textStyle),
+            );
+          }).toList();
+        },
+        onChanged: onChanged,
+        validator: validator,
+        dropdownColor: dropdownColor,
+        icon:
+            icon ??
+            const Icon(Icons.keyboard_arrow_down, color: Colors.white70),
+        decoration: decoration,
+        style: textStyle,
+        // Set a maximum height for the dropdown menu
+        menuMaxHeight: 300,
+      ),
     );
   }
 }
