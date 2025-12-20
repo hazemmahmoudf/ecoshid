@@ -8,6 +8,8 @@ import 'package:ecoshid/core/widgets/icon_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import '../connecting_screen.dart';
+
 class DeviceNearbyBody extends StatelessWidget {
   const DeviceNearbyBody({super.key});
 
@@ -63,7 +65,15 @@ class DeviceNearbyBody extends StatelessWidget {
                 ),
                 Spacer(),
                 CustomButton(
-                  onPressed: () {},
+                  borderRadius: 20,
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => const ConnectingScreen(),
+                      ),
+                    );
+                  },
                   expand: false,
                   child: Text(
                     'Connect',

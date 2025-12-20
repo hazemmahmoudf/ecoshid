@@ -4,6 +4,7 @@ import 'package:ecoshid/core/widgets/custom_app_bar.dart';
 import 'package:ecoshid/core/widgets/custom_buttom.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import '../../../../../core/routing/app_routes.dart';
 import '../../../../../core/theme/app_theme.dart';
 
 class AddNewDeviceBody extends StatelessWidget {
@@ -26,11 +27,16 @@ class AddNewDeviceBody extends StatelessWidget {
         SizedBox(height: 40.h),
         CustomButton(
           onPressed: () {
-            final formState = _deviceFormKey.currentState;
-            if (formState != null && formState.validate()) {
-              formState.save();
-              Navigator.pushNamed(context, '/searchForSensors');
-            }
+            //final formState = _deviceFormKey.currentState;
+            // if (formState != null && formState.validate()) {
+            //   formState.save();
+            //   Navigator.of(context).pushNamed(
+            //        AppRoutes.searchForSensors,
+            //       );
+            // }
+              Navigator.of(context).pushNamed(
+                    AppRoutes.searchForSensors,
+                  );
           },
           child: Text(
             'Continue',
