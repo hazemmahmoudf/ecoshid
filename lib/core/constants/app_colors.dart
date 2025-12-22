@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 
 class AppColors {
   static const Color primaryColor=Color(0xff22C55E);
+  static const Color kColor=Color(0xFF0D4F2A);
+  static const Color secondaryColorLight=Color(0xff16A34A);
   static const Color backGroundColor=Color(0xff0D0D0D);
   static const Color secondaryTextColor=Color(0xffB3B3B3);
   static const Color primaryTextColor=Color(0xffFFFFFF);
@@ -14,4 +16,7 @@ class AppColors {
   static const Color lineColor=Color(0xff2C2C2C);
   static const Color bgCardColor=Color(0xff1A1A1A);
   static const Color background2Color=Color(0xffFCFFFD);
+  static const Color borderLineColor=Color(0xff787878);
+
+
 }

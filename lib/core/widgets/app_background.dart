@@ -13,15 +13,12 @@ class AppBackground extends StatelessWidget {
         Container(
           width: double.infinity,
           height: double.infinity,
-          decoration: const BoxDecoration(
+          decoration: BoxDecoration(
             gradient: RadialGradient(
-              center: Alignment(-1.0, -1.0),
+              center: Alignment(-1.0, -0.50),
               radius: 0.9,
-              colors: [
-                Color(0xFF0D4F2A),
-                AppColors.backGroundColor,
-              ],
-              stops: [0.0, 1.0],
+              colors: [AppColors.kColor, AppColors.backGroundColor],
+              stops: [0.1, 1],
             ),
           ),
         ),
