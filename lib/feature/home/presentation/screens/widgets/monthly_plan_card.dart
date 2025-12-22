@@ -29,10 +29,10 @@ class MonthlyPlanCard extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Text(
-                  'Monthly Plan – september 2025',
-                  style: Theme.of(context).textTheme.headlineSmall,
+                  'Monthly Plan – september 2025 ',
+                  style: Theme.of(context).textTheme.titleMedium,
                 ),
-                SizedBox(width: 8.w),
+               // SizedBox(width: 8.w),
                 SvgPicture.asset(AppIcons.arrowDown, width: 20.w, height: 20.h),
               ],
             ),

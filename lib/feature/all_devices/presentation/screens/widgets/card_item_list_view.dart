@@ -8,7 +8,7 @@ class CardItemListView extends StatelessWidget {
     required this.items,
     required this.selectedIndex,
     required this.onItemTap,
-    this.height = 35,
+    this.height = 36,
   });
 
   final List<String> items;
