@@ -16,9 +16,9 @@ class AppBackground extends StatelessWidget {
           decoration: BoxDecoration(
             gradient: RadialGradient(
               center: Alignment(-1.0, -0.50),
-              radius: 1.3,
+              radius: 0.9,
               colors: [AppColors.kColor, AppColors.backGroundColor],
-              stops: [0.0, 1.2],
+              stops: [0.1, 1],
             ),
           ),
         ),
