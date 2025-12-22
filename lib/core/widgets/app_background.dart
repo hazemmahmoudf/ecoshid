@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:ecoshid/core/constants/app_colors.dart';
+import '../constants/app_colors.dart';
 
 class AppBackground extends StatelessWidget {
   final Widget child;

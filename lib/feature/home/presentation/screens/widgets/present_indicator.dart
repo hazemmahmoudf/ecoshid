@@ -2,8 +2,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:percent_indicator/flutter_percent_indicator.dart';
-import '../../../../../core/theme/app_theme.dart';
-
+ 
 class PresentIndicator extends StatelessWidget {
   const PresentIndicator({
     super.key,
@@ -31,7 +30,7 @@ class PresentIndicator extends StatelessWidget {
         children: [
           Text(
             '$label:',
-            style: AppTheme.darkTheme.textTheme.bodySmall!.copyWith(
+            style: Theme.of(context).textTheme.bodySmall!.copyWith(
               color: Colors.white,
               shadows: [
                 Shadow(
@@ -45,7 +44,7 @@ class PresentIndicator extends StatelessWidget {
           SizedBox(height: 4.h),
           Text(
             value,
-            style: AppTheme.darkTheme.textTheme.headlineMedium!.copyWith(
+            style: Theme.of(context).textTheme.headlineMedium!.copyWith(
               color: Colors.white,
               shadows: [
                 Shadow(

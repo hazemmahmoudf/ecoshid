@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:ecoshid/core/constants/app_colors.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 class ToggleSwitch extends StatefulWidget {
   const ToggleSwitch({
     super.key,
@@ -39,8 +40,8 @@ class _ToggleSwitchState extends State<ToggleSwitch> {
         GestureDetector(
           onTap: _toggle,
           child: Container(
-            width: 56,
-            height: 28,
+            width: 65.w,
+            height: 28.h,
             decoration: BoxDecoration(
               color: _isOn ? AppColors.primaryColor : AppColors.labelsColor,
               borderRadius: BorderRadius.circular(14),
@@ -48,11 +49,11 @@ class _ToggleSwitchState extends State<ToggleSwitch> {
             child: Align(
               alignment: _isOn ? Alignment.centerRight : Alignment.centerLeft,
               child: Container(
-                width: 22,
-                height: 22,
-                decoration: const BoxDecoration(
+                width: 35.w,
+                height: 26.h,
+                decoration:  BoxDecoration(
+                  borderRadius: BorderRadius.circular(30.r),
                   color: Colors.white,
-                  shape: BoxShape.circle,
                 ),
               ),
             ),

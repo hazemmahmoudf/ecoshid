@@ -1,5 +1,4 @@
 import 'package:ecoshid/core/constants/app_colors.dart';
-import 'package:ecoshid/core/theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -38,7 +37,7 @@ class PillSelectable extends StatelessWidget {
           alignment: Alignment.center,
           child: Text(
             label,
-            style: AppTheme.darkTheme.textTheme.headlineMedium
+            style: Theme.of(context).textTheme.headlineMedium
           ),
         ),
       ),

@@ -2,28 +2,22 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../constants/app_icons.dart';
 import '../routing/app_routes.dart';
-import '../theme/app_theme.dart';
+import '../utils/navigator_extentions.dart';
 import 'icon_widget.dart';
 
 class CustomAppBar extends StatelessWidget {
-  const CustomAppBar({
-    required this.label,
-    super.key,
-  });
-final String label;
+  const CustomAppBar({required this.label, super.key});
+  final String label;
   @override
   Widget build(BuildContext context) {
     return Row(
       children: [
         IconWidget(
-        onTap: () {
+          onTap: () {
             if (Navigator.of(context).canPop()) {
-              Navigator.of(context).pop();
+              context.pop();
             } else {
-                Navigator.of(context).pushNamedAndRemoveUntil(
-                AppRoutes.home,
-                (route) => false,
-              );
+              context.pushNamedAndRemoveUntil(AppRoutes.home, (_) => false);
             }
           },
           isDevice: false,
@@ -36,7 +30,7 @@ final String label;
           child: Center(
             child: Text(
               label,
-              style: AppTheme.darkTheme.textTheme.headlineMedium,
+              style: Theme.of(context).textTheme.headlineMedium,
             ),
           ),
         ),

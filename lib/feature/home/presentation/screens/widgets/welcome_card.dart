@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../../../../core/constants/app_icons.dart';
 import '../../../../../core/constants/app_images.dart';
-import '../../../../../core/theme/app_theme.dart';
-import '../../../../../core/widgets/icon_widget.dart';
+ import '../../../../../core/widgets/icon_widget.dart';
 
 class WelcomeCard extends StatelessWidget {
   const WelcomeCard({super.key});
@@ -22,11 +21,11 @@ class WelcomeCard extends StatelessWidget {
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('Welcome', style: AppTheme.darkTheme.textTheme.bodySmall),
+                Text('Welcome', style: Theme.of(context).textTheme.bodySmall),
                 SizedBox(height: 4),
                 Text(
                   'Mohamed Ali',
-                  style: AppTheme.darkTheme.textTheme.headlineSmall,
+                  style: Theme.of(context).textTheme.headlineSmall,
                 ),
               ],
             ),

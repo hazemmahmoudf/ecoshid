@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../../core/constants/app_colors.dart';
-import '../../../../../core/theme/app_theme.dart';
-
+ 
 class CardItem extends StatelessWidget {
  const CardItem({
     super.key,
@@ -38,7 +37,7 @@ class CardItem extends StatelessWidget {
           alignment: Alignment.center,
           child: Text(
             label,
-            style: AppTheme.darkTheme.textTheme.labelSmall?.copyWith(
+            style: Theme.of(context).textTheme.labelSmall?.copyWith(
               fontSize: 14.sp,
             ),
           ),

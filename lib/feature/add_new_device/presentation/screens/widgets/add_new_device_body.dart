@@ -5,7 +5,7 @@ import 'package:ecoshid/core/widgets/custom_buttom.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../../core/routing/app_routes.dart';
-import '../../../../../core/theme/app_theme.dart';
+import '../../../../../core/utils/navigator_extentions.dart';
 
 class AddNewDeviceBody extends StatelessWidget {
   final GlobalKey<FormState> _deviceFormKey = GlobalKey<FormState>();
@@ -30,17 +30,17 @@ class AddNewDeviceBody extends StatelessWidget {
             //final formState = _deviceFormKey.currentState;
             // if (formState != null && formState.validate()) {
             //   formState.save();
-            //   Navigator.of(context).pushNamed(
-            //        AppRoutes.searchForSensors,
-            //       );
+            //   context.pushNamed(
+            //   AppRoutes.searchForSensors,
+            // );
             // }
-              Navigator.of(context).pushNamed(
-                    AppRoutes.searchForSensors,
-                  );
+              context.pushNamed(
+                AppRoutes.searchForSensors,
+              );
           },
           child: Text(
             'Continue',
-            style: AppTheme.darkTheme.textTheme.labelLarge,
+            style: Theme.of(context).textTheme.labelLarge,
           ),
         ),
       ],
