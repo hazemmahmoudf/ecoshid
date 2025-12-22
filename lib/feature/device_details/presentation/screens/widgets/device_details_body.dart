@@ -27,7 +27,6 @@ class _DeviceDetailsBodyState extends State<DeviceDetailsBody> {
         SizedBox(height: 24.h),
         UsageSummary(),
         TipsWidget(),
-        SizedBox(height: 6.h),
         CustomButton(
           isActive: isActive,
           onPressed: () {
