@@ -5,8 +5,7 @@ import 'package:flutter_svg/svg.dart';
 import '../../../../../core/constants/app_colors.dart';
 import '../../../../../core/constants/app_icons.dart';
 import '../../../../../core/helper/functions/box_decoation.dart';
-import '../../../../../core/theme/app_theme.dart';
-import '../../../../home/presentation/screens/widgets/present_indicator.dart';
+ import '../../../../home/presentation/screens/widgets/present_indicator.dart';
 
 class UsageSummary extends StatelessWidget {
   const UsageSummary({super.key});
@@ -30,12 +29,12 @@ class UsageSummary extends StatelessWidget {
               children: [
                 Text(
                   'Usage Summary',
-                  style: AppTheme.darkTheme.textTheme.headlineLarge,
+                  style: Theme.of(context).textTheme.headlineLarge,
                 ),
                 SizedBox(height: 8.h),
                 Text(
                   'Track your device’s daily performance.',
-                  style: AppTheme.darkTheme.textTheme.headlineSmall,
+                  style: Theme.of(context).textTheme.headlineSmall,
                 ),
               ],
             ),
@@ -53,7 +52,7 @@ class UsageSummary extends StatelessWidget {
                        // SizedBox(width: 18.w,),
                         Text(
                           ' Current Power :',
-                          style: AppTheme.darkTheme.textTheme.bodySmall,
+                          style: Theme.of(context).textTheme.bodySmall,
                         ),
                       ],
                     ),
@@ -61,14 +60,14 @@ class UsageSummary extends StatelessWidget {
                       padding: const EdgeInsets.symmetric(vertical: 8.0),
                       child: Text(
                         'High consumption',
-                        style: AppTheme.darkTheme.textTheme.bodySmall!.copyWith(
+                        style: Theme.of(context).textTheme.bodySmall!.copyWith(
                           color: Colors.red,
                         ),
                       ),
                     ),
                     Text(
                       '250W',
-                      style: AppTheme.darkTheme.textTheme.headlineMedium,
+                      style: Theme.of(context).textTheme.headlineMedium,
                     ),
                     SizedBox(height: 16.h),
                     Row(
@@ -81,7 +80,7 @@ class UsageSummary extends StatelessWidget {
                         ),
                         Text(
                           ' Usage Time Today :',
-                          style: AppTheme.darkTheme.textTheme.bodySmall!.copyWith(
+                          style: Theme.of(context).textTheme.bodySmall!.copyWith(
                             fontSize: 13.sp,
                           ),
                         ),
@@ -89,7 +88,7 @@ class UsageSummary extends StatelessWidget {
                     ),
                     Text(
                       '2h 30m',
-                      style: AppTheme.darkTheme.textTheme.headlineMedium,
+                      style: Theme.of(context).textTheme.headlineMedium,
                     ),
                     SizedBox(height: 16.h),
                     Row(
@@ -99,13 +98,13 @@ class UsageSummary extends StatelessWidget {
                         //SizedBox(width: 20.w,),
                         Text(
                           ' Estimated Cost :',
-                          style: AppTheme.darkTheme.textTheme.bodySmall,
+                          style: Theme.of(context).textTheme.bodySmall,
                         ),
                       ],
                     ),
                     Text(
                       '4.75 EGP',
-                      style: AppTheme.darkTheme.textTheme.headlineMedium,
+                      style: Theme.of(context).textTheme.headlineMedium,
                     ),
                   ],
                 ),

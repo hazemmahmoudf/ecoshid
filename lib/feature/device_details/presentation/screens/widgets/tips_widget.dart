@@ -5,8 +5,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import '../../../../../core/constants/app_colors.dart';
 import '../../../../../core/constants/app_icons.dart';
 import '../../../../../core/helper/functions/box_decoation.dart';
-import '../../../../../core/theme/app_theme.dart';
-
+ 
 class TipsWidget extends StatelessWidget {
   const TipsWidget({super.key});
 
@@ -40,7 +39,7 @@ class TipsWidget extends StatelessWidget {
           Expanded(
             child: Text(
               'Ai Tip: Turning off unused devices can help reduce your total energy cost.',
-              style: AppTheme.darkTheme.textTheme.bodySmall,
+              style: Theme.of(context).textTheme.bodySmall,
               //overflow: TextOverflow.ellipsis,
               //maxLines: 2,
               softWrap: true,

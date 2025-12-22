@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
-import '../../../../../core/theme/app_theme.dart';
-
+ 
 class UsageTipsCard extends StatelessWidget {
   const UsageTipsCard({super.key});
 
@@ -21,7 +20,7 @@ class UsageTipsCard extends StatelessWidget {
               SizedBox(width: 6,),
               Text(
                 'You’ve used 70% of your monthly limit.',
-                style: AppTheme.darkTheme.textTheme.bodySmall,
+                style: Theme.of(context).textTheme.bodySmall,
               ),
             ],
           ),
@@ -36,7 +35,7 @@ class UsageTipsCard extends StatelessWidget {
               SizedBox(width: 6,),
               Text(
                 'Keep saving to avoid extra charges.',
-                style: AppTheme.darkTheme.textTheme.bodySmall,
+                style: Theme.of(context).textTheme.bodySmall,
               ),
             ],
           ),

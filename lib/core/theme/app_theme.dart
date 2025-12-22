@@ -1,7 +1,6 @@
 import 'package:ecoshid/core/constants/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-
 import '../constants/app_font_weight.dart';
 
 class AppTheme {
@@ -17,29 +16,23 @@ class AppTheme {
       ),
       filled: true,
       fillColor: AppColors.backGroundColor,
-
       contentPadding: EdgeInsets.symmetric(vertical: 16.h, horizontal: 14.w),
-
       border: OutlineInputBorder(
         borderRadius: BorderRadius.circular(8.r),
         borderSide: BorderSide.none,
       ),
-
       enabledBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(8.r),
         borderSide: const BorderSide(color: AppColors.lineColor, width: 1.2),
       ),
-
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(8.r),
         borderSide: const BorderSide(color: AppColors.primaryColor, width: 1.8),
       ),
-
       errorBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(8.r),
         borderSide: const BorderSide(color: AppColors.errorColor, width: 1.5),
       ),
-
       focusedErrorBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(8.r),
         borderSide: const BorderSide(color: AppColors.errorColor, width: 1.8),
@@ -52,44 +45,37 @@ class AppTheme {
         fontSize: 24.sp,
         fontWeight: AppFontWeight.bold, // w700
       ),
-
       headlineMedium: TextStyle(
         color: AppColors.primaryTextColor,
         fontSize: 20.sp,
         fontWeight: AppFontWeight.semiBold, // w600
       ),
-
       bodyMedium: TextStyle(
         fontSize: 16.sp,
         fontWeight: AppFontWeight.regular, // w400
         color: AppColors.secondaryTextColor,
       ),
-
       bodySmall: TextStyle(
         fontSize: 14.sp,
         fontWeight: AppFontWeight.regular, // w400
         color: AppColors.secondaryTextColor,
       ),
-
       labelLarge: TextStyle(
         fontSize: 20.sp,
         fontWeight: AppFontWeight.semiBold, // w600
         color: AppColors.primaryTextColor,
       ),
-
       labelMedium: TextStyle(
         fontSize: 18.sp,
         fontWeight: AppFontWeight.regular, // w400
         color: AppColors.primaryTextColor,
       ),
-
       labelSmall: TextStyle(
         fontSize: 12.sp,
         fontWeight: AppFontWeight.semiBold, // w600
         color: AppColors.primaryTextColor,
       ),
     ),
-
     bottomNavigationBarTheme: BottomNavigationBarThemeData(
       backgroundColor: AppColors.bgCardColor,
       unselectedIconTheme: IconThemeData(
@@ -110,9 +96,7 @@ class AppTheme {
       ),
     ),
     switchTheme: SwitchThemeData(
-      thumbColor: WidgetStateProperty.resolveWith<Color>((
-        Set<WidgetState> states,
-      ) {
+      thumbColor: WidgetStateProperty.resolveWith<Color>((states) {
         if (states.contains(WidgetState.selected)) {
           return Colors.white;
         }

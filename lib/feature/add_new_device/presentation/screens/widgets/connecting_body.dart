@@ -1,7 +1,6 @@
 // ignore_for_file: deprecated_member_use
 
 import 'package:ecoshid/core/constants/app_icons.dart';
-import 'package:ecoshid/core/theme/app_theme.dart';
 import 'package:ecoshid/core/widgets/custom_app_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -26,7 +25,7 @@ class ConnectingBody extends StatelessWidget {
         SizedBox(height: 16.h),
         Text(
           'Please wait while we connect your device',
-          style: AppTheme.darkTheme.textTheme.labelMedium!.copyWith(
+          style: Theme.of(context).textTheme.labelMedium!.copyWith(
             fontSize: 16,
           ),
         ),

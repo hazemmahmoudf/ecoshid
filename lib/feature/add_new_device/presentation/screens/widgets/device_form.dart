@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
-
 import 'labeled_dropdown_field.dart';
 import 'labeled_textfield.dart';
 
 class DeviceForm extends StatefulWidget {
-  final void Function(String deviceName, String room, String category)? onSubmit;
+  final void Function(String deviceName, String room, String category)?
+  onSubmit;
   final GlobalKey<FormState>? formKey;
 
   const DeviceForm({super.key, this.onSubmit, this.formKey});
@@ -17,8 +17,20 @@ class _DeviceFormState extends State<DeviceForm> {
   late final GlobalKey<FormState> _formKey;
   final _deviceNameController = TextEditingController();
 
-  final List<String> rooms = ['Living Room','Bedroom','Kitchen','Office','Kids Room'];
-  final List<String> categories = ['Lights','Fridge','Smart TV','Thermostat','Camera'];
+  final List<String> rooms = [
+    'Living Room',
+    'Bedroom',
+    'Kitchen',
+    'Office',
+    'Kids Room',
+  ];
+  final List<String> categories = [
+    'Lights',
+    'Fridge',
+    'Smart TV',
+    'Thermostat',
+    'Camera',
+  ];
 
   String? selectedRoom;
   String? selectedCategory;
@@ -76,7 +88,9 @@ class _DeviceFormState extends State<DeviceForm> {
             label: 'Device name',
             controller: _deviceNameController,
             hint: 'ex. Living Room TV',
-            validator: (v) => (v == null || v.trim().isEmpty) ? 'Please enter device name' : null,
+            validator: (v) => (v == null || v.trim().isEmpty)
+                ? 'Please enter device name'
+                : null,
             decoration: _fieldDecoration(hint: 'ex. Living Room TV'),
             textStyle: TextStyle(color: textColor),
           ),

@@ -3,8 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import '../../../../../core/constants/app_colors.dart';
-import '../../../../../core/theme/app_theme.dart';
-
+ 
 class ValueDisplayWidget extends StatelessWidget {
   const ValueDisplayWidget({
     super.key,
@@ -36,8 +35,8 @@ class ValueDisplayWidget extends StatelessWidget {
         Column(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            Text("$label:", style: AppTheme.darkTheme.textTheme.bodySmall),
-            Text(value, style: AppTheme.darkTheme.textTheme.headlineMedium),
+            Text("$label:", style: Theme.of(context).textTheme.bodySmall),
+            Text(value, style: Theme.of(context).textTheme.headlineMedium),
           ],
         ),
       ],

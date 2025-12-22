@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../../../../core/constants/app_colors.dart';
-import '../../../../../core/theme/app_theme.dart';
-class DeviceCardText extends StatelessWidget {
+ class DeviceCardText extends StatelessWidget {
   const DeviceCardText({
     super.key,
     required this.title,
@@ -24,13 +23,13 @@ class DeviceCardText extends StatelessWidget {
         children: [
           Text(
             title,
-            style: AppTheme.darkTheme.textTheme.headlineSmall,
+            style: Theme.of(context).textTheme.headlineSmall,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
           ),
           Text(
             consumption,
-            style: AppTheme.darkTheme.textTheme.headlineMedium?.copyWith(
+            style: Theme.of(context).textTheme.headlineMedium?.copyWith(
               color: isOn ? AppColors.secondaryColorLight : AppColors.background2Color,
             ),
             maxLines: 1,
@@ -38,7 +37,7 @@ class DeviceCardText extends StatelessWidget {
           ),
           Text(
             location,
-            style: AppTheme.darkTheme.textTheme.bodyMedium,
+            style: Theme.of(context).textTheme.bodyMedium,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
           ),

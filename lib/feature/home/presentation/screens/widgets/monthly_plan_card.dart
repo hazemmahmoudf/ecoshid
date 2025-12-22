@@ -3,8 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import '../../../../../core/constants/app_colors.dart';
 import '../../../../../core/constants/app_icons.dart';
-import '../../../../../core/theme/app_theme.dart';
-import '../../../../../core/widgets/custom_buttom.dart';
+ import '../../../../../core/widgets/custom_buttom.dart';
 import 'plan_progress_card.dart';
 import 'usage_tips_card.dart';
 
@@ -30,10 +29,10 @@ class MonthlyPlanCard extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Text(
-                  'Monthly Plan – september 2025',
-                  style: AppTheme.darkTheme.textTheme.headlineSmall,
+                  'Monthly Plan – september 2025 ',
+                  style: Theme.of(context).textTheme.titleMedium,
                 ),
-                SizedBox(width: 8.w),
+               // SizedBox(width: 8.w),
                 SvgPicture.asset(AppIcons.arrowDown, width: 20.w, height: 20.h),
               ],
             ),
@@ -46,7 +45,7 @@ class MonthlyPlanCard extends StatelessWidget {
               onPressed: () {},
               child: Text(
                 'View Plan Details',
-                style: AppTheme.darkTheme.textTheme.labelLarge,
+                style: Theme.of(context).textTheme.labelLarge,
               ),
             ),
           ],

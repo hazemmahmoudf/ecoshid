@@ -3,7 +3,6 @@
 import 'package:ecoshid/core/constants/app_colors.dart';
 import 'package:ecoshid/core/constants/app_icons.dart';
 import 'package:ecoshid/core/helper/functions/box_decoation.dart';
-import 'package:ecoshid/core/theme/app_theme.dart';
 import 'package:ecoshid/core/widgets/custom_app_bar.dart';
 import 'package:ecoshid/core/widgets/custom_buttom.dart';
 import 'package:ecoshid/core/widgets/icon_widget.dart';
@@ -24,7 +23,7 @@ class DeviceNearbyBody extends StatelessWidget {
         SizedBox(height: 30.h),
         Text(
           'Select a device to connect:',
-          style: AppTheme.darkTheme.textTheme.labelMedium,
+          style: Theme.of(context).textTheme.labelMedium,
         ),
         SizedBox(height: 16.h),
         Container(
@@ -50,14 +49,14 @@ class DeviceNearbyBody extends StatelessWidget {
                   children: [
                     Text(
                       'Smart TV',
-                      style: AppTheme.darkTheme.textTheme.bodySmall!.copyWith(
+                      style: Theme.of(context).textTheme.bodySmall!.copyWith(
                         color: Colors.white,
                       ),
                     ),
                     SizedBox(height: 4.h),
                     Text(
                       'Ready to Connect',
-                      style: AppTheme.darkTheme.textTheme.labelSmall!.copyWith(
+                      style: Theme.of(context).textTheme.labelSmall!.copyWith(
                         //fontSize: 14.sp,
                         fontWeight: FontWeight.bold,
                         color: AppColors.secondaryColor,
@@ -79,7 +78,7 @@ class DeviceNearbyBody extends StatelessWidget {
                   expand: false,
                   child: Text(
                     'Connect',
-                    style: AppTheme.darkTheme.textTheme.labelLarge,
+                    style: Theme.of(context).textTheme.labelLarge,
                   ),
                 ),
               ],

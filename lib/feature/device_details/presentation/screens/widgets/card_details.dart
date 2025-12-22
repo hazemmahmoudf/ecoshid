@@ -4,8 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../../core/constants/app_colors.dart';
 import '../../../../../core/constants/app_icons.dart';
 import '../../../../../core/helper/functions/box_decoation.dart';
-import '../../../../../core/theme/app_theme.dart';
-import '../../../../../core/widgets/icon_widget.dart';
+ import '../../../../../core/widgets/icon_widget.dart';
 
 class CardDetails extends StatelessWidget {
   const CardDetails({super.key,required this.isActive});
@@ -39,7 +38,7 @@ final bool isActive;
                   children: [
                     Text(
                       'Living Room',
-                      style: AppTheme.darkTheme.textTheme.bodyMedium!.copyWith(
+                      style: Theme.of(context).textTheme.bodyMedium!.copyWith(
                         fontSize: 16.sp,
                         fontWeight: FontWeight.w500,
                         color: Colors.white,
@@ -48,7 +47,7 @@ final bool isActive;
                     SizedBox(height: 4.h),
                     Text(
                       'Device is On',
-                      style: AppTheme.darkTheme.textTheme.bodyMedium!.copyWith(
+                      style: Theme.of(context).textTheme.bodyMedium!.copyWith(
                         fontSize: 14.sp,
                         fontWeight: FontWeight.bold,
                         color: isActive? AppColors.secondaryColor : AppColors.labelsColor,
