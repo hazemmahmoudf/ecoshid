@@ -49,6 +49,9 @@ class _NavigationBarWidgetState extends State<NavigationBarWidget> {
           if (index == 0) {
             context.pushNamedAndRemoveUntil(AppRoutes.home, (_) => false);
           }
+          if (index == 2) {
+            context.pushNamedAndRemoveUntil(AppRoutes.plan, (_) => false);
+          }
           if (index == 3) {
             context.pushNamedAndRemoveUntil(AppRoutes.allDevices, (_) => false);
           }

@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
- 
+
 class UsageTipsCard extends StatelessWidget {
-  const UsageTipsCard({super.key});
+  final List<String> tips;
+
+  const UsageTipsCard({super.key, required this.tips});
 
   @override
   Widget build(BuildContext context) {
@@ -9,36 +11,39 @@ class UsageTipsCard extends StatelessWidget {
       alignment: Alignment.centerLeft,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
+        children: tips.map((tip) => _TipRow(text: tip)).toList(),
+      ),
+    );
+  }
+}
+
+class _TipRow extends StatelessWidget {
+  final String text;
+
+  const _TipRow({required this.text});
+
+  @override
+  Widget build(BuildContext context) {
+    final style = Theme.of(context).textTheme.labelMedium!.copyWith(
+      fontSize: 14,
+    );
+
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.baseline,
+        textBaseline: TextBaseline.alphabetic, 
         children: [
-          Row(
-            children: [
-              Icon(
-                Icons.circle,
-                size: 6,
-                color: Colors.white,
-              ),
-              SizedBox(width: 6,),
-              Text(
-                'You’ve used 70% of your monthly limit.',
-                style: Theme.of(context).textTheme.bodySmall,
-              ),
-            ],
+          Text(
+            '•',
+            style: style.copyWith(
+              fontSize: (style.fontSize ?? 12),
+              height: style.height ?? 1.2,
+              color: Colors.white,
+            ),
           ),
-          SizedBox(height: 16),
-          Row(
-            children: [
-              Icon(
-                Icons.circle,
-                size: 6,
-                color: Colors.white,
-              ),
-              SizedBox(width: 6,),
-              Text(
-                'Keep saving to avoid extra charges.',
-                style: Theme.of(context).textTheme.bodySmall,
-              ),
-            ],
-          ),
+          const SizedBox(width: 6),
+          Expanded(child: Text(text, style: style)),
         ],
       ),
     );
