@@ -1,11 +1,11 @@
 // ignore_for_file: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/svg.dart';
 import '../../../../../core/constants/app_colors.dart';
 import '../../../../../core/constants/app_icons.dart';
 import '../../../../../core/helper/functions/box_decoation.dart';
- import '../../../../home/presentation/screens/widgets/present_indicator.dart';
+import '../../../../../core/widgets/info_tile.dart';
+import '../../../../home/presentation/screens/widgets/present_indicator.dart';
 
 class UsageSummary extends StatelessWidget {
   const UsageSummary({super.key});
@@ -15,8 +15,8 @@ class UsageSummary extends StatelessWidget {
     return Container(
       width: double.infinity,
       decoration: kBoxDecoration(
-      boxShadowColor: AppColors.primaryColor.withOpacity(0.1),
-    hasBoxShadow: true,
+        boxShadowColor: AppColors.primaryColor.withOpacity(0.1),
+        hasBoxShadow: true,
       ),
       child: Padding(
         padding: EdgeInsets.symmetric(vertical: 16.0.h, horizontal: 8.w),
@@ -45,66 +45,23 @@ class UsageSummary extends StatelessWidget {
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.start,
-                      children: [
-                        SvgPicture.asset(AppIcons.power, width: 22, height: 22),
-                       // SizedBox(width: 18.w,),
-                        Text(
-                          ' Current Power :',
-                          style: Theme.of(context).textTheme.bodySmall,
-                        ),
-                      ],
-                    ),
-                    Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 8.0),
-                      child: Text(
-                        'High consumption',
-                        style: Theme.of(context).textTheme.bodySmall!.copyWith(
-                          color: Colors.red,
-                        ),
-                      ),
-                    ),
-                    Text(
-                      '250W',
-                      style: Theme.of(context).textTheme.headlineMedium,
+                    InfoTile(
+                      label: 'Current Power',
+                      value: '250W',
+                      isPower: true,
+                      icon: AppIcons.power,
                     ),
                     SizedBox(height: 16.h),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.start,
-                      children: [
-                        SvgPicture.asset(
-                          AppIcons.timer2,
-                          width: 18,
-                          height: 18,
-                        ),
-                        Text(
-                          ' Usage Time Today :',
-                          style: Theme.of(context).textTheme.bodySmall!.copyWith(
-                            fontSize: 13.sp,
-                          ),
-                        ),
-                      ],
-                    ),
-                    Text(
-                      '2h 30m',
-                      style: Theme.of(context).textTheme.headlineMedium,
+                    InfoTile(
+                      label: 'Usage Time Today',
+                      value: '2h 30m',
+                      icon: AppIcons.timer2,
                     ),
                     SizedBox(height: 16.h),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.start,
-                      children: [
-                        SvgPicture.asset(AppIcons.money, width: 22, height: 22),
-                        //SizedBox(width: 20.w,),
-                        Text(
-                          ' Estimated Cost :',
-                          style: Theme.of(context).textTheme.bodySmall,
-                        ),
-                      ],
-                    ),
-                    Text(
-                      '4.75 EGP',
-                      style: Theme.of(context).textTheme.headlineMedium,
+                    InfoTile(
+                      label: 'Estimmated Cost',
+                      value: '4.75 EGP',
+                      icon: AppIcons.money,
                     ),
                   ],
                 ),
