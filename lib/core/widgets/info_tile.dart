@@ -20,17 +20,19 @@ class InfoTile extends StatelessWidget {
     return Column(
       children: [
         Row(
-          mainAxisAlignment: MainAxisAlignment.start,
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             SvgPicture.asset(icon, width: 18.w, height: 18.h),
             Text(
               ' $label :',
               style: Theme.of(
                 context,
-              ).textTheme.bodySmall!.copyWith(fontSize: 13.sp),
+              ).textTheme.bodyMedium!.copyWith(fontSize: 14.sp),
             ),
           ],
         ),
+        SizedBox(height: 6.h,),
         isPower
             ? Padding(
                 padding: const EdgeInsets.symmetric(vertical: 8.0),
@@ -42,7 +44,8 @@ class InfoTile extends StatelessWidget {
                 ),
               )
             : SizedBox(height: 0),
-        Text(value, style: Theme.of(context).textTheme.headlineMedium),
+        Text(value, style: Theme.of(context).textTheme.labelLarge!.copyWith(fontSize: 19.sp,fontWeight: FontWeight.bold),),
+
       ],
     );
   }
