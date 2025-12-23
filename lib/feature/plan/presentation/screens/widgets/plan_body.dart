@@ -6,6 +6,8 @@ import 'package:flutter_svg/svg.dart';
 import '../../../../../core/constants/app_colors.dart';
 import '../../../../../core/constants/app_icons.dart';
 import '../../../../../core/widgets/custom_buttom.dart';
+import '../../../../../core/widgets/info_tile.dart';
+import '../../../../home/presentation/screens/widgets/present_indicator.dart';
 
 class PlanBody extends StatelessWidget {
   const PlanBody({super.key});
@@ -34,15 +36,48 @@ class PlanBody extends StatelessWidget {
               children: [
                 Text(
                   'Monthly Plan – october 2025 ',
-                  style: Theme.of(context).textTheme.titleMedium,
+                  style: Theme.of(context).textTheme.labelMedium,
                 ),
-               // SizedBox(width: 8.w),
+               SizedBox(width: 8.w),
                 SvgPicture.asset(AppIcons.arrowDown, width: 20.w, height: 20.h),
               ],
             ),
             SizedBox(height: 32.h),
-            // PlanProgressCard(),
-            // SizedBox(height: 24.h),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+              children: [
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    InfoTile(
+                      label: 'Average Daily Use:',
+                      value: '12.5 kWh',
+                      icon: AppIcons.power,
+                    ),
+                    SizedBox(height: 16.h),
+                    InfoTile(
+                      label: 'Estimmated Cost',
+                      value: '4.75 EGP',
+                      icon: AppIcons.money,
+                    ),
+                    SizedBox(height: 16.h),
+                    InfoTile(
+                      label: 'Billing Cycle',
+                      value: '1 Oct – 31 Oct',
+                      icon: AppIcons.timer2,
+                    ),
+                  ],
+                ),
+                Spacer(),
+                PresentIndicator(
+                  percent: 0.3,
+                  label: 'Complete: ',
+                  value: '70 %',
+                  radius: 90,
+                ),
+              ],
+            ),
+            SizedBox(height: 24.h),
             // UsageTipsCard(),
             // SizedBox(height: 32.h),
             CustomButton(

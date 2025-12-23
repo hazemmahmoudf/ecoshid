@@ -29,12 +29,12 @@ class UsageSummary extends StatelessWidget {
               children: [
                 Text(
                   'Usage Summary',
-                  style: Theme.of(context).textTheme.headlineLarge,
+                  style: Theme.of(context).textTheme.headlineMedium,
                 ),
                 SizedBox(height: 8.h),
                 Text(
                   'Track your device’s daily performance.',
-                  style: Theme.of(context).textTheme.headlineSmall,
+                  style: Theme.of(context).textTheme.bodyMedium,
                 ),
               ],
             ),
