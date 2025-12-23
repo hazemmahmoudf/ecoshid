@@ -1,11 +1,13 @@
 // ignore_for_file: deprecated_member_use
 
+import 'package:ecoshid/core/routing/app_routes.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import '../../../../../core/constants/app_colors.dart';
 import '../../../../../core/constants/app_icons.dart';
 import '../../../../../core/helper/functions/box_decoation.dart';
+import '../../../../../core/utils/navigator_extentions.dart';
 import '../../../../../core/widgets/custom_buttom.dart';
 import '../../../../../core/widgets/info_tile.dart';
 import '../../../../home/presentation/screens/widgets/present_indicator.dart';
@@ -95,7 +97,7 @@ class EnergyPlanOverviewCard extends StatelessWidget {
             SizedBox(height: 12.h),
             CustomButton(
               onPressed: () {
-                //context.pushNamed('/addedPlan');
+                context.pushNamed(AppRoutes.monthlyPlan);
               },
               child: Text(
                 'Add Plan',
