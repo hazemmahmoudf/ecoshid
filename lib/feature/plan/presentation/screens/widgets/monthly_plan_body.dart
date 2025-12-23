@@ -1,4 +1,5 @@
 import 'package:ecoshid/core/widgets/app_Text_field.dart';
+import 'package:ecoshid/core/widgets/app_background.dart';
 import 'package:ecoshid/core/widgets/custom_app_bar.dart';
 import 'package:ecoshid/core/widgets/custom_buttom.dart';
 import 'package:flutter/material.dart';
@@ -10,31 +11,42 @@ class MonthlyPlanBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      children: [
-        CustomAppBar(label: 'Monthly Energy Plan'),
-        SizedBox(height: 48.h),
-        ThisMonthUsage(),
-        SizedBox(height: 32.h),
-        Column(
-          children: [
-            AppTextField(label: 'Set your month', hint: 'Set your month'),
-            SizedBox(height: 16.h),
-            AppTextField(label: 'Set your limit (KWh)', hint: 'Set your limit'),
-            SizedBox(height: 16.h),
-            AppTextField(label: 'Estimated monthly cost',hint: 'Set your cost'),
-            SizedBox(height: 24.h),
-            CustomButton(
-              onPressed: () {},
-              child: Text(
-                'Save Plan',
-                style: Theme.of(context).textTheme.headlineMedium,
+    return Material(
+      child: AppBackground(
+        child: SafeArea(
+          child: SingleChildScrollView(
+            child: Padding(
+              padding: const EdgeInsets.only(top: 24,right: 16,left: 16),
+              child: Column(
+                children: [
+                  CustomAppBar(label: 'Monthly Energy Plan'),
+                  SizedBox(height: 48.h),
+                  ThisMonthUsage(),
+                  SizedBox(height: 32.h),
+                  Column(
+                    children: [
+                      AppTextField(label: 'Set your month', hint: 'Set your month'),
+                      SizedBox(height: 16.h),
+                      AppTextField(label: 'Set your limit (KWh)', hint: 'Set your limit'),
+                      SizedBox(height: 16.h),
+                      AppTextField(label: 'Estimated monthly cost',hint: 'Set your cost'),
+                      SizedBox(height: 24.h),
+                      CustomButton(
+                        onPressed: () {},
+                        child: Text(
+                          'Save Plan',
+                          style: Theme.of(context).textTheme.headlineMedium,
+                        ),
+                      ),
+                      SizedBox(height: 48.h),
+                    ],
+                  ),
+                ],
               ),
             ),
-            SizedBox(height: 48.h),
-          ],
+          ),
         ),
-      ],
+      ),
     );
   }
 }
