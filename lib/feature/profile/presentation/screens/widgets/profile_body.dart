@@ -1,7 +1,6 @@
+import 'package:ecoshid/core/widgets/custom_app_bar.dart';
 import 'package:flutter/material.dart';
-
-import '../../../../../core/constants/app_colors.dart';
-import '../../../../../core/constants/app_images.dart';
+import 'profile_image_with_edit.dart';
 
 class ProfileBody extends StatelessWidget {
   const ProfileBody({super.key});
@@ -10,21 +9,8 @@ class ProfileBody extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        Container(
-        decoration: BoxDecoration(
-        color: Colors.white.withAlpha(10),
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: AppColors.borderLineColor, width: 0.1),
-      ),
-      child: Row(
-        children: [
-          CircleAvatar(
-              radius: 80,
-              backgroundImage: AssetImage(AppImages.person),
-            ),
-        ],
-      ),
-        ),
+        CustomAppBar(label: 'Profile'),
+        ProfileImageWithEdit(),
       ],
     );
   }

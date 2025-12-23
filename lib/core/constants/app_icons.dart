@@ -11,6 +11,7 @@ class AppIcons {
   static const String profile = "assets/icons/Profile.svg";
   static const String temp = "assets/icons/temp.svg";
   static const String update = "assets/icons/update.svg";
+  static const String edit = "assets/icons/edit.svg";
 
   static const String arrowDown = "assets/icons/arrow_down.svg";
   static const String bluetooth = "assets/icons/bluetooth.svg";
