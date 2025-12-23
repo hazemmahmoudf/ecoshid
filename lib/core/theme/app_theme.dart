@@ -8,6 +8,9 @@ class AppTheme {
     fontFamily: 'Poppins',
     useMaterial3: true,
     brightness: Brightness.dark,
+    splashColor: Colors.transparent,
+    highlightColor: Colors.transparent,
+    hoverColor: Colors.transparent,
     scaffoldBackgroundColor: AppColors.backGroundColor,
     inputDecorationTheme: InputDecorationTheme(
       suffixStyle: TextStyle(

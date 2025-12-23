@@ -74,7 +74,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   builder: (context, state) {
                     return AuthFooter(isShow: (state as RegisterInitial).showBottomLogin, subtext: "Already have an account?", text: "Sign in",onTap: (){
                       HapticFeedback.heavyImpact();
-                      context.pushReplacementNamed(AppRoutes.home);
+                      context.pushReplacementNamed(AppRoutes.login);
                     },);
                   },
                 ),

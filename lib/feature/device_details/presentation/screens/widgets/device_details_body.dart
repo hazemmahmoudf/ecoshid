@@ -1,4 +1,5 @@
 import 'package:ecoshid/core/constants/app_icons.dart';
+import 'package:ecoshid/core/widgets/app_background.dart';
 import 'package:ecoshid/core/widgets/custom_app_bar.dart';
 import 'package:ecoshid/core/widgets/custom_buttom.dart';
 import 'package:flutter/material.dart';
@@ -19,26 +20,33 @@ class _DeviceDetailsBodyState extends State<DeviceDetailsBody> {
   bool isActive = true;
   @override
   Widget build(BuildContext context) {
-    return Column(
-      children: [
-        CustomAppBar(label: 'Smart Light'),
-        SizedBox(height: 32.h),
-        CardDetails(isActive: isActive),
-        SizedBox(height: 24.h),
-        UsageSummary(),
-        TipsWidget(),
-        CustomButton(
-          isActive: isActive,
-          onPressed: () {
-            setState(() {
-              isActive = !isActive;
-            });
-          },
-          borderRadius: 32,
-          child: SvgPicture.asset(AppIcons.off2),
+    return AppBackground(
+      child: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.only(top: 24,right: 16,left: 16),
+          child: Column(
+            children: [
+              CustomAppBar(label: 'Smart Light'),
+              SizedBox(height: 32.h),
+              CardDetails(isActive: isActive),
+              SizedBox(height: 24.h),
+              UsageSummary(),
+              TipsWidget(),
+              CustomButton(
+                isActive: isActive,
+                onPressed: () {
+                  setState(() {
+                    isActive = !isActive;
+                  });
+                },
+                borderRadius: 32,
+                child: SvgPicture.asset(AppIcons.off2),
+              ),
+              SizedBox(height: 60.h),
+            ],
+          ),
         ),
-        SizedBox(height: 60.h),
-      ],
+      ),
     );
   }
 }
