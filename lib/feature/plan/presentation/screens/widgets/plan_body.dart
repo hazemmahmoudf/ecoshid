@@ -93,7 +93,7 @@ class PlanBody extends StatelessWidget {
                     'Current Plan: (350 kWh / month).',
                   ],
                 ),
-                SizedBox(height: 32.h),
+                SizedBox(height: 12.h),
                 CustomButton(
                   onPressed: () {
                     //context.pushNamed('/plan');
