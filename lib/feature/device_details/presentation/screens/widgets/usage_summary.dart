@@ -13,7 +13,6 @@ class UsageSummary extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: double.infinity,
       decoration: kBoxDecoration(
         boxShadowColor: AppColors.primaryColor.withOpacity(0.1),
         hasBoxShadow: true,

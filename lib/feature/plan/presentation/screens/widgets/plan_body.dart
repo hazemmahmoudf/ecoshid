@@ -1,4 +1,5 @@
 import 'package:ecoshid/core/widgets/custom_app_bar.dart';
+import 'package:ecoshid/feature/device_details/presentation/screens/widgets/tips_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'energy_plan_over_view_card.dart';
@@ -13,7 +14,9 @@ class PlanBody extends StatelessWidget {
         CustomAppBar(label: 'My Energy Plan'),
         SizedBox(height: 24.h),
         EnergyPlanOverviewCard(),
-        SizedBox(height: 24.h),
+        TipsWidget(),
+        SizedBox(height: 50.h),
+        
       ],
     );
   }
