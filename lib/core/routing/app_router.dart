@@ -1,5 +1,5 @@
 import 'package:ecoshid/core/routing/app_routes.dart';
-import 'package:ecoshid/feature/device_details/presentation/screens/monthly_plan_screen.dart';
+import 'package:ecoshid/feature/plan/presentation/screens/monthly_plan_screen.dart';
 import 'package:ecoshid/feature/plan/presentation/screens/plan_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
