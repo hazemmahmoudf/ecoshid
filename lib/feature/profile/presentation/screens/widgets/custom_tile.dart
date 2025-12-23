@@ -1,4 +1,3 @@
-import 'package:ecoshid/core/constants/app_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
@@ -8,12 +7,14 @@ class CustomTile extends StatelessWidget {
   const CustomTile({
     super.key,
     required this.label,
-    required this.icon,
+    required this.iconRight,
+    required this.iconLeft,
     this.iconColor =  Colors.white,
   });
 
   final String label;
-  final String icon;
+  final String iconRight;
+  final String iconLeft;
  final Color iconColor;
   @override
   Widget build(BuildContext context) {
@@ -27,12 +28,11 @@ class CustomTile extends StatelessWidget {
     padding: const EdgeInsets.all(16),
     child: Row(
       children: [
-        SvgPicture.asset(icon,color: iconColor,width: 30,height: 30,),
+        SvgPicture.asset(iconRight,color: iconColor,width: 30,height: 30,),
         SizedBox(width: 8.w,),
         Text(label,style: Theme.of(context).textTheme.headlineMedium,),
         Spacer(),
-      SvgPicture.asset(AppIcons.arrowDown,color: Colors.white),
-    
+      SvgPicture.asset(iconLeft,color: Colors.white),
       ],
     ),
           ),

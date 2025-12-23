@@ -19,13 +19,15 @@ class ProfileBody extends StatelessWidget {
         SizedBox(height: 32.h,),
         CustomTile(
           label: 'Settings',
-          icon: AppIcons.settings,
+          iconRight: AppIcons.settings,
+          iconLeft: AppIcons.arrowDown,
         ),
         SizedBox(height: 16.h,),
         CustomTile(
           label: 'Your Achievements',
-          icon: AppIcons.medal,
+          iconRight: AppIcons.medal,
           iconColor: AppColors.secondaryColor,
+          iconLeft: AppIcons.arrowDown,
         ),
       ],
     );
