@@ -1,6 +1,7 @@
 // ignore_for_file: deprecated_member_use
 
 import 'package:ecoshid/core/constants/app_icons.dart';
+import 'package:ecoshid/core/widgets/app_background.dart';
 import 'package:ecoshid/core/widgets/custom_app_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -11,25 +12,34 @@ class ConnectingBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      children: [
-        CustomAppBar(label: 'Connecting'),
-        SizedBox(height: 170.h),
-        //will add loading animation here
-        SvgPicture.asset(
-          AppIcons.wifi,
-          width: 160.w,
-          height: 160.h,
-          color: Colors.blue,
-        ),
-        SizedBox(height: 16.h),
-        Text(
-          'Please wait while we connect your device',
-          style: Theme.of(context).textTheme.labelMedium!.copyWith(
-            fontSize: 16,
+    return Scaffold(
+      body: AppBackground(
+        child: SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.only(top: 24,right: 16,left: 16),
+            child: Column(
+              children: [
+                CustomAppBar(label: 'Connecting'),
+                SizedBox(height: 170.h),
+                //will add loading animation here
+                SvgPicture.asset(
+                  AppIcons.wifi,
+                  width: 160.w,
+                  height: 160.h,
+                  color: Colors.blue,
+                ),
+                SizedBox(height: 16.h),
+                Text(
+                  'Please wait while we connect your device',
+                  style: Theme.of(context).textTheme.labelMedium!.copyWith(
+                    fontSize: 16,
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
-      ],
+      ),
     );
   }
 }

@@ -1,77 +1,78 @@
 // ignore_for_file: deprecated_member_use
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_svg/svg.dart';
 import '../constants/app_icons.dart';
 import '../routing/app_routes.dart';
 import '../utils/navigator_extentions.dart';
 
-class NavigationBarWidget extends StatefulWidget {
-  const NavigationBarWidget({super.key});
+class NavigationBarWidget extends StatelessWidget {
+  final int currentIndex;
 
-  @override
-  State<NavigationBarWidget> createState() => _NavigationBarWidgetState();
-}
-
-class _NavigationBarWidgetState extends State<NavigationBarWidget> {
-  int _currentIndex = 0;
-
-  final List<String> _labels = const [
-    'Home',
-    'Reports',
-    'Plan',
-    'Devices',
-    'Profile',
-  ];
-
-  final List<String> _icons = const [
-    AppIcons.home,
-    AppIcons.reports,
-    AppIcons.plan2,
-    AppIcons.devices,
-    AppIcons.profile,
-  ];
+  const NavigationBarWidget({
+    super.key,
+    required this.currentIndex,
+  });
 
   @override
   Widget build(BuildContext context) {
+    final labels = ['Home', 'Reports', 'Plan', 'Devices', 'Profile'];
+    final icons = [
+      AppIcons.home,
+      AppIcons.reports,
+      AppIcons.plan2,
+      AppIcons.devices,
+      AppIcons.profile,
+    ];
+
     return ClipRRect(
       borderRadius: const BorderRadius.only(
         topLeft: Radius.circular(26),
         topRight: Radius.circular(26),
       ),
       child: BottomNavigationBar(
-        currentIndex: _currentIndex,
+        elevation: 0,
+        currentIndex: currentIndex,
         onTap: (index) {
-          setState(() {
-            _currentIndex = index;
-          });
-
-          if (index == 0) {
-            context.pushNamedAndRemoveUntil(AppRoutes.home, (_) => false);
-          }
-          if (index == 2) {
-            context.pushNamedAndRemoveUntil(AppRoutes.plan, (_) => false);
-          }
-          if (index == 3) {
-            context.pushNamedAndRemoveUntil(AppRoutes.allDevices, (_) => false);
+          HapticFeedback.heavyImpact();
+          if (index == currentIndex) return;
+          switch (index) {
+            case 0:
+              context.pushReplacementNamed(AppRoutes.home);
+              break;
+            case 1:
+              context.pushReplacementNamed(AppRoutes.reports);
+              break;
+            case 2:
+              context.pushReplacementNamed(AppRoutes.plan);
+              break;            
+            case 3:
+              context.pushReplacementNamed(AppRoutes.allDevices);
+              break;
+            case 4:
+              context.pushReplacementNamed(AppRoutes.profile);
+              break;
           }
         },
-        backgroundColor: Colors.white,
         selectedItemColor: Colors.green,
         unselectedItemColor: Colors.grey,
         showUnselectedLabels: true,
-        items: List.generate(_labels.length, (index) {
+        items: List.generate(labels.length, (index) {
           return BottomNavigationBarItem(
             icon: SvgPicture.asset(
-              _icons[index],
+              icons[index],
               width: 30,
               height: 30,
-              color: _currentIndex == index ? Colors.green : Colors.grey,
+              color: currentIndex == index
+                  ? Colors.green
+                  : Colors.grey,
             ),
-            label: _labels[index],
+            label: labels[index],
           );
         }),
       ),
     );
   }
 }
+
