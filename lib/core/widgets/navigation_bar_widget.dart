@@ -37,7 +37,6 @@ class NavigationBarWidget extends StatelessWidget {
         onTap: (index) {
           HapticFeedback.heavyImpact();
           if (index == currentIndex) return;
-
           switch (index) {
             case 0:
               context.pushReplacementNamed(AppRoutes.home);
@@ -45,8 +44,14 @@ class NavigationBarWidget extends StatelessWidget {
             case 1:
               context.pushReplacementNamed(AppRoutes.reports);
               break;
+            case 2:
+              context.pushReplacementNamed(AppRoutes.plan);
+              break;            
             case 3:
               context.pushReplacementNamed(AppRoutes.allDevices);
+              break;
+            case 4:
+              context.pushReplacementNamed(AppRoutes.profile);
               break;
           }
         },

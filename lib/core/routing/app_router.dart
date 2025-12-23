@@ -1,5 +1,7 @@
 import 'package:ecoshid/core/routing/app_routes.dart';
 import 'package:ecoshid/feature/reports/presentation/ui/reports_screen.dart';
+import 'package:ecoshid/feature/plan/presentation/screens/monthly_plan_screen.dart';
+import 'package:ecoshid/feature/plan/presentation/screens/plan_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -94,11 +96,12 @@ class AppRouter {
         return MaterialPageRoute(builder: (_) => const ConnectingScreen());
       case AppRoutes.addedDevice:
         return MaterialPageRoute(builder: (_) => const AddedDeviceScreen());
-        // Reports
-
       case AppRoutes.reports:
         return MaterialPageRoute(builder: (_) => const ReportsScreen());
-
+       case AppRoutes.plan:
+        return MaterialPageRoute(builder: (_) => const PlanScreen());
+       case AppRoutes.monthlyPlan:
+        return MaterialPageRoute(builder: (_) => const MonthlyPlanScreen()); 
       default:
         return MaterialPageRoute(builder: (_) => const SplashScreen());
     }

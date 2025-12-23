@@ -1,9 +1,11 @@
+import 'package:ecoshid/core/routing/app_routes.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import '../../../../../core/constants/app_colors.dart';
 import '../../../../../core/constants/app_icons.dart';
- import '../../../../../core/widgets/custom_buttom.dart';
+import '../../../../../core/utils/navigator_extentions.dart';
+import '../../../../../core/widgets/custom_buttom.dart';
 import 'plan_progress_card.dart';
 import 'usage_tips_card.dart';
 
@@ -32,17 +34,24 @@ class MonthlyPlanCard extends StatelessWidget {
                   'Monthly Plan – september 2025 ',
                   style: Theme.of(context).textTheme.titleMedium,
                 ),
-               // SizedBox(width: 8.w),
+                // SizedBox(width: 8.w),
                 SvgPicture.asset(AppIcons.arrowDown, width: 20.w, height: 20.h),
               ],
             ),
             SizedBox(height: 32.h),
             PlanProgressCard(),
             SizedBox(height: 24.h),
-            UsageTipsCard(),
+            UsageTipsCard(
+              tips: [
+                'You’ve used 70% of your monthly limit.',
+                'Keep saving to avoid extra charges.',
+              ],
+            ),
             SizedBox(height: 32.h),
             CustomButton(
-              onPressed: () {},
+              onPressed: () {
+                context.pushNamed(AppRoutes.plan);
+              },
               child: Text(
                 'View Plan Details',
                 style: Theme.of(context).textTheme.labelLarge,
