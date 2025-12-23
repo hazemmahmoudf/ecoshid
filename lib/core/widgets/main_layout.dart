@@ -5,8 +5,13 @@ import 'navigation_bar_widget.dart';
 
 class MainLayout extends StatelessWidget {
   final Widget child;
+  final int currentIndex;
 
-  const MainLayout({super.key, required this.child});
+  const MainLayout({
+    super.key,
+    required this.child,
+    required this.currentIndex,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -15,12 +20,13 @@ class MainLayout extends StatelessWidget {
         children: [
           AppBackground(
             child: SingleChildScrollView(
-              physics: BouncingScrollPhysics(),
+              physics: const BouncingScrollPhysics(),
               child: SafeArea(
                 child: Padding(
-                  padding: EdgeInsets.symmetric(
-                    vertical: 30.h,
-                    horizontal: 16.w,
+                  padding: EdgeInsets.only(
+                    top: 24.h,
+                    right: 16.w,
+                    left: 16.w
                   ),
                   child: child,
                 ),
@@ -29,13 +35,13 @@ class MainLayout extends StatelessWidget {
           ),
           Align(
             alignment: Alignment.bottomCenter,
-            child: Padding(
-              padding: const EdgeInsets.symmetric(vertical: 8.0),
-              child: NavigationBarWidget(),
+            child: NavigationBarWidget(
+              currentIndex: currentIndex,
             ),
           ),
         ],
       ),
     );
-   }
+  }
 }
+

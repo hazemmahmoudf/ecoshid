@@ -7,6 +7,7 @@ BoxDecoration kBoxDecoration({
   Color? backgroundColor, // ← لون الخلفية
   Color? boxShadowColor, // ← لون الشادو
   bool hasBoxShadow = true, // ← هل في شادو ولا لأ
+  bool isGradient=false
 }) {
   return BoxDecoration(
     color: backgroundColor ?? AppColors.backGroundColor.withOpacity(0.15),
@@ -20,5 +21,8 @@ BoxDecoration kBoxDecoration({
             ),
           ]
         : [],
+    gradient:(isGradient)? LinearGradient(colors: [AppColors.primaryColor,
+    AppColors.backGroundColor
+    ]):null
   );
 }

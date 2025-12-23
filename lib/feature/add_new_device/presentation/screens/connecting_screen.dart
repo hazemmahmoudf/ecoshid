@@ -1,4 +1,3 @@
-import 'package:ecoshid/core/widgets/main_layout.dart';
 import 'package:ecoshid/feature/add_new_device/presentation/screens/added_device_screen.dart';
 import 'package:ecoshid/feature/add_new_device/presentation/screens/widgets/connecting_body.dart';
 import 'package:flutter/material.dart';
@@ -26,8 +25,6 @@ class _ConnectingScreenState extends State<ConnectingScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return MainLayout(
-      child: ConnectingBody(),
-    );
+    return ConnectingBody();
   }
 }
