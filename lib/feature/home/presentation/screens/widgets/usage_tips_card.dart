@@ -1,7 +1,12 @@
 import 'package:flutter/material.dart';
- 
+
 class UsageTipsCard extends StatelessWidget {
-  const UsageTipsCard({super.key});
+  final List<String> tips;
+
+  const UsageTipsCard({
+    super.key,
+    required this.tips,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -9,38 +14,42 @@ class UsageTipsCard extends StatelessWidget {
       alignment: Alignment.centerLeft,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Icon(
-                Icons.circle,
-                size: 6,
-                color: Colors.white,
+        children: tips
+            .map(
+              (tip) => Padding(
+                padding: const EdgeInsets.only(bottom: 12),
+                child: _TipRow(text: tip),
               ),
-              SizedBox(width: 6,),
-              Text(
-                'You’ve used 70% of your monthly limit.',
-                style: Theme.of(context).textTheme.bodySmall,
-              ),
-            ],
-          ),
-          SizedBox(height: 16),
-          Row(
-            children: [
-              Icon(
-                Icons.circle,
-                size: 6,
-                color: Colors.white,
-              ),
-              SizedBox(width: 6,),
-              Text(
-                'Keep saving to avoid extra charges.',
-                style: Theme.of(context).textTheme.bodySmall,
-              ),
-            ],
-          ),
-        ],
+            )
+            .toList(),
       ),
+    );
+  }
+}
+ 
+class _TipRow extends StatelessWidget {
+  final String text;
+
+  const _TipRow({required this.text});
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const Icon(
+          Icons.circle,
+          size: 6,
+          color: Colors.white,
+        ),
+        const SizedBox(width: 6),
+        Expanded(
+          child: Text(
+            text,
+            style: Theme.of(context).textTheme.bodySmall,
+          ),
+        ),
+      ],
     );
   }
 }
