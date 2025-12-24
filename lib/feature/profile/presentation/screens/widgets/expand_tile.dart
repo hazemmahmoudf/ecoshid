@@ -55,7 +55,7 @@ class _ExpandableTileState extends State<ExpandableTile> {
     return InkWell(
       onTap: toggleExpand,
       child: Padding(
-        padding: EdgeInsets.symmetric(vertical: 10.h),
+        padding: EdgeInsets.symmetric(vertical: 6.h),
         child: Row(
           children: [
             SvgPicture.asset(
@@ -67,7 +67,9 @@ class _ExpandableTileState extends State<ExpandableTile> {
             SizedBox(width: 8.w),
             Text(
               widget.label,
-              style: Theme.of(context).textTheme.labelLarge,
+              style: Theme.of(context).textTheme.labelLarge!.copyWith(
+                fontSize: 18
+              ),
             ),
             const Spacer(),
             AnimatedRotation(

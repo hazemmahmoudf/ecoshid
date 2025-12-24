@@ -13,7 +13,7 @@ class ExpandableTileRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: EdgeInsets.symmetric(vertical: 10.h),
+      padding: EdgeInsets.symmetric(vertical: 6.h),
       child: Row(
         children: [
           SvgPicture.asset(
@@ -27,7 +27,7 @@ class ExpandableTileRow extends StatelessWidget {
             item.label,
             style: Theme.of(context).textTheme.labelLarge!.copyWith(
               color: item.isLogOut ? Colors.red : null,
-
+              fontSize: 18
             ),
           ),
           const Spacer(),
