@@ -1,4 +1,6 @@
 import 'package:ecoshid/core/constants/app_colors.dart';
+import 'package:ecoshid/core/routing/app_routes.dart';
+import 'package:ecoshid/core/utils/navigator_extentions.dart';
 import 'package:ecoshid/core/widgets/app_Text_field.dart';
 import 'package:ecoshid/core/widgets/custom_app_bar.dart';
 import 'package:ecoshid/core/widgets/custom_buttom.dart';
@@ -12,12 +14,14 @@ class EditProfileBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Material(
-      child: AppBackground(
+    return Scaffold(
+      resizeToAvoidBottomInset: true,
+      body: AppBackground(
         child: SafeArea(
           child: SingleChildScrollView(
+            keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
             child: Padding(
-              padding: const EdgeInsets.only(top: 24, right: 16, left: 16),
+              padding: EdgeInsets.only(top: 24, right: 16, left: 16 , bottom: MediaQuery.of(context).viewInsets.bottom,),
               child: Column(
                 children: [
                   CustomAppBar(label: 'Edit Profile'),
@@ -41,7 +45,9 @@ class EditProfileBody extends StatelessWidget {
                     ),
                   ),
                   SizedBox(height: 20.h,),
-                  CustomButton(onPressed: (){}, child: Text('Update profile',style: Theme.of(context).textTheme.headlineMedium,))
+                  CustomButton(onPressed: (){
+                    context.pushNamedAndRemoveUntil(AppRoutes.home, (_)=>false);
+                  }, child: Text('Update profile',style: Theme.of(context).textTheme.headlineMedium,))
                 ],
               ),
             ),

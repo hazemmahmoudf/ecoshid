@@ -11,12 +11,14 @@ class MonthlyPlanBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Material(
-      child: AppBackground(
+    return Scaffold(
+      resizeToAvoidBottomInset: true,
+      body: AppBackground(
         child: SafeArea(
           child: SingleChildScrollView(
+            keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
             child: Padding(
-              padding: const EdgeInsets.only(top: 24,right: 16,left: 16),
+              padding: const EdgeInsets.only(top: 24, right: 16, left: 16),
               child: Column(
                 children: [
                   CustomAppBar(label: 'Monthly Energy Plan'),
@@ -25,11 +27,20 @@ class MonthlyPlanBody extends StatelessWidget {
                   SizedBox(height: 32.h),
                   Column(
                     children: [
-                      AppTextField(label: 'Set your month', hint: 'Set your month'),
+                      AppTextField(
+                        label: 'Set your month',
+                        hint: 'Set your month',
+                      ),
                       SizedBox(height: 16.h),
-                      AppTextField(label: 'Set your limit (KWh)', hint: 'Set your limit'),
+                      AppTextField(
+                        label: 'Set your limit (KWh)',
+                        hint: 'Set your limit',
+                      ),
                       SizedBox(height: 16.h),
-                      AppTextField(label: 'Estimated monthly cost',hint: 'Set your cost'),
+                      AppTextField(
+                        label: 'Estimated monthly cost',
+                        hint: 'Set your cost',
+                      ),
                       SizedBox(height: 24.h),
                       CustomButton(
                         onPressed: () {},

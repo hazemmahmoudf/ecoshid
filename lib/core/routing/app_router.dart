@@ -110,7 +110,7 @@ class AppRouter {
       case AppRoutes.notification:
         return MaterialPageRoute(builder: (_) => const NotificationScreen());
       default:
-        return MaterialPageRoute(builder: (_) => const SplashScreen());
+        return MaterialPageRoute(builder: (_) => const HomeScreen());
     }
   }
 }
