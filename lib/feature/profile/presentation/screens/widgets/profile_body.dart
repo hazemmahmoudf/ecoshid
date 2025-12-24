@@ -53,10 +53,11 @@ class ProfileBody extends StatelessWidget {
               iconRight: AppIcons.darkModes,
               isToggle: true,
               toggleValue: false,
-             onToggle: (value) {
-    ThemeController.themeMode.value =
-        value ? ThemeMode.dark : ThemeMode.light;
-  },
+              onToggle: (value) {
+                ThemeController.themeMode.value = value
+                    ? ThemeMode.dark
+                    : ThemeMode.light;
+              },
             ),
             ExpandableTileItem(
               label: 'Log out',

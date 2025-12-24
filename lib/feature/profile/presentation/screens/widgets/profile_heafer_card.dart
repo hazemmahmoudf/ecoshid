@@ -1,3 +1,5 @@
+import 'package:ecoshid/core/routing/app_routes.dart';
+import 'package:ecoshid/core/utils/navigator_extentions.dart';
 import 'package:ecoshid/core/widgets/custom_buttom.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -38,7 +40,9 @@ class ProfileHeaderCard extends StatelessWidget {
             ),
             Text('+01054896325',style: Theme.of(context).textTheme.bodySmall,),
             SizedBox(height: 14.h,),
-            CustomButton(onPressed: (){},
+            CustomButton(onPressed: (){
+           context.pushNamed(AppRoutes.editProfile,);
+            },
             expand: false,
             borderRadius: 8,
              child: Text('Edit Profile',style: Theme.of(context).textTheme.labelLarge,))
