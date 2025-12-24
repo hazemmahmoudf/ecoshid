@@ -2,8 +2,8 @@ import 'package:ecoshid/core/constants/app_icons.dart';
 import 'package:ecoshid/core/widgets/custom_app_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import '../../../../../core/constants/app_colors.dart';
-import 'custom_tile.dart';
+import '../../model/expand_tile_item.dart';
+import 'expand_tile.dart';
 import 'profile_heafer_card.dart';
 
 class ProfileBody extends StatelessWidget {
@@ -16,21 +16,65 @@ class ProfileBody extends StatelessWidget {
         CustomAppBar(label: 'Profile'),
         SizedBox(height: 24.h),
         ProfileHeaderCard(),
-        SizedBox(height: 32.h,),
-        CustomTile(
+        SizedBox(height: 24.h),
+        ExpandableTile(
           label: 'Settings',
           iconRight: AppIcons.settings,
           iconLeft: AppIcons.arrowDown,
+          items: [
+            ExpandableTileItem(
+              label: 'Notifications',
+              iconRight: AppIcons.notification,
+              isToggle: true,
+              toggleValue: true,
+              onToggle: (value) {},
+            ),
+
+            ExpandableTileItem(
+              label: 'Language',
+              iconRight: AppIcons.language2,
+              iconLeft: AppIcons.arrowRightRound,
+              onTap: () {},
+            ),
+
+            ExpandableTileItem(
+              label: 'Privacy Policy',
+              iconRight: AppIcons.privacy3,
+              iconLeft: AppIcons.arrowRightRound,
+              onTap: () {},
+            ),
+
+            ExpandableTileItem(
+              label: 'Help Center',
+              iconRight: AppIcons.help,
+              iconLeft: AppIcons.arrowRightRound,
+              onTap: () {},
+            ),
+            ExpandableTileItem(
+              label: 'Dark mode',
+              iconRight: AppIcons.darkModes,
+              isToggle: true,
+              toggleValue: false,
+              onToggle: (value) {},
+            ),
+            ExpandableTileItem(
+              label: 'Log out',
+              isLogOut: true,
+              iconRight: AppIcons.logout,
+              iconLeft: AppIcons.arrowRightRound,
+              onTap: () {},
+            ),
+          ],
         ),
-        SizedBox(height: 16.h,),
-        CustomTile(
+        SizedBox(height: 18),
+        ExpandableTile(
           label: 'Your Achievements',
           iconRight: AppIcons.medal,
-          iconColor: AppColors.secondaryColor,
+          hasColor: true,
           iconLeft: AppIcons.arrowDown,
+          items: [],
         ),
       ],
     );
   }
 }
-
