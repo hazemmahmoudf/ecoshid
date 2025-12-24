@@ -19,6 +19,7 @@ class AppRoutes {
   static const plan = "/plan";
   static const monthlyPlan = "/monthlyPlan";
   static const profile = "/profile";
+  static const editProfile = "/editProfile";
   static const addNewDevice = "/addNewDevice";
   static const searchForSensors = "/searchForSensors";
   static const deviceNearby = "/deviceNearby";

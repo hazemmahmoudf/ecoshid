@@ -13,6 +13,8 @@ class AppTextField extends StatefulWidget {
   final TextInputType keyboardType;
   final String? Function(String?)? validator;
   final void Function(String)? onChanged;
+  final Color fillColor; // اللون الافتراضي للفورم
+
 
   const AppTextField({
     super.key,
@@ -23,6 +25,8 @@ class AppTextField extends StatefulWidget {
     this.keyboardType = TextInputType.text,
     this.validator,
     this.onChanged,
+    this.fillColor =AppColors.backGroundColor, // الجديد
+
   });
 
   @override
@@ -56,6 +60,7 @@ class _AppTextFieldState extends State<AppTextField> {
           validator: widget.validator,
           onChanged: widget.onChanged,
           decoration: InputDecoration(
+            fillColor:widget.fillColor,
             errorStyle: TextStyle(fontSize: 12.sp, color: AppColors.errorColor),
             suffixIcon: (widget.isPassword)
                 ? IconButton(

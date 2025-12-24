@@ -1,4 +1,6 @@
 import 'package:ecoshid/core/routing/app_routes.dart';
+import 'package:ecoshid/feature/profile/presentation/screens/edit_profile_screen.dart';
+import 'package:ecoshid/feature/profile/presentation/screens/profile_screen.dart';
 import 'package:ecoshid/feature/notification/presentation/ui/notification_screen.dart';
 import 'package:ecoshid/feature/reports/presentation/ui/reports_screen.dart';
 import 'package:ecoshid/feature/plan/presentation/screens/monthly_plan_screen.dart';
@@ -88,26 +90,27 @@ class AppRouter {
       case AppRoutes.deviceDetails:
         return MaterialPageRoute(builder: (_) => const DeviceDetailsScreen());
       case AppRoutes.searchForSensors:
-        return MaterialPageRoute(
-          builder: (_) => const SearchForSensorsScreen(),
-        );
+        return MaterialPageRoute(builder: (_) => const SearchForSensorsScreen());
       case AppRoutes.deviceNearby:
         return MaterialPageRoute(builder: (_) => const DeviceNearbyScreen());
       case AppRoutes.connecting:
         return MaterialPageRoute(builder: (_) => const ConnectingScreen());
       case AppRoutes.addedDevice:
         return MaterialPageRoute(builder: (_) => const AddedDeviceScreen());
-
       case AppRoutes.reports:
         return MaterialPageRoute(builder: (_) => const ReportsScreen());
        case AppRoutes.plan:
         return MaterialPageRoute(builder: (_) => const PlanScreen());
        case AppRoutes.monthlyPlan:
-        return MaterialPageRoute(builder: (_) => const MonthlyPlanScreen());
-
-case AppRoutes.notification:
+        return MaterialPageRoute(builder: (_) => const MonthlyPlanScreen()); 
+      case AppRoutes.profile:
+        return MaterialPageRoute(builder: (_) => const ProfileScreen()); 
+      case AppRoutes.editProfile:
+        return MaterialPageRoute(builder: (_) => const EditProfileScreen()); 
+     case AppRoutes.monthlyPlan:
+        return MaterialPageRoute(builder: (_) => const MonthlyPlanScreen()); 
+      case AppRoutes.notification:
         return MaterialPageRoute(builder: (_) => const NotificationScreen());
-
       default:
         return MaterialPageRoute(builder: (_) => const SplashScreen());
     }
