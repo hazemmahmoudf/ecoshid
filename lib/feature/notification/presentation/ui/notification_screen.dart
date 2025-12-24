@@ -23,7 +23,6 @@ class NotificationScreen extends StatelessWidget {
               children: [
                 CustomAppBar(label: "Notification"),
                 Gap(32.h),
-
                 (items==0)?Column(
                   children: [
                     Gap(123.h),

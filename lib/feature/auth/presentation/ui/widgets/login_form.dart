@@ -57,7 +57,7 @@ class _LoginFormState extends State<LoginForm> {
           CustomButton(
             onPressed: () {
               HapticFeedback.heavyImpact();
-context.pushNamedAndRemoveUntil(AppRoutes.home, (_)=>false); 
+context.pushNamedAndRemoveUntil(AppRoutes.home , (_)=>false); 
 //               if (key.currentState!.validate()) {
 //                 HapticFeedback.heavyImpact();
 // context.pushNamedAndRemoveUntil(AppRoutes.home, (_)=>false);              }
