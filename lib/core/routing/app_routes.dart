@@ -25,4 +25,5 @@ class AppRoutes {
   static const deviceNearby = "/deviceNearby";
   static const connecting = "/connecting";
   static const addedDevice = "/addedDevice";
+  static const notification = "/notification";
 }
