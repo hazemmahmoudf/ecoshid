@@ -107,8 +107,6 @@ class AppRouter {
         return MaterialPageRoute(builder: (_) => const ProfileScreen()); 
       case AppRoutes.editProfile:
         return MaterialPageRoute(builder: (_) => const EditProfileScreen()); 
-     case AppRoutes.monthlyPlan:
-        return MaterialPageRoute(builder: (_) => const MonthlyPlanScreen()); 
       case AppRoutes.notification:
         return MaterialPageRoute(builder: (_) => const NotificationScreen());
       default:
