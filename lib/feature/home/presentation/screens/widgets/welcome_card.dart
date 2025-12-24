@@ -1,3 +1,5 @@
+import 'package:ecoshid/core/routing/app_routes.dart';
+import 'package:ecoshid/core/utils/navigator_extentions.dart';
 import 'package:flutter/material.dart';
 import '../../../../../core/constants/app_icons.dart';
 import '../../../../../core/constants/app_images.dart';
@@ -37,6 +39,9 @@ class WelcomeCard extends StatelessWidget {
           borderRadius: 12,
           width: 28,
           height: 28,
+          onTap: (){
+            context.pushNamed(AppRoutes.notification);
+          },
         ),
       ],
     );

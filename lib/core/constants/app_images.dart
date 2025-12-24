@@ -6,7 +6,7 @@ class AppImages {
   static const String google="assets/images/google.png";
   static const String facebook="assets/images/facebook.png";
   static const String person="assets/images/person.jpg";
-  static const String onNotifications="assets/images/on_notifications.png";
+  static const String onNotifications="assets/images/no_notifications.png";
   static const String flagOfEgypt="assets/images/flag_of_egypt.png";
   static const String checkMarkSuccess="assets/images/Check_Mark_Success.gif";
 }

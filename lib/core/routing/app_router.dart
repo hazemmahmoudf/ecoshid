@@ -1,4 +1,5 @@
 import 'package:ecoshid/core/routing/app_routes.dart';
+import 'package:ecoshid/feature/notification/presentation/ui/notification_screen.dart';
 import 'package:ecoshid/feature/reports/presentation/ui/reports_screen.dart';
 import 'package:ecoshid/feature/plan/presentation/screens/monthly_plan_screen.dart';
 import 'package:ecoshid/feature/plan/presentation/screens/plan_screen.dart';
@@ -102,7 +103,10 @@ class AppRouter {
        case AppRoutes.plan:
         return MaterialPageRoute(builder: (_) => const PlanScreen());
        case AppRoutes.monthlyPlan:
-        return MaterialPageRoute(builder: (_) => const MonthlyPlanScreen()); 
+        return MaterialPageRoute(builder: (_) => const MonthlyPlanScreen());
+
+case AppRoutes.notification:
+        return MaterialPageRoute(builder: (_) => const NotificationScreen());
 
       default:
         return MaterialPageRoute(builder: (_) => const SplashScreen());
