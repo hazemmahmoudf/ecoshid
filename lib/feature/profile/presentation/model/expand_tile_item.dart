@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+
 class ExpandableTileItem {
   final String label;
+  
   final String iconRight;
 
   final bool isToggle;
@@ -23,7 +25,6 @@ class ExpandableTileItem {
     this.toggleValue = false,
     this.onTap,
     this.onToggle,
-    this.isLogOut =false,
+    this.isLogOut = false,
   });
 }
-

@@ -2,6 +2,7 @@ import 'package:ecoshid/core/constants/app_icons.dart';
 import 'package:ecoshid/core/widgets/custom_app_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import '../../../../../core/theme/theme_controller.dart';
 import '../../model/expand_tile_item.dart';
 import 'expand_tile.dart';
 import 'profile_heafer_card.dart';
@@ -29,21 +30,18 @@ class ProfileBody extends StatelessWidget {
               toggleValue: true,
               onToggle: (value) {},
             ),
-
             ExpandableTileItem(
               label: 'Language',
               iconRight: AppIcons.language2,
               iconLeft: AppIcons.arrowRightRound,
               onTap: () {},
             ),
-
             ExpandableTileItem(
               label: 'Privacy Policy',
               iconRight: AppIcons.privacy3,
               iconLeft: AppIcons.arrowRightRound,
               onTap: () {},
             ),
-
             ExpandableTileItem(
               label: 'Help Center',
               iconRight: AppIcons.help,
@@ -55,7 +53,10 @@ class ProfileBody extends StatelessWidget {
               iconRight: AppIcons.darkModes,
               isToggle: true,
               toggleValue: false,
-              onToggle: (value) {},
+             onToggle: (value) {
+    ThemeController.themeMode.value =
+        value ? ThemeMode.dark : ThemeMode.light;
+  },
             ),
             ExpandableTileItem(
               label: 'Log out',
