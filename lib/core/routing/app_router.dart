@@ -96,12 +96,14 @@ class AppRouter {
         return MaterialPageRoute(builder: (_) => const ConnectingScreen());
       case AppRoutes.addedDevice:
         return MaterialPageRoute(builder: (_) => const AddedDeviceScreen());
+
       case AppRoutes.reports:
         return MaterialPageRoute(builder: (_) => const ReportsScreen());
        case AppRoutes.plan:
         return MaterialPageRoute(builder: (_) => const PlanScreen());
        case AppRoutes.monthlyPlan:
         return MaterialPageRoute(builder: (_) => const MonthlyPlanScreen()); 
+
       default:
         return MaterialPageRoute(builder: (_) => const SplashScreen());
     }

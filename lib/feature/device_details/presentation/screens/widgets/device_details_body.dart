@@ -5,8 +5,8 @@ import 'package:ecoshid/core/widgets/custom_buttom.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
+import '../../../../../core/widgets/tips_widget.dart';
 import 'card_details.dart';
-import 'tips_widget.dart';
 import 'usage_summary.dart';
 
 class DeviceDetailsBody extends StatefulWidget {
