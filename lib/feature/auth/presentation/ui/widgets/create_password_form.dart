@@ -21,6 +21,10 @@ class _CreatePasswordFormState extends State<CreatePasswordForm> {
   final _passwordController = TextEditingController();
   final _confirmController = TextEditingController();
 
+  FocusNode focusPassWord=FocusNode();
+  FocusNode focusConfirm=FocusNode();
+
+
   @override
   void dispose() {
     _passwordController.dispose();
@@ -38,12 +42,20 @@ class _CreatePasswordFormState extends State<CreatePasswordForm> {
         Gap(24.h),
         AppTextField(label: "PassWord",hint: "Enter the new password",
           controller: _passwordController,
+          focusNode: focusPassWord,
+          textInputAction: TextInputAction.next,
+          onFieldSubmitted: (_){
+          FocusScope.of(context).requestFocus(focusConfirm);
+          },
           onChanged: (value){
           context.read<NewPasswordCubit>().checkPassword(value);
         },),
         Gap(24.h),
         AppTextField(label: "Confirm Password",hint: "Enter the confirm password",
           controller: _confirmController,
+
+          focusNode: focusConfirm,
+          textInputAction: TextInputAction.done,
           onChanged: (value) {
             context.read<NewPasswordCubit>().checkConfirmPassword(value);
           },),

@@ -18,7 +18,7 @@ class Ecoshid extends StatelessWidget {
           debugShowCheckedModeBanner: false,
           theme: AppTheme.darkTheme,
           onGenerateRoute: AppRouter.onGenerate,
-          initialRoute: AppRoutes.splash,
+          initialRoute: AppRoutes.onboarding,
         );
       },
     );

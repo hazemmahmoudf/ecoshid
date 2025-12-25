@@ -21,6 +21,13 @@ class RegisterForm extends StatefulWidget {
 class _RegisterFormState extends State<RegisterForm> {
   TextEditingController password = TextEditingController();
   GlobalKey<FormState> key = GlobalKey<FormState>();
+  FocusNode focusName=FocusNode();
+  FocusNode focusEmail=FocusNode();
+  FocusNode focusPhone=FocusNode();
+  FocusNode focusAddress=FocusNode();
+  FocusNode focusId=FocusNode();
+  FocusNode focusPassword=FocusNode();
+  FocusNode focusConfirm=FocusNode();
   @override
   void dispose() {
     password.dispose();
@@ -37,6 +44,11 @@ class _RegisterFormState extends State<RegisterForm> {
           AppTextField(
             label: "Full Name",
             hint: "Enter your name",
+            focusNode: focusName,
+            textInputAction: TextInputAction.next,
+            onFieldSubmitted: (_){
+              FocusScope.of(context).requestFocus(focusEmail);
+            },
             validator: (value) {
               return Validators.name(value);
             },
@@ -45,24 +57,44 @@ class _RegisterFormState extends State<RegisterForm> {
           AppTextField(
             label: "Email",
             hint: "Example@gmail.com",
+            focusNode: focusEmail,
+            textInputAction: TextInputAction.next,
+            onFieldSubmitted: (_){
+              FocusScope.of(context).requestFocus(focusPhone);
+            },
             validator: (value) => Validators.email(value),
           ),
           Gap(16.h),
           AppTextField(
             label: "Phone",
             hint: "Enter your phone",
+            focusNode: focusPhone,
+            textInputAction: TextInputAction.next,
+            onFieldSubmitted: (_){
+              FocusScope.of(context).requestFocus(focusAddress);
+            },
             validator: (value) => Validators.phone(value),
           ),
           Gap(16.h),
           AppTextField(
             label: "Address",
             hint: "Enter your Address",
+            focusNode: focusAddress,
+            textInputAction: TextInputAction.next,
+            onFieldSubmitted: (_){
+              FocusScope.of(context).requestFocus(focusId);
+            },
             validator: (value) => Validators.address(value),
           ),
           Gap(16.h),
           AppTextField(
             label: "Person id",
             hint: "Enter your Personal id",
+            focusNode: focusId,
+            textInputAction: TextInputAction.next,
+            onFieldSubmitted: (_){
+              FocusScope.of(context).requestFocus(focusPassword);
+            },
             validator: (value) => Validators.personId(value),
           ),
           Gap(16.h),
@@ -70,6 +102,11 @@ class _RegisterFormState extends State<RegisterForm> {
             label: "Password",
             isPassword: true,
             hint: "Password",
+            focusNode: focusPassword,
+            textInputAction: TextInputAction.next,
+            onFieldSubmitted: (_){
+              FocusScope.of(context).requestFocus(focusConfirm);
+            },
             validator: (value) => Validators.password(value),
             controller: password,
           ),
@@ -78,6 +115,7 @@ class _RegisterFormState extends State<RegisterForm> {
             label: "Confirm Password",
             isPassword: true,
             hint: "Password",
+            focusNode: focusConfirm,
             validator: (value) =>
                 Validators.confirmPassWord(value, password.text),
           ),
