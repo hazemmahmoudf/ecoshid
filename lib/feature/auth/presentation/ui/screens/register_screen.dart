@@ -4,6 +4,7 @@ import 'package:ecoshid/feature/auth/presentation/ui/widgets/auth_footer.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
 
 import '../../../../../core/utils/navigator_extentions.dart';
@@ -27,7 +28,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
       final maxScroll=_scrollController.position.maxScrollExtent;
       final currentScroll =_scrollController.position.pixels;
       final cubit = context.read<RegisterCubit>();
-      if (currentScroll >= maxScroll - 150) {
+      if (currentScroll >= maxScroll - 70.h) {
         cubit.showBottomLogin(true);
       } else {
         cubit.showBottomLogin(false);
@@ -60,7 +61,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           children: [
                           AuthHeader(title: "Create Account", subtitle: "Sign up to get started with Ecoshid"),
                           RegisterForm(),
-                            Gap(100)
+                            Gap(40.h)
                           ],
                         ),
                       ),
@@ -74,7 +75,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   builder: (context, state) {
                     return AuthFooter(isShow: (state as RegisterInitial).showBottomLogin, subtext: "Already have an account?", text: "Sign in",onTap: (){
                       HapticFeedback.heavyImpact();
-                      context.pushReplacementNamed(AppRoutes.home);
+                      context.pushReplacementNamed(AppRoutes.login);
                     },);
                   },
                 ),

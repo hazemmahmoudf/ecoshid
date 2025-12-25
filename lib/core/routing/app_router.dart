@@ -1,4 +1,5 @@
 import 'package:ecoshid/core/routing/app_routes.dart';
+import 'package:ecoshid/feature/auth/presentation/cubit/otp/otp_cubit.dart';
 import 'package:ecoshid/feature/profile/presentation/screens/edit_profile_screen.dart';
 import 'package:ecoshid/feature/profile/presentation/screens/profile_screen.dart';
 import 'package:ecoshid/feature/notification/presentation/ui/notification_screen.dart';
@@ -44,11 +45,16 @@ class AppRouter {
       case AppRoutes.splash:
         return MaterialPageRoute(builder: (_) => const SplashScreen());
       case AppRoutes.onboarding:
-        return MaterialPageRoute(
-          builder: (_) => BlocProvider(
+        return PageRouteBuilder(
+          transitionDuration: const Duration(milliseconds: 900),
+          reverseTransitionDuration: const Duration(milliseconds: 600),
+          pageBuilder: (_, __, ___) => BlocProvider(
             create: (context) => OnboardCubit(),
             child: OnboardingScreen(),
           ),
+          transitionsBuilder: (_, animation, __, child) {
+            return FadeTransition(opacity: animation, child: child);
+          },
         );
 
       // Auth Screens
@@ -69,7 +75,12 @@ class AppRouter {
       case AppRoutes.forgot:
         return MaterialPageRoute(builder: (_) => ForgotPasswordScreen());
       case AppRoutes.otp:
-        return MaterialPageRoute(builder: (_) => OtpVerificationScreen());
+        return MaterialPageRoute(
+          builder: (_) => BlocProvider(
+            create: (context) => OtpCubit(),
+            child: OtpVerificationScreen(),
+          ),
+        );
       case AppRoutes.success:
         return MaterialPageRoute(builder: (_) => SuccessScreen());
       case AppRoutes.newPassword:
@@ -82,7 +93,14 @@ class AppRouter {
 
       // Home & Devices
       case AppRoutes.home:
-        return MaterialPageRoute(builder: (_) => const HomeScreen());
+        return PageRouteBuilder(
+          transitionDuration: const Duration(milliseconds: 600),
+          pageBuilder: (_, __, ___) => HomeScreen(),
+          transitionsBuilder: (_, animation, __, child) {
+            return FadeTransition(opacity: animation, child: child);
+          },
+        );
+
       case AppRoutes.allDevices:
         return MaterialPageRoute(builder: (_) => const AllDevicesScreen());
       case AppRoutes.addNewDevice:
@@ -90,7 +108,9 @@ class AppRouter {
       case AppRoutes.deviceDetails:
         return MaterialPageRoute(builder: (_) => const DeviceDetailsScreen());
       case AppRoutes.searchForSensors:
-        return MaterialPageRoute(builder: (_) => const SearchForSensorsScreen());
+        return MaterialPageRoute(
+          builder: (_) => const SearchForSensorsScreen(),
+        );
       case AppRoutes.deviceNearby:
         return MaterialPageRoute(builder: (_) => const DeviceNearbyScreen());
       case AppRoutes.connecting:
@@ -99,16 +119,14 @@ class AppRouter {
         return MaterialPageRoute(builder: (_) => const AddedDeviceScreen());
       case AppRoutes.reports:
         return MaterialPageRoute(builder: (_) => const ReportsScreen());
-       case AppRoutes.plan:
+      case AppRoutes.plan:
         return MaterialPageRoute(builder: (_) => const PlanScreen());
-       case AppRoutes.monthlyPlan:
-        return MaterialPageRoute(builder: (_) => const MonthlyPlanScreen()); 
+      case AppRoutes.monthlyPlan:
+        return MaterialPageRoute(builder: (_) => const MonthlyPlanScreen());
       case AppRoutes.profile:
-        return MaterialPageRoute(builder: (_) => const ProfileScreen()); 
+        return MaterialPageRoute(builder: (_) => const ProfileScreen());
       case AppRoutes.editProfile:
-        return MaterialPageRoute(builder: (_) => const EditProfileScreen()); 
-     case AppRoutes.monthlyPlan:
-        return MaterialPageRoute(builder: (_) => const MonthlyPlanScreen()); 
+        return MaterialPageRoute(builder: (_) => const EditProfileScreen());
       case AppRoutes.notification:
         return MaterialPageRoute(builder: (_) => const NotificationScreen());
       default:

@@ -110,6 +110,7 @@ class _RegisterFormState extends State<RegisterForm> {
           Gap(32.h),
           CustomButton(
             onPressed: () {
+              context.read<RegisterCubit>().showBottomLogin(false);
               if (key.currentState!.validate()) {
                 HapticFeedback.heavyImpact();
                 context.pushNamedAndRemoveUntil(AppRoutes.home, (_) => false);
@@ -117,7 +118,7 @@ class _RegisterFormState extends State<RegisterForm> {
             },
             child: Text(
               "Signup",
-              style: Theme.of(context).textTheme.labelMedium,
+              style: Theme.of(context).textTheme.labelLarge,
             ),
           ),
           Gap(100.h),

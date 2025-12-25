@@ -57,14 +57,13 @@ class _LoginFormState extends State<LoginForm> {
           CustomButton(
             onPressed: () {
               HapticFeedback.heavyImpact();
-context.pushNamedAndRemoveUntil(AppRoutes.home, (_)=>false); 
-//               if (key.currentState!.validate()) {
-//                 HapticFeedback.heavyImpact();
-// context.pushNamedAndRemoveUntil(AppRoutes.home, (_)=>false);              }
+              if (key.currentState!.validate()) {
+                HapticFeedback.heavyImpact();
+context.pushNamedAndRemoveUntil(AppRoutes.home, (_)=>false);              }
             },
             child: Text(
               "Sign in",
-              style: Theme.of(context).textTheme.labelMedium,
+              style: Theme.of(context).textTheme.labelLarge,
             ),
           ),
         ],

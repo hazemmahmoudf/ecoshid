@@ -18,7 +18,10 @@ class StatCard extends StatelessWidget {
         hasBoxShadow: false,
         isGradient: false,
       ).copyWith(
-        color: AppColors.primaryColor.withValues(alpha: 0.1)
+        color: AppColors.primaryColor.withValues(alpha: 0.1),
+          border: Border.all(
+      color: AppColors.borderLineColor
+      )
       ),
       child:  Column(
         mainAxisAlignment: MainAxisAlignment.center,

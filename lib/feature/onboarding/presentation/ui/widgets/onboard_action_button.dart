@@ -19,7 +19,7 @@ class OnboardActionButton extends StatelessWidget {
           onPressed: () {
             HapticFeedback.heavyImpact();
             if (state.index == 2) {
-              context.pushNamed(AppRoutes.register);
+              context.pushNamed(AppRoutes.login);
               return;
             }
             final newIndex = state.index + 1;

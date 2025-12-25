@@ -50,15 +50,15 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                   CustomButton(
                     onPressed: () {
                       if (key.currentState!.validate()) {
-                        context.pushNamedAndRemoveUntil(
+                        context.pushNamed(
                           AppRoutes.otp,
-                          (_) => false,
+
                         );
                       }
                     },
                     child: Text(
                       'Send Code',
-                       style: Theme.of(context).textTheme.labelMedium,
+                       style: Theme.of(context).textTheme.labelLarge,
                     ),  
                     ),
                 ],

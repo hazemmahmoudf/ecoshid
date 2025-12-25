@@ -14,10 +14,11 @@ class ConsumptionSection extends StatelessWidget {
   Widget build(BuildContext context) {
     return         Container(
       padding: EdgeInsets.symmetric(horizontal: 8.w,vertical: 16.h),
-      decoration: kBoxDecoration(
-        boxShadowColor: AppColors.primaryColor.withValues(alpha: 0.1),
-        hasBoxShadow: false,
-      ),
+      decoration: BoxDecoration(
+    color: Colors.white.withAlpha(10),
+    borderRadius: BorderRadius.circular(12),
+    border: Border.all(color: AppColors.borderLineColor, width: 0.1),
+    ),
       child:Column(
         children: [
           Text("Consumption",style: Theme.of(context).textTheme.headlineMedium,),
@@ -30,6 +31,10 @@ class ConsumptionSection extends StatelessWidget {
                 boxShadowColor: AppColors.primaryColor.withValues(alpha: 0.1),
                 hasBoxShadow: true,
                 isGradient: true
+            ).copyWith(
+              border: Border.all(
+                color: AppColors.borderLineColor
+              )
             ),
             child: CustomBarChart(),
           )

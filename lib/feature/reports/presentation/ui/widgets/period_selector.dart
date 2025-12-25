@@ -49,7 +49,10 @@ class _PeriodSelectorState extends State<PeriodSelector> {
           hasBoxShadow: false,
           isGradient: false,
         ).copyWith(
-          color: AppColors.primaryColor.withValues(alpha: 0.1)
+          color: AppColors.primaryColor.withValues(alpha: 0.1),
+          border: Border.all(
+            color: AppColors.borderLineColor
+          )
         ),
 
         child: Padding(

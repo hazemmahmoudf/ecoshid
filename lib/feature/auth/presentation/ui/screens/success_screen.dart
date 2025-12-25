@@ -1,27 +1,18 @@
 // ignore_for_file: use_build_context_synchronously
 
+import 'package:ecoshid/core/routing/app_routes.dart';
 import 'package:ecoshid/core/utils/navigator_extentions.dart';
 import 'package:ecoshid/core/widgets/app_background.dart';
+import 'package:ecoshid/core/widgets/custom_buttom.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
 import 'package:lottie/lottie.dart';
-import '../../../../../core/routing/app_routes.dart';
- 
-class SuccessScreen extends StatefulWidget {
+
+class SuccessScreen extends StatelessWidget {
   const SuccessScreen({super.key});
 
-  @override
-  State<SuccessScreen> createState() => _SuccessScreenState();
-}
-class _SuccessScreenState extends State<SuccessScreen> {
-  @override
-  void initState() {
-    super.initState();
-    Future.delayed(Duration(milliseconds: 2500),(){
-      return context.pushNamedAndRemoveUntil(AppRoutes.home,(_)=>false);
-    });
-  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -34,6 +25,14 @@ class _SuccessScreenState extends State<SuccessScreen> {
             Text("Success!",style: Theme.of(context).textTheme.headlineLarge,),
             Gap(8.h),
             Text("Your password has been created.",style: Theme.of(context).textTheme.bodyMedium,)
+           ,
+            Gap(100.h),
+            Padding(
+             padding:  EdgeInsets.symmetric(horizontal: 16.h),
+             child: CustomButton(onPressed: (){
+              context.pushNamedAndRemoveUntil(AppRoutes.home,(_)=>false);
+             }, child: Text("Continue",style: Theme.of(context).textTheme.labelLarge,)),
+           )
           ],
         ),
       )),

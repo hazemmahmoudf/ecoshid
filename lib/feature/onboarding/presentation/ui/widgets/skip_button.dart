@@ -20,7 +20,7 @@ class SkipButton extends StatelessWidget {
               onTap: (){
                 HapticFeedback.heavyImpact();
                 if(state.index<2){
-                  context.pushNamed(AppRoutes.register);
+                  context.pushNamed(AppRoutes.login);
                 }
               },
               child: Text(state.skip,style: Theme.of(context).textTheme.bodyMedium,));

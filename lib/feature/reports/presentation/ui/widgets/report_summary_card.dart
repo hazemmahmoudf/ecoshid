@@ -5,8 +5,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
 
+import '../../../../../core/constants/app_colors.dart';
 import '../../../../../core/constants/app_icons.dart';
-import '../../../../../core/helper/functions/box_decoation.dart';
 
 class ReportSummaryCard extends StatelessWidget {
   const ReportSummaryCard({super.key});
@@ -15,8 +15,10 @@ class ReportSummaryCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return  Container(
       width: double.infinity,
-      decoration: kBoxDecoration(
-        hasBoxShadow: false,
+      decoration: BoxDecoration(
+        color: Colors.white.withAlpha(10),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: AppColors.borderLineColor, width: 0.1),
       ),
       child: Padding(
         padding: EdgeInsets.symmetric(vertical: 16.0.h, horizontal: 16.w),
