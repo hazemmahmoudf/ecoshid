@@ -29,7 +29,11 @@ class NewPasswordCubit extends Cubit<NewPasswordState> {
     final bool passwordsMatch = _password == confirm && confirm.isNotEmpty;
 
     emit((state as NewPasswordInitial).copyWith(
+      isLengthOk: _password.length >= 8,
+      hasNumber: RegExp(r'\d').hasMatch(_password),
+      hasUppercase: RegExp(r'[A-Z]').hasMatch(_password),
       passwordsMatch: passwordsMatch,
+      showError:(state as NewPasswordInitial).showError,
     ));
   }
   void validateForSubmit() {

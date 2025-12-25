@@ -4,10 +4,7 @@ import 'package:ecoshid/core/constants/app_colors.dart';
 import 'package:ecoshid/core/constants/app_images.dart';
 import 'package:ecoshid/core/routing/app_routes.dart';
 import 'package:ecoshid/core/utils/navigator_extentions.dart';
-import 'package:ecoshid/feature/onboarding/presentation/cubit/onboard_cubit.dart';
-import 'package:ecoshid/feature/onboarding/presentation/ui/onboarding_screen.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class SplashScreen extends StatefulWidget {

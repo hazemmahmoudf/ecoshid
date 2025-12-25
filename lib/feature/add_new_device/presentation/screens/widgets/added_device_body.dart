@@ -38,22 +38,22 @@ class AddedDeviceBody extends StatelessWidget {
                     Padding(
                       padding: EdgeInsets.symmetric(vertical: 28.h),
                       child: CustomButton(
-                      onPressed: () {
-                      context.pushNamedAndRemoveUntil(
-                          AppRoutes.allDevices,
-                          (route) => false,
-                        );
-                      },                child: Text(
-                          'Go to device',
-                          style: Theme.of(context).textTheme.labelLarge,
-                        ),
+                        onPressed: () {
+                          context.pushNamedAndRemoveUntil(
+                            AppRoutes.allDevices,
+                                (route) => false,
+                          );
+                        },                child: Text(
+                        'Go to device',
+                        style: Theme.of(context).textTheme.labelLarge,
+                      ),
                       ),
                     ),
                     CustomButton(
                       onPressed: () {
-                       context.pushNamedAndRemoveUntil(
+                        context.pushNamedAndRemoveUntil(
                           AppRoutes.addNewDevice,
-                          (route) => false,
+                              (route) => false,
                         );
                       },
                       isActive: false,

@@ -48,11 +48,11 @@ class AppRouter {
         return PageRouteBuilder(
           transitionDuration: const Duration(milliseconds: 900),
           reverseTransitionDuration: const Duration(milliseconds: 600),
-          pageBuilder: (_, __, ___) => BlocProvider(
+          pageBuilder: (_, _, _) => BlocProvider(
             create: (context) => OnboardCubit(),
             child: OnboardingScreen(),
           ),
-          transitionsBuilder: (_, animation, __, child) {
+          transitionsBuilder: (_, animation, _, child) {
             return FadeTransition(opacity: animation, child: child);
           },
         );
@@ -95,8 +95,8 @@ class AppRouter {
       case AppRoutes.home:
         return PageRouteBuilder(
           transitionDuration: const Duration(milliseconds: 600),
-          pageBuilder: (_, __, ___) => HomeScreen(),
-          transitionsBuilder: (_, animation, __, child) {
+          pageBuilder: (_, _, _) => HomeScreen(),
+          transitionsBuilder: (_, animation, _, child) {
             return FadeTransition(opacity: animation, child: child);
           },
         );
