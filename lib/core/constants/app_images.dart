@@ -5,10 +5,8 @@ class AppImages {
   static const String onBoarding_3="assets/images/onboarding_3.png";
   static const String google="assets/images/google.png";
   static const String facebook="assets/images/facebook.png";
-  static const String phone="assets/images/phone.png";
-  static const String person="assets/images/person.png";
-  static const String onNotifications="assets/images/on_notifications.png";
+  static const String person="assets/images/person.jpg";
+  static const String onNotifications="assets/images/no_notifications.png";
   static const String flagOfEgypt="assets/images/flag_of_egypt.png";
-  static const String arrowIcon="assets/images/arrow_icon.png";
-  static const String checkMarkSuccess="assets/images/Check Mark - Success.gif";
+  static const String checkMarkSuccess="assets/images/Check_Mark_Success.gif";
 }

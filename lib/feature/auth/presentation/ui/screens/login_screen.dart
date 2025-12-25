@@ -32,7 +32,6 @@ class LoginScreen extends StatelessWidget {
                     ],
                   ),
                 ),
-
                 AuthFooter(
                   isShow: true,
                   subtext: "Don’t have an account?",

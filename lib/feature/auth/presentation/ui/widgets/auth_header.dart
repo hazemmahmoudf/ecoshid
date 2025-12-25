@@ -3,7 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
 
 import '../../../../../../core/constants/app_images.dart';
-
+ 
 class AuthHeader extends StatelessWidget {
   final String title;
   final String subtitle;

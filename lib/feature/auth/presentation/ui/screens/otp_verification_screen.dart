@@ -1,11 +1,13 @@
 import 'package:ecoshid/core/routing/app_routes.dart';
 import 'package:ecoshid/core/widgets/app_background.dart';
-import 'package:ecoshid/core/widgets/app_button.dart';
+import 'package:ecoshid/core/widgets/custom_buttom.dart';
+import 'package:ecoshid/feature/auth/presentation/cubit/otp/otp_cubit.dart';
 import 'package:ecoshid/feature/auth/presentation/ui/widgets/otp_resend_section.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import '../../../../../core/utils/navigator_extentions.dart';
+ import '../../../../../core/utils/navigator_extentions.dart';
 import '../widgets/header_forgot.dart';
 import '../widgets/otp_code_field.dart';
 
@@ -40,11 +42,10 @@ class OtpVerificationScreen extends StatelessWidget {
                   ),
                   OtpCodeField(),
                  OtpResendSection(),
-                  AppButton(text: "Verification", onPressed: (){
+                  CustomButton(onPressed: (){
                     HapticFeedback.lightImpact();
-                    context.pushNamedAndRemoveUntil(AppRoutes.newPassword, (_)=>false);
-                  }, borderRadius: 16.r,height: 40.h,)
-
+                    context.read<OtpCubit>().validateForSubmit(context);
+                  }, child: Text('Verification' ,  style: Theme.of(context).textTheme.labelMedium,)),
                 ],
               ),
             ),

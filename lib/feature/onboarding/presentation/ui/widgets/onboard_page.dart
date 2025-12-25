@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
-class OnboardPage extends StatelessWidget {
+
+ class OnboardPage extends StatelessWidget {
 
   final String image;
   final String title;

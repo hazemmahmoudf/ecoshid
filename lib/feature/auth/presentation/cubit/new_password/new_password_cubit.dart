@@ -1,29 +1,43 @@
-import 'package:bloc/bloc.dart';
-import 'package:meta/meta.dart';
-
+import 'package:flutter_bloc/flutter_bloc.dart';
 part 'new_password_state.dart';
 
 class NewPasswordCubit extends Cubit<NewPasswordState> {
-  NewPasswordCubit() : super(NewPasswordInitial(isFirstCondition: false, isSecondCondition: false, isThirdCondition: false));
+  NewPasswordCubit() : super(NewPasswordInitial());
 
-  void checkPassword(String value){
-    if (value.length > 8) {
-emit((state as  NewPasswordInitial).copyWith(isFirst: true));
-    }
-    if(value.length<8){
-      emit((state as  NewPasswordInitial).copyWith(isFirst: false));
+  String _password = '';
+   String _confirmPassword = '';
 
-    }
-    if (RegExp(r'.*\d.*').hasMatch(value)) {
-      emit((state as  NewPasswordInitial).copyWith(isSecond: true));
-    }if (!RegExp(r'.*\d.*').hasMatch(value)) {
-      emit((state as  NewPasswordInitial).copyWith(isSecond: false));
-    }
+  void checkPassword(String password) {
+    _password = password;
 
-    if (RegExp(r'.*[A-Z].*').hasMatch(value)) {
-      emit((state as  NewPasswordInitial).copyWith(isThird: true));
-    }if (!RegExp(r'.*[A-Z].*').hasMatch(value)) {
-      emit((state as  NewPasswordInitial).copyWith(isThird: false));
+    final bool lengthOk = password.length >= 8;
+    final bool hasNumber = RegExp(r'\d').hasMatch(password);
+    final bool hasUppercase = RegExp(r'[A-Z]').hasMatch(password);
+    final bool passwordsMatch = _password == _confirmPassword && _confirmPassword.isNotEmpty;
+
+    emit(NewPasswordInitial(
+      isLengthOk: lengthOk,
+      hasNumber: hasNumber,
+      hasUppercase: hasUppercase,
+      passwordsMatch: passwordsMatch,
+      showError: (state as NewPasswordInitial).showError,
+    ));
+  }
+  void checkConfirmPassword(String confirm) {
+    _confirmPassword = confirm;
+
+    final bool passwordsMatch = _password == confirm && confirm.isNotEmpty;
+
+    emit((state as NewPasswordInitial).copyWith(
+      passwordsMatch: passwordsMatch,
+    ));
+  }
+  void validateForSubmit() {
+    final current = state as NewPasswordInitial;
+    final bool allOk = current.isLengthOk && current.hasNumber && current.hasUppercase && current.passwordsMatch;
+
+    if (!allOk) {
+      emit(current.copyWith(showError: true));
     }
   }
 }

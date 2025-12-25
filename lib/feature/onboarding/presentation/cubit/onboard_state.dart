@@ -1,6 +1,5 @@
 part of 'onboard_cubit.dart';
 
-@immutable
  class OnboardState {
   final int index;
   final String title;

@@ -1,4 +1,4 @@
-import 'package:ecoshid/core/widgets/app_background.dart';
+
 import 'package:ecoshid/feature/onboarding/presentation/ui/widgets/app_page_indicator.dart';
 import 'package:ecoshid/feature/onboarding/presentation/ui/widgets/custom_onboard_page.dart';
 import 'package:ecoshid/feature/onboarding/presentation/ui/widgets/onboard_action_button.dart';
@@ -6,6 +6,8 @@ import 'package:ecoshid/feature/onboarding/presentation/ui/widgets/skip_button.d
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
+
+import '../../../../core/widgets/app_background.dart';
 
 class OnboardingScreen extends StatefulWidget {
   const OnboardingScreen({super.key});

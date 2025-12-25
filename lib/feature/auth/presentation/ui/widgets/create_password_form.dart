@@ -1,19 +1,24 @@
 import 'package:ecoshid/core/routing/app_routes.dart';
 import 'package:ecoshid/core/utils/navigator_extentions.dart';
-import 'package:ecoshid/core/widgets/app_Text_field.dart';
-import 'package:ecoshid/core/widgets/app_button.dart';
+import 'package:ecoshid/core/widgets/app_text_field.dart';
+import 'package:ecoshid/core/widgets/custom_buttom.dart';
 import 'package:ecoshid/feature/auth/presentation/cubit/new_password/new_password_cubit.dart';
-import 'package:flutter/cupertino.dart';
+import 'package:ecoshid/feature/auth/presentation/ui/widgets/validation_item.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
 
+ 
 class CreatePasswordForm extends StatelessWidget {
   const CreatePasswordForm({super.key});
 
   @override
   Widget build(BuildContext context) {
+    return BlocBuilder<NewPasswordCubit, NewPasswordState>(
+  builder: (context, state) {
+    final s = state as NewPasswordInitial;
+    final bool allValid = s.isLengthOk && s.hasNumber && s.hasUppercase && s.passwordsMatch;
     return Column(
       children: [
         Gap(24.h),
@@ -21,93 +26,52 @@ class CreatePasswordForm extends StatelessWidget {
           context.read<NewPasswordCubit>().checkPassword(value);
         },),
         Gap(24.h),
-        AppTextField(label: "Confirm Password",hint: "Enter the confirm password",),
+        AppTextField(label: "Confirm Password",hint: "Enter the confirm password",
+          onChanged: (value) {
+            context.read<NewPasswordCubit>().checkConfirmPassword(value);
+          },),
         Gap(38.h),
-       BlocBuilder<NewPasswordCubit, NewPasswordState>(
-  builder: (context, state) {
-    return Column(
+     
+     Column(
          children: [
-           Row(
-             children: [
-               Container(
-                 width: 30.w,
-                 height: 30.h,
-                 decoration: BoxDecoration(
-                   shape: BoxShape.circle,
-                   border: Border.all(color:(state as NewPasswordInitial).isFirstCondition? Colors.green:Colors.grey, width: 2),
-                 ),
-                 child:  Center(
-                   child: Icon(
-                     Icons.check,
-                     color: (state).isFirstCondition? Colors.green:Colors.grey,
-                     size: 20.sp,
-                   ),
-                 ),
-               ),
-               Gap(4.w),
-               Text("Must be at least 8 characters",style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                 color: (state).isFirstCondition? Colors.green:Colors.grey
-               ),)
-             ],
-           ),
+
+           ValidationItem(isValid: s.isLengthOk,
+               showError: s.showError,
+               title: "Must be at least 8 characters"),
            Gap(19.h)
-           ,Row(
-             children: [
-               Container(
-                 width: 30.w,
-                 height: 30.h,
-                 decoration: BoxDecoration(
-                   shape: BoxShape.circle,
-                   border: Border.all(color:(state).isSecondCondition? Colors.green:Colors.grey, width: 2),
-                 ),
-                 child:  Center(
-                   child: Icon(
-                     Icons.check,
-                     color: (state).isSecondCondition? Colors.green:Colors.grey,
-                     size: 20.sp,
-                   ),
-                 ),
-               ),
-               Gap(4.w),
-               Text("Must contain at least 1 number",style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                 color: (state).isSecondCondition? Colors.green:Colors.grey
-               ),)
-             ],
+           ,
+           ValidationItem(
+             isValid: s.hasNumber,
+             showError: s.showError,
+             title: "Must contain at least 1 number",
            ),
            Gap(19.h),
-           Row(
-             children: [
-               Container(
-                 width: 30.w,
-                 height: 30.h,
-                 decoration: BoxDecoration(
-                   shape: BoxShape.circle,
-                   border: Border.all(color: (state).isThirdCondition? Colors.green:Colors.grey, width: 2),
-                 ),
-                 child:  Center(
-                   child: Icon(
-                     Icons.check,
-                     color: (state).isThirdCondition? Colors.green:Colors.grey,
-                     size: 20.sp,
-                   ),
-                 ),
-               ),
-               Gap(4.w),
-               Text("Must contain at least 1 uppercase letter",style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                 color: (state).isThirdCondition? Colors.green:Colors.grey
-               ),)
-             ],
+           ValidationItem(
+             isValid: s.hasUppercase,
+             showError: s.showError,
+             title: "Must contain at least 1 uppercase letter",
            ),
-         ],
-       );
-  },
-),
-        Gap(40.h),
-        AppButton(text: "Reset password", onPressed: (){
-          context.pushNamedAndRemoveUntil(AppRoutes.success, (_)=>false);
-        }, borderRadius: 16.r,height: 40.h,)
+           Gap(19.h),
+           ValidationItem(
+             isValid: s.passwordsMatch,
+             showError: s.showError,
+             title: "Must match the password above",
+           ),         ],
 
+
+     ),
+        Gap(40.h),
+       CustomButton( onPressed: allValid
+           ? () {
+         context.pushNamedAndRemoveUntil(AppRoutes.success, (_) => false);
+       }
+           : () {
+         context.read<NewPasswordCubit>().validateForSubmit();
+       },
+        child: Text( "Reset password",  style: Theme.of(context).textTheme.labelMedium,),)
       ],
     );
+  },
+);
   }
 }

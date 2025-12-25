@@ -2,14 +2,12 @@ import 'package:ecoshid/core/constants/app_colors.dart';
 import 'package:ecoshid/core/routing/app_routes.dart';
 import 'package:ecoshid/core/utils/navigator_extentions.dart';
 import 'package:ecoshid/core/utils/validators.dart';
-import 'package:flutter/cupertino.dart';
+import 'package:ecoshid/core/widgets/custom_buttom.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
-
-import '../../../../../../../../core/widgets/app_Text_field.dart';
-import '../../../../../../../../core/widgets/app_button.dart';
+import '../../../../../core/widgets/app_text_field.dart';
 
 class LoginForm extends StatefulWidget {
   const LoginForm({super.key});
@@ -19,7 +17,7 @@ class LoginForm extends StatefulWidget {
 }
 
 class _LoginFormState extends State<LoginForm> {
-  GlobalKey<FormState> key=GlobalKey<FormState>();
+  GlobalKey<FormState> key = GlobalKey<FormState>();
   @override
   Widget build(BuildContext context) {
     return Form(
@@ -28,26 +26,46 @@ class _LoginFormState extends State<LoginForm> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Gap(32.h),
-          AppTextField(label: "Email",hint: "Example@gmail.com",validator:(value)=>Validators.email(value),),
+          AppTextField(
+            label: "Email",
+            hint: "Example@gmail.com",
+            validator: (value) => Validators.email(value),
+          ),
           Gap(16.h),
-          AppTextField(label: "Password", isPassword: true,hint: "Password",validator: (value)=>Validators.password(value),),
+          AppTextField(
+            label: "Password",
+            isPassword: true,
+            hint: "Password",
+            validator: (value) => Validators.password(value),
+          ),
           Gap(16.h),
           GestureDetector(
-            onTap: (){
+            onTap: () {
               HapticFeedback.lightImpact();
               context.pushNamed(AppRoutes.forgot);
             },
-            child: Text("forgot password?",style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-              color: AppColors.primaryColor,
-              decoration: TextDecoration.underline,
-              decorationColor: AppColors.primaryColor
-            ),),
+            child: Text(
+              "forgot password?",
+              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                color: AppColors.primaryColor,
+                decoration: TextDecoration.underline,
+                decorationColor: AppColors.primaryColor,
+              ),
+            ),
           ),
           Gap(32.h),
-          AppButton(text: "Sign in", onPressed: (){
-            if(key.currentState!.validate()){}
-          }, borderRadius: 16.r,height: 48.h,),
-
+          CustomButton(
+            onPressed: () {
+              HapticFeedback.heavyImpact();
+              if (key.currentState!.validate()) {
+                HapticFeedback.heavyImpact();
+context.pushNamedAndRemoveUntil(AppRoutes.home, (_)=>false);              }
+            },
+            child: Text(
+              "Sign in",
+              style: Theme.of(context).textTheme.labelLarge,
+            ),
+          ),
         ],
       ),
     );
