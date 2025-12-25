@@ -10,28 +10,54 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
 
  
-class CreatePasswordForm extends StatelessWidget {
+class CreatePasswordForm extends StatefulWidget {
   const CreatePasswordForm({super.key});
 
+  @override
+  State<CreatePasswordForm> createState() => _CreatePasswordFormState();
+}
+
+class _CreatePasswordFormState extends State<CreatePasswordForm> {
+  final _passwordController = TextEditingController();
+  final _confirmController = TextEditingController();
+  FocusNode focusPassWord=FocusNode();
+  FocusNode focusConfirm=FocusNode();
+
+  @override
+  void dispose() {
+    _passwordController.dispose();
+    _confirmController.dispose();
+    super.dispose();
+  }
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<NewPasswordCubit, NewPasswordState>(
   builder: (context, state) {
     final s = state as NewPasswordInitial;
-    final bool allValid = s.isLengthOk && s.hasNumber && s.hasUppercase && s.passwordsMatch;
+      final bool allValid = s.isLengthOk && s.hasNumber && s.hasUppercase && s.passwordsMatch;
     return Column(
       children: [
         Gap(24.h),
-        AppTextField(label: "PassWord",hint: "Enter the new password",onChanged: (value){
+        AppTextField(label: "PassWord",hint: "Enter the new password",
+          controller: _passwordController,
+          focusNode: focusPassWord,
+          textInputAction: TextInputAction.next,
+          onFieldSubmitted: (_){
+          FocusScope.of(context).requestFocus(focusConfirm);
+          },
+          onChanged: (value){
           context.read<NewPasswordCubit>().checkPassword(value);
         },),
         Gap(24.h),
         AppTextField(label: "Confirm Password",hint: "Enter the confirm password",
+          controller: _confirmController,
+          focusNode: focusConfirm,
+          textInputAction: TextInputAction.done,
           onChanged: (value) {
             context.read<NewPasswordCubit>().checkConfirmPassword(value);
           },),
         Gap(38.h),
-     
+
      Column(
          children: [
 

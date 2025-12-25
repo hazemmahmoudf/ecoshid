@@ -13,7 +13,10 @@ class AppTextField extends StatefulWidget {
   final TextInputType keyboardType;
   final String? Function(String?)? validator;
   final void Function(String)? onChanged;
-  final Color fillColor; // اللون الافتراضي للفورم
+  final Color fillColor;
+  final FocusNode? focusNode;
+  final TextInputAction? textInputAction;
+  final void Function(String)? onFieldSubmitted;
 
 
   const AppTextField({
@@ -25,7 +28,9 @@ class AppTextField extends StatefulWidget {
     this.keyboardType = TextInputType.text,
     this.validator,
     this.onChanged,
-    this.fillColor =AppColors.backGroundColor, // الجديد
+    this.fillColor =AppColors.backGroundColor,
+    this.focusNode,
+    this.textInputAction, this.onFieldSubmitted,
 
   });
 
@@ -48,6 +53,9 @@ class _AppTextFieldState extends State<AppTextField> {
         ),
         Gap(8.h),
         TextFormField(
+          focusNode:widget.focusNode,
+          textInputAction:widget.textInputAction,
+          onFieldSubmitted: widget.onFieldSubmitted,
           onTapOutside: (_) {
             FocusScope.of(context).unfocus();
           },

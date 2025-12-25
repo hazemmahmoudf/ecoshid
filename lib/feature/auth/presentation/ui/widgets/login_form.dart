@@ -18,6 +18,8 @@ class LoginForm extends StatefulWidget {
 
 class _LoginFormState extends State<LoginForm> {
   GlobalKey<FormState> key = GlobalKey<FormState>();
+  final focus1=FocusNode();
+  final focus2=FocusNode();
   @override
   Widget build(BuildContext context) {
     return Form(
@@ -30,10 +32,18 @@ class _LoginFormState extends State<LoginForm> {
             label: "Email",
             hint: "Example@gmail.com",
             validator: (value) => Validators.email(value),
+            focusNode: focus1,
+            textInputAction: TextInputAction.next,
+            onFieldSubmitted: (_) {
+              FocusScope.of(context).requestFocus(focus2);
+            },
           ),
+
           Gap(16.h),
           AppTextField(
             label: "Password",
+            focusNode: focus2,
+            textInputAction: TextInputAction.done,
             isPassword: true,
             hint: "Password",
             validator: (value) => Validators.password(value),
@@ -57,9 +67,11 @@ class _LoginFormState extends State<LoginForm> {
           CustomButton(
             onPressed: () {
               HapticFeedback.heavyImpact();
+
               if (key.currentState!.validate()) {
                 HapticFeedback.heavyImpact();
 context.pushNamedAndRemoveUntil(AppRoutes.home, (_)=>false);              }
+
             },
             child: Text(
               "Sign in",
