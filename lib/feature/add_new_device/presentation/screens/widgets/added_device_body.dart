@@ -40,7 +40,7 @@ class AddedDeviceBody extends StatelessWidget {
                       child: CustomButton(
                       onPressed: () {
                       context.pushNamedAndRemoveUntil(
-                          AppRoutes.deviceDetails,
+                          AppRoutes.allDevices,
                           (route) => false,
                         );
                       },                child: Text(
