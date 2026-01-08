@@ -19,7 +19,7 @@ class ConnectingBody extends StatelessWidget {
             padding: const EdgeInsets.only(top: 24,right: 16,left: 16),
             child: Column(
               children: [
-                CustomAppBar(label: 'Connecting'),
+                const CustomAppBar(label: 'Connecting'),
                 SizedBox(height: 170.h),
                 //will add loading animation here
                 SvgPicture.asset(

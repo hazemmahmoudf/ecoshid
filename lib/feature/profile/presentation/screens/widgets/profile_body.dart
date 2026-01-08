@@ -14,9 +14,9 @@ class ProfileBody extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        CustomAppBar(label: 'Profile'),
+        const CustomAppBar(label: 'Profile'),
         SizedBox(height: 24.h),
-        ProfileHeaderCard(),
+        const ProfileHeaderCard(),
         SizedBox(height: 24.h),
         ExpandableTile(
           label: 'Settings',
@@ -68,8 +68,8 @@ class ProfileBody extends StatelessWidget {
             ),
           ],
         ),
-        SizedBox(height: 18),
-        ExpandableTile(
+        const SizedBox(height: 18),
+        const ExpandableTile(
           label: 'Your Achievements',
           iconRight: AppIcons.medal,
           hasColor: true,

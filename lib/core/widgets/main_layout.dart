@@ -22,12 +22,13 @@ class MainLayout extends StatelessWidget {
      providers: [
        BlocProvider(create:(context) => ReportsCubit(), )
      ],
-      child: Scaffold(
-        resizeToAvoidBottomInset: false,
-        body: Stack(
-          children: [
-            AppBackground(
-              child: SingleChildScrollView(
+      child: AppBackground(
+        child: Scaffold(
+          backgroundColor: Colors.transparent,
+          resizeToAvoidBottomInset: false,
+          body: Stack(
+            children: [
+              SingleChildScrollView(
                 physics: const BouncingScrollPhysics(),
                 child: SafeArea(
                   child: Padding(
@@ -40,14 +41,14 @@ class MainLayout extends StatelessWidget {
                   ),
                 ),
               ),
-            ),
-            Align(
-              alignment: Alignment.bottomCenter,
-              child: NavigationBarWidget(
-                currentIndex: currentIndex,
+              Align(
+                alignment: Alignment.bottomCenter,
+                child: NavigationBarWidget(
+                  currentIndex: currentIndex,
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );

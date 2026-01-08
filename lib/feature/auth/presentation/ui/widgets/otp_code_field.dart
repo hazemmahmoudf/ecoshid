@@ -20,6 +20,8 @@ class OtpCodeField extends StatelessWidget {
         Padding(
           padding: EdgeInsets.symmetric(horizontal: 35.w),
           child: PinCodeTextField(
+            keyboardType: const TextInputType.numberWithOptions(decimal: false,signed: false),
+
             autoFocus: true,
             appContext: context,
             length: 4,
@@ -27,8 +29,8 @@ class OtpCodeField extends StatelessWidget {
             pinTheme: PinTheme(
               shape: PinCodeFieldShape.box,
               borderRadius: BorderRadius.circular(12.r),
-              fieldHeight: 60.h,
-              fieldWidth: 60.w,
+              fieldHeight: 55.h,
+              fieldWidth: 55.w,
               borderWidth: 1.5,
               inactiveColor: AppColors.borderLineColor.withOpacity(0.5),
               activeColor: AppColors.primaryColor,

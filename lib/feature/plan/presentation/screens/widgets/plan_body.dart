@@ -11,12 +11,12 @@ class PlanBody extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        CustomAppBar(label: 'My Energy Plan'),
+        const CustomAppBar(label: 'My Energy Plan'),
         SizedBox(height: 24.h),
-        EnergyPlanOverviewCard(),
-        TipsWidget(),
+        const EnergyPlanOverviewCard(),
+        const TipsWidget(),
         SizedBox(height: 50.h),
-        
+
       ],
     );
   }

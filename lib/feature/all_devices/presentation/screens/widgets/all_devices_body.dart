@@ -33,7 +33,7 @@ class _AllDevicesBodyState extends State<AllDevicesBody> {
 
     return Column(
       children: [
-        CustomAppBar(label: 'Devices',),
+        const CustomAppBar(label: 'Devices',),
         SizedBox(height: 60.h),
         PillSelectorWidget(
           showLocation: showLocation,
@@ -56,7 +56,7 @@ class _AllDevicesBodyState extends State<AllDevicesBody> {
             },
           ),
         ),
-         DeviceCardListView(),
+         const DeviceCardListView(),
               SizedBox(height: 24.h),
               CustomButton(
                 onPressed: () {

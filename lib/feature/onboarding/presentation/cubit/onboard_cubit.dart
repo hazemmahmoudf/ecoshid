@@ -2,7 +2,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 part 'onboard_state.dart';
 
 class OnboardCubit extends Cubit<OnboardState> {
-  OnboardCubit() : super(OnboardInitial());
+  OnboardCubit() : super(const OnboardInitial());
 
 
 void _emitUpdateState(int newIndex){

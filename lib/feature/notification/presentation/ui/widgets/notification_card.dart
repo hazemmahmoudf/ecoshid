@@ -26,7 +26,7 @@ class NotificationCard extends StatelessWidget {
               fontWeight: FontWeight.w700,
               fontSize: 12.sp
             ),),
-            Spacer(),
+            const Spacer(),
             Text(time,style: Theme.of(context).textTheme.bodySmall?.copyWith(
               fontSize: 10.sp
             ),)

@@ -1,3 +1,4 @@
+import 'package:auto_size_text/auto_size_text.dart';
 import 'package:ecoshid/core/constants/app_icons.dart';
 import 'package:ecoshid/core/constants/app_images.dart';
 import 'package:ecoshid/core/widgets/icon_widget.dart';
@@ -24,7 +25,7 @@ class HeaderForgot extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Gap(34.h),
+        Gap(16.h),
         Row(
           children: [
             IconWidget(
@@ -37,14 +38,25 @@ class HeaderForgot extends StatelessWidget {
               width: 20.w,
               height: 20.h,
             ),
-            Spacer(),
+            const Spacer(),
             Image.asset(AppImages.logo, width: 106.w),
           ],
         ),
         Gap(40.h),
-        Text(title, style: Theme.of(context).textTheme.headlineMedium),
-        Gap(8.h),
-        Text(des, style: Theme.of(context).textTheme.bodySmall),
+        AutoSizeText(
+          title,
+          style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+            fontWeight: FontWeight.bold,
+          ),
+          maxLines: 2,
+          minFontSize: 18,
+          maxFontSize: 32,
+          overflow: TextOverflow.ellipsis,
+        ),        Gap(8.h),
+
+            AutoSizeText(des, style: Theme.of(context).textTheme.bodySmall,maxLines: 2,
+            overflow: TextOverflow.ellipsis,),
+
       ],
     );
   }

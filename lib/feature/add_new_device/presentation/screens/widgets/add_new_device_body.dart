@@ -22,7 +22,7 @@ class AddNewDeviceBody extends StatelessWidget {
             padding: const EdgeInsets.only(top: 24,right: 16,left: 16),
             child: Column(
               children: [
-                CustomAppBar(label: 'Add New Device'),
+                const CustomAppBar(label: 'Add New Device'),
                 SizedBox(height: 46.h),
                 DeviceForm(
                   formKey: _deviceFormKey,

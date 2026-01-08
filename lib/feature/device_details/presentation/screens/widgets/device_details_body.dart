@@ -24,26 +24,28 @@ class _DeviceDetailsBodyState extends State<DeviceDetailsBody> {
       child: SafeArea(
         child: Padding(
           padding: const EdgeInsets.only(top: 24,right: 16,left: 16),
-          child: Column(
-            children: [
-              CustomAppBar(label: 'Smart Light'),
-              SizedBox(height: 32.h),
-              CardDetails(isActive: isActive),
-              SizedBox(height: 24.h),
-              UsageSummary(),
-              TipsWidget(),
-              CustomButton(
-                isActive: isActive,
-                onPressed: () {
-                  setState(() {
-                    isActive = !isActive;
-                  });
-                },
-                borderRadius: 32,
-                child: SvgPicture.asset(AppIcons.off2),
-              ),
-              SizedBox(height: 60.h),
-            ],
+          child: SingleChildScrollView(
+            child: Column(
+              children: [
+                const CustomAppBar(label: 'Smart Light'),
+                SizedBox(height: 32.h),
+                CardDetails(isActive: isActive),
+                SizedBox(height: 24.h),
+                const UsageSummary(),
+                const TipsWidget(),
+                CustomButton(
+                  isActive: isActive,
+                  onPressed: () {
+                    setState(() {
+                      isActive = !isActive;
+                    });
+                  },
+                  borderRadius: 32,
+                  child: SvgPicture.asset(AppIcons.off2),
+                ),
+                SizedBox(height: 60.h),
+              ],
+            ),
           ),
         ),
       ),

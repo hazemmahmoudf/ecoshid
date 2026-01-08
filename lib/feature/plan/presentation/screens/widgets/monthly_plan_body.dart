@@ -21,23 +21,23 @@ class MonthlyPlanBody extends StatelessWidget {
               padding: const EdgeInsets.only(top: 24, right: 16, left: 16),
               child: Column(
                 children: [
-                  CustomAppBar(label: 'Monthly Energy Plan'),
+                  const CustomAppBar(label: 'Monthly Energy Plan'),
                   SizedBox(height: 48.h),
-                  ThisMonthUsage(),
+                  const ThisMonthUsage(),
                   SizedBox(height: 32.h),
                   Column(
                     children: [
-                      AppTextField(
+                      const AppTextField(
                         label: 'Set your month',
                         hint: 'Set your month',
                       ),
                       SizedBox(height: 16.h),
-                      AppTextField(
+                      const AppTextField(
                         label: 'Set your limit (KWh)',
                         hint: 'Set your limit',
                       ),
                       SizedBox(height: 16.h),
-                      AppTextField(
+                      const AppTextField(
                         label: 'Estimated monthly cost',
                         hint: 'Set your cost',
                       ),

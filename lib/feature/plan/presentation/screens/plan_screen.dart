@@ -7,7 +7,7 @@ class PlanScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MainLayout(currentIndex: 2,
+    return const MainLayout(currentIndex: 2,
     child: PlanBody(),);
   }
 }

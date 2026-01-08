@@ -6,6 +6,6 @@ class AddedDeviceScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return AddedDeviceBody();
+    return const AddedDeviceBody();
   }
 }

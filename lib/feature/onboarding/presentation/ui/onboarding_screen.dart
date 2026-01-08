@@ -31,9 +31,10 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   }
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: AppBackground(
-        child: Padding(
+    return AppBackground(
+      child: Scaffold(
+        backgroundColor: Colors.transparent,
+        body: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16),
           child: Stack(
             children: [
@@ -49,7 +50,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   Gap(50.h),
                 ],
               ),
-              SkipButton()
+              const SkipButton()
             ],
           ),
         ),

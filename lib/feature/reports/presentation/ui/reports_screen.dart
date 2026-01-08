@@ -7,7 +7,7 @@ class ReportsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MainLayout(currentIndex: 1,
+    return const MainLayout(currentIndex: 1,
     child: ReportsBody());
   }
 }

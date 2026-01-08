@@ -6,6 +6,6 @@ class EditProfileScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return EditProfileBody();
+    return const EditProfileBody();
   }
 }

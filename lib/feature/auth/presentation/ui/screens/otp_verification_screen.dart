@@ -17,17 +17,18 @@ class OtpVerificationScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
 
-    return Scaffold(
-      resizeToAvoidBottomInset: false,
-      body: AppBackground(
-        child: SafeArea(
+    return AppBackground(
+      child: Scaffold(
+        backgroundColor: Colors.transparent,
+        resizeToAvoidBottomInset: false,
+        body: SafeArea(
           child: Padding(
             padding: EdgeInsets.symmetric(horizontal: 24.w),
             child: GestureDetector(
               behavior: HitTestBehavior.translucent,
               onTap: (){
                 FocusScope.of(context).unfocus();
-
+        
               },
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -40,8 +41,8 @@ class OtpVerificationScreen extends StatelessWidget {
                       context.pushReplacementNamed(AppRoutes.forgot);
                     },
                   ),
-                  OtpCodeField(),
-                 OtpResendSection(),
+                  const OtpCodeField(),
+                 const OtpResendSection(),
                   CustomButton(onPressed: (){
                     HapticFeedback.lightImpact();
                     context.read<OtpCubit>().validateForSubmit(context);

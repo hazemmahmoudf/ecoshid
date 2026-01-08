@@ -14,11 +14,18 @@ class Ecoshid extends StatelessWidget {
       minTextAdapt: true,
       splitScreenMode: true,
       builder: (_, child) {
-        return MaterialApp(
-          debugShowCheckedModeBanner: false,
-          theme: AppTheme.darkTheme,
-          onGenerateRoute: AppRouter.onGenerate,
-          initialRoute: AppRoutes.onboarding,
+        return MediaQuery(
+          data: MediaQuery.of(context).copyWith(
+            textScaler: MediaQuery.of(context)
+                .textScaler
+                .clamp(minScaleFactor: 1.0, maxScaleFactor: 1.2),
+          ),
+          child: MaterialApp(
+            debugShowCheckedModeBanner: false,
+            theme: AppTheme.darkTheme,
+            onGenerateRoute: AppRouter.onGenerate,
+            initialRoute: AppRoutes.splash,
+          ),
         );
       },
     );

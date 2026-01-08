@@ -80,11 +80,11 @@ class IconWidget extends StatelessWidget {
           Container(
             padding: EdgeInsets.all(padding.w),
             decoration: BoxDecoration(
-              color: isDevice? bgColor.withOpacity(0.35) :AppColors.borderLineColor.withOpacity(0.2),
+              color: isDevice? bgColor.withOpacity(0.35) :Colors.transparent,
               borderRadius: BorderRadius.circular(borderRadius.r),
               border: !isDevice
                   ? Border.all(
-                      color: AppColors.secondaryTextColor,
+                      color: AppColors.labelsColor,
                       width: 1.w,
                     )
                   : null,

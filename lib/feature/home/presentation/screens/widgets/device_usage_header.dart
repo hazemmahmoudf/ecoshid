@@ -17,7 +17,7 @@ class DeviceUsageHeader extends StatelessWidget {
           Text('Most Used Devices',
               style: Theme.of(context).textTheme.headlineMedium),
         GestureDetector(
-          onDoubleTap: () {
+          onTap: () {
             context.pushNamed(AppRoutes.allDevices);
           },
           child: Text('All',

@@ -32,7 +32,7 @@ class _TipRow extends StatelessWidget {
       padding: const EdgeInsets.only(bottom: 12),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.baseline,
-        textBaseline: TextBaseline.alphabetic, 
+        textBaseline: TextBaseline.alphabetic,
         children: [
           Text(
             '•',
@@ -43,7 +43,8 @@ class _TipRow extends StatelessWidget {
             ),
           ),
           const SizedBox(width: 6),
-          Expanded(child: Text(text, style: style)),
+          Expanded(child: Text(text, style: style,
+          ),)
         ],
       ),
     );

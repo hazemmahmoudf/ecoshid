@@ -7,6 +7,6 @@ class ProfileScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MainLayout(currentIndex: 4, child: ProfileBody());
+    return const MainLayout(currentIndex: 4, child: ProfileBody());
   }
 }

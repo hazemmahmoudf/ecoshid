@@ -25,7 +25,7 @@ class DeviceNearbyBody extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                CustomAppBar(label: 'Devices Nearby'),
+                const CustomAppBar(label: 'Devices Nearby'),
                 SizedBox(height: 30.h),
                 Text(
                   'Select a device to connect:',
@@ -70,7 +70,7 @@ class DeviceNearbyBody extends StatelessWidget {
                             ),
                           ],
                         ),
-                        Spacer(),
+                        const Spacer(),
                         CustomButton(
                           borderRadius: 20,
                           onPressed: () {

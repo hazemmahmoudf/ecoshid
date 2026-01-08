@@ -23,6 +23,6 @@ class _SearchForSensorsScreenState extends State<SearchForSensorsScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return SearchForSensorsBody();
+    return const SearchForSensorsBody();
   }
 }

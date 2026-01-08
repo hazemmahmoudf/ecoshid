@@ -24,21 +24,21 @@ class EditProfileBody extends StatelessWidget {
               padding: EdgeInsets.only(top: 24, right: 16, left: 16 , bottom: MediaQuery.of(context).viewInsets.bottom,),
               child: Column(
                 children: [
-                  CustomAppBar(label: 'Edit Profile'),
+                  const CustomAppBar(label: 'Edit Profile'),
                   SizedBox(height: 24.h),
-                  ProfileImageWithEdit(radius: 80),
+                  const ProfileImageWithEdit(radius: 80),
                   SizedBox(height: 40.h),
-                  AppTextField(label: 'Full Name', hint: 'Mohamed Ali',fillColor: AppColors.bgCardColor,),
+                  const AppTextField(label: 'Full Name', hint: 'Mohamed Ali',fillColor: AppColors.bgCardColor,),
                   Padding(
                     padding: EdgeInsets.symmetric(vertical: 18.h),
-                    child: AppTextField(
+                    child: const AppTextField(
                       label: 'Email',
                       hint: 'mohamedali@gmail.com',
                     fillColor: AppColors.bgCardColor,),
                   ),
                    Padding(
                     padding: EdgeInsets.symmetric(vertical: 18.h),
-                    child: AppTextField(
+                    child: const AppTextField(
                       label: 'Phone Number',
                       hint: '01273648522',
                       fillColor: AppColors.bgCardColor,

@@ -1,9 +1,8 @@
 // ignore_for_file: use_build_context_synchronously
-
-import 'package:ecoshid/core/constants/app_colors.dart';
 import 'package:ecoshid/core/constants/app_images.dart';
 import 'package:ecoshid/core/routing/app_routes.dart';
 import 'package:ecoshid/core/utils/navigator_extentions.dart';
+import 'package:ecoshid/core/widgets/app_background.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -70,20 +69,22 @@ class _SplashScreenState extends State<SplashScreen>
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: AppColors.primaryColor.withValues(alpha: 0.1),
-      body: FadeTransition(
-        opacity: _fadeOutAnimation,
-        child: Center(
-          child: FadeTransition(
-            opacity: _fadeInAnimation,
-            child: ScaleTransition(
-              scale: _scaleAnimation,
-              child: Hero(
-                tag: 'app_logo',
-                child: Image.asset(
-                  AppImages.logo,
-                  width: 220.w,
+    return AppBackground(
+      child: Scaffold(
+        backgroundColor: Colors.transparent,
+        body: FadeTransition(
+          opacity: _fadeOutAnimation,
+          child: Center(
+            child: FadeTransition(
+              opacity: _fadeInAnimation,
+              child: ScaleTransition(
+                scale: _scaleAnimation,
+                child: Hero(
+                  tag: 'app_logo',
+                  child: Image.asset(
+                    AppImages.logo,
+                    width: 220.w,
+                  ),
                 ),
               ),
             ),

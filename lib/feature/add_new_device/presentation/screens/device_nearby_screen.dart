@@ -6,6 +6,6 @@ class DeviceNearbyScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return DeviceNearbyBody();
+    return const DeviceNearbyBody();
   }
 }

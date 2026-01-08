@@ -6,6 +6,6 @@ class DeviceDetailsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return DeviceDetailsBody();
+    return const DeviceDetailsBody();
   }
 }

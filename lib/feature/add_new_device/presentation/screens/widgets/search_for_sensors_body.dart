@@ -15,10 +15,10 @@ class SearchForSensorsBody extends StatelessWidget {
       body: AppBackground(
         child: SafeArea(
           child: Padding(
-            padding: EdgeInsets.only(top: 24,right: 16,left: 16),
+            padding: const EdgeInsets.only(top: 24,right: 16,left: 16),
             child: Column(
               children: [
-                CustomAppBar(label: 'Searching for Sensors'),
+                const CustomAppBar(label: 'Searching for Sensors'),
                 SizedBox(height: 110.h),
                 Icon(Icons.circle, size: 160.w, color: Colors.white),
                 SizedBox(height: 30.h),

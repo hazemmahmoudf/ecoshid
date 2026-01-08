@@ -11,6 +11,11 @@ class RegisterCubit extends Cubit<RegisterState> {
     }
   }
   void showBottomLogin(bool show) {
-    emit((state as RegisterInitial).copyWith(showBottomLogin: show));
+    final currentState = state as RegisterInitial;
+
+    if (currentState.showBottomLogin == show) return;
+
+    emit(currentState.copyWith(showBottomLogin: show));
   }
+
 }

@@ -56,7 +56,7 @@ class ThisMonthUsage extends StatelessWidget {
                     ),
                   ],
                 ),
-                PresentIndicator(
+                const PresentIndicator(
                   percent: 0.3,
                   label: 'Complete',
                   value: '70 %',

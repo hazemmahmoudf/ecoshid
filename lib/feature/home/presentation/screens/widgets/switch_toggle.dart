@@ -39,12 +39,13 @@ class _ToggleSwitchState extends State<ToggleSwitch> {
   @override
   Widget build(BuildContext context) {
     return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         GestureDetector(
           onTap: _toggle,
           child: Container(
             width: 65.w,
-            height: 28.h,
+            // height: 28.h,
             decoration: BoxDecoration(
               color: _isOn ? AppColors.primaryColor : AppColors.labelsColor,
               borderRadius: BorderRadius.circular(14),
@@ -63,7 +64,6 @@ class _ToggleSwitchState extends State<ToggleSwitch> {
           ),
         ),
         if (widget.hasText) ...[
-        Spacer(),
         Text(
           _isOn ? 'ON' : 'OFF',
           style: TextStyle(

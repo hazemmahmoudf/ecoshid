@@ -21,7 +21,7 @@ BoxDecoration kBoxDecoration({
             ),
           ]
         : [],
-    gradient:(isGradient)? LinearGradient(colors: [AppColors.primaryColor,
+    gradient:(isGradient)? const LinearGradient(colors: [AppColors.primaryColor,
     AppColors.backGroundColor
     ]):null
   );

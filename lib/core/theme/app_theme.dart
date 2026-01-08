@@ -40,41 +40,41 @@ class AppTheme {
         borderRadius: BorderRadius.circular(8.r),
         borderSide: const BorderSide(color: AppColors.errorColor, width: 1.8),
       ),
-      hintStyle: TextStyle(fontSize: 14, color: AppColors.secondaryTextColor),
+      hintStyle:const TextStyle(fontSize: 14, color: AppColors.secondaryTextColor),
     ),
-    textTheme: TextTheme(
+    textTheme:const TextTheme(
       headlineLarge: TextStyle(
         color: AppColors.primaryTextColor,
-        fontSize: 24.sp,
+        fontSize: 24,
         fontWeight: AppFontWeight.bold, // w700
       ),
       headlineMedium: TextStyle(
         color: AppColors.primaryTextColor,
-        fontSize: 20.sp,
+        fontSize: 20,
         fontWeight: AppFontWeight.semiBold, // w600
       ),
       bodyMedium: TextStyle(
-        fontSize: 16.sp,
+        fontSize: 16,
         fontWeight: AppFontWeight.regular, // w400
         color: AppColors.secondaryTextColor,
       ),
       bodySmall: TextStyle(
-        fontSize: 14.sp,
+        fontSize: 14,
         fontWeight: AppFontWeight.regular, // w400
         color: AppColors.secondaryTextColor,
       ),
       labelLarge: TextStyle(
-        fontSize: 20.sp,
+        fontSize: 15,
         fontWeight: AppFontWeight.semiBold, // w600
         color: AppColors.primaryTextColor,
       ),
       labelMedium: TextStyle(
-        fontSize: 18.sp,
+        fontSize: 18,
         fontWeight: AppFontWeight.regular, // w400
         color: AppColors.primaryTextColor,
       ),
       labelSmall: TextStyle(
-        fontSize: 12.sp,
+        fontSize: 12,
         fontWeight: AppFontWeight.semiBold, // w600
         color: AppColors.primaryTextColor,
       ),

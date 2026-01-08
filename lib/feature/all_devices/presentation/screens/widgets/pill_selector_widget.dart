@@ -14,25 +14,28 @@ class PillSelectorWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: [
-        PillSelectable(
-          label: 'Location',
-          selected: showLocation,
-          onTap: () {
-            onSelect(true);
-          },
-        ),
-        SizedBox(width: 16.w),
-        PillSelectable(
-          label: 'Category',
-          selected: !showLocation,
-          onTap: () {
-            onSelect(false);
-          },
-        ),
-      ],
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          PillSelectable(
+            label: 'Location',
+            selected: showLocation,
+            onTap: () {
+              onSelect(true);
+            },
+          ),
+          SizedBox(width: 16.w),
+          PillSelectable(
+            label: 'Category',
+            selected: !showLocation,
+            onTap: () {
+              onSelect(false);
+            },
+          ),
+        ],
+      ),
     );
   }
 }

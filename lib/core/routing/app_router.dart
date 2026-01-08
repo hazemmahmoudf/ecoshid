@@ -39,98 +39,137 @@ import 'package:ecoshid/feature/splash/presentation/ui/splash_screen.dart';
 import '../../feature/auth/presentation/ui/screens/create_new_password_screen.dart';
 
 class AppRouter {
+  // Fade ناعم وطويل للشاشات الأولية (onboarding & auth)
+  static Route<dynamic> _introFadeRoute(Widget screen) {
+    return PageRouteBuilder(
+      transitionDuration: const Duration(milliseconds: 900),
+      reverseTransitionDuration: const Duration(milliseconds: 600),
+      pageBuilder: (_, __, ___) => screen,
+      transitionsBuilder: (_, animation, __, child) {
+        return FadeTransition(
+          opacity: CurvedAnimation(parent: animation, curve: Curves.easeInOut),
+          child: child,
+        );
+      },
+    );
+  }
+
+  // انتقال سريع وخفيف للشاشات الداخلية (home وكل حاجة بعده)
+  static Route<dynamic> _appRoute(Widget screen) {
+    return PageRouteBuilder(
+      transitionDuration: const Duration(milliseconds: 400),  // أسرع
+      reverseTransitionDuration: const Duration(milliseconds: 300),
+      pageBuilder: (_, __, ___) => screen,
+      transitionsBuilder: (_, animation, secondaryAnimation, child) {
+        // Slide خفيف من اليمين + Fade بسيط (أحلى إحساس في التطبيقات)
+        const begin = Offset(0.1, 0.0);
+        const end = Offset.zero;
+        const curve = Curves.ease;
+
+        var tween = Tween(begin: begin, end: end).chain(CurveTween(curve: curve));
+        var offsetAnimation = animation.drive(tween);
+
+        return SlideTransition(
+          position: offsetAnimation,
+          child: FadeTransition(opacity: animation, child: child),
+        );
+      },
+    );
+  }
+
   static Route<dynamic> onGenerate(RouteSettings settings) {
     switch (settings.name) {
-      // Splash & Onboarding
+    // الشاشات الأولية → fade ناعم طويل
       case AppRoutes.splash:
-        return MaterialPageRoute(builder: (_) => const SplashScreen());
+        return _introFadeRoute(const SplashScreen());
+
       case AppRoutes.onboarding:
-        return PageRouteBuilder(
-          transitionDuration: const Duration(milliseconds: 900),
-          reverseTransitionDuration: const Duration(milliseconds: 600),
-          pageBuilder: (_, _, _) => BlocProvider(
-            create: (context) => OnboardCubit(),
-            child: OnboardingScreen(),
-          ),
-          transitionsBuilder: (_, animation, _, child) {
-            return FadeTransition(opacity: animation, child: child);
-          },
+        return _introFadeRoute(
+          BlocProvider(create: (context) => OnboardCubit(), child: const OnboardingScreen()),
         );
 
-      // Auth Screens
+    // Auth screens → fade ناعم (لأنها لسة جزء من التجربة الأولى)
       case AppRoutes.login:
-        return MaterialPageRoute(
-          builder: (_) => BlocProvider(
-            create: (context) => LoginCubit(),
-            child: LoginScreen(),
-          ),
+        return _introFadeRoute(
+          BlocProvider(create: (context) => LoginCubit(), child: const LoginScreen()),
         );
+
       case AppRoutes.register:
-        return MaterialPageRoute(
-          builder: (_) => BlocProvider(
-            create: (context) => RegisterCubit(),
-            child: RegisterScreen(),
-          ),
+        return _introFadeRoute(
+          BlocProvider(create: (context) => RegisterCubit(), child: const RegisterScreen()),
         );
+
       case AppRoutes.forgot:
-        return MaterialPageRoute(builder: (_) => ForgotPasswordScreen());
+        return _introFadeRoute(const ForgotPasswordScreen());
+
       case AppRoutes.otp:
-        return MaterialPageRoute(
-          builder: (_) => BlocProvider(
-            create: (context) => OtpCubit(),
-            child: OtpVerificationScreen(),
-          ),
+        return _introFadeRoute(
+          BlocProvider(create: (context) => OtpCubit(), child: const OtpVerificationScreen()),
         );
+
       case AppRoutes.success:
-        return MaterialPageRoute(builder: (_) => SuccessScreen());
+        return _introFadeRoute(const SuccessScreen());
+
       case AppRoutes.newPassword:
-        return MaterialPageRoute(
-          builder: (_) => BlocProvider(
-            create: (context) => NewPasswordCubit(),
-            child: CreateNewPasswordScreen(),
-          ),
+        return _introFadeRoute(
+          BlocProvider(create: (context) => NewPasswordCubit(), child: const CreateNewPasswordScreen()),
         );
 
-      // Home & Devices
+    // كل الشاشات الداخلية → انتقال سريع وخفيف (أحلى إحساس)
       case AppRoutes.home:
-        return PageRouteBuilder(
-          transitionDuration: const Duration(milliseconds: 600),
-          pageBuilder: (_, _, _) => HomeScreen(),
-          transitionsBuilder: (_, animation, _, child) {
-            return FadeTransition(opacity: animation, child: child);
-          },
-        );
-
       case AppRoutes.allDevices:
-        return MaterialPageRoute(builder: (_) => const AllDevicesScreen());
       case AppRoutes.addNewDevice:
-        return MaterialPageRoute(builder: (_) => const AddNewDeviceScreen());
       case AppRoutes.deviceDetails:
-        return MaterialPageRoute(builder: (_) => const DeviceDetailsScreen());
       case AppRoutes.searchForSensors:
-        return MaterialPageRoute(
-          builder: (_) => const SearchForSensorsScreen(),
-        );
       case AppRoutes.deviceNearby:
-        return MaterialPageRoute(builder: (_) => const DeviceNearbyScreen());
       case AppRoutes.connecting:
-        return MaterialPageRoute(builder: (_) => const ConnectingScreen());
       case AppRoutes.addedDevice:
-        return MaterialPageRoute(builder: (_) => const AddedDeviceScreen());
       case AppRoutes.reports:
-        return MaterialPageRoute(builder: (_) => const ReportsScreen());
       case AppRoutes.plan:
-        return MaterialPageRoute(builder: (_) => const PlanScreen());
       case AppRoutes.monthlyPlan:
-        return MaterialPageRoute(builder: (_) => const MonthlyPlanScreen());
       case AppRoutes.profile:
-        return MaterialPageRoute(builder: (_) => const ProfileScreen());
       case AppRoutes.editProfile:
-        return MaterialPageRoute(builder: (_) => const EditProfileScreen());
       case AppRoutes.notification:
-        return MaterialPageRoute(builder: (_) => const NotificationScreen());
+        return _appRoute(_getScreen(settings.name!));  // هتعمل دالة صغيرة تحت
+
       default:
-        return MaterialPageRoute(builder: (_) => const HomeScreen());
+        return _appRoute(const HomeScreen());
+    }
+  }
+
+  // دالة مساعدة عشان نرجع الشاشة الصح حسب الـ name
+  static Widget _getScreen(String routeName) {
+    switch (routeName) {
+      case AppRoutes.home:
+        return const HomeScreen();
+      case AppRoutes.allDevices:
+        return const AllDevicesScreen();
+      case AppRoutes.addNewDevice:
+        return const AddNewDeviceScreen();
+      case AppRoutes.deviceDetails:
+        return const DeviceDetailsScreen();
+      case AppRoutes.searchForSensors:
+        return const SearchForSensorsScreen();
+      case AppRoutes.deviceNearby:
+        return const DeviceNearbyScreen();
+      case AppRoutes.connecting:
+        return const ConnectingScreen();
+      case AppRoutes.addedDevice:
+        return const AddedDeviceScreen();
+      case AppRoutes.reports:
+        return const ReportsScreen();
+      case AppRoutes.plan:
+        return const PlanScreen();
+      case AppRoutes.monthlyPlan:
+        return const MonthlyPlanScreen();
+      case AppRoutes.profile:
+        return const ProfileScreen();
+      case AppRoutes.editProfile:
+        return const EditProfileScreen();
+      case AppRoutes.notification:
+        return const NotificationScreen();
+      default:
+        return const HomeScreen();
     }
   }
 }

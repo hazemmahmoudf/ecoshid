@@ -19,12 +19,12 @@ class _ConnectingScreenState extends State<ConnectingScreen> {
       if (!mounted) return;
       Navigator.of(
         context,
-      ).pushReplacement(slideFromBottomRightRoute(AddedDeviceScreen()));
+      ).pushReplacement(slideFromBottomRightRoute(const AddedDeviceScreen()));
     });
   }
 
   @override
   Widget build(BuildContext context) {
-    return ConnectingBody();
+    return const ConnectingBody();
   }
 }

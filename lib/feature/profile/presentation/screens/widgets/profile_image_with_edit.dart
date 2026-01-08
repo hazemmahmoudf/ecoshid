@@ -12,14 +12,14 @@ class ProfileImageWithEdit extends StatelessWidget {
   Widget build(BuildContext context) {
     return Stack(
       children: [
-        CircleAvatar(radius: radius, backgroundImage: AssetImage(AppImages.person)),
+        CircleAvatar(radius: radius, backgroundImage: const AssetImage(AppImages.person)),
         Positioned(
           bottom: 4,
           right: 4,
           child: Container(
             width: 38,
             height: 38,
-            decoration: BoxDecoration(
+            decoration: const BoxDecoration(
               color: AppColors.primaryColor,
               shape: BoxShape.circle,
             ),

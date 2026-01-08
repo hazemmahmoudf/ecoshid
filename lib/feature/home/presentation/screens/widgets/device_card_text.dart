@@ -1,3 +1,4 @@
+import 'package:auto_size_text/auto_size_text.dart';
 import 'package:flutter/material.dart';
 import '../../../../../core/constants/app_colors.dart';
  class DeviceCardText extends StatelessWidget {
@@ -21,25 +22,28 @@ import '../../../../../core/constants/app_colors.dart';
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
+          AutoSizeText(
             title,
             style: Theme.of(context).textTheme.headlineSmall,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
+            textScaleFactor: 1,
           ),
-          Text(
+          AutoSizeText(
             consumption,
             style: Theme.of(context).textTheme.headlineMedium?.copyWith(
               color: isOn ? AppColors.secondaryColorLight : AppColors.background2Color,
             ),
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
+            textScaleFactor: 1,
           ),
-          Text(
+          AutoSizeText(
             location,
             style: Theme.of(context).textTheme.bodyMedium,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
+            textScaleFactor: 1,
           ),
         ],
       ),

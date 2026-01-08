@@ -48,7 +48,7 @@ class CustomButton extends StatelessWidget {
           onTap: onPressed,
           borderRadius: BorderRadius.circular(borderRadius),
           child: Container(
-            height: height,
+            // height: height,
             padding: padding, 
             alignment: Alignment.center,
             child: child,

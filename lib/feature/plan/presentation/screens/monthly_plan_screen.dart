@@ -6,6 +6,6 @@ class MonthlyPlanScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MonthlyPlanBody();
+    return const MonthlyPlanBody();
   }
 }

@@ -7,7 +7,7 @@ class AllDevicesScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MainLayout(
+    return const MainLayout(
       currentIndex: 3,
       child: AllDevicesBody(),
     );

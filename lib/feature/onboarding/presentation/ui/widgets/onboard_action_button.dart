@@ -26,7 +26,7 @@ class OnboardActionButton extends StatelessWidget {
             cubit.changeIndex();
             controller.animateToPage(
               newIndex,
-              duration: Duration(milliseconds: 300),
+              duration: const Duration(milliseconds: 300),
               curve: Curves.easeInCirc,
             );
           },

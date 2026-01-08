@@ -5,7 +5,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:gap/gap.dart';
 
 import '../../../../../core/utils/navigator_extentions.dart';
 import '../../cubit/register/register_cubit.dart';
@@ -28,7 +27,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
       final maxScroll=_scrollController.position.maxScrollExtent;
       final currentScroll =_scrollController.position.pixels;
       final cubit = context.read<RegisterCubit>();
-      if (currentScroll >= maxScroll - 70.h) {
+      if (currentScroll >= maxScroll - 60.h) {
         cubit.showBottomLogin(true);
       } else {
         cubit.showBottomLogin(false);
@@ -42,26 +41,25 @@ class _RegisterScreenState extends State<RegisterScreen> {
   }
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Colors.transparent,
-      extendBody: true,
-        resizeToAvoidBottomInset:true,
-      body: AppBackground(
-        child: SafeArea(
+    return AppBackground(
+      child: Scaffold(
+        backgroundColor: Colors.transparent,
+        extendBody: true,
+          resizeToAvoidBottomInset:true,
+        body: SafeArea(
           child: Stack(
             children: [
               SingleChildScrollView(
                 controller: _scrollController,
-                child: Column(
+                child:const Column(
                   children: [
                     Center(
                       child: Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 16),
+                        padding: EdgeInsets.symmetric(horizontal: 16),
                         child: Column(
                           children: [
                           AuthHeader(title: "Create Account", subtitle: "Sign up to get started with Ecoshid"),
                           RegisterForm(),
-                            Gap(40.h)
                           ],
                         ),
                       ),
@@ -69,22 +67,49 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   ],
                 ),
               ),
-              Align(
-                alignment: Alignment.bottomCenter,
-              child:   BlocBuilder<RegisterCubit, RegisterState>(
-                  builder: (context, state) {
-                    return AuthFooter(isShow: (state as RegisterInitial).showBottomLogin, subtext: "Already have an account?", text: "Sign in",onTap: (){
-                      HapticFeedback.heavyImpact();
-                      context.pushReplacementNamed(AppRoutes.login);
-                    },);
-                  },
-                ),
-              )
+              // Align(
+              //   alignment: Alignment.bottomCenter,
+              // child:   BlocBuilder<RegisterCubit, RegisterState>(
+              //     builder: (context, state) {
+              //       return AuthFooter(isShow: (state as RegisterInitial).showBottomLogin, subtext: "Already have an account?", text: "Sign in",onTap: (){
+              //         HapticFeedback.heavyImpact();
+              //         context.pushReplacementNamed(AppRoutes.login);
+              //       },);
+              //     },
+              //   ),
+              // )
             ],
           ),
         ),
-      ),
+        bottomNavigationBar:
+        // BlocBuilder<RegisterCubit, RegisterState>(
+        //   builder: (context, state) {
+        //     // final show = (state as RegisterInitial).showBottomLogin;
+        //
+        //     return AnimatedSlide(
+        //       duration: const Duration(milliseconds: 250),
+        //       curve: Curves.easeOut,
+        //       offset: true ? Offset.zero
+        //           // : const Offset(0, 1),
+        //       child: AnimatedOpacity(
+        //         duration: const Duration(milliseconds: 200),
+        //         opacity: true ? 1 : 0,
+        //         child:
+        AuthFooter(
+                  isShow: true,
+                  subtext: "Already have an account?",
+                  text: "Sign in",
+                  onTap: () {
+                    HapticFeedback.heavyImpact();
+                    context.pushReplacementNamed(AppRoutes.login);
+                  },
+                ),
+      //         ),
+      //       );
+      //     },
+      //   ),
 
+      ),
     );
   }
 }

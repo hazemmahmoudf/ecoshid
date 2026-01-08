@@ -1,3 +1,4 @@
+import 'package:auto_size_text/auto_size_text.dart';
 import 'package:ecoshid/core/constants/app_colors.dart';
 import 'package:ecoshid/core/routing/app_routes.dart';
 import 'package:ecoshid/core/utils/navigator_extentions.dart';
@@ -18,8 +19,8 @@ class LoginForm extends StatefulWidget {
 
 class _LoginFormState extends State<LoginForm> {
   GlobalKey<FormState> key = GlobalKey<FormState>();
-  final focus1=FocusNode();
-  final focus2=FocusNode();
+  final focus1 = FocusNode();
+  final focus2 = FocusNode();
   @override
   Widget build(BuildContext context) {
     return Form(
@@ -70,12 +71,14 @@ class _LoginFormState extends State<LoginForm> {
 
               if (key.currentState!.validate()) {
                 HapticFeedback.heavyImpact();
-context.pushNamedAndRemoveUntil(AppRoutes.home, (_)=>false);              }
-
+                context.pushNamedAndRemoveUntil(AppRoutes.home, (_) => false);
+              }
             },
-            child: Text(
+            child: AutoSizeText(
               "Sign in",
               style: Theme.of(context).textTheme.labelLarge,
+              minFontSize: 10,
+              maxLines: 15,
             ),
           ),
         ],

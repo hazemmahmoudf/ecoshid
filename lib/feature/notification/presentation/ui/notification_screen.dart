@@ -21,7 +21,7 @@ class NotificationScreen extends StatelessWidget {
             padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 24.h),
             child: Column(
               children: [
-                CustomAppBar(label: "Notification"),
+                const CustomAppBar(label: "Notification"),
                 Gap(32.h),
                 (items==0)?Column(
                   children: [
@@ -35,7 +35,7 @@ class NotificationScreen extends StatelessWidget {
                           return   Dismissible(
                             key: Key(index.toString()),
                             direction: DismissDirection.endToStart,
-                            child: NotificationCard(
+                            child: const NotificationCard(
                               image: AppIcons.fridge,
                               title: "High Power Usage Detected",
                               time: "5 min ago",

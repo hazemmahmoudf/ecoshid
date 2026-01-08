@@ -25,7 +25,7 @@ class DailyConsumptionCard extends StatelessWidget {
                   'Today',
                   style: Theme.of(context).textTheme.headlineMedium,
                 ),
-                Spacer(),
+              const  Spacer(),
                 Text(
                   '22 sep , 2025',
                   style: Theme.of(context).textTheme.bodyLarge,
@@ -34,33 +34,36 @@ class DailyConsumptionCard extends StatelessWidget {
             ),
             Padding(
               padding: EdgeInsets.symmetric(vertical: 10.h),
-              child: Divider(color: AppColors.borderLineColor, thickness: 1.5),
+              child: const Divider(color: AppColors.borderLineColor, thickness: 1.5),
             ),
-            SizedBox(
-              height: 60.w,
+            Padding(
+              padding: EdgeInsets.symmetric(vertical: 8.h),
               child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 children: [
-                  ValueDisplayWidget(
-                    iconName: AppIcons.power,
-                    label: 'Consumption',
-                    value: '12.4 kWh',
+                   const ValueDisplayWidget(
+                     iconName: AppIcons.power,
+                     label: 'Consumption',
+                     value: '12.4 kWh',
+                   ),
+                  SizedBox(
+                    height: 60.h,
+                    child:const VerticalDivider(
+                      indent: 12,
+                      endIndent: 12,
+                      color: AppColors.borderLineColor,
+                      thickness: 1.5,
+                    ),
                   ),
-                  VerticalDivider(
-                    indent: 12,
-                    endIndent: 12,
-                    color: AppColors.borderLineColor,
-                    thickness: 1.5,
-                  ),
-                  ValueDisplayWidget(
-                    iconName: AppIcons.temp,
-                    label: 'Temperature',
-                    value: '24 C',
-                    isWhiteIcon: true,
-                  ),
+                   const ValueDisplayWidget(
+                     iconName: AppIcons.temp,
+                     label: 'Temperature',
+                     value: '24 C',
+                     isWhiteIcon: true,
+                   ),
                 ],
               ),
-            ),
+            )
+
           ],
         ),
       ),

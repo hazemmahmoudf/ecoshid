@@ -1,5 +1,6 @@
 // ignore_for_file: deprecated_member_use
 
+import 'package:auto_size_text/auto_size_text.dart';
 import 'package:ecoshid/core/routing/app_routes.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -33,9 +34,13 @@ class EnergyPlanOverviewCard extends StatelessWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Text(
+                AutoSizeText(
                   'Monthly Plan – october 2025 ',
-                  style: Theme.of(context).textTheme.labelMedium,
+                  style: Theme.of(context).textTheme.titleMedium,
+                  minFontSize: 10,
+                  maxFontSize: 15,
+                  overflow: TextOverflow.ellipsis,
+                  maxLines: 1,
                 ),
                 SizedBox(width: 8.w),
                 SvgPicture.asset(AppIcons.arrowDown, width: 20.w, height: 20.h),
@@ -46,39 +51,42 @@ class EnergyPlanOverviewCard extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               children: [
                 Column(
-                  crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
-                    InfoTile(
+                    const InfoTile(
                       label: 'Average Daily Use',
                       value: '12.5 kWh',
                       icon: AppIcons.power,
                     ),
                     SizedBox(height: 16.h),
-                    InfoTile(
+                    const InfoTile(
                       label: 'Estimmated Cost',
                       value: '4.75 EGP',
                       icon: AppIcons.money,
                     ),
                     SizedBox(height: 16.h),
-                    InfoTile(
+                    const InfoTile(
                       label: 'Billing Cycle',
                       value: '1 Oct – 31 Oct',
                       icon: AppIcons.timer2,
                     ),
                   ],
                 ),
-                Spacer(),
-                PresentIndicator(
-                  percent: 0.3,
-                  label: 'Complete ',
-                  value: '70 %',
-                  radius: 90,
+                const Expanded(
+                  child: Align(
+                    alignment: Alignment.centerRight,
+                    child: PresentIndicator(
+                      percent: 0.7,
+                      label: 'Complete',
+                      value: '70 %',
+                      radius: 80,
+                    ),
+                  ),
                 ),
               ],
             ),
             Padding(
               padding: EdgeInsets.symmetric(vertical: 24.h),
-              child: Row(
+              child: const Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   LabelValueColumn(label: 'Limit', value: '350 kWh'),
@@ -87,7 +95,7 @@ class EnergyPlanOverviewCard extends StatelessWidget {
                 ],
               ),
             ),
-            UsageTipsCard(
+            const UsageTipsCard(
               tips: [
                 'You’ve used 70% of your monthly limit.',
                 'Keep saving to avoid extra charges.',

@@ -1,3 +1,4 @@
+import 'package:auto_size_text/auto_size_text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
  import 'present_indicator.dart';
@@ -15,36 +16,36 @@ class PlanProgressCard extends StatelessWidget {
         Column(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            Text(
+            AutoSizeText(
               'Limit:',
               style: Theme.of(context).textTheme.bodyMedium,
             ),
-            Text(
+            AutoSizeText(
               '350 kWh',
               style: Theme.of(context).textTheme.headlineMedium,
             ),
             SizedBox(height: 16.h),
-            Text(
+            AutoSizeText(
               'Used:',
               style: Theme.of(context).textTheme.bodyMedium,
             ),
-            Text(
+            AutoSizeText(
               '245 kWh',
               style: Theme.of(context).textTheme.headlineMedium,
             ),
             SizedBox(height: 16.h),
-            Text(
+            AutoSizeText(
               'Remaining:',
               style: Theme.of(context).textTheme.bodyMedium,
             ),
-            Text(
+            AutoSizeText(
               '145 kWh',
               style: Theme.of(context).textTheme.headlineMedium,
             ),
           ],
         ),
-        SizedBox(width: 50.w),
-        PresentIndicator(percent: 0.3, label: 'Complete', value: '70%',),
+        const Spacer(),
+        const PresentIndicator(percent: 0.7, label: 'Complete', value: '70%',),
       ],
     );
   }

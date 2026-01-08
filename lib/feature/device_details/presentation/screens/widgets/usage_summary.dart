@@ -44,32 +44,37 @@ class UsageSummary extends StatelessWidget {
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
-                    InfoTile(
+                    const InfoTile(
                       label: 'Current Power',
                       value: '250W',
                       isPower: true,
                       icon: AppIcons.power,
                     ),
                     SizedBox(height: 16.h),
-                    InfoTile(
+                    const InfoTile(
                       label: 'Usage Time Today',
                       value: '2h 30m',
                       icon: AppIcons.timer2,
                     ),
                     SizedBox(height: 16.h),
-                    InfoTile(
+                    const InfoTile(
                       label: 'Estimmated Cost',
                       value: '4.75 EGP',
                       icon: AppIcons.money,
                     ),
                   ],
                 ),
-                Spacer(),
-                PresentIndicator(
-                  percent: 0.3,
-                  label: 'Today’s Usage ',
-                  value: '1.2 KWh',
-                  radius: 90,
+
+                const Expanded(
+                  child: Align(
+                    alignment: Alignment.centerRight,
+                    child: PresentIndicator(
+                      percent: 0.3,
+                      label: 'Complete',
+                      value: '70 %',
+                      radius: 80,
+                    ),
+                  ),
                 ),
               ],
             ),

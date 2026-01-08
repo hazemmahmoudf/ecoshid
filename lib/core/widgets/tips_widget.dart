@@ -1,4 +1,5 @@
 // ignore_for_file: deprecated_member_use
+import 'package:auto_size_text/auto_size_text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -37,12 +38,14 @@ class TipsWidget extends StatelessWidget {
           ),
           SizedBox(width: 8.w),
           Expanded(
-            child: Text(
+            child: AutoSizeText(
               'Ai Tip: Turning off unused devices can help reduce your total energy cost.',
               style: Theme.of(context).textTheme.bodySmall,
-              //overflow: TextOverflow.ellipsis,
-              //maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              maxLines: 3,
               softWrap: true,
+              maxFontSize: 16,
+              minFontSize: 10,
             ),
           ),
         ],

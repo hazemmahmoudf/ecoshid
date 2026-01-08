@@ -26,7 +26,7 @@ class NewPasswordCubit extends Cubit<NewPasswordState> {
   void checkConfirmPassword(String confirm) {
     _confirmPassword = confirm;
 
-    final bool passwordsMatch = _password == confirm && confirm.isNotEmpty;
+    final bool passwordsMatch = _password.trim() == confirm.trim() && confirm.isNotEmpty;
 
     emit((state as NewPasswordInitial).copyWith(
       isLengthOk: _password.length >= 8,

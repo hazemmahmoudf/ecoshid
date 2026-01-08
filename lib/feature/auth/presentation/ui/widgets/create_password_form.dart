@@ -48,7 +48,7 @@ class _CreatePasswordFormState extends State<CreatePasswordForm> {
           FocusScope.of(context).requestFocus(focusConfirm);
           },
           onChanged: (value){
-          context.read<NewPasswordCubit>().checkPassword(value);
+          context.read<NewPasswordCubit>().checkPassword(value.trim());
         },),
         Gap(24.h),
         AppTextField(label: "Confirm Password",hint: "Enter the confirm password",
@@ -57,7 +57,7 @@ class _CreatePasswordFormState extends State<CreatePasswordForm> {
           focusNode: focusConfirm,
           textInputAction: TextInputAction.done,
           onChanged: (value) {
-            context.read<NewPasswordCubit>().checkConfirmPassword(value);
+            context.read<NewPasswordCubit>().checkConfirmPassword(value.trim());
           },),
         Gap(38.h),
 

@@ -21,12 +21,13 @@ class ConsumptionSection extends StatelessWidget {
     ),
       child:Column(
         children: [
-          Text("Consumption",style: Theme.of(context).textTheme.headlineMedium,),
+          Text("Consumption",style: Theme.of(context).textTheme.headlineMedium,
+          ),
           Gap(16.h),
-          DateSelector(),
+          const DateSelector(),
           Gap(16.h),
           Container(
-            padding: EdgeInsets.all(25),
+            padding: const EdgeInsets.all(25),
             decoration: kBoxDecoration(
                 boxShadowColor: AppColors.primaryColor.withValues(alpha: 0.1),
                 hasBoxShadow: true,
@@ -36,7 +37,7 @@ class ConsumptionSection extends StatelessWidget {
                 color: AppColors.borderLineColor
               )
             ),
-            child: CustomBarChart(),
+            child: const CustomBarChart(),
           )
         ],
       ) ,

@@ -1,3 +1,4 @@
+import 'package:auto_size_text/auto_size_text.dart';
 import 'package:ecoshid/core/routing/app_routes.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -15,7 +16,6 @@ class MonthlyPlanCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 420.h,
       decoration: BoxDecoration(
         color: Colors.white.withAlpha(10),
         borderRadius: BorderRadius.circular(12),
@@ -30,18 +30,22 @@ class MonthlyPlanCard extends StatelessWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Text(
+                AutoSizeText(
                   'Monthly Plan – september 2025 ',
                   style: Theme.of(context).textTheme.titleMedium,
+                  minFontSize: 10,
+                  maxFontSize: 15,
+                  overflow: TextOverflow.ellipsis,
+                  maxLines: 1,
                 ),
                 // SizedBox(width: 8.w),
                 SvgPicture.asset(AppIcons.arrowDown, width: 20.w, height: 20.h),
               ],
             ),
             SizedBox(height: 32.h),
-            PlanProgressCard(),
+            const PlanProgressCard(),
             SizedBox(height: 24.h),
-            UsageTipsCard(
+            const UsageTipsCard(
               tips: [
                 'You’ve used 70% of your monthly limit.',
                 'Keep saving to avoid extra charges.',

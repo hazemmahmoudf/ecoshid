@@ -1,3 +1,4 @@
+import 'package:auto_size_text/auto_size_text.dart';
 import 'package:ecoshid/feature/reports/presentation/cubit/reports_cubit.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
@@ -34,7 +35,7 @@ class CustomBarChart extends StatelessWidget {
               drawHorizontalLine: true,
               horizontalInterval: 100000,
               getDrawingHorizontalLine: (value) {
-                return FlLine(
+                return const FlLine(
                   color: Colors.grey,
                   strokeWidth: 0.7,
                 );
@@ -46,25 +47,26 @@ class CustomBarChart extends StatelessWidget {
                   showTitles: true,
                   getTitlesWidget: (value, meta) {
                     const weeks = ['Week 1', 'Week 2', 'Week 3', 'Week 4'];
-                    return Text(
+                    return AutoSizeText(
                       weeks[value.toInt()],
                       style:Theme.of(context).textTheme.bodyMedium?.copyWith(
                           color: AppColors.background2Color,
                           fontWeight: FontWeight.w400,
                           fontSize: 12.sp
                       ),
+                      textScaleFactor: 1.1,
                     );
                   },
                   reservedSize: 30,
                 ),
               ),
 
-              topTitles: AxisTitles(
+              topTitles: const AxisTitles(
                   sideTitles: SideTitles(
                       showTitles: false
                   )
               ),
-              rightTitles: AxisTitles(
+              rightTitles: const AxisTitles(
                   sideTitles: SideTitles(
                       showTitles: false
                   )
@@ -76,15 +78,33 @@ class CustomBarChart extends StatelessWidget {
                   getTitlesWidget: (value, meta) {
                     return Text(
                       '${(value / 1000).toInt()}K',
-                      style: TextStyle(color: Colors.white, fontSize: 12),
+                      style: const TextStyle(color: Colors.white, fontSize: 12,),
                     );
                   },
                   reservedSize: 40,
                 ),
               ),
             ),
+            barTouchData:  BarTouchData(
+              enabled: true,
+
+                touchTooltipData: BarTouchTooltipData(
+                  tooltipPadding: EdgeInsets.zero,
+                  tooltipMargin: 0,
+                  getTooltipItem: (group, groupIndex, rod, rodIndex) {
+                    return BarTooltipItem(
+                      '${rod.toY.toInt()}', // الرقم فقط
+                      const TextStyle(
+                        color: Colors.white,
+                        fontWeight: FontWeight.bold,
+                        fontSize: 12,
+                      ),
+                    );
+                  },
+              ),
+            ),
             borderData: FlBorderData(
-              show: false,
+              show:false,
             ),
             barGroups: [
               BarChartGroupData(
@@ -111,7 +131,7 @@ class CustomBarChart extends StatelessWidget {
       return RotatedBox(
         quarterTurns: 1,
         child: AspectRatio(
-          aspectRatio: 1.4, // عشان 12 عمود يكونوا واضحين
+          aspectRatio: 1.4,
           child: BarChart(
             BarChartData(
               maxY: 400000,
@@ -121,11 +141,29 @@ class CustomBarChart extends StatelessWidget {
                 drawHorizontalLine: false,
 
                 getDrawingVerticalLine: (d){
-                  return FlLine(
+                  return const FlLine(
                     color: Colors.grey,
                     strokeWidth: 0.7,
                   );
                 }
+              ),
+              barTouchData:  BarTouchData(
+                enabled: true,
+
+                touchTooltipData: BarTouchTooltipData(
+                  tooltipPadding: EdgeInsets.zero,
+                  tooltipMargin: 0,
+                  getTooltipItem: (group, groupIndex, rod, rodIndex) {
+                    return BarTooltipItem(
+                      '${rod.toY.toInt()}', // الرقم فقط
+                      const TextStyle(
+                        color: Colors.white,
+                        fontWeight: FontWeight.bold,
+                        fontSize: 12,
+                      ),
+                    );
+                  },
+                ),
               ),
               titlesData: FlTitlesData(
                 bottomTitles: AxisTitles(
@@ -155,10 +193,10 @@ class CustomBarChart extends StatelessWidget {
                     reservedSize: 30,
                   ),
                 ),
-                leftTitles: AxisTitles(
+                leftTitles: const AxisTitles(
                   sideTitles: SideTitles(showTitles: false),
                 ),
-                topTitles: AxisTitles(sideTitles: SideTitles(showTitles: false)),
+                topTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
                 rightTitles: AxisTitles(
                   sideTitles: SideTitles(
                     showTitles: true,
@@ -167,13 +205,14 @@ class CustomBarChart extends StatelessWidget {
                     getTitlesWidget: (value, meta) {
                       return Transform.rotate(
                         angle: -90 * 3.1415927 / 180,
-                        child: Text(
+                        child: AutoSizeText(
                           '${(value / 1000).toInt()}K',
                           style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                             color: AppColors.background2Color,
                             fontSize: 12.sp,
                             fontWeight: FontWeight.w500,
                           ),
+                          textScaleFactor: .9,
                         ),
                       );
                     },
@@ -187,12 +226,12 @@ class CustomBarChart extends StatelessWidget {
                   barRods: [
                     BarChartRodData(
                       toY: values[index].toDouble(),
-                      color: AppColors.primaryColor, // لون الأعمدة أخضر
-                      width: 10, // سمك أكبر شوية عشان يبان capsule
+                      color: AppColors.primaryColor,
+                      width: 10,
                       borderRadius: const BorderRadius.vertical(
                         top: Radius.circular(20),
                         bottom: Radius.circular(20),
-                      ), // مدور من فوق وتحت زي الكبسولة
+                      ),
                     ),
                   ],
                 );
@@ -215,11 +254,29 @@ class CustomBarChart extends StatelessWidget {
               drawHorizontalLine: true,
               horizontalInterval: 300000,
               getDrawingHorizontalLine: (value) {
-                return FlLine(
+                return const FlLine(
                   color: Colors.grey,
                   strokeWidth: 0.7,
                 );
               },
+            ),
+            barTouchData:  BarTouchData(
+              enabled: true,
+
+              touchTooltipData: BarTouchTooltipData(
+                tooltipPadding: EdgeInsets.zero,
+                tooltipMargin: 0,
+                getTooltipItem: (group, groupIndex, rod, rodIndex) {
+                  return BarTooltipItem(
+                    '${rod.toY.toInt()}', // الرقم فقط
+                    const TextStyle(
+                      color: Colors.white,
+                      fontWeight: FontWeight.bold,
+                      fontSize: 12,
+                    ),
+                  );
+                },
+              ),
             ),
             titlesData: FlTitlesData(
               bottomTitles: AxisTitles(
@@ -232,7 +289,7 @@ class CustomBarChart extends StatelessWidget {
                       style:Theme.of(context).textTheme.bodyMedium?.copyWith(
                           color: AppColors.background2Color,
                           fontWeight: FontWeight.w400,
-                          fontSize: 12.sp
+                          fontSize: 12
                       ),
                     );
                   },
@@ -240,12 +297,13 @@ class CustomBarChart extends StatelessWidget {
                 ),
               ),
 
-              topTitles: AxisTitles(
+
+              topTitles: const AxisTitles(
                   sideTitles: SideTitles(
                       showTitles: false
                   )
               ),
-              rightTitles: AxisTitles(
+              rightTitles: const AxisTitles(
                   sideTitles: SideTitles(
                       showTitles: false
                   )
@@ -255,9 +313,10 @@ class CustomBarChart extends StatelessWidget {
                   showTitles: true,
                   interval: 100000,
                   getTitlesWidget: (value, meta) {
-                    return Text(
+                    return AutoSizeText(
                       '${(value / 1000).toInt()}K',
-                      style: TextStyle(color: Colors.white, fontSize: 12),
+                      style: const TextStyle(color: Colors.white, fontSize: 12),
+                      textScaleFactor: 1.0,
                     );
                   },
                   reservedSize: 40,
@@ -289,7 +348,7 @@ class CustomBarChart extends StatelessWidget {
         ),);
     }
     else{
-      return SizedBox.shrink();
+      return const SizedBox.shrink();
     }
   },
 );

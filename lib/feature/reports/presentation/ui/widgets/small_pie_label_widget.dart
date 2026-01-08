@@ -12,7 +12,6 @@ class SmallPieLabelWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Row(
-      mainAxisSize: MainAxisSize.min,
       children: [
         CircleAvatar(
           backgroundColor: color,
@@ -22,7 +21,8 @@ class SmallPieLabelWidget extends StatelessWidget {
         Text("$title $percent%",style: Theme.of(context).textTheme.bodySmall?.copyWith(
           color: AppColors.background2Color,
           fontSize: 12.sp
-        ),)
+        ),
+        overflow: TextOverflow.ellipsis,)
       ],
     );
   }

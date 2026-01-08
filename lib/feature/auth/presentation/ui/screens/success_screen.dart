@@ -15,27 +15,30 @@ class SuccessScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: AppBackground(child: SafeArea(
-        child: Column(
-          children: [
-            Gap(50.h),
-          Lottie.asset("assets/lottie/Checked.json"),
-            Gap(28.h),
-            Text("Success!",style: Theme.of(context).textTheme.headlineLarge,),
-            Gap(8.h),
-            Text("Your password has been created.",style: Theme.of(context).textTheme.bodyMedium,)
-           ,
-            Gap(100.h),
-            Padding(
-             padding:  EdgeInsets.symmetric(horizontal: 16.h),
-             child: CustomButton(onPressed: (){
-              context.pushNamedAndRemoveUntil(AppRoutes.home,(_)=>false);
-             }, child: Text("Continue",style: Theme.of(context).textTheme.labelLarge,)),
-           )
-          ],
+    return AppBackground(
+      child: Scaffold(
+        backgroundColor: Colors.transparent,
+        body: SafeArea(
+          child: Column(
+            children: [
+              Gap(50.h),
+            Lottie.asset("assets/lottie/Checked.json"),
+              Gap(28.h),
+              Text("Success!",style: Theme.of(context).textTheme.headlineLarge,),
+              Gap(8.h),
+              Text("Your password has been created.",style: Theme.of(context).textTheme.bodyMedium,)
+             ,
+              Gap(100.h),
+              Padding(
+               padding:  EdgeInsets.symmetric(horizontal: 16.h),
+               child: CustomButton(onPressed: (){
+                context.pushNamedAndRemoveUntil(AppRoutes.home,(_)=>false);
+               }, child: Text("Continue",style: Theme.of(context).textTheme.labelLarge,)),
+             )
+            ],
+          ),
         ),
-      )),
+      ),
     );
   }
 }

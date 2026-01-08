@@ -15,15 +15,15 @@ class ReportsBody extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        CustomAppBar(label: "Reports"),
+        const CustomAppBar(label: "Reports"),
         Gap(24.h),
-       ReportSummaryCard(),
-        Gap(32),
-        ConsumptionSection(),
+       const ReportSummaryCard(),
+        const Gap(32),
+        const ConsumptionSection(),
         Gap(20.h),
-        TipsWidget(),
+        const TipsWidget(),
         Gap(20.h),
-        DeviceUsageSection(),
+        const DeviceUsageSection(),
         Gap(80.h),
 
       ],

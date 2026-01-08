@@ -13,12 +13,13 @@ class LoginScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      resizeToAvoidBottomInset: false,
-      body: AppBackground(
-        child: SafeArea(
+    return AppBackground(
+      child: Scaffold(
+        resizeToAvoidBottomInset: false,
+        backgroundColor: Colors.transparent,
+        body: const SafeArea(
           child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
+            padding: EdgeInsets.symmetric(horizontal: 16),
             child: Column(
               children: [
                 Expanded(
@@ -32,18 +33,18 @@ class LoginScreen extends StatelessWidget {
                     ],
                   ),
                 ),
-                AuthFooter(
-                  isShow: true,
-                  subtext: "Don’t have an account?",
-                  text: "Sign up",
-                  onTap: () {
-                    HapticFeedback.heavyImpact();
-                    context.pushReplacementNamed(AppRoutes.register);
-                  },
-                ),
               ],
             ),
           ),
+        ),
+        bottomNavigationBar:  AuthFooter(
+          isShow: true,
+          subtext: "Don’t have an account?",
+          text: "Sign up",
+          onTap: () {
+            HapticFeedback.heavyImpact();
+            context.pushReplacementNamed(AppRoutes.register);
+          },
         ),
       ),
     );
