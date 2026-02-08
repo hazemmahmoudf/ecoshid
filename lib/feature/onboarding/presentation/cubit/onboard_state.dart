@@ -1,23 +1,28 @@
-part of 'onboard_cubit.dart';
+// create onboarding state
+import 'package:equatable/equatable.dart';
 
- class OnboardState {
+class OnboardState extends Equatable{
+  // constructor
+
+  const OnboardState({ this.index=0, this.title="Next", this.skip="Skip"});
+
+  // attributes
   final int index;
   final String title;
   final String skip;
 
-  const OnboardState({required this.index, required this.title, required this.skip});
-
+  // copyWith
   OnboardState copyWith({int? index,
     String? title,
     String? skip}){
     return OnboardState(index: index??this.index, title: title??this.title, skip: skip??this.skip);
   }
 
+  @override
+  List<Object?> get props => [index, title, skip];
 
-}
 
-final class OnboardInitial extends OnboardState {
-  const OnboardInitial():super(index: 0,title: "Next",skip: "Skip");
+
 
 }
 

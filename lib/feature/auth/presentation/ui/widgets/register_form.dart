@@ -1,26 +1,23 @@
 import 'package:ecoshid/core/utils/validators.dart';
-import 'package:ecoshid/core/widgets/custom_buttom.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
-import '../../../../../core/routing/app_routes.dart';
-import '../../../../../core/utils/navigator_extentions.dart';
 import '../../../../../core/widgets/app_text_field.dart';
 import '../../cubit/register/register_cubit.dart';
 import 'gender_selector.dart';
 
 class RegisterForm extends StatefulWidget {
-  const RegisterForm({super.key});
 
+  final GlobalKey<FormState> formKey;
+  const RegisterForm({super.key, required this.formKey});
   @override
   State<RegisterForm> createState() => _RegisterFormState();
 }
 
 class _RegisterFormState extends State<RegisterForm> {
   TextEditingController password = TextEditingController();
-  GlobalKey<FormState> key = GlobalKey<FormState>();
+  // GlobalKey<FormState> key = GlobalKey<FormState>();
   FocusNode focusName=FocusNode();
   FocusNode focusEmail=FocusNode();
   FocusNode focusPhone=FocusNode();
@@ -37,7 +34,7 @@ class _RegisterFormState extends State<RegisterForm> {
   @override
   Widget build(BuildContext context) {
     return Form(
-      key: key,
+      key: widget.formKey,
       child: Column(
         children: [
           Gap(32.h),
@@ -69,6 +66,7 @@ class _RegisterFormState extends State<RegisterForm> {
             label: "Phone",
             hint: "Enter your phone",
             focusNode: focusPhone,
+            keyboardType: TextInputType.phone,
             textInputAction: TextInputAction.next,
             onFieldSubmitted: (_){
               FocusScope.of(context).requestFocus(focusAddress);
@@ -90,6 +88,7 @@ class _RegisterFormState extends State<RegisterForm> {
           AppTextField(
             label: "Person id",
             hint: "Enter your Personal id",
+            keyboardType: TextInputType.number,
             focusNode: focusId,
             textInputAction: TextInputAction.next,
             onFieldSubmitted: (_){
@@ -146,20 +145,20 @@ class _RegisterFormState extends State<RegisterForm> {
             },
           ),
           Gap(32.h),
-          CustomButton(
-            onPressed: () {
-              context.read<RegisterCubit>().showBottomLogin(false);
-              if (key.currentState!.validate()) {
-                HapticFeedback.heavyImpact();
-                context.pushNamedAndRemoveUntil(AppRoutes.home, (_) => false);
-              }
-            },
-            child: Text(
-              "Signup",
-              style: Theme.of(context).textTheme.labelLarge,
-            ),
-          ),
-          Gap(100.h),
+          // CustomButton(
+          //   onPressed: () {
+          //     context.read<RegisterCubit>().showBottomLogin(false);
+          //     if (key.currentState!.validate()) {
+          //       HapticFeedback.heavyImpact();
+          //       context.pushNamedAndRemoveUntil(AppRoutes.home, (_) => false);
+          //     }
+          //   },
+          //   child: Text(
+          //     "Signup",
+          //     style: Theme.of(context).textTheme.labelLarge,
+          //   ),
+          // ),
+          // Gap(100.h),
         ],
       ),
     );

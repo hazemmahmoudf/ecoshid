@@ -2,6 +2,7 @@ import 'package:ecoshid/core/constants/app_icons.dart';
 import 'package:ecoshid/core/widgets/custom_app_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:gap/gap.dart';
 import '../../../../../core/theme/theme_controller.dart';
 import '../../model/expand_tile_item.dart';
 import 'expand_tile.dart';
@@ -76,6 +77,7 @@ class ProfileBody extends StatelessWidget {
           iconLeft: AppIcons.arrowDown,
           items: [],
         ),
+        const Gap(350)
       ],
     );
   }

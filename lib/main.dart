@@ -1,3 +1,4 @@
+import 'package:ecoshid/core/di/injection.dart';
 import 'package:ecoshid/ecoshid.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -9,6 +10,7 @@ void main()async {
     await SystemChrome.setPreferredOrientations(
     [DeviceOrientation.portraitUp]
   );
+    Injection().init();
   runApp(const Ecoshid());
 }
 

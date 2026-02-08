@@ -1,39 +1,29 @@
-import 'package:ecoshid/core/routing/app_routes.dart';
-import 'package:ecoshid/core/utils/navigator_extentions.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-part 'otp_state.dart';
+import '../../../../../core/routing/app_routes.dart';
+import '../../../../../core/utils/navigator_extentions.dart';
+import 'otp_state.dart';
 
 class OtpCubit extends Cubit<OtpState> {
-  OtpCubit() : super(OtpInitial());
-  void updateOtp(String value) {
-    emit(OtpVerificationState(
-      isEmpty: value.isEmpty,
-      isComplete: value.length == 4,
-      message: "",
-    ));
+  OtpCubit() : super(const OtpState());
+  void checkOtp(String otp) {
+    final bool isEmpty = otp.isEmpty;
+    final bool isComplete = otp.length == 4;
+    emit(state.copyWith(isEmpty: isEmpty, isNotComplete: !isComplete));
   }
-
-  void validateForSubmit(BuildContext c) {
-    if (state is OtpInitial) {
-      emit( OtpVerificationState(
-        isEmpty: true,
-        isComplete: false,
-        message: "Please enter the OTP",
-      ));
-      return;
+  void validateForSubmit(BuildContext context) {
+    String message = "";
+    if (state.isEmpty) {
+      message = "Please enter the OTP";
+    } else if (state.isNotComplete) {
+      message = "Please complete the code";
     }
-
-    final current = state as OtpVerificationState;
-
-    if (current.isEmpty) {
-      emit(current.copyWith(message: "Please enter the OTP"));
-    } else if (!current.isComplete) {
-      emit(current.copyWith(message: "Please complete the code"));
-    } else {
-      c.pushNamed(AppRoutes.newPassword);
-      emit(current.copyWith(message: null));
+    emit(state.copyWith(message: message));
+    if(state.isNotComplete==false&&state.isEmpty==false){
+      context.pushNamedAndRemoveUntil(AppRoutes.newPassword, (route) => false);
     }
   }
 }
+
+

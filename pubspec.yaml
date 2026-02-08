@@ -26,6 +26,9 @@ dependencies:
   fl_chart: ^1.1.1
   auto_size_text: ^3.0.0
   bottom_picker: ^4.1.1
+  get_it: ^9.2.0
+  time_picker_spinner_pop_up: ^3.0.0
+  equatable: ^2.0.8
 
 dev_dependencies:
   flutter_test:

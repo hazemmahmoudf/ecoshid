@@ -6,6 +6,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../../core/routing/app_routes.dart';
  import '../../../../../core/utils/navigator_extentions.dart';
 import '../../cubit/onboard_cubit.dart';
+import '../../cubit/onboard_state.dart';
 class SkipButton extends StatelessWidget {
   const SkipButton({super.key});
 

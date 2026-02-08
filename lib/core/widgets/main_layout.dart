@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:ecoshid/core/widgets/app_background.dart';
 import '../../feature/reports/presentation/cubit/reports_cubit.dart';
+import '../di/injection.dart';
 import 'navigation_bar_widget.dart';
 
 class MainLayout extends StatelessWidget {
@@ -20,7 +21,7 @@ class MainLayout extends StatelessWidget {
     return MultiBlocProvider(
       
      providers: [
-       BlocProvider(create:(context) => ReportsCubit(), )
+       BlocProvider(create:(context) => sl<ReportsCubit>(), )
      ],
       child: AppBackground(
         child: Scaffold(
@@ -29,7 +30,10 @@ class MainLayout extends StatelessWidget {
           body: Stack(
             children: [
               SingleChildScrollView(
-                physics: const BouncingScrollPhysics(),
+                // physics: const AlwaysScrollableScrollPhysics(),
+                physics: const AlwaysScrollableScrollPhysics(
+                  parent: BouncingScrollPhysics(),
+                ),
                 child: SafeArea(
                   child: Padding(
                     padding: EdgeInsets.only(

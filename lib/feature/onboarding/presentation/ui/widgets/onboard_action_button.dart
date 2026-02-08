@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import '../../../../../core/routing/app_routes.dart';
 import '../../../../../core/utils/navigator_extentions.dart';
 import '../../cubit/onboard_cubit.dart';
+import '../../cubit/onboard_state.dart';
 
 class OnboardActionButton extends StatelessWidget {
   final PageController controller;
@@ -23,7 +24,7 @@ class OnboardActionButton extends StatelessWidget {
               return;
             }
             final newIndex = state.index + 1;
-            cubit.changeIndex();
+            cubit.updatePage();
             controller.animateToPage(
               newIndex,
               duration: const Duration(milliseconds: 300),

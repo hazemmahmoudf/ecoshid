@@ -6,6 +6,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../../core/constants/app_colors.dart';
+import '../../cubit/reports_state.dart';
 
 class CustomBarChart extends StatelessWidget {
   const CustomBarChart({super.key});
@@ -20,9 +21,8 @@ class CustomBarChart extends StatelessWidget {
     return BlocBuilder<ReportsCubit, ReportsState>(
   builder: (context, state) {
     int select = 0;
-    if (state is UpdateDate) {
       select = state.selectedIndex;
-    }    if(select==0){
+       if(select==0){
        return AspectRatio(
         aspectRatio: 1.5,
         child: BarChart(

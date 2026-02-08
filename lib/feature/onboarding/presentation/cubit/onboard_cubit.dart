@@ -1,26 +1,23 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-part 'onboard_state.dart';
 
-class OnboardCubit extends Cubit<OnboardState> {
-  OnboardCubit() : super(const OnboardInitial());
+import 'onboard_state.dart';
 
-
-void _emitUpdateState(int newIndex){
-  if(newIndex ==2){
-    emit(state.copyWith(title: "Start Now",skip: "",index: newIndex));
+class OnboardCubit extends Cubit<OnboardState>{
+  OnboardCubit():super(const OnboardState());
+  void _changeIndex(int index){
+    if(index<2){
+      emit(state.copyWith(index: index,title: "Next",skip: "Skip"));
+    }else if(index==2){
+      emit(state.copyWith(title: "Start Now",skip: "",index: index));
+    }
   }
-  else{
-    emit(state.copyWith(title: "Next",skip: "Skip",index: newIndex));
+  void updateBySwipe(int newIndex){
+    _changeIndex(newIndex);
   }
-}
-void changeIndex(){
- if(state.index<2){
-   final newIndex=state.index+1;
-   _emitUpdateState(newIndex);
- }}
- void updateBySwipe(int newIndex){
-   _emitUpdateState(newIndex);
- }
+  void updatePage(){
+    _changeIndex(state.index+1);
+  }
+
 }
 
 

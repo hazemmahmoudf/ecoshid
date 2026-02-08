@@ -28,9 +28,9 @@ class AuthFooter extends StatelessWidget {
         child: Container(
           decoration: const BoxDecoration(
             color: Colors.transparent,
-            border: Border(
-              top: BorderSide(color: AppColors.borderLineColor, width: 0.2),
-            ),
+            // border: Border(
+            //   top: BorderSide(color: AppColors.borderLineColor, width: 0.2),
+            // ),
           ),
           padding: EdgeInsets.only(
             bottom: 20.h,
@@ -42,16 +42,18 @@ class AuthFooter extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Flexible(
+                flex: 5,
                 child: AutoSizeText(
                   subtext,
                   style: Theme.of(context).textTheme.bodySmall,
-                  minFontSize: 5,
-                  maxFontSize: 15,
+                  minFontSize: 10,
+                  maxFontSize: 18,
                   overflow: TextOverflow.ellipsis,
                 ),
               ),
               Gap(4.w),
               Flexible(
+                flex: 2,
                 child: GestureDetector(
                   onTap: onTap,
                   child: AutoSizeText(
@@ -62,8 +64,8 @@ class AuthFooter extends StatelessWidget {
                       color: AppColors.primaryColor,
                       decoration: TextDecoration.underline,
                     ),
-                    minFontSize: 5,
-                    maxFontSize: 15,
+                    minFontSize: 10,
+                    maxFontSize: 18,
                     overflow: TextOverflow.ellipsis,
                   ),
                 ),

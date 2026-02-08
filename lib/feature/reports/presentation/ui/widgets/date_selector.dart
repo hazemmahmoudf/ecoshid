@@ -1,6 +1,7 @@
 import 'package:ecoshid/feature/reports/presentation/cubit/reports_cubit.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../cubit/reports_state.dart';
 import 'card_item_date.dart';
 import 'package:flutter/material.dart';
 
@@ -19,9 +20,9 @@ class DateSelector extends StatelessWidget {
 
         final cubit=context.read<ReportsCubit>();
         int selectedIndex = 0;
-        if (state is UpdateDate) {
+
           selectedIndex = state.selectedIndex;
-        }
+
         return SingleChildScrollView(
           scrollDirection: Axis.horizontal,
           child: Row(

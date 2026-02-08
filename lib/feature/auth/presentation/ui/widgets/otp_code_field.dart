@@ -8,6 +8,7 @@ import 'package:gap/gap.dart';
 import 'package:pin_code_fields/pin_code_fields.dart';
 
 import '../../../../../core/constants/app_colors.dart';
+import '../../cubit/otp/otp_state.dart';
 
 class OtpCodeField extends StatelessWidget {
   const OtpCodeField({super.key});
@@ -49,11 +50,10 @@ class OtpCodeField extends StatelessWidget {
               color: Colors.white,
               fontWeight: FontWeight.bold,
             ),
-            onCompleted: (v) {
-            
+            onCompleted: (value) {
             },
             onChanged: (value) {
-              context.read<OtpCubit>().updateOtp(value);
+              context.read<OtpCubit>().checkOtp(value);
             },
           ),
         ),
@@ -62,7 +62,7 @@ class OtpCodeField extends StatelessWidget {
   builder: (context, state) {
     String? errorMessage;
 
-    if (state is OtpVerificationState && state.message.isNotEmpty) {
+    if (state.message.isNotEmpty) {
       errorMessage = state.message;
     }
 

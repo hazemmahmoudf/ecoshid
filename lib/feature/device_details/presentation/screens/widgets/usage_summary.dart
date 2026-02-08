@@ -69,7 +69,7 @@ class UsageSummary extends StatelessWidget {
                   child: Align(
                     alignment: Alignment.centerRight,
                     child: PresentIndicator(
-                      percent: 0.3,
+                      percent: 0.7,
                       label: 'Complete',
                       value: '70 %',
                       radius: 80,

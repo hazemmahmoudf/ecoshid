@@ -37,6 +37,7 @@ import 'package:ecoshid/feature/home/presentation/screens/home_screen.dart';
 import 'package:ecoshid/feature/splash/presentation/ui/splash_screen.dart';
 
 import '../../feature/auth/presentation/ui/screens/create_new_password_screen.dart';
+import '../di/injection.dart';
 
 class AppRouter {
   // Fade ناعم وطويل للشاشات الأولية (onboarding & auth)
@@ -44,8 +45,8 @@ class AppRouter {
     return PageRouteBuilder(
       transitionDuration: const Duration(milliseconds: 900),
       reverseTransitionDuration: const Duration(milliseconds: 600),
-      pageBuilder: (_, __, ___) => screen,
-      transitionsBuilder: (_, animation, __, child) {
+      pageBuilder: (_, _, _) => screen,
+      transitionsBuilder: (_, animation, _, child) {
         return FadeTransition(
           opacity: CurvedAnimation(parent: animation, curve: Curves.easeInOut),
           child: child,
@@ -59,7 +60,7 @@ class AppRouter {
     return PageRouteBuilder(
       transitionDuration: const Duration(milliseconds: 400),  // أسرع
       reverseTransitionDuration: const Duration(milliseconds: 300),
-      pageBuilder: (_, __, ___) => screen,
+      pageBuilder: (_, _, _) => screen,
       transitionsBuilder: (_, animation, secondaryAnimation, child) {
         // Slide خفيف من اليمين + Fade بسيط (أحلى إحساس في التطبيقات)
         const begin = Offset(0.1, 0.0);
@@ -85,18 +86,18 @@ class AppRouter {
 
       case AppRoutes.onboarding:
         return _introFadeRoute(
-          BlocProvider(create: (context) => OnboardCubit(), child: const OnboardingScreen()),
+          BlocProvider(create: (context) => sl<OnboardCubit>(), child: const OnboardingScreen()),
         );
 
     // Auth screens → fade ناعم (لأنها لسة جزء من التجربة الأولى)
       case AppRoutes.login:
         return _introFadeRoute(
-          BlocProvider(create: (context) => LoginCubit(), child: const LoginScreen()),
+          BlocProvider(create: (context) => sl<LoginCubit>(), child: const LoginScreen()),
         );
 
       case AppRoutes.register:
         return _introFadeRoute(
-          BlocProvider(create: (context) => RegisterCubit(), child: const RegisterScreen()),
+          BlocProvider(create: (context) => sl<RegisterCubit>(), child: const RegisterScreen()),
         );
 
       case AppRoutes.forgot:
@@ -104,7 +105,7 @@ class AppRouter {
 
       case AppRoutes.otp:
         return _introFadeRoute(
-          BlocProvider(create: (context) => OtpCubit(), child: const OtpVerificationScreen()),
+          BlocProvider(create: (context) => sl<OtpCubit>(), child: const OtpVerificationScreen()),
         );
 
       case AppRoutes.success:
@@ -112,7 +113,7 @@ class AppRouter {
 
       case AppRoutes.newPassword:
         return _introFadeRoute(
-          BlocProvider(create: (context) => NewPasswordCubit(), child: const CreateNewPasswordScreen()),
+          BlocProvider(create: (context) => sl<NewPasswordCubit>(), child: const CreateNewPasswordScreen()),
         );
 
     // كل الشاشات الداخلية → انتقال سريع وخفيف (أحلى إحساس)
