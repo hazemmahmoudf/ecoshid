@@ -1,10 +1,15 @@
 // ignore_for_file: use_build_context_synchronously
 import 'package:ecoshid/core/constants/app_images.dart';
-import 'package:ecoshid/core/routing/app_routes.dart';
-import 'package:ecoshid/core/utils/navigator_extentions.dart';
+  
+  
 import 'package:ecoshid/core/widgets/app_background.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import '../../../../core/networking/secure_storage_service.dart';
+import '../../../../core/routing/app_router.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -56,7 +61,7 @@ class _SplashScreenState extends State<SplashScreen>
 
     _controller.addStatusListener((status) {
       if (status == AnimationStatus.completed) {
-        context.pushNamedAndRemoveUntil(AppRoutes.onboarding,(_)=>false);
+        _initializeApp();
       }
     });
   }
@@ -66,6 +71,32 @@ class _SplashScreenState extends State<SplashScreen>
     _controller.dispose();
     super.dispose();
   }
+
+ Future<void> _initializeApp() async {
+  try {
+    final token = await SecureStorageService.instance.readAccessToken();
+    final prefs = await SharedPreferences.getInstance();
+    final hasSeenOnboarding =
+        prefs.getBool('has_seen_onboarding') ?? false;
+
+    if (!mounted) return;
+
+    if (token != null && token.isNotEmpty) {
+      context.go(AppRouter.kMainLayout);
+    } 
+    else {
+      if (hasSeenOnboarding) {
+        context.go(AppRouter.kLogin);
+      } else {
+        await prefs.setBool('has_seen_onboarding', true);
+        context.go(AppRouter.kOnboarding);
+      }
+    }
+  } catch (e) {
+    if (!mounted) return;
+    context.go(AppRouter.kOnboarding);
+  }
+}
 
   @override
   Widget build(BuildContext context) {

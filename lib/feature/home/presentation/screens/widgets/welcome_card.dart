@@ -1,10 +1,12 @@
 import 'package:auto_size_text/auto_size_text.dart';
-import 'package:ecoshid/core/routing/app_routes.dart';
-import 'package:ecoshid/core/utils/navigator_extentions.dart';
+  
+  
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:go_router/go_router.dart';
 import '../../../../../core/constants/app_icons.dart';
 import '../../../../../core/constants/app_images.dart';
+import '../../../../../core/routing/app_router.dart';
 import '../../../../../core/widgets/icon_widget.dart';
 
 class WelcomeCard extends StatelessWidget {
@@ -51,7 +53,7 @@ class WelcomeCard extends StatelessWidget {
           width: 28,
           height: 28,
           onTap: () {
-            context.pushNamed(AppRoutes.notification);
+            context.push( AppRouter.kNotification);
             HapticFeedback.heavyImpact();
           },
         ),

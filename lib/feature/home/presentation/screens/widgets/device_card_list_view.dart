@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
 import '../../../../../core/constants/app_icons.dart';
-import '../../../../../core/routing/app_routes.dart';
-import '../../../../../core/utils/navigator_extentions.dart';
+ 
+import '../../../../../core/routing/app_router.dart';
 import 'device_card.dart';
 
 class DeviceCardListView extends StatelessWidget {
@@ -28,9 +29,8 @@ class DeviceCardListView extends StatelessWidget {
         itemBuilder: (context, index) {
           return DeviceCard(
             onTap: () {
-              context.pushNamed(
-                AppRoutes.deviceDetails,
-              );
+              context.push( AppRouter.kDeviceDetails);
+            
             },
             title: 'Smart Light',
             consumption: '15 kWh',

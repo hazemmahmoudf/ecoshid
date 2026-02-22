@@ -1,6 +1,6 @@
 // ignore_for_file: deprecated_member_use, avoid_print
 
-import 'package:ecoshid/feature/auth/presentation/cubit/otp/otp_cubit.dart';
+import 'package:ecoshid/feature/auth/presentation/cubit/otp_form/otp_form_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -8,10 +8,11 @@ import 'package:gap/gap.dart';
 import 'package:pin_code_fields/pin_code_fields.dart';
 
 import '../../../../../core/constants/app_colors.dart';
-import '../../cubit/otp/otp_state.dart';
 
 class OtpCodeField extends StatelessWidget {
-  const OtpCodeField({super.key});
+    final TextEditingController controller;
+
+  const OtpCodeField({super.key, required this.controller});
 
   @override
   Widget build(BuildContext context) {
@@ -21,8 +22,11 @@ class OtpCodeField extends StatelessWidget {
         Padding(
           padding: EdgeInsets.symmetric(horizontal: 35.w),
           child: PinCodeTextField(
-            keyboardType: const TextInputType.numberWithOptions(decimal: false,signed: false),
-
+            controller: controller,
+            keyboardType: const TextInputType.numberWithOptions(
+              decimal: false,
+              signed: false,
+            ),
             autoFocus: true,
             appContext: context,
             length: 4,
@@ -36,9 +40,9 @@ class OtpCodeField extends StatelessWidget {
               inactiveColor: AppColors.borderLineColor.withOpacity(0.5),
               activeColor: AppColors.primaryColor,
               selectedColor: AppColors.primaryColor,
-              inactiveFillColor: AppColors.backGroundColor.withOpacity(0.6),
-              activeFillColor: AppColors.backGroundColor,
-              selectedFillColor: AppColors.backGroundColor.withOpacity(0.8),
+              inactiveFillColor: AppColors.bgCardColor.withOpacity(0.6),
+              activeFillColor: AppColors.bgCardColor,
+              selectedFillColor: AppColors.bgCardColor.withOpacity(0.8),
               errorBorderColor: AppColors.errorColor,
             ),
             cursorColor: AppColors.primaryColor,
@@ -50,57 +54,55 @@ class OtpCodeField extends StatelessWidget {
               color: Colors.white,
               fontWeight: FontWeight.bold,
             ),
-            onCompleted: (value) {
-            },
             onChanged: (value) {
-              context.read<OtpCubit>().checkOtp(value);
+              context.read<OtpFormCubit>().updateOtp(value);
             },
           ),
         ),
 
-        BlocBuilder<OtpCubit, OtpState>(
-  builder: (context, state) {
-    String? errorMessage;
+        BlocBuilder<OtpFormCubit, OtpFormState>(
+          builder: (context, state) {
+            String? errorMessage;
 
-    if (state.message.isNotEmpty) {
-      errorMessage = state.message;
-    }
+            if (state is OtpFormVerificationState && state.message.isNotEmpty) {
+              errorMessage = state.message;
+            }
 
-    final bool hasError = errorMessage != null;
-    return AnimatedOpacity(
-          opacity: hasError ? 1.0 : 0.0 ,
-          duration: const Duration(milliseconds: 300),
-          child: AnimatedSlide(
-            offset: hasError ? Offset.zero : const Offset(0, -0.5),
-            duration: const Duration(milliseconds: 300),
-            child:hasError
-                ? Padding(
-              padding: EdgeInsets.only(top: 16.h),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Icon(
-                    Icons.error_outline,
-                    color: AppColors.errorColor,
-                    size: 20.sp,
-                  ),
-                  Gap(8.w),
-                  Text(
-                    errorMessage,
-                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                      color: AppColors.errorColor,
-                      fontWeight: FontWeight.w500,
-                    ),
-                  ),
-                ],
+            final bool hasError = errorMessage != null;
+            return AnimatedOpacity(
+              opacity: hasError ? 1.0 : 0.0,
+              duration: const Duration(milliseconds: 300),
+              child: AnimatedSlide(
+                offset: hasError ? Offset.zero : const Offset(0, -0.5),
+                duration: const Duration(milliseconds: 300),
+                child: hasError
+                    ? Padding(
+                        padding: EdgeInsets.only(top: 16.h),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Icon(
+                              Icons.error_outline,
+                              color: AppColors.errorColor,
+                              size: 20.sp,
+                            ),
+                            Gap(8.w),
+                            Text(
+                              errorMessage,
+                              style: Theme.of(context).textTheme.bodyMedium
+                                  ?.copyWith(
+                                    color: AppColors.errorColor,
+                                    fontWeight: FontWeight.w500,
+                                  ),
+                            ),
+                          ],
+                        ),
+                      )
+                    : const SizedBox.shrink(),
               ),
-            )
-                : const SizedBox.shrink(),
-          ),
-        );
-  },
-),
-
+            );
+          },
+        ),
         Gap(24.h),
       ],
     );

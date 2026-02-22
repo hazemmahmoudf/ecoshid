@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import '../../../../core/widgets/main_layout.dart';
 import 'widgets/all_devices_body.dart';
 
 class AllDevicesScreen extends StatelessWidget {
@@ -7,9 +6,6 @@ class AllDevicesScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const MainLayout(
-      currentIndex: 3,
-      child: AllDevicesBody(),
-    );
+    return const AllDevicesBody();
   }
 }

@@ -1,31 +1,38 @@
+import 'package:ecoshid/core/routing/app_router.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
 import '../constants/app_icons.dart';
-import '../routing/app_routes.dart';
-import '../utils/navigator_extentions.dart';
 import 'icon_widget.dart';
 
 class CustomAppBar extends StatelessWidget {
-  const CustomAppBar({required this.label, super.key});
+  const CustomAppBar({required this.label, super.key, this.showBackIcon = true, 
+});
   final String label;
+  final bool showBackIcon;
+
   @override
   Widget build(BuildContext context) {
     return Row(
       children: [
-        IconWidget(
-          onTap: () {
-            if (Navigator.of(context).canPop()) {
-              context.pop();
-            } else {
-              context.pushNamedAndRemoveUntil(AppRoutes.home, (_) => false);
-            }
-          },
-          isDevice: false,
-          icon: AppIcons.lightArrowLeft,
-          borderRadius: 12,
-          width: 20.w,
-          height: 20.h,
-        ),
+       if (showBackIcon) 
+          IconWidget(
+            onTap: () {
+              if (GoRouter.of(context).canPop()) {
+                GoRouter.of(context).pop();
+              } else {
+               GoRouter.of(context).go(AppRouter.kMainLayout);
+              }
+            },
+            isDevice: false,
+            icon: AppIcons.lightArrowLeft,
+            borderRadius: 12,
+            width: 26.w,
+            height: 26.h,
+          )
+        else
+          SizedBox(width: 26.w),
+
         Expanded(
           child: Center(
             child: Text(

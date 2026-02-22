@@ -15,7 +15,7 @@ class ProfileBody extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        const CustomAppBar(label: 'Profile'),
+        const CustomAppBar(label: 'Profile', showBackIcon: false),
         SizedBox(height: 24.h),
         const ProfileHeaderCard(),
         SizedBox(height: 24.h),

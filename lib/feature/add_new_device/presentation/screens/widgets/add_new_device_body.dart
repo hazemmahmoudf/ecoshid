@@ -2,11 +2,12 @@ import 'package:ecoshid/core/helper/functions/handel_device_submit.dart';
 import 'package:ecoshid/core/widgets/app_background.dart';
 import 'package:ecoshid/feature/add_new_device/presentation/screens/widgets/device_form.dart';
 import 'package:ecoshid/core/widgets/custom_app_bar.dart';
-import 'package:ecoshid/core/widgets/custom_buttom.dart';
+import 'package:ecoshid/core/widgets/custom_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import '../../../../../core/routing/app_routes.dart';
-import '../../../../../core/utils/navigator_extentions.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../../../../core/routing/app_router.dart';
 
 class AddNewDeviceBody extends StatelessWidget {
   final GlobalKey<FormState> _deviceFormKey = GlobalKey<FormState>();
@@ -19,7 +20,7 @@ class AddNewDeviceBody extends StatelessWidget {
       body: AppBackground(
         child: SafeArea(
           child: Padding(
-            padding: const EdgeInsets.only(top: 24,right: 16,left: 16),
+            padding: const EdgeInsets.only(top: 24, right: 16, left: 16),
             child: Column(
               children: [
                 const CustomAppBar(label: 'Add New Device'),
@@ -37,12 +38,10 @@ class AddNewDeviceBody extends StatelessWidget {
                     // if (formState != null && formState.validate()) {
                     //   formState.save();
                     //   context.pushNamed(
-                    //   AppRoutes.searchForSensors,
+                    //    AppRouter.searchForSensors,
                     // );
                     // }
-                      context.pushNamed(
-                        AppRoutes.searchForSensors,
-                      );
+                    GoRouter.of(context).push(AppRouter.kSearchForSensors);
                   },
                   child: Text(
                     'Continue',

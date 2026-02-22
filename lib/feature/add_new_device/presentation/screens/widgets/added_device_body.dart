@@ -1,12 +1,15 @@
 import 'package:ecoshid/core/constants/app_colors.dart';
 import 'package:ecoshid/core/constants/app_images.dart' show AppImages;
-import 'package:ecoshid/core/routing/app_routes.dart';
+  
 import 'package:ecoshid/core/widgets/app_background.dart';
-import 'package:ecoshid/core/widgets/custom_buttom.dart';
+import 'package:ecoshid/core/widgets/custom_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
 
-import '../../../../../core/utils/navigator_extentions.dart';
+import '../../../../../core/routing/app_router.dart';
+
+ 
 
 class AddedDeviceBody extends StatelessWidget {
   const AddedDeviceBody({super.key});
@@ -39,9 +42,9 @@ class AddedDeviceBody extends StatelessWidget {
                       padding: EdgeInsets.symmetric(vertical: 28.h),
                       child: CustomButton(
                         onPressed: () {
-                          context.pushNamedAndRemoveUntil(
-                            AppRoutes.allDevices,
-                                (route) => false,
+                          context.go(
+                             AppRouter.kMainLayout,
+                             extra: {'initialIndex': 3},
                           );
                         },                child: Text(
                         'Go to device',
@@ -51,9 +54,8 @@ class AddedDeviceBody extends StatelessWidget {
                     ),
                     CustomButton(
                       onPressed: () {
-                        context.pushNamedAndRemoveUntil(
-                          AppRoutes.addNewDevice,
-                              (route) => false,
+                        context.go(
+                           AppRouter.kAddNewDevice,
                         );
                       },
                       isActive: false,

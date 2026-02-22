@@ -5,7 +5,7 @@ import 'package:ecoshid/core/constants/app_icons.dart';
 import 'package:ecoshid/core/helper/functions/box_decoation.dart';
 import 'package:ecoshid/core/widgets/app_background.dart';
 import 'package:ecoshid/core/widgets/custom_app_bar.dart';
-import 'package:ecoshid/core/widgets/custom_buttom.dart';
+import 'package:ecoshid/core/widgets/custom_button.dart';
 import 'package:ecoshid/core/widgets/icon_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';

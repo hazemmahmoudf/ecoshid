@@ -13,20 +13,22 @@ class ReportsBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      children: [
-        const CustomAppBar(label: "Reports"),
-        Gap(24.h),
-       const ReportSummaryCard(),
-        const Gap(32),
-        const ConsumptionSection(),
-        Gap(20.h),
-        const TipsWidget(),
-        Gap(20.h),
-        const DeviceUsageSection(),
-        Gap(80.h),
-
-      ],
+    return SingleChildScrollView(
+      child: Column(
+        children: [
+          const CustomAppBar(label: "Reports", showBackIcon: false),
+          Gap(24.h),
+         const ReportSummaryCard(),
+          const Gap(32),
+          const ConsumptionSection(),
+          Gap(20.h),
+          const TipsWidget(),
+          Gap(20.h),
+          const DeviceUsageSection(),
+          Gap(100.h),
+      
+        ],
+      ),
     );
   }
 }

@@ -1,12 +1,14 @@
 import 'package:auto_size_text/auto_size_text.dart';
-import 'package:ecoshid/core/routing/app_routes.dart';
+  
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:go_router/go_router.dart';
 import '../../../../../core/constants/app_colors.dart';
 import '../../../../../core/constants/app_icons.dart';
-import '../../../../../core/utils/navigator_extentions.dart';
-import '../../../../../core/widgets/custom_buttom.dart';
+ 
+import '../../../../../core/routing/app_router.dart';
+import '../../../../../core/widgets/custom_button.dart';
 import 'plan_progress_card.dart';
 import 'usage_tips_card.dart';
 
@@ -54,7 +56,9 @@ class MonthlyPlanCard extends StatelessWidget {
             SizedBox(height: 32.h),
             CustomButton(
               onPressed: () {
-                context.pushNamed(AppRoutes.plan);
+                context.go( AppRouter.kMainLayout ,
+                extra: {'initialIndex': 2},
+                );
               },
               child: Text(
                 'View Plan Details',

@@ -1,14 +1,41 @@
 import 'package:ecoshid/feature/home/presentation/screens/widgets/home_body.dart';
 import 'package:flutter/material.dart';
-import '../../../../core/widgets/main_layout.dart';
+import 'package:go_router/go_router.dart';
 
-class HomeScreen extends StatelessWidget {
+import '../../../../core/widgets/app_snackbar.dart';
+
+class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    return const MainLayout(
-      currentIndex: 0,
-      child: HomeBody(),
-    );}
+  State<HomeScreen> createState() => _HomeScreenState();
 }
+
+class _HomeScreenState extends State<HomeScreen> {
+  bool _snackBarShown = false;
+
+  @override
+  void initState() {
+    super.initState();
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+
+    final extra = GoRouterState.of(context).extra;
+
+    if (!_snackBarShown &&
+        extra is Map<String, dynamic> &&
+        extra['message'] is String) {
+      _snackBarShown = true;
+      AppSnackBar.show(context, message: extra['message']);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return const HomeBody();
+  }
+}
+

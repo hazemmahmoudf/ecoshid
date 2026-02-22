@@ -1,4 +1,3 @@
-import 'package:ecoshid/core/routing/app_routes.dart';
 import 'package:ecoshid/core/widgets/app_background.dart';
 import 'package:ecoshid/feature/auth/presentation/ui/widgets/auth_footer.dart';
 import 'package:flutter/material.dart';
@@ -6,10 +5,12 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
-
-import '../../../../../core/utils/navigator_extentions.dart';
-import '../../../../../core/widgets/custom_buttom.dart';
-import '../../cubit/register/register_cubit.dart';
+import 'package:go_router/go_router.dart';
+import '../../../../../core/routing/app_router.dart';
+import '../../../../../core/widgets/custom_button.dart';
+import '../../../logic/register_cubit/register_cubit.dart';
+import '../../../logic/register_cubit/register_state.dart';
+import '../../cubit/register_form/register_form_cubit.dart';
 import '../widgets/auth_header.dart';
 import '../widgets/register_form.dart';
 
@@ -23,13 +24,14 @@ class RegisterScreen extends StatefulWidget {
 class _RegisterScreenState extends State<RegisterScreen> {
   final ScrollController _scrollController = ScrollController();
   GlobalKey<FormState> key = GlobalKey<FormState>();
+  bool _showTermsError = false;
   @override
   void initState() {
     super.initState();
     _scrollController.addListener(() {
       final maxScroll = _scrollController.position.maxScrollExtent;
       final currentScroll = _scrollController.position.pixels;
-      final cubit = context.read<RegisterCubit>();
+      final cubit = context.read<RegisterFormCubit>();
       if (currentScroll >= maxScroll - 60.h) {
         cubit.showBottomLogin(true);
       } else {
@@ -67,7 +69,10 @@ class _RegisterScreenState extends State<RegisterScreen> {
                               title: "Create Account",
                               subtitle: "Sign up to get started with Ecoshid",
                             ),
-                            RegisterForm(formKey: key),
+                            RegisterForm(
+                              formKey: key,
+                              showTermsError: _showTermsError,
+                            ),
                           ],
                         ),
                       ),
@@ -75,55 +80,72 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   ],
                 ),
               ),
-              // Align(
-              //   alignment: Alignment.bottomCenter,
-              // child:   BlocBuilder<RegisterCubit, RegisterState>(
-              //     builder: (context, state) {
-              //       return AuthFooter(isShow: (state as RegisterInitial).showBottomLogin, subtext: "Already have an account?", text: "Sign in",onTap: (){
-              //         HapticFeedback.heavyImpact();
-              //         context.pushReplacementNamed(AppRoutes.login);
-              //       },);
-              //     },
-              //   ),
-              // )
             ],
           ),
         ),
-        bottomNavigationBar:
-            // BlocBuilder<RegisterCubit, RegisterState>(
-            //   builder: (context, state) {
-            //     // final show = (state as RegisterInitial).showBottomLogin;
-            //
-            //     return AnimatedSlide(
-            //       duration: const Duration(milliseconds: 250),
-            //       curve: Curves.easeOut,
-            //       offset: true ? Offset.zero
-            //           // : const Offset(0, 1),
-            //       child: AnimatedOpacity(
-            //         duration: const Duration(milliseconds: 200),
-            //         opacity: true ? 1 : 0,
-            //         child:
-            Container(
+        bottomNavigationBar: BlocConsumer<RegisterCubit, RegisterState>(
+          listener: (context, state) {
+            state.whenOrNull(
+              success: (_) {
+                HapticFeedback.heavyImpact();
+                context.go(
+                  AppRouter.kMainLayout,
+                  extra: {
+                    'initialIndex': 0,
+                    'fromLogin': true,
+                    'message': 'Account created successfully 🎉',
+                  },
+                );
+              },
+              error: (message) {},
+            );
+          },
+          builder: (context, state) {
+            final cubit = context.read<RegisterCubit>();
+            final isLoading = state is Loading;
+            final apiErrorMessage = state is Error ? state.message : null;
+
+            return Container(
               padding: const EdgeInsets.fromLTRB(24, 16, 24, 0),
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   CustomButton(
-                    onPressed: () {
-                      context.read<RegisterCubit>().showBottomLogin(false);
-                      if (key.currentState!.validate()) {
-                        HapticFeedback.heavyImpact();
-                        context.pushNamedAndRemoveUntil(
-                          AppRoutes.home,
-                          (_) => false,
-                        );
+                    isLoading: isLoading,
+                    onPressed: () async {
+                      cubit.resetState();
+                      context.read<RegisterFormCubit>().showBottomLogin(false);
+                      if (!cubit.isTermsAccepted) {
+                        setState(() {
+                          _showTermsError = true;
+                        });
+                      } else {
+                        setState(() {
+                          _showTermsError = false;
+                        });
                       }
+
+                      if (!key.currentState!.validate()) return;
+
+                      if (!cubit.isTermsAccepted) {
+                        return;
+                      }
+                      cubit.printScreenData();
+                      await cubit.register();
                     },
                     child: Text(
                       "Signup",
                       style: Theme.of(context).textTheme.labelLarge,
                     ),
                   ),
+                  if (apiErrorMessage != null) ...[
+                    const SizedBox(height: 8),
+                    Text(
+                      apiErrorMessage,
+                      style: const TextStyle(color: Colors.red),
+                    ),
+                  ],
+
                   const Gap(20),
 
                   AuthFooter(
@@ -132,17 +154,14 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     text: "Sign in",
                     onTap: () {
                       HapticFeedback.heavyImpact();
-                      context.pushReplacementNamed(AppRoutes.login);
+                      context.go(AppRouter.kLogin);
                     },
                   ),
                 ],
               ),
-            ),
-
-        //         ),
-        //       );
-        //     },
-        //   ),
+            );
+          },
+        ),
       ),
     );
   }

@@ -1,10 +1,12 @@
-import 'package:ecoshid/core/routing/app_routes.dart';
-import 'package:ecoshid/core/utils/navigator_extentions.dart';
+  
+  
 import 'package:ecoshid/core/widgets/app_background.dart';
 import 'package:ecoshid/feature/auth/presentation/ui/widgets/auth_footer.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:go_router/go_router.dart';
 
+import '../../../../../core/routing/app_router.dart';
 import '../widgets/auth_header.dart';
 import '../widgets/login_form.dart';
 
@@ -43,7 +45,8 @@ class LoginScreen extends StatelessWidget {
           text: "Sign up",
           onTap: () {
             HapticFeedback.heavyImpact();
-            context.pushReplacementNamed(AppRoutes.register);
+            context.go( AppRouter.kRegister);
+            
           },
         ),
       ),

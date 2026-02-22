@@ -1,10 +1,12 @@
-import 'package:ecoshid/core/routing/app_routes.dart';
-import 'package:ecoshid/core/utils/navigator_extentions.dart';
-import 'package:ecoshid/core/widgets/custom_buttom.dart';
+  
+  
+import 'package:ecoshid/core/widgets/custom_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
+import 'package:go_router/go_router.dart';
 import '../../../../../core/constants/app_colors.dart';
+import '../../../../../core/routing/app_router.dart';
 import 'profile_image_with_edit.dart';
 
 class ProfileHeaderCard extends StatelessWidget {
@@ -49,7 +51,7 @@ class ProfileHeaderCard extends StatelessWidget {
                   SizedBox(height: 14.h),
                   CustomButton(
                     onPressed: () {
-                      context.pushNamed(AppRoutes.editProfile);
+                      context.push( AppRouter.kEditProfile);
                     },
                     expand: false,
                     borderRadius: 8,

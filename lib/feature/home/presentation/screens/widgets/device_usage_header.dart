@@ -1,6 +1,9 @@
-import 'package:ecoshid/core/routing/app_routes.dart';
+  
 import 'package:flutter/material.dart';
- import '../../../../../core/utils/navigator_extentions.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../../../../core/routing/app_router.dart';
+  
 
 class DeviceUsageHeader extends StatelessWidget {
   const DeviceUsageHeader({
@@ -18,7 +21,7 @@ class DeviceUsageHeader extends StatelessWidget {
               style: Theme.of(context).textTheme.headlineMedium),
         GestureDetector(
           onTap: () {
-            context.pushNamed(AppRoutes.allDevices);
+            context.go( AppRouter.kMainLayout, extra: {'initialIndex': 3},);
           },
           child: Text('All',
               style: Theme.of(context).textTheme.bodyMedium?.copyWith(

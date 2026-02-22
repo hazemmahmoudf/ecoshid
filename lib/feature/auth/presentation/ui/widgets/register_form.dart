@@ -1,164 +1,233 @@
-import 'package:ecoshid/core/utils/validators.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
 import '../../../../../core/widgets/app_text_field.dart';
-import '../../cubit/register/register_cubit.dart';
+import '../../../logic/register_cubit/register_cubit.dart';
+import '../../cubit/register_form/register_form_cubit.dart';
 import 'gender_selector.dart';
+import '../../../../../core/utils/validators.dart';
+import '../../../../../core/helper/functions/show_cupertino_date_picker.dart';
+import 'terms_check_box.dart';
 
 class RegisterForm extends StatefulWidget {
-
   final GlobalKey<FormState> formKey;
-  const RegisterForm({super.key, required this.formKey});
+  final bool showTermsError;
+
+  const RegisterForm({
+    super.key,
+    required this.formKey,
+    required this.showTermsError,
+  });
+
   @override
   State<RegisterForm> createState() => _RegisterFormState();
 }
 
 class _RegisterFormState extends State<RegisterForm> {
-  TextEditingController password = TextEditingController();
-  // GlobalKey<FormState> key = GlobalKey<FormState>();
-  FocusNode focusName=FocusNode();
-  FocusNode focusEmail=FocusNode();
-  FocusNode focusPhone=FocusNode();
-  FocusNode focusAddress=FocusNode();
-  FocusNode focusId=FocusNode();
-  FocusNode focusPassword=FocusNode();
-  FocusNode focusConfirm=FocusNode();
+  final FocusNode nameFocus = FocusNode();
+  final FocusNode usernameFocus = FocusNode();
+  final FocusNode emailFocus = FocusNode();
+  final FocusNode phoneFocus = FocusNode();
+  final FocusNode dobFocus = FocusNode();
+  final FocusNode addressFocus = FocusNode();
+  final FocusNode passwordFocus = FocusNode();
+  final FocusNode confirmPasswordFocus = FocusNode();
+
   @override
   void dispose() {
-    password.dispose();
+    nameFocus.dispose();
+    usernameFocus.dispose();
+    emailFocus.dispose();
+    phoneFocus.dispose();
+    dobFocus.dispose();
+    addressFocus.dispose();
+    passwordFocus.dispose();
+    confirmPasswordFocus.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
+    final cubit = context.read<RegisterCubit>();
     return Form(
       key: widget.formKey,
       child: Column(
         children: [
           Gap(32.h),
+
+          /// NAME
           AppTextField(
             label: "Full Name",
             hint: "Enter your name",
-            focusNode: focusName,
+            controller: cubit.nameController,
+            validator: (value) => Validators.name(value),
             textInputAction: TextInputAction.next,
-            onFieldSubmitted: (_){
-              FocusScope.of(context).requestFocus(focusEmail);
-            },
-            validator: (value) {
-              return Validators.name(value);
+            focusNode: nameFocus,
+            onFieldSubmitted: (_) {
+              FocusScope.of(context).requestFocus(usernameFocus);
             },
           ),
           Gap(16.h),
+
+          /// USERNAME
+          AppTextField(
+            label: "User Name",
+            hint: "Enter your user name",
+            controller: cubit.usernameController,
+            validator: (value) => Validators.userName(value),
+            textInputAction: TextInputAction.next,
+            focusNode: usernameFocus,
+            onFieldSubmitted: (_) {
+              FocusScope.of(context).requestFocus(emailFocus);
+            },
+          ),
+          Gap(16.h),
+
+          /// EMAIL
           AppTextField(
             label: "Email",
             hint: "Example@gmail.com",
-            focusNode: focusEmail,
-            textInputAction: TextInputAction.next,
-            onFieldSubmitted: (_){
-              FocusScope.of(context).requestFocus(focusPhone);
-            },
+            controller: cubit.emailController,
+            keyboardType: TextInputType.emailAddress,
             validator: (value) => Validators.email(value),
+            textInputAction: TextInputAction.next,
+            focusNode: emailFocus,
+            onFieldSubmitted: (_) {
+              FocusScope.of(context).requestFocus(phoneFocus);
+            },
           ),
           Gap(16.h),
+
+          /// PHONE
           AppTextField(
             label: "Phone",
             hint: "Enter your phone",
-            focusNode: focusPhone,
+            controller: cubit.phoneController,
             keyboardType: TextInputType.phone,
-            textInputAction: TextInputAction.next,
-            onFieldSubmitted: (_){
-              FocusScope.of(context).requestFocus(focusAddress);
-            },
             validator: (value) => Validators.phone(value),
+            textInputAction: TextInputAction.next,
+            focusNode: phoneFocus,
+            onFieldSubmitted: (_) {
+              FocusScope.of(context).requestFocus(addressFocus);
+            },
           ),
           Gap(16.h),
+
+          /// ADDRESS
           AppTextField(
             label: "Address",
             hint: "Enter your Address",
-            focusNode: focusAddress,
-            textInputAction: TextInputAction.next,
-            onFieldSubmitted: (_){
-              FocusScope.of(context).requestFocus(focusId);
-            },
+            controller: cubit.addressController,
             validator: (value) => Validators.address(value),
-          ),
-          Gap(16.h),
-          AppTextField(
-            label: "Person id",
-            hint: "Enter your Personal id",
-            keyboardType: TextInputType.number,
-            focusNode: focusId,
             textInputAction: TextInputAction.next,
-            onFieldSubmitted: (_){
-              FocusScope.of(context).requestFocus(focusPassword);
+            focusNode: addressFocus,
+            onFieldSubmitted: (_) {
+              FocusScope.of(context).requestFocus(dobFocus);
             },
-            validator: (value) => Validators.personId(value),
           ),
           Gap(16.h),
+
+          /// DATE OF BIRTH
+          AppTextField(
+            label: "Date of Birth",
+            hint: "DD/MM/YYYY",
+            controller: cubit.dateOfBirthController,
+            readOnly: true,
+            onTap: () {
+              showCupertinoDatePickerFlexible(
+                context: context,
+                controller: cubit.dateOfBirthController,
+                initialDateIso: cubit.dateOfBirthForApi,
+                onDateSelected: (isoDate) {
+                  cubit.dateOfBirthForApi = isoDate;
+                },
+              );
+            },
+            validator: (_) => Validators.dateOfBirth(cubit.dateOfBirthForApi),
+         focusNode: dobFocus,
+            onFieldSubmitted: (_) {
+              FocusScope.of(context).requestFocus(passwordFocus);
+            },
+          ),
+          Gap(16.h),
+
+          /// PASSWORD
           AppTextField(
             label: "Password",
             isPassword: true,
             hint: "Password",
-            focusNode: focusPassword,
-            textInputAction: TextInputAction.next,
-            onFieldSubmitted: (_){
-              FocusScope.of(context).requestFocus(focusConfirm);
-            },
+            controller: cubit.passwordController,
             validator: (value) => Validators.password(value),
-            controller: password,
+            textInputAction: TextInputAction.next,
+            focusNode: passwordFocus,
+            onFieldSubmitted: (_) {
+              FocusScope.of(context).requestFocus(confirmPasswordFocus);
+            },
           ),
           Gap(16.h),
+
+          /// CONFIRM PASSWORD
           AppTextField(
             label: "Confirm Password",
             isPassword: true,
-            hint: "Password",
-            focusNode: focusConfirm,
-            validator: (value) =>
-                Validators.confirmPassWord(value, password.text),
+            hint: "Confirm Password",
+            controller: cubit.confirmPasswordController,
+            validator: (value) => Validators.confirmPassWord(
+              value,
+              cubit.passwordController.text,
+            ),
+            textInputAction: TextInputAction.done,
+            focusNode: confirmPasswordFocus,
+            onFieldSubmitted: (_) {
+              FocusScope.of(context).unfocus();
+            },
           ),
           Gap(16.h),
-          BlocBuilder<RegisterCubit, RegisterState>(
+
+          /// GENDER
+          BlocBuilder<RegisterFormCubit, RegisterFormState>(
             builder: (context, state) {
+              final selectedGender =
+                  (state as RegisterFormInitial).selectedGender;
+
               return Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   GenderSelector(
                     title: 'Male',
                     value: Gender.male,
-                    selectedGender: (state as RegisterInitial).selectedGender,
-                    onChanged: (Gender p1) {
-                      context.read<RegisterCubit>().changeGender(p1);
+                    selectedGender: selectedGender,
+                    onChanged: (Gender gender) {
+                      context.read<RegisterFormCubit>().changeGender(gender);
+                      cubit.selectedGender = gender;
                     },
                   ),
                   GenderSelector(
                     title: 'Female',
                     value: Gender.female,
-                    selectedGender: state.selectedGender,
-                    onChanged: (Gender p1) {
-                      context.read<RegisterCubit>().changeGender(p1);
+                    selectedGender: selectedGender,
+                    onChanged: (Gender gender) {
+                      context.read<RegisterFormCubit>().changeGender(gender);
+                      cubit.selectedGender = gender;
                     },
                   ),
                 ],
               );
             },
           ),
-          Gap(32.h),
-          // CustomButton(
-          //   onPressed: () {
-          //     context.read<RegisterCubit>().showBottomLogin(false);
-          //     if (key.currentState!.validate()) {
-          //       HapticFeedback.heavyImpact();
-          //       context.pushNamedAndRemoveUntil(AppRoutes.home, (_) => false);
-          //     }
-          //   },
-          //   child: Text(
-          //     "Signup",
-          //     style: Theme.of(context).textTheme.labelLarge,
-          //   ),
-          // ),
-          // Gap(100.h),
+          Gap(16.h),
+
+          /// TERMS CHECKBOX
+          TermsCheckbox(
+            value: cubit.isTermsAccepted,
+            showError: widget.showTermsError && !cubit.isTermsAccepted,
+            onChanged: (checked) {
+              cubit.changeTerms(checked);
+              setState(() {});
+            },
+          ),
+          Gap(24.h),
         ],
       ),
     );

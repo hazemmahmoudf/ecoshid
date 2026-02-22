@@ -1,54 +1,174 @@
+import 'package:ecoshid/feature/all_devices/presentation/screens/all_devices_screen.dart';
+import 'package:ecoshid/feature/plan/presentation/screens/plan_screen.dart';
+import 'package:ecoshid/feature/reports/presentation/cubit/reports_cubit.dart';
+import 'package:ecoshid/feature/reports/presentation/ui/reports_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:ecoshid/core/widgets/app_background.dart';
-import '../../feature/reports/presentation/cubit/reports_cubit.dart';
-import '../di/injection.dart';
+import '../../feature/auth/logic/login_cubit/auth_cubit.dart';
+import '../../feature/auth/logic/login_cubit/auth_state.dart';
+import '../../feature/home/presentation/screens/home_screen.dart';
+import '../../feature/profile/presentation/screens/profile_screen.dart';
+import '../di/dependency_injection.dart';
+import '../constants/app_colors.dart';
+import '../networking/secure_storage_service.dart';
+import 'app_background.dart';
 import 'navigation_bar_widget.dart';
 
-class MainLayout extends StatelessWidget {
-  final Widget child;
-  final int currentIndex;
+class MainLayout extends StatefulWidget {
+  final int initialIndex;
+  final bool fromLogin;
+  const MainLayout({super.key, this.initialIndex = 0, this.fromLogin = false});
 
-  const MainLayout({
-    super.key,
-    required this.child,
-    required this.currentIndex,
-  });
+  @override
+  State<MainLayout> createState() => _MainLayoutState();
+}
+
+class _MainLayoutState extends State<MainLayout> with WidgetsBindingObserver {
+  late int currentIndex;
+  late PageController _pageController;
+  late AuthCubit _authCubit;
+  bool hasToken = false;
+  bool isLoading = true;
+
+  @override
+  void initState() {
+    super.initState();
+    currentIndex = widget.initialIndex;
+    _pageController = PageController(initialPage: currentIndex);
+    _authCubit = getIt<AuthCubit>();
+    WidgetsBinding.instance.addObserver(this);
+
+    // If coming from login, we know user has a token
+    if (widget.fromLogin) {
+      setState(() {
+        hasToken = true;
+        isLoading = false;
+      });
+    } else {
+      // Check token status immediately
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        _checkTokenStatus();
+      });
+    }
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    _pageController.dispose();
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) {
+      _checkTokenStatus();
+    }
+  }
+
+  Future<void> _checkTokenStatus() async {
+    final token = await SecureStorageService.instance.readAccessToken();
+    final hasValidToken = token != null && token.isNotEmpty;
+
+    if (mounted) {
+      setState(() {
+        hasToken = hasValidToken;
+        isLoading = false;
+      });
+    }
+  }
+
+  List<Widget> _buildScreens() {
+    return [
+      // BlocProvider(
+      //   create: (context) => getIt<ProfileCubit>(),
+      //   child: const HomeScreen(),
+      // ),
+      const HomeScreen(),
+      BlocProvider(
+        create: (context) => getIt<ReportsCubit>(),
+        child: const ReportsScreen(),
+      ),
+      const PlanScreen(),
+      const AllDevicesScreen(),
+     MultiBlocProvider(
+              providers: [
+                //BlocProvider(create: (_) => getIt<ProfileCubit>()),
+                BlocProvider(create: (_) => getIt<AuthCubit>()),
+              ],
+              child: const ProfileScreen(),
+            ),
+    ];
+  }
+
+  @override
+  void didUpdateWidget(covariant MainLayout oldWidget) {
+    super.didUpdateWidget(oldWidget);
+
+    if (oldWidget.initialIndex != widget.initialIndex) {
+      currentIndex = widget.initialIndex;
+      _pageController.jumpToPage(currentIndex);
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
-    return MultiBlocProvider(
-      
-     providers: [
-       BlocProvider(create:(context) => sl<ReportsCubit>(), )
-     ],
-      child: AppBackground(
+    if (isLoading) {
+      return const Scaffold(
+        body: AppBackground(
+          child: Center(
+            child: CircularProgressIndicator(color: AppColors.primaryColor),
+          ),
+        ),
+      );
+    }
+
+    final screens = _buildScreens();
+
+    return BlocProvider.value(
+      value: _authCubit,
+      child: BlocListener<AuthCubit, AuthState>(
+        listener: (context, state) {
+          _checkTokenStatus();
+        },
         child: Scaffold(
-          backgroundColor: Colors.transparent,
-          resizeToAvoidBottomInset: false,
           body: Stack(
             children: [
-              SingleChildScrollView(
-                // physics: const AlwaysScrollableScrollPhysics(),
-                physics: const AlwaysScrollableScrollPhysics(
-                  parent: BouncingScrollPhysics(),
-                ),
-                child: SafeArea(
-                  child: Padding(
-                    padding: EdgeInsets.only(
-                        top: 24.h,
-                        right: 16.w,
-                        left: 16.w
-                    ),
-                    child: child,
-                  ),
+              AppBackground(
+                child: PageView(
+                  controller: _pageController,
+                  physics: const BouncingScrollPhysics(),
+                  onPageChanged: (index) {
+                    setState(() {
+                      currentIndex = index;
+                    });
+                  },
+                  children: screens
+                      .map(
+                        (screen) => Padding(
+                          padding: EdgeInsets.only(
+                            top: 60.h,
+                            right: 16.w,
+                            left: 16.w,
+                          ),
+                          child: screen,
+                        ),
+                      )
+                      .toList(),
                 ),
               ),
               Align(
                 alignment: Alignment.bottomCenter,
                 child: NavigationBarWidget(
                   currentIndex: currentIndex,
+                  onTap: (index) {
+                    _pageController.animateToPage(
+                      index,
+                      duration: const Duration(milliseconds: 300),
+                      curve: Curves.easeInOut,
+                    );
+                  },
                 ),
               ),
             ],
@@ -58,4 +178,3 @@ class MainLayout extends StatelessWidget {
     );
   }
 }
-

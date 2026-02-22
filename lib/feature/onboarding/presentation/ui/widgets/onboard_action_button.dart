@@ -1,9 +1,10 @@
-import 'package:ecoshid/core/widgets/custom_buttom.dart';
+import 'package:ecoshid/core/widgets/custom_button.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter/material.dart';
-import '../../../../../core/routing/app_routes.dart';
-import '../../../../../core/utils/navigator_extentions.dart';
+import 'package:go_router/go_router.dart';
+ 
+import '../../../../../core/routing/app_router.dart';
 import '../../cubit/onboard_cubit.dart';
 import '../../cubit/onboard_state.dart';
 
@@ -20,7 +21,7 @@ class OnboardActionButton extends StatelessWidget {
           onPressed: () {
             HapticFeedback.heavyImpact();
             if (state.index == 2) {
-              context.pushNamed(AppRoutes.login);
+              context.go( AppRouter.kLogin);
               return;
             }
             final newIndex = state.index + 1;

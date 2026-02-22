@@ -1,8 +1,10 @@
 import 'package:ecoshid/core/widgets/custom_app_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import '../../../../../core/routing/app_routes.dart';
- import '../../../../../core/widgets/custom_buttom.dart';
+import 'package:go_router/go_router.dart';
+  
+ import '../../../../../core/routing/app_router.dart';
+import '../../../../../core/widgets/custom_button.dart';
 import '../../../../home/presentation/screens/widgets/device_card_list_view.dart';
 import 'card_item_list_view.dart';
 import 'pill_selector_widget.dart';
@@ -31,46 +33,48 @@ class _AllDevicesBodyState extends State<AllDevicesBody> {
   Widget build(BuildContext context) {
     List<String> items = showLocation ? locationItems : categoryItems;
 
-    return Column(
-      children: [
-        const CustomAppBar(label: 'Devices',),
-        SizedBox(height: 60.h),
-        PillSelectorWidget(
-          showLocation: showLocation,
-          onSelect: (isLocation) {
-            setState(() {
-              showLocation = isLocation;
-              selectedCardIndex = 0;
-            });
-          },
-        ),
-        Padding(
-          padding: const EdgeInsets.symmetric(vertical: 30.0),
-          child: CardItemListView(
-            items: items,
-            selectedIndex: selectedCardIndex,
-            onItemTap: (index) {
+    return SingleChildScrollView(
+      child: Column(
+        children: [
+          const CustomAppBar(label: 'Devices', showBackIcon: false),
+          SizedBox(height: 40.h),
+          PillSelectorWidget(
+            showLocation: showLocation,
+            onSelect: (isLocation) {
               setState(() {
-                selectedCardIndex = index;
+                showLocation = isLocation;
+                selectedCardIndex = 0;
               });
             },
           ),
-        ),
-         const DeviceCardListView(),
-              SizedBox(height: 24.h),
-              CustomButton(
-                onPressed: () {
-                   Navigator.of(context).pushNamed(
-                    AppRoutes.addNewDevice,
-                  );
-                },
-                child: Text(
-                  'Add New Device',
-                  style: Theme.of(context).textTheme.labelLarge,
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 30.0),
+            child: CardItemListView(
+              items: items,
+              selectedIndex: selectedCardIndex,
+              onItemTap: (index) {
+                setState(() {
+                  selectedCardIndex = index;
+                });
+              },
+            ),
+          ),
+           const DeviceCardListView(),
+                SizedBox(height: 24.h),
+                CustomButton(
+                  onPressed: () {
+                     context.push(
+                       AppRouter.kAddNewDevice,
+                    );
+                  },
+                  child: Text(
+                    'Add New Device',
+                    style: Theme.of(context).textTheme.labelLarge,
+                  ),
                 ),
-              ),
-              SizedBox(height: 70.h),
-      ],
+          SizedBox(height: 100.h),
+        ],
+      ),
     );
   }
 }
