@@ -23,7 +23,7 @@ class AppSnackBar {
           content: Container(
             padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 14.h),
             decoration: BoxDecoration(
-              color: backgroundColor ?? AppColors.primaryColor.withOpacity(0.6),
+              color: backgroundColor ?? AppColors.primaryColor.withOpacity(0.4),
               borderRadius: BorderRadius.circular(14.r),
             ),
             child: Text(

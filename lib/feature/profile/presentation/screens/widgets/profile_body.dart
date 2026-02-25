@@ -120,7 +120,7 @@ if (result != null) {
                           title:
                               'Are you sure you want to delete your account?',
                           cancelText: 'Cancel',
-                          confirmText: 'Delete',
+                          confirmText: 'Confirm',
                           onCancel: () => context.pop(),
                           onConfirm: () async {
                             context.pop();
@@ -146,7 +146,7 @@ if (result != null) {
                                       error.apiErrorModel.message ??
                                       "Delete failed",
                                   backgroundColor: AppColors.errorColor
-                                      .withOpacity(0.6),
+                                      .withOpacity(0.4),
                                 );
                               },
                             );
@@ -193,7 +193,7 @@ if (result != null) {
                           context: context,
                           title: 'Are you sure you want to log out?',
                           cancelText: 'Cancel',
-                          confirmText: 'Logout',
+                          confirmText: 'Confirm',
                           onCancel: () => context.pop(),
                           onConfirm: () async {
                             context.pop();
@@ -212,7 +212,7 @@ if (result != null) {
                                   context,
                                   message: 'Logged out successfully.',
                                   backgroundColor: AppColors.errorColor
-                                      .withOpacity(0.6),
+                                      .withOpacity(0.4),
                                   duration: const Duration(seconds: 2),
                                 );
                               },
@@ -222,7 +222,7 @@ if (result != null) {
                                   message:
                                       error.apiErrorModel.message ??
                                       "Logout failed",
-                                  backgroundColor: AppColors.errorColor,
+                                  backgroundColor: AppColors.errorColor.withOpacity(0.4),
                                   duration: const Duration(seconds: 2),
                                 );
                               },

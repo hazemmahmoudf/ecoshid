@@ -57,22 +57,23 @@ void showConfirmDialog({
                     ),
                     SizedBox(height: 24.h),
                     CustomButton(
-                      height: 36.h,
+                      isActive: false,
+                      height: 42.h,
                       onPressed: onConfirm,
-                      color: confirmButtonColor ?? AppColors.primaryColor,
+                      color: confirmButtonColor ?? AppColors.errorColor,
                       expand: true,
                       child: Text(
                         confirmText,
                         style: TextStyle(
                           color: AppColors.primaryTextColor,
-                          fontSize: 16.sp,
+                          fontSize: 22.sp,
                         ),
                       ),
                     ),
                     SizedBox(height: 12.h),
                     CustomButton(
                       borderWidth: 0.5.w,
-                      height: 36.h,
+                      height: 42.h,
                       onPressed: onCancel,
                       isActive: false,
                       color: AppColors.bgCardColor,
@@ -81,7 +82,7 @@ void showConfirmDialog({
                         cancelText,
                         style: TextStyle(
                           color: AppColors.primaryTextColor,
-                          fontSize: 16.sp,
+                          fontSize: 22.sp,
                         ),
                       ),
                     ),
