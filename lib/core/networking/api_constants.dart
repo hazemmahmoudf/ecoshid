@@ -1,12 +1,14 @@
 class ApiConstants {
   static const String apiBaseUrl =
-    "https://ecoshid-apis-production.up.railway.app/api/";
+      "https://ecoshid-apis-production.up.railway.app/api/";
   static const String login = "auth/login";
   static const String signup = "auth/signup";
   static const String forgetPassword = "auth/forgot-password";
   static const String resetCode = "auth/verify-reset-code";
   static const String resetPassword = "auth/reset-password";
-
+  static const String logout = "auth/logout";
+  static const String profile = "users/profile";
+  static const String changePassword = "users/profile/change-password";
 }
 
 class ApiErrors {

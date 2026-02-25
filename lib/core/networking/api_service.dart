@@ -3,6 +3,7 @@ import 'package:retrofit/error_logger.dart';
 import 'package:retrofit/http.dart';
 
 import '../../feature/auth/data/model/auth_response.dart';
+import '../../feature/auth/data/model/default_response.dart';
 import '../../feature/auth/data/model/forget_password_request_body.dart';
 import '../../feature/auth/data/model/forget_password_response.dart';
 import '../../feature/auth/data/model/login_request_body.dart';
@@ -11,6 +12,10 @@ import '../../feature/auth/data/model/reset_code_request_body.dart';
 import '../../feature/auth/data/model/reset_code_response.dart';
 import '../../feature/auth/data/model/reset_password_request_body.dart';
 import '../../feature/auth/data/model/reset_password_response.dart';
+import '../../feature/profile/data/model/change_password_request.dart';
+import '../../feature/profile/data/model/change_password_response.dart';
+import '../../feature/profile/data/model/profile_response.dart';
+import '../../feature/profile/data/model/update_profile_request.dart';
 import 'api_constants.dart';
 part 'api_service.g.dart';
 
@@ -39,4 +44,26 @@ abstract class ApiService {
   Future<ResetPasswordResponse> resetPassword(
     @Body() ResetPasswordRequestBody resetPasswordRequestBody,
   );
+
+    // ================= PROFILE =================
+
+  @GET(ApiConstants.profile)
+  Future<ProfileResponse> getProfile();
+  
+  @PUT(ApiConstants.profile)
+  Future<ProfileResponse> updateProfile(@Body() UpdateProfileRequest request);
+
+  @PUT(ApiConstants.changePassword)
+  Future<ChangePasswordResponse> changePassword(
+    @Body() ChangePasswordRequest request,
+  );
+
+
+  // ================= GENERAL =================
+
+  @DELETE(ApiConstants.profile)
+  Future<DefaultResponse> deleteUser();
+
+  @POST(ApiConstants.logout)
+  Future<DefaultResponse> logout();
 }

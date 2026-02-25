@@ -2,6 +2,7 @@ import 'package:ecoshid/core/di/dependency_injection.dart';
 import 'package:ecoshid/feature/auth/logic/login_cubit/auth_cubit.dart';
 import 'package:ecoshid/feature/auth/logic/reset_code_cubit/reset_code_cubit.dart';
 import 'package:ecoshid/feature/auth/logic/reset_password_cubit/reset_password_cubit.dart';
+import 'package:ecoshid/feature/profile/presentation/screens/privacy_policy_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -22,6 +23,12 @@ import '../../feature/auth/presentation/ui/screens/create_new_password_screen.da
 import '../../feature/onboarding/presentation/cubit/onboard_cubit.dart';
 import '../../feature/onboarding/presentation/ui/onboarding_screen.dart';
 
+import '../../feature/profile/data/repos/profile_repo.dart';
+import '../../feature/profile/logic/change_password_cubit/change_password_cubit.dart';
+import '../../feature/profile/logic/profile_cubit/profile_cubit.dart';
+import '../../feature/profile/logic/update_profile_cubit/edit_profile_cubit.dart';
+import '../../feature/profile/presentation/screens/change_password_screen.dart';
+import '../../feature/profile/presentation/screens/edit_profile_screen.dart';
 import '../../feature/splash/presentation/ui/splash_screen.dart';
 import '../../feature/device_details/presentation/screens/device_details_screen.dart';
 import '../../feature/add_new_device/presentation/screens/add_new_device_screen.dart';
@@ -30,7 +37,6 @@ import '../../feature/add_new_device/presentation/screens/device_nearby_screen.d
 import '../../feature/add_new_device/presentation/screens/connecting_screen.dart';
 import '../../feature/add_new_device/presentation/screens/added_device_screen.dart';
 import '../../feature/plan/presentation/screens/monthly_plan_screen.dart';
-import '../../feature/profile/presentation/screens/edit_profile_screen.dart';
 import '../../feature/notification/presentation/ui/notification_screen.dart';
 import '../widgets/main_layout.dart';
 
@@ -49,7 +55,9 @@ abstract class AppRouter {
   static const kMainLayout = '/mainLayout';
   static const kDeviceDetails = '/deviceDetails';
   static const kMonthlyPlan = '/monthlyPlan';
-  static const kEditProfile = '/editProfile';
+  static const kEditProfile = '/edit-profile';
+  static const kChangePassword = '/change-password';
+  static const kPrivacyPolicy = '/privacy-policy';
   static const kAddNewDevice = '/addNewDevice';
   static const kSearchForSensors = '/searchForSensors';
   static const kDeviceNearby = '/deviceNearby';
@@ -100,8 +108,8 @@ abstract class AppRouter {
 
       ShellRoute(
         builder: (context, state, child) {
-          return BlocProvider(
-            create: (_) => getIt<RegisterCubit>(),
+          return MultiBlocProvider(
+            providers: [BlocProvider(create: (_) => getIt<RegisterCubit>())],
             child: child,
           );
         },
@@ -122,8 +130,9 @@ abstract class AppRouter {
             pageBuilder: (context, state) => CustomTransitionPage(
               key: state.pageKey,
               child: BlocProvider(
- create: (context) =>
-                      ForgetPasswordCubit(getIt<ForgetPasswordRepo>()),                child: const ForgotPasswordScreen(),
+                create: (context) =>
+                    ForgetPasswordCubit(getIt<ForgetPasswordRepo>()),
+                child: const ForgotPasswordScreen(),
               ),
               transitionsBuilder: customNavigateAnimation,
             ),
@@ -185,87 +194,120 @@ abstract class AppRouter {
               );
             },
           ),
+          GoRoute(
+            path: AppRouter.kEditProfile,
+            pageBuilder: (context, state) => CustomTransitionPage(
+              key: state.pageKey,
+              child: MultiBlocProvider(
+                providers: [
+                  BlocProvider(
+                    create: (context) =>
+                        EditProfileCubit(getIt<ProfileRepo>())..loadFromCache(),
+                  ),
+                  BlocProvider(create: (context) => getIt<ProfileCubit>()),
+                ],
+                child: const EditProfileScreen(),
+              ),
+              transitionsBuilder: customNavigateAnimation,
+            ),
+          ),
+
+          GoRoute(
+            path: kChangePassword,
+            pageBuilder: (context, state) => CustomTransitionPage(
+              key: state.pageKey,
+              child: MultiBlocProvider(
+                providers: [
+                  BlocProvider(
+                    create: (context) => getIt<ChangePasswordCubit>(),
+                  ),
+                  BlocProvider(create: (_) => NewPasswordFormCubit()),
+                ],
+                child: const ChangePasswordScreen(),
+              ),
+              transitionsBuilder: customNavigateAnimation,
+            ),
+          ),
+
+          // ====== Internal Screens ======
+          GoRoute(
+            path: kDeviceDetails,
+            pageBuilder: (context, state) => CustomTransitionPage(
+              key: state.pageKey,
+              child: const DeviceDetailsScreen(),
+              transitionsBuilder: customNavigateAnimation,
+            ),
+          ),
+
+          GoRoute(
+            path: kMonthlyPlan,
+            pageBuilder: (context, state) => CustomTransitionPage(
+              key: state.pageKey,
+              child: const MonthlyPlanScreen(),
+              transitionsBuilder: customNavigateAnimation,
+            ),
+          ),
+
+          GoRoute(
+            path: kPrivacyPolicy,
+            pageBuilder: (context, state) => CustomTransitionPage(
+              key: state.pageKey,
+              child: const PrivacyPolicyScreen(),
+              transitionsBuilder: customNavigateAnimation,
+            ),
+          ),
+          GoRoute(
+            path: kNotification,
+            pageBuilder: (context, state) => CustomTransitionPage(
+              key: state.pageKey,
+              child: const NotificationScreen(),
+              transitionsBuilder: customNavigateAnimation,
+            ),
+          ),
+          GoRoute(
+            path: kAddNewDevice,
+            pageBuilder: (context, state) => CustomTransitionPage(
+              key: state.pageKey,
+              child: const AddNewDeviceScreen(),
+              transitionsBuilder: customNavigateAnimation,
+            ),
+          ),
+          GoRoute(
+            path: kSearchForSensors,
+            pageBuilder: (context, state) => CustomTransitionPage(
+              key: state.pageKey,
+              child: const SearchForSensorsScreen(),
+              transitionsBuilder: customNavigateAnimation,
+            ),
+          ),
+
+          GoRoute(
+            path: kDeviceNearby,
+            pageBuilder: (context, state) => CustomTransitionPage(
+              key: state.pageKey,
+              child: const DeviceNearbyScreen(),
+              transitionsBuilder: customNavigateAnimation,
+            ),
+          ),
+
+          GoRoute(
+            path: kConnecting,
+            pageBuilder: (context, state) => CustomTransitionPage(
+              key: state.pageKey,
+              child: const ConnectingScreen(),
+              transitionsBuilder: customNavigateAnimation,
+            ),
+          ),
+
+          GoRoute(
+            path: kAddedDevice,
+            pageBuilder: (context, state) => CustomTransitionPage(
+              key: state.pageKey,
+              child: const AddedDeviceScreen(),
+              transitionsBuilder: customNavigateAnimation,
+            ),
+          ),
         ],
-      ),
-
-      // ====== Internal Screens ======
-      GoRoute(
-        path: kDeviceDetails,
-        pageBuilder: (context, state) => CustomTransitionPage(
-          key: state.pageKey,
-          child: const DeviceDetailsScreen(),
-          transitionsBuilder: customNavigateAnimation,
-        ),
-      ),
-
-      GoRoute(
-        path: kMonthlyPlan,
-        pageBuilder: (context, state) => CustomTransitionPage(
-          key: state.pageKey,
-          child: const MonthlyPlanScreen(),
-          transitionsBuilder: customNavigateAnimation,
-        ),
-      ),
-
-      GoRoute(
-        path: kEditProfile,
-        pageBuilder: (context, state) => CustomTransitionPage(
-          key: state.pageKey,
-          child: const EditProfileScreen(),
-          transitionsBuilder: customNavigateAnimation,
-        ),
-      ),
-
-      GoRoute(
-        path: kNotification,
-        pageBuilder: (context, state) => CustomTransitionPage(
-          key: state.pageKey,
-          child: const NotificationScreen(),
-          transitionsBuilder: customNavigateAnimation,
-        ),
-      ),
-      GoRoute(
-        path: kAddNewDevice,
-        pageBuilder: (context, state) => CustomTransitionPage(
-          key: state.pageKey,
-          child: const AddNewDeviceScreen(),
-          transitionsBuilder: customNavigateAnimation,
-        ),
-      ),
-      GoRoute(
-        path: kSearchForSensors,
-        pageBuilder: (context, state) => CustomTransitionPage(
-          key: state.pageKey,
-          child: const SearchForSensorsScreen(),
-          transitionsBuilder: customNavigateAnimation,
-        ),
-      ),
-
-      GoRoute(
-        path: kDeviceNearby,
-        pageBuilder: (context, state) => CustomTransitionPage(
-          key: state.pageKey,
-          child: const DeviceNearbyScreen(),
-          transitionsBuilder: customNavigateAnimation,
-        ),
-      ),
-
-      GoRoute(
-        path: kConnecting,
-        pageBuilder: (context, state) => CustomTransitionPage(
-          key: state.pageKey,
-          child: const ConnectingScreen(),
-          transitionsBuilder: customNavigateAnimation,
-        ),
-      ),
-
-      GoRoute(
-        path: kAddedDevice,
-        pageBuilder: (context, state) => CustomTransitionPage(
-          key: state.pageKey,
-          child: const AddedDeviceScreen(),
-          transitionsBuilder: customNavigateAnimation,
-        ),
       ),
     ],
   );

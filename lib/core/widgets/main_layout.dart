@@ -8,6 +8,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../feature/auth/logic/login_cubit/auth_cubit.dart';
 import '../../feature/auth/logic/login_cubit/auth_state.dart';
 import '../../feature/home/presentation/screens/home_screen.dart';
+import '../../feature/profile/logic/profile_cubit/profile_cubit.dart';
 import '../../feature/profile/presentation/screens/profile_screen.dart';
 import '../di/dependency_injection.dart';
 import '../constants/app_colors.dart';
@@ -81,24 +82,23 @@ class _MainLayoutState extends State<MainLayout> with WidgetsBindingObserver {
 
   List<Widget> _buildScreens() {
     return [
-      // BlocProvider(
-      //   create: (context) => getIt<ProfileCubit>(),
-      //   child: const HomeScreen(),
-      // ),
-      const HomeScreen(),
+      BlocProvider(
+        create: (context) => getIt<ProfileCubit>(),
+        child: const HomeScreen(),
+      ),
       BlocProvider(
         create: (context) => getIt<ReportsCubit>(),
         child: const ReportsScreen(),
       ),
       const PlanScreen(),
       const AllDevicesScreen(),
-     MultiBlocProvider(
-              providers: [
-                //BlocProvider(create: (_) => getIt<ProfileCubit>()),
-                BlocProvider(create: (_) => getIt<AuthCubit>()),
-              ],
-              child: const ProfileScreen(),
-            ),
+      MultiBlocProvider(
+        providers: [
+          BlocProvider(create: (context) => getIt<AuthCubit>()),
+          BlocProvider(create: (context) => getIt<ProfileCubit>()),
+        ],
+        child: const ProfileScreen(),
+      ),
     ];
   }
 

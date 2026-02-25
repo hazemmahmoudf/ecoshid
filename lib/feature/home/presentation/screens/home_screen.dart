@@ -1,8 +1,10 @@
 import 'package:ecoshid/feature/home/presentation/screens/widgets/home_body.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/widgets/app_snackbar.dart';
+import '../../../profile/logic/profile_cubit/profile_cubit.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -17,6 +19,9 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   void initState() {
     super.initState();
+    final profileCubit = context.read<ProfileCubit>();
+    profileCubit.loadProfileFromCache();
+    profileCubit.fetchAndCacheProfile();
   }
 
   @override
@@ -38,4 +43,3 @@ class _HomeScreenState extends State<HomeScreen> {
     return const HomeBody();
   }
 }
-

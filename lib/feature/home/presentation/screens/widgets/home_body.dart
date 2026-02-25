@@ -1,9 +1,10 @@
-  
+// ignore_for_file: prefer_const_constructors
+
 import 'package:ecoshid/core/widgets/custom_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
-  
+
 import '../../../../../core/routing/app_router.dart';
 import 'daily_consumption_card.dart';
 import 'device_card_list_view.dart';
@@ -23,7 +24,7 @@ class HomeBody extends StatelessWidget {
             decoration: BoxDecoration(borderRadius: BorderRadius.circular(16)),
             child: Column(
               children: [
-                const WelcomeCard(),
+                WelcomeCard(),
                 SizedBox(height: 32.h),
                 const DailyConsumptionCard(),
                 SizedBox(height: 32.h),
@@ -35,9 +36,7 @@ class HomeBody extends StatelessWidget {
                 SizedBox(height: 24.h),
                 CustomButton(
                   onPressed: () {
-                    context.go(
-                       AppRouter.kAddNewDevice,
-                    );
+                    context.go(AppRouter.kAddNewDevice);
                   },
                   child: Text(
                     'Add New Device',

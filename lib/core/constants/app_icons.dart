@@ -12,6 +12,11 @@ class AppIcons {
   static const String temp = "assets/icons/temp.svg";
   static const String update = "assets/icons/update.svg";
   static const String edit = "assets/icons/edit.svg";
+  static const String trash = "assets/icons/trash.svg";
+  static const String logOut = "assets/icons/log_out.svg";
+  static const String password2 = "assets/icons/password_2.svg";
+  static const String arrowRigthWhite = "assets/icons/arrow_right_white.svg";
+  static const String hour = "assets/icons/hour.svg";
 
   static const String arrowDown = "assets/icons/arrow_down.svg";
   static const String bluetooth = "assets/icons/bluetooth.svg";
