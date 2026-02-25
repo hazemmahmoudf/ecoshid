@@ -142,11 +142,11 @@ class _AppTextFieldState extends State<AppTextField> {
 
               enabledBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(12.r),
-                borderSide: const BorderSide(color: Colors.transparent),
+                borderSide: const BorderSide(color: AppColors.secondaryTextColor),
               ),
               focusedBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(12.r),
-                borderSide: const BorderSide(color: Colors.transparent),
+                borderSide: const BorderSide(color: AppColors.primaryColor),
               ),
               errorBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(12.r),

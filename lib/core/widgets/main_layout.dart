@@ -6,8 +6,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../feature/auth/logic/login_cubit/auth_cubit.dart';
-import '../../feature/auth/logic/login_cubit/auth_state.dart';
 import '../../feature/home/presentation/screens/home_screen.dart';
+import '../../feature/profile/logic/profile_cubit/profile_cubit.dart';
 import '../../feature/profile/presentation/screens/profile_screen.dart';
 import '../di/dependency_injection.dart';
 import '../constants/app_colors.dart';
@@ -81,10 +81,6 @@ class _MainLayoutState extends State<MainLayout> with WidgetsBindingObserver {
 
   List<Widget> _buildScreens() {
     return [
-      // BlocProvider(
-      //   create: (context) => getIt<ProfileCubit>(),
-      //   child: const HomeScreen(),
-      // ),
       const HomeScreen(),
       BlocProvider(
         create: (context) => getIt<ReportsCubit>(),
@@ -92,13 +88,10 @@ class _MainLayoutState extends State<MainLayout> with WidgetsBindingObserver {
       ),
       const PlanScreen(),
       const AllDevicesScreen(),
-     MultiBlocProvider(
-              providers: [
-                //BlocProvider(create: (_) => getIt<ProfileCubit>()),
-                BlocProvider(create: (_) => getIt<AuthCubit>()),
-              ],
-              child: const ProfileScreen(),
-            ),
+      BlocProvider(
+        create: (context) => getIt<AuthCubit>(),
+        child: const ProfileScreen(),
+      ),
     ];
   }
 
@@ -126,13 +119,12 @@ class _MainLayoutState extends State<MainLayout> with WidgetsBindingObserver {
 
     final screens = _buildScreens();
 
-    return BlocProvider.value(
-      value: _authCubit,
-      child: BlocListener<AuthCubit, AuthState>(
-        listener: (context, state) {
-          _checkTokenStatus();
-        },
-        child: Scaffold(
+    return MultiBlocProvider(
+  providers: [
+    BlocProvider.value(value: _authCubit),
+    BlocProvider(create: (_) => getIt<ProfileCubit>()),
+  ],
+  child:Scaffold(
           body: Stack(
             children: [
               AppBackground(
@@ -174,7 +166,7 @@ class _MainLayoutState extends State<MainLayout> with WidgetsBindingObserver {
             ],
           ),
         ),
-      ),
+      
     );
   }
 }

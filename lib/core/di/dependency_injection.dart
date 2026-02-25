@@ -13,6 +13,10 @@ import '../../feature/auth/logic/login_cubit/auth_cubit.dart';
 import '../../feature/auth/logic/register_cubit/register_cubit.dart';
 import '../../feature/auth/logic/reset_code_cubit/reset_code_cubit.dart';
 import '../../feature/auth/logic/reset_password_cubit/reset_password_cubit.dart';
+import '../../feature/profile/data/repos/profile_repo.dart';
+import '../../feature/profile/logic/change_password_cubit/change_password_cubit.dart';
+import '../../feature/profile/logic/profile_cubit/profile_cubit.dart';
+import '../../feature/profile/logic/update_profile_cubit/edit_profile_cubit.dart';
 import '../../feature/reports/presentation/cubit/reports_cubit.dart';
 
 final getIt = GetIt.instance;
@@ -26,9 +30,8 @@ Future<void> setupGetIt() async {
 
   getIt.registerFactory<AuthCubit>(() => AuthCubit(getIt()));
 
-    getIt.registerLazySingleton<RegisterRepo>(() => RegisterRepo(getIt()));
+  getIt.registerLazySingleton<RegisterRepo>(() => RegisterRepo(getIt()));
   getIt.registerFactory<RegisterCubit>(() => RegisterCubit(getIt()));
-
 
   getIt.registerLazySingleton<ForgetPasswordRepo>(
     () => ForgetPasswordRepo(getIt()),
@@ -46,4 +49,10 @@ Future<void> setupGetIt() async {
 
   getIt.registerFactory<ReportsCubit>(() => ReportsCubit());
 
+  getIt.registerLazySingleton<ProfileRepo>(() => ProfileRepo(getIt()));
+  getIt.registerFactory<ProfileCubit>(() => ProfileCubit(getIt()));
+  getIt.registerFactory<EditProfileCubit>(() => EditProfileCubit(getIt()));
+  getIt.registerFactory<ChangePasswordCubit>(
+    () => ChangePasswordCubit(getIt()),
+  );
 }

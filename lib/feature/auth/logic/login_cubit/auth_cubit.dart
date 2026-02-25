@@ -57,7 +57,53 @@ class AuthCubit extends Cubit<AuthState> {
       },
     );
   }
-  
+
+  // -------- LOGOUT --------
+  Future<ApiResult> logout() async {
+    if (!isClosed) emit(const AuthState.loading());
+
+    final result = await _authRepo.logout();
+
+    result.when(
+      success: (_) async {
+        await SecureStorageService.instance.clearTokens();
+        final prefs = await SharedPreferences.getInstance();
+        await prefs.clear();
+        if (!isClosed) emit(const AuthState.success(null));
+      },
+      failure: (error) {
+        if (!isClosed) {
+          emit(AuthState.error(error.apiErrorModel.message ?? "Logout failed"));
+        }
+      },
+    );
+
+    return result;
+  }
+
+  // -------- DELETE ACCOUNT --------
+  Future<ApiResult> deleteUser() async {
+    if (!isClosed) emit(const AuthState.loading());
+
+    final result = await _authRepo.deleteUser();
+
+    result.when(
+      success: (_) async {
+        await SecureStorageService.instance.clearTokens();
+        final prefs = await SharedPreferences.getInstance();
+        await prefs.clear();
+        if (!isClosed) emit(const AuthState.success(null));
+      },
+      failure: (error) {
+        if (!isClosed) {
+          emit(AuthState.error(error.apiErrorModel.message ?? "Delete failed"));
+        }
+      },
+    );
+
+    return result;
+  }
+
   void resetState() {
     emit(const AuthState.initial());
   }
