@@ -14,6 +14,7 @@ import '../../../../../core/widgets/show_confirm_dialog.dart';
 import '../../../../auth/logic/login_cubit/auth_cubit.dart';
 import '../../../data/model/tile_row_model.dart';
 
+import '../../../data/model/user_model.dart';
 import '../../../logic/profile_cubit/profile_cubit.dart';
 import '../../../logic/profile_cubit/profile_state.dart';
 import 'help_center_card.dart';
@@ -88,18 +89,16 @@ class _ProfileBodyState extends State<ProfileBody> {
                       label: 'Edit profile',
                       iconRight: AppIcons.edit,
                       actionType: TileActionType.navigation,
-                      onTap: () async {
-                        final result = await context.push<Map<String, String>>(
-                          AppRouter.kEditProfile,
-                        );
-                        if (result != null) {
-                          final profileCubit = context.read<ProfileCubit>();
-                          if (result['username'] != null) {
-                            profileCubit.updateUsername(result['username']!);
-                          }
-                          if (result['name'] != null)
-                            profileCubit.updateName(result['name']!);
-                        }
+                       onTap: () async {
+           final result = await context.push<UserModel>(
+  AppRouter.kEditProfile,
+);
+if (result != null) {
+  final profileCubit = context.read<ProfileCubit>();
+
+  profileCubit.updateUsername(result.username ?? '');
+  profileCubit.updateName(result.name ?? '');
+}
                       },
                     ),
                     TileRowModel(
@@ -130,7 +129,6 @@ class _ProfileBodyState extends State<ProfileBody> {
                             result.when(
                               success: (_) async {
                                 if (!context.mounted) return;
-
                                 context.go(
                                   AppRouter.kLogin,
                                   extra: {'resetDone': true},
@@ -185,7 +183,7 @@ class _ProfileBodyState extends State<ProfileBody> {
                         ),
                       ],
                     ),
-                    TileRowModel(
+                 TileRowModel(
                       isLogOut: true,
                       label: 'Logout',
                       iconRight: AppIcons.logOut,
@@ -234,8 +232,7 @@ class _ProfileBodyState extends State<ProfileBody> {
                           titleAlign: TextAlign.center,
                         );
                       },
-                    ),
-                  ],
+                    ),],
                 );
               },
             ),

@@ -103,24 +103,31 @@ class ProfileCubit extends Cubit<ProfileState> {
       emit(ProfileState.success(_cachedProfile!));
     }
   }
+  void updateUsername(String newName) {
+    if (isClosed) return;
 
-  void updateUsername(String? newUsername) {
-    if (isClosed || _cachedProfile?.data == null || newUsername == null) return;
-
-    _cachedProfile = _cachedProfile!.copyWith(
-      data: _cachedProfile!.data!.copyWith(username: newUsername),
+    _cachedProfile = _cachedProfile?.copyWith(
+      data: _cachedProfile!.data?.copyWith(username: newName),
     );
 
-    emit(ProfileState.success(_cachedProfile!));
+    if (isClosed) return;
+
+    if (_cachedProfile != null) {
+      emit(ProfileState.success(_cachedProfile!));
+    }
   }
+   void updateName(String newName) {
+    if (isClosed) return;
 
-  void updateName(String? newName) {
-    if (isClosed || _cachedProfile?.data == null || newName == null) return;
-
-    _cachedProfile = _cachedProfile!.copyWith(
-      data: _cachedProfile!.data!.copyWith(name: newName),
+    _cachedProfile = _cachedProfile?.copyWith(
+      data: _cachedProfile!.data?.copyWith(name: newName),
     );
 
-    emit(ProfileState.success(_cachedProfile!));
-  }
+    if (isClosed) return;
+
+    if (_cachedProfile != null) {
+      emit(ProfileState.success(_cachedProfile!));
+    }
+   }
+   
 }

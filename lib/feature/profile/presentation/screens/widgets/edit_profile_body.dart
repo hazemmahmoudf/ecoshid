@@ -9,7 +9,6 @@ import '../../../../../core/widgets/app_Text_field.dart';
 import '../../../../../core/widgets/custom_app_bar.dart';
 import '../../../../../core/widgets/custom_button.dart';
 import '../../../../../core/widgets/error_text.dart';
-import '../../../logic/profile_cubit/profile_cubit.dart';
 import '../../../logic/update_profile_cubit/edit_profile_cubit.dart';
 import '../../../logic/update_profile_cubit/edit_profile_state.dart';
 
@@ -98,12 +97,7 @@ class EditProfileBody extends StatelessWidget {
                 BlocConsumer<EditProfileCubit, EditProfileState>(
                   listener: (context, state) {
                     state.maybeWhen(
-                      success: (user, message) {
-                        final profileCubit = context.read<ProfileCubit>();
-                        profileCubit.updateUsername(user.username);
-                        profileCubit.updateName(user.name);
-                        context.pop();
-                      },
+                     success: (user, message) => context.pop(user),
                       orElse: () {},
                     );
                   },
