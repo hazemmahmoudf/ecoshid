@@ -27,7 +27,7 @@ class _DeviceDetailsBodyState extends State<DeviceDetailsBody> {
           child: SingleChildScrollView(
             child: Column(
               children: [
-                const CustomAppBar(label: 'Smart Light'),
+                const CustomAppBar(label: 'Device Details'),
                 SizedBox(height: 32.h),
                 CardDetails(isActive: isActive),
                 SizedBox(height: 24.h),

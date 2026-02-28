@@ -40,6 +40,7 @@ class AppIcons {
   static const String power = "assets/icons/power.svg";
   static const String settings = "assets/icons/settings.svg";
   static const String timer = "assets/icons/timer.svg";
+  static const String power_2 = "assets/icons/power_2.svg";
   static const String wifi = "assets/icons/wifi.svg";
 
   static const String arrowUpRound = "assets/icons/arrow_up-01_round.svg";

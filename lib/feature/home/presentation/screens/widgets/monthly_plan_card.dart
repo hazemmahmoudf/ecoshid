@@ -1,12 +1,8 @@
 import 'package:auto_size_text/auto_size_text.dart';
-  
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
-import '../../../../../core/constants/app_colors.dart';
-import '../../../../../core/constants/app_icons.dart';
- 
+import '../../../../../core/constants/app_colors.dart'; 
 import '../../../../../core/routing/app_router.dart';
 import '../../../../../core/widgets/custom_button.dart';
 import 'plan_progress_card.dart';
@@ -40,8 +36,6 @@ class MonthlyPlanCard extends StatelessWidget {
                   overflow: TextOverflow.ellipsis,
                   maxLines: 1,
                 ),
-                // SizedBox(width: 8.w),
-                SvgPicture.asset(AppIcons.arrowDown, width: 20.w, height: 20.h),
               ],
             ),
             SizedBox(height: 32.h),

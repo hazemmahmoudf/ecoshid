@@ -49,6 +49,7 @@ dependencies:
   retrofit: ^4.9.2
   retrofit_generator: ^10.2.3
   dio: ^5.9.1
+  syncfusion_flutter_gauges: ^32.2.7
 
 dev_dependencies:
   flutter_test:

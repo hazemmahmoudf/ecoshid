@@ -1290,6 +1290,22 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "1.4.1"
+  syncfusion_flutter_core:
+    dependency: transitive
+    description:
+      name: syncfusion_flutter_core
+      sha256: a7cc6eaed797806890de86b208b2094e66f61e278457867677a29b040ed56879
+      url: "https://pub.dev"
+    source: hosted
+    version: "32.2.7"
+  syncfusion_flutter_gauges:
+    dependency: "direct main"
+    description:
+      name: syncfusion_flutter_gauges
+      sha256: a346738f8544150d97a1eed06b18f486f45c0618abfe87842772707dd28b7a32
+      url: "https://pub.dev"
+    source: hosted
+    version: "32.2.7"
   synchronized:
     dependency: transitive
     description:

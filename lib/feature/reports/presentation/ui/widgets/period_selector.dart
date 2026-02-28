@@ -33,7 +33,7 @@ class PeriodSelector extends StatelessWidget {
           textColor: AppColors.background2Color,
           unselectedTextColor: AppColors.secondaryTextColor,
           borderRadius: 10.r,
-          heightFactor: 0.40,
+          heightFactor: 0.50,
           // جرب بين 0.5 - 0.6
           titleFontSize: 16.sp,
           itemFontSize: 13.sp,

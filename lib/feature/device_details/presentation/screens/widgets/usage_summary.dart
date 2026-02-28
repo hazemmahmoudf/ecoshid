@@ -5,8 +5,7 @@ import '../../../../../core/constants/app_colors.dart';
 import '../../../../../core/constants/app_icons.dart';
 import '../../../../../core/helper/functions/box_decoation.dart';
 import '../../../../../core/widgets/info_tile.dart';
-import '../../../../home/presentation/screens/widgets/present_indicator.dart';
-
+import 'performance_guage.dart';
 class UsageSummary extends StatelessWidget {
   const UsageSummary({super.key});
 
@@ -33,48 +32,48 @@ class UsageSummary extends StatelessWidget {
                 SizedBox(height: 8.h),
                 Text(
                   'Track your device’s daily performance.',
-                  style: Theme.of(context).textTheme.bodyMedium,
+                  style: Theme.of(context).textTheme.bodySmall,
                 ),
               ],
             ),
-            SizedBox(height: 32.h),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+            SizedBox(height: 24.h),
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.center,
+              const PerformanceGauge(value: 25), 
+              SizedBox(height: 16.h),
+              const Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    const InfoTile(
+                     InfoTile(
                       label: 'Current Power',
                       value: '250W',
                       isPower: true,
+                      icon: AppIcons.power_2,
+                    ),
+                      InfoTile(
+                      label: 'Current Voltage',
+                      value: '250V',
+                      isPower: true,
                       icon: AppIcons.power,
                     ),
-                    SizedBox(height: 16.h),
-                    const InfoTile(
+                  ],
+                ),
+                SizedBox(height: 18.h),
+              const Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    InfoTile(
                       label: 'Usage Time Today',
                       value: '2h 30m',
                       icon: AppIcons.timer2,
                     ),
-                    SizedBox(height: 16.h),
-                    const InfoTile(
+                    InfoTile(
                       label: 'Estimmated Cost',
                       value: '4.75 EGP',
                       icon: AppIcons.money,
                     ),
                   ],
-                ),
-
-                const Expanded(
-                  child: Align(
-                    alignment: Alignment.centerRight,
-                    child: PresentIndicator(
-                      percent: 0.7,
-                      label: 'Complete',
-                      value: '70 %',
-                      radius: 80,
-                    ),
-                  ),
                 ),
               ],
             ),

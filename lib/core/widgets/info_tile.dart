@@ -24,28 +24,28 @@ class InfoTile extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            SvgPicture.asset(icon, width: 18.w, height: 18.h),
+            SvgPicture.asset(icon, width: 22.w, height: 22.h),
             AutoSizeText(
               ' $label :',
               style: Theme.of(
                 context,
               ).textTheme.bodyMedium!.copyWith(fontSize: 14),
-
             ),
           ],
         ),
-        SizedBox(height: 6.h),
         isPower
             ? Padding(
-                padding: const EdgeInsets.symmetric(vertical: 8.0),
+                padding: const EdgeInsets.symmetric(vertical: 2.0),
                 child: Text(
                   'High consumption',
-                  style: Theme.of(
-                    context,
-                  ).textTheme.bodySmall!.copyWith(color: Colors.red),
+                  style: Theme.of(context).textTheme.bodySmall!.copyWith(
+                    color: Colors.red,
+                    fontSize: 11,
+                  ),
                 ),
               )
             : const SizedBox(height: 0),
+        SizedBox(height: 4.h),
         Text(
           value,
           style: Theme.of(context).textTheme.labelLarge!.copyWith(
