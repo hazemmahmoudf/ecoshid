@@ -123,7 +123,9 @@ class _AppTextFieldState extends State<AppTextField> {
             autovalidateMode: AutovalidateMode.onUserInteraction,
             inputFormatters:
                 widget.inputFormatters ??
-                ((widget.label == "Full Name" || widget.label == "Address")
+                ((widget.label == "Full Name" || widget.label == "Address"||
+                widget.label=="device name"||
+                widget.label=="description")
                     ? []
                     : [FilteringTextInputFormatter.deny(RegExp(r'\s'))]),
             onTap: () {

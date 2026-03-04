@@ -9,6 +9,14 @@ class ApiConstants {
   static const String logout = "auth/logout";
   static const String profile = "users/profile";
   static const String changePassword = "users/profile/change-password";
+
+  static const String getDevices = "devices";
+  static const String addDevice = "devices";
+  static const String getCategories = "categories";
+  static const String getLocation = "locations";
+  static const String deleteDevice = "devices/{deviceId}";
+  static const String updateDevice = "devices/{deviceId}";
+  static const String getDeviceById = "devices/{deviceId}";
 }
 
 class ApiErrors {

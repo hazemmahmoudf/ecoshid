@@ -76,14 +76,14 @@ class _ToggleSwitchState extends State<ToggleSwitch> {
           Flexible(
             child: Padding(
               padding: EdgeInsets.only(left: 8.w),
-              child: AutoSizeText(
+              child: Text(
                 _isOn ? 'ON' : 'OFF',
                 maxLines: 1,
-                minFontSize: 10,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
                   color: _isOn ? AppColors.orangeColor : AppColors.labelsColor,
                   fontWeight: FontWeight.w800,
+                  fontSize: 16.sp
                 ),
               ),
             ),

@@ -17,4 +17,6 @@ class AppColors {
   static const Color bgCardColor = Color(0xff1A1A1A);
   static const Color background2Color = Color(0xffFCFFFD);
   static const Color borderLineColor = Color(0xff787878);
+  static const Color forestGreen = Color(0xff072507);
+
 }

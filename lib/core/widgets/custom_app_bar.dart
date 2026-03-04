@@ -1,3 +1,4 @@
+import 'package:ecoshid/core/constants/app_colors.dart';
 import 'package:ecoshid/core/routing/app_router.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -5,44 +6,82 @@ import 'package:go_router/go_router.dart';
 import '../constants/app_icons.dart';
 import 'icon_widget.dart';
 
+
+
 class CustomAppBar extends StatelessWidget {
-  const CustomAppBar({required this.label, super.key, this.showBackIcon = true, 
-});
+  const CustomAppBar({
+    required this.label,
+    super.key,
+    this.showBackIcon = true,
+    this.isDevices = false, this.onTap,
+  });
+
   final String label;
   final bool showBackIcon;
+  final bool isDevices;
+  final void Function()? onTap;
 
   @override
   Widget build(BuildContext context) {
-    return Row(
-      children: [
-       if (showBackIcon) 
-          IconWidget(
-            onTap: () {
-              if (GoRouter.of(context).canPop()) {
-                GoRouter.of(context).pop();
-              } else {
-               GoRouter.of(context).go(AppRouter.kMainLayout);
-              }
-            },
-            isDevice: false,
-            icon: AppIcons.lightArrowLeft,
-            borderRadius: 12,
-            width: 26.w,
-            height: 26.h,
-          )
-        else
-          SizedBox(width: 26.w),
+    return Container(
+      height: kToolbarHeight,
+      padding: EdgeInsets.symmetric(horizontal: 16.w),
+      alignment: Alignment.center,
+      child: Row(
+        children: [
+          /// Back Icon
+          if (showBackIcon)
+            IconWidget(
+              onTap: () {
+                if (GoRouter.of(context).canPop()) {
+                  GoRouter.of(context).pop();
+                } else {
+                  GoRouter.of(context).go(AppRouter.kMainLayout);
+                }
+              },
+              isDevice: false,
+              icon: AppIcons.lightArrowLeft,
+              borderRadius: 12,
+              width: 20.w,
+              height: 20.h,
+            )
+          else
+            SizedBox(width: 36.w),
 
-        Expanded(
-          child: Center(
-            child: Text(
-              label,
-              style: Theme.of(context).textTheme.headlineMedium,
+          /// Title
+          Expanded(
+            child: Center(
+              child: Text(
+                label,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: Theme.of(context).textTheme.headlineMedium,
+              ),
             ),
           ),
-        ),
-        SizedBox(width: 20.w),
-      ],
+
+          /// Add Button
+          if (isDevices)
+            GestureDetector(
+              onTap: onTap,
+              child: Container(
+                width: 45.w,
+                height: 45.h,
+                decoration: const BoxDecoration(
+                  color: AppColors.primaryColor,
+                  shape: BoxShape.circle,
+                ),
+                child: Icon(
+                  Icons.add,
+                  size: 35.sp,
+                  color: Colors.white,
+                ),
+              ),
+            )
+          else
+            SizedBox(width: 40.w),
+        ],
+      ),
     );
   }
 }

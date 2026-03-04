@@ -1,6 +1,7 @@
 import 'package:ecoshid/core/widgets/custom_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
 
 import '../routing/app_router.dart';
@@ -13,6 +14,7 @@ class NoDeviceWidget extends StatelessWidget {
     return Center(
       child: Column(
         children: [
+          const Gap(100),
           Image.asset(
             'assets/images/home_no_device.png',
             height: 300.h,

@@ -29,7 +29,7 @@ class DeviceCardListView extends StatelessWidget {
         itemBuilder: (context, index) {
           return DeviceCard(
             onTap: () {
-              context.push( AppRouter.kDeviceDetails);
+              // context.push( AppRouter.kDeviceDetails);
             
             },
             title: 'Smart Light',

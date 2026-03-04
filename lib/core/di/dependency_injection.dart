@@ -1,6 +1,8 @@
 import 'package:dio/dio.dart';
 import 'package:ecoshid/core/networking/api_service.dart';
 import 'package:ecoshid/core/networking/dio_factory.dart';
+import 'package:ecoshid/feature/devices/data/repos/devices_repo.dart';
+import 'package:ecoshid/feature/devices/logic/device_cubit/device_cubit.dart';
 import 'package:get_it/get_it.dart';
 
 import '../../feature/auth/data/repos/auth_repo.dart';
@@ -55,4 +57,7 @@ Future<void> setupGetIt() async {
   getIt.registerFactory<ChangePasswordCubit>(
     () => ChangePasswordCubit(getIt()),
   );
+
+  getIt.registerLazySingleton(() => DevicesRepo(getIt()));
+  getIt.registerFactory<DeviceCubit>(() => DeviceCubit(getIt()));
 }

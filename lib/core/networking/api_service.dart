@@ -1,4 +1,10 @@
 import 'package:dio/dio.dart';
+import 'package:ecoshid/feature/devices/data/models/categories_response.dart';
+import 'package:ecoshid/feature/devices/data/models/device_details_response.dart';
+import 'package:ecoshid/feature/devices/data/models/devices_response.dart';
+import 'package:ecoshid/feature/devices/data/models/locations_response.dart';
+import 'package:ecoshid/feature/devices/data/models/update_device_request.dart';
+import 'package:ecoshid/feature/devices/data/models/update_device_response.dart';
 import 'package:retrofit/error_logger.dart';
 import 'package:retrofit/http.dart';
 
@@ -12,6 +18,9 @@ import '../../feature/auth/data/model/reset_code_request_body.dart';
 import '../../feature/auth/data/model/reset_code_response.dart';
 import '../../feature/auth/data/model/reset_password_request_body.dart';
 import '../../feature/auth/data/model/reset_password_response.dart';
+import '../../feature/devices/data/models/add_device_request.dart';
+import '../../feature/devices/data/models/add_device_response.dart';
+import '../../feature/devices/data/models/delete_device_response.dart';
 import '../../feature/profile/data/model/change_password_request.dart';
 import '../../feature/profile/data/model/change_password_response.dart';
 import '../../feature/profile/data/model/profile_response.dart';
@@ -45,11 +54,11 @@ abstract class ApiService {
     @Body() ResetPasswordRequestBody resetPasswordRequestBody,
   );
 
-    // ================= PROFILE =================
+  // ================= PROFILE =================
 
   @GET(ApiConstants.profile)
   Future<ProfileResponse> getProfile();
-  
+
   @PUT(ApiConstants.profile)
   Future<ProfileResponse> updateProfile(@Body() UpdateProfileRequest request);
 
@@ -58,7 +67,6 @@ abstract class ApiService {
     @Body() ChangePasswordRequest request,
   );
 
-
   // ================= GENERAL =================
 
   @DELETE(ApiConstants.profile)
@@ -66,4 +74,29 @@ abstract class ApiService {
 
   @POST(ApiConstants.logout)
   Future<DefaultResponse> logout();
+
+  //   ============== Devices ====================
+  @GET(ApiConstants.getDevices)
+  Future<DevicesResponse> getDevices();
+
+  @GET(ApiConstants.getCategories)
+  Future<CategoriesResponse> getCategories();
+
+  @GET(ApiConstants.getLocation)
+  Future<LocationsResponse> getLocations();
+
+  @GET(ApiConstants.getDeviceById)
+  Future<DeviceDetailsResponse> getDeviceDetails(@Path() String deviceId);
+
+  @DELETE(ApiConstants.deleteDevice)
+  Future<DeleteDeviceResponse> deleteDevice(@Path() String deviceId);
+
+  @PUT(ApiConstants.updateDevice)
+  Future<UpdateDeviceResponse> updateDevice(
+    @Path() String deviceId,
+    @Body() UpdateDeviceRequest newDevice,
+  );
+
+  @POST(ApiConstants.addDevice)
+  Future<AddDeviceResponse> addDevice(@Body() AddDeviceRequest newDevice);
 }

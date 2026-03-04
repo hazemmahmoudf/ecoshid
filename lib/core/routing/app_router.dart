@@ -5,6 +5,7 @@ import 'package:ecoshid/feature/auth/logic/reset_password_cubit/reset_password_c
 import 'package:ecoshid/feature/profile/presentation/screens/privacy_policy_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:get_it/get_it.dart';
 import 'package:go_router/go_router.dart';
 import '../../feature/auth/data/repos/forget_password_repo.dart';
 import '../../feature/auth/logic/forget_password_cubit/forget_password_cubit.dart';
@@ -20,6 +21,7 @@ import '../../feature/auth/presentation/ui/screens/otp_verification_screen.dart'
 import '../../feature/auth/presentation/ui/screens/success_screen.dart';
 import '../../feature/auth/presentation/ui/screens/create_new_password_screen.dart';
 
+import '../../feature/devices/presentation/screens/device_details_screen.dart';
 import '../../feature/onboarding/presentation/cubit/onboard_cubit.dart';
 import '../../feature/onboarding/presentation/ui/onboarding_screen.dart';
 
@@ -30,12 +32,11 @@ import '../../feature/profile/logic/update_profile_cubit/edit_profile_cubit.dart
 import '../../feature/profile/presentation/screens/change_password_screen.dart';
 import '../../feature/profile/presentation/screens/edit_profile_screen.dart';
 import '../../feature/splash/presentation/ui/splash_screen.dart';
-import '../../feature/device_details/presentation/screens/device_details_screen.dart';
-import '../../feature/add_new_device/presentation/screens/add_new_device_screen.dart';
-import '../../feature/add_new_device/presentation/screens/search_for_sensors_screen.dart';
-import '../../feature/add_new_device/presentation/screens/device_nearby_screen.dart';
-import '../../feature/add_new_device/presentation/screens/connecting_screen.dart';
-import '../../feature/add_new_device/presentation/screens/added_device_screen.dart';
+import '../../feature/devices/presentation/screens/add_new_device_screen.dart';
+import '../../feature/devices/presentation/screens/search_for_sensors_screen.dart';
+import '../../feature/devices/presentation/screens/device_nearby_screen.dart';
+import '../../feature/devices/presentation/screens/connecting_screen.dart';
+import '../../feature/devices/presentation/screens/added_device_screen.dart';
 import '../../feature/plan/presentation/screens/monthly_plan_screen.dart';
 import '../../feature/notification/presentation/ui/notification_screen.dart';
 import '../widgets/main_layout.dart';
@@ -232,11 +233,14 @@ abstract class AppRouter {
           // ====== Internal Screens ======
           GoRoute(
             path: kDeviceDetails,
-            pageBuilder: (context, state) => CustomTransitionPage(
-              key: state.pageKey,
-              child: const DeviceDetailsScreen(),
-              transitionsBuilder: customNavigateAnimation,
-            ),
+            pageBuilder: (context, state) {
+              final deviceId = state.extra as String;
+              return CustomTransitionPage(
+                key: state.pageKey,
+                child: DeviceDetailsScreen(deviceId: deviceId),
+                transitionsBuilder: customNavigateAnimation,
+              );
+            },
           ),
 
           GoRoute(
@@ -266,11 +270,14 @@ abstract class AppRouter {
           ),
           GoRoute(
             path: kAddNewDevice,
-            pageBuilder: (context, state) => CustomTransitionPage(
-              key: state.pageKey,
-              child: const AddNewDeviceScreen(),
-              transitionsBuilder: customNavigateAnimation,
-            ),
+            pageBuilder: (context, state) {
+              final deviceId = state.extra as String?;
+              return CustomTransitionPage(
+                key: state.pageKey,
+                child: AddNewDeviceScreen(id: deviceId,),
+                transitionsBuilder: customNavigateAnimation,
+              );
+            },
           ),
           GoRoute(
             path: kSearchForSensors,

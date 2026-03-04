@@ -131,4 +131,23 @@ class Validators {
     if (!regex.hasMatch(v)) return "Invalid email";
     return null;
   }
+  static String? validateMaxMin(String? value, String otherValue, bool isMax) {
+    if (value == null || value.isEmpty) return "Required";
+    final current = double.tryParse(value);
+    final other = double.tryParse(otherValue);
+
+    if (current == null) return "Invalid number";
+    if (other != null) {
+      if (isMax && current <= other) return "Must be > Min";
+      if (!isMax && current >= other) return "Must be < Max";
+    }
+    return null;
+  }
+
+  static String? validateRequired(String? value, String fieldName) {
+    if (value == null || value.trim().isEmpty) {
+      return "Please enter $fieldName";
+    }
+    return null;
+  }
 }

@@ -1,4 +1,3 @@
-import 'package:ecoshid/feature/all_devices/presentation/screens/all_devices_screen.dart';
 import 'package:ecoshid/feature/plan/presentation/screens/plan_screen.dart';
 import 'package:ecoshid/feature/reports/presentation/cubit/reports_cubit.dart';
 import 'package:ecoshid/feature/reports/presentation/ui/reports_screen.dart';
@@ -6,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../feature/auth/logic/login_cubit/auth_cubit.dart';
+import '../../feature/devices/presentation/screens/all_devices_screen.dart';
 import '../../feature/home/presentation/screens/home_screen.dart';
 import '../../feature/profile/logic/profile_cubit/profile_cubit.dart';
 import '../../feature/profile/presentation/screens/profile_screen.dart';

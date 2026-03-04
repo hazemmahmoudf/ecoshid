@@ -1,15 +1,15 @@
 class AppImages {
-  static const String logo="assets/images/logo.png";
-  static const String onBoarding_1="assets/images/onboarding_1.png";
-  static const String onBoarding_2="assets/images/onboarding_2.png";
-  static const String onBoarding_3="assets/images/onboarding_3.png";
-  static const String google="assets/images/google.png";
-  static const String facebook="assets/images/facebook.png";
-  static const String person="assets/images/person.jpg";
-  static const String onNotifications="assets/images/no_notifications.png";
-  static const String flagOfEgypt="assets/images/flag_of_egypt.png";
-  static const String checkMarkSuccess="assets/images/Check_Mark_Success.gif";
-  static const String homeNoDevice="assets/images/home_no_device.png";
-  static const String vector = "assets/images/vector.png";
-
+  static const String logo = "assets/images/logo.png";
+  static const String onBoarding_1 = "assets/images/onboarding_1.png";
+  static const String onBoarding_2 = "assets/images/onboarding_2.png";
+  static const String onBoarding_3 = "assets/images/onboarding_3.png";
+  static const String google = "assets/images/google.png";
+  static const String facebook = "assets/images/facebook.png";
+  static const String person = "assets/images/person.jpg";
+  static const String onNotifications = "assets/images/no_notifications.png";
+  static const String flagOfEgypt = "assets/images/flag_of_egypt.png";
+  static const String checkMarkSuccess = "assets/images/Check_Mark_Success.gif";
+  static const String homeNoDevice = "assets/images/home_no_device.png";
+  static const String searchingForSensors = "assets/images/searching_for_sensors.gif";
+  static const String connecting = "assets/images/connecting.gif";
 }
