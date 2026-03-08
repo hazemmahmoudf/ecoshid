@@ -8,14 +8,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-
-
 class AddNewDeviceScreen extends StatelessWidget {
-  const AddNewDeviceScreen({super.key, this.id,   });
+  const AddNewDeviceScreen({super.key, this.id});
 
   final String? id;
-
-
 
   @override
   Widget build(BuildContext context) {
@@ -32,7 +28,7 @@ class AddNewDeviceScreen extends StatelessWidget {
                     label: (id != null) ? "Update Device" : 'Add New Device',
                   ),
                   SizedBox(height: 46.h),
-                  DeviceForm(deviceId: id, ),
+                  DeviceForm(deviceId: id),
                 ],
               ),
             ),

@@ -24,71 +24,52 @@ class HomeBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SingleChildScrollView(
-      child: BlocBuilder<DeviceCubit, DeviceState>(
-        builder: (context, state) {
-          if (state.getDevicesStatus == RequestState.loading) {
-            return Skeletonizer(
+    return BlocBuilder<DeviceCubit, DeviceState>(
+      builder: (context, state) {
+        if (state.getDevicesStatus == RequestState.loading) {
+          return SingleChildScrollView(
+            child: Skeletonizer(
               enabled: true,
-              child: Column(
-                children: [
-                  WelcomeCard(),
-                  SizedBox(height: 32.h),
-                  const DailyConsumptionCard(),
-                  SizedBox(height: 32.h),
-                  const MonthlyPlanCard(),
-                  SizedBox(height: 22.h),
-                  const DeviceUsageHeader(),
-                  SizedBox(height: 16.h),
-                  const DeviceCardListView(),
-                  SizedBox(height: 24.h),
-                  CustomButton(
-                    onPressed: () {
-                      context.go(AppRouter.kAddNewDevice);
-                    },
-                    child: Text(
-                      'Add New Device',
-                      style: Theme.of(context).textTheme.labelLarge,
-                    ),
-                  ),
-                  SizedBox(height: 100.h),
-                ],
-              ),
-            );
-          } else if (state.allDevices.isEmpty) {
-            return const NoDeviceWidget();
-          } else {
-            // success
-            return Column(
-              children: [
-                WelcomeCard(),
-                SizedBox(height: 32.h),
-                const DailyConsumptionCard(),
-                SizedBox(height: 32.h),
-                const MonthlyPlanCard(),
-                SizedBox(height: 22.h),
-                const DeviceUsageHeader(),
-                SizedBox(height: 16.h),
-                if (state.allDevices.isNotEmpty)
-                  const DeviceCardListView()
-                else
-                  const NoDeviceWidget(),
-                SizedBox(height: 24.h),
-                CustomButton(
-                  onPressed: () {
-                    context.go(AppRouter.kAddNewDevice);
-                  },
-                  child: Text(
-                    'Add New Device',
-                    style: Theme.of(context).textTheme.labelLarge,
-                  ),
-                ),
-                SizedBox(height: 100.h),
-              ],
-            );
-          }
-        },
-      ),
+              child: _buildHomeContent(context, state),
+            ),
+          );
+        }
+
+        if (state.allDevices.isEmpty && state.getDevicesStatus == RequestState.success) {
+          return const NoDeviceWidget();
+        }
+
+        return SingleChildScrollView(
+          child: _buildHomeContent(context, state),
+        );
+      },
+    );
+  }
+
+  Widget _buildHomeContent(BuildContext context, DeviceState state) {
+    return Column(
+      children: [
+        WelcomeCard(),
+        SizedBox(height: 32.h),
+        const DailyConsumptionCard(),
+        SizedBox(height: 32.h),
+        const MonthlyPlanCard(),
+        SizedBox(height: 22.h),
+        const DeviceUsageHeader(),
+        SizedBox(height: 16.h),
+        const DeviceCardListView(),
+        SizedBox(height: 24.h),
+        CustomButton(
+          onPressed: () {
+            context.push(AppRouter.kAddNewDevice);
+          },
+          child: Text(
+            'Add New Device',
+            style: Theme.of(context).textTheme.labelLarge,
+          ),
+        ),
+        SizedBox(height: 100.h),
+      ],
     );
   }
 }

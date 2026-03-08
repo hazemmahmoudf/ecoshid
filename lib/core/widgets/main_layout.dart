@@ -46,18 +46,24 @@ class _MainLayoutState extends State<MainLayout> with WidgetsBindingObserver {
     _authCubit = getIt<AuthCubit>();
     WidgetsBinding.instance.addObserver(this);
 
-    // If coming from login, we know user has a token
     if (widget.fromLogin) {
       setState(() {
         hasToken = true;
         isLoading = false;
       });
+      _refreshAllData();
     } else {
-      // Check token status immediately
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        _checkTokenStatus();
+        _checkTokenStatus().then((_) => _refreshAllData());
       });
     }
+  }
+
+  void _refreshAllData() {
+    // نطلب البيانات يدوياً للتأكد إنها جت بعد تسجيل الدخول
+    context.read<DeviceCubit>().getDevices();
+    context.read<LocationCubit>().getLocations();
+    context.read<CategoryCubit>().getCategories();
   }
 
   @override
@@ -103,16 +109,6 @@ class _MainLayoutState extends State<MainLayout> with WidgetsBindingObserver {
   }
 
   @override
-  void didUpdateWidget(covariant MainLayout oldWidget) {
-    super.didUpdateWidget(oldWidget);
-
-    if (oldWidget.initialIndex != widget.initialIndex) {
-      currentIndex = widget.initialIndex;
-      _pageController.jumpToPage(currentIndex);
-    }
-  }
-
-  @override
   Widget build(BuildContext context) {
     if (isLoading) {
       return const Scaffold(
@@ -130,11 +126,6 @@ class _MainLayoutState extends State<MainLayout> with WidgetsBindingObserver {
       providers: [
         BlocProvider.value(value: _authCubit),
         BlocProvider(create: (_) => getIt<ProfileCubit>()),
-        BlocProvider(create: (context) =>
-        getIt<DeviceCubit>()
-          ..getDevices()),
-        BlocProvider(create: (_)=>getIt<CategoryCubit>()..getCategories()),
-        BlocProvider(create: (_)=>getIt<LocationCubit>()..getLocations()),
       ],
       child: Scaffold(
         body: Stack(
@@ -150,8 +141,7 @@ class _MainLayoutState extends State<MainLayout> with WidgetsBindingObserver {
                 },
                 children: screens
                     .map(
-                      (screen) =>
-                      Padding(
+                      (screen) => Padding(
                         padding: EdgeInsets.only(
                           top: 60.h,
                           right: 16.w,
@@ -159,7 +149,7 @@ class _MainLayoutState extends State<MainLayout> with WidgetsBindingObserver {
                         ),
                         child: screen,
                       ),
-                )
+                    )
                     .toList(),
               ),
             ),
@@ -170,18 +160,20 @@ class _MainLayoutState extends State<MainLayout> with WidgetsBindingObserver {
                   return NavigationBarWidget(
                     currentIndex: currentIndex,
                     onTap: (index) {
-                      if(state.getDevicesStatus==RequestState.loading&&index!=0){
+                      if (state.getDevicesStatus == RequestState.loading &&
+                          index != 0) {
                         AppSnackBar.show(
                           context,
                           message: "Please wait for the devices to load",
-                            backgroundColor: AppColors.errorColor,
+                          backgroundColor: AppColors.errorColor,
                         );
-                      }else{
-                      _pageController.animateToPage(
-                        index,
-                        duration: const Duration(milliseconds: 300),
-                        curve: Curves.easeInOut,
-                      );}
+                      } else {
+                        _pageController.animateToPage(
+                          index,
+                          duration: const Duration(milliseconds: 300),
+                          curve: Curves.easeInOut,
+                        );
+                      }
                     },
                   );
                 },

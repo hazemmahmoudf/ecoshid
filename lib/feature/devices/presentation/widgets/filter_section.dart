@@ -22,20 +22,15 @@ class FilterSection extends StatefulWidget {
 
 class _FilterSectionState extends State<FilterSection> {
   @override
-  void initState() {
-    super.initState();
-  }
-
-  @override
   Widget build(BuildContext context) {
     return Column(
       children: [
         BlocBuilder<DeviceCubit, DeviceState>(
           buildWhen: (previous, current) =>
-              previous.filterType != current.filterType||
-              previous.getDevicesStatus != current.getDevicesStatus
-              || previous.allDevices != current.allDevices
-              || previous.filteredDevices != current.filteredDevices,
+              previous.filterType != current.filterType ||
+              previous.getDevicesStatus != current.getDevicesStatus ||
+              previous.allDevices != current.allDevices ||
+              previous.filteredDevices != current.filteredDevices,
           builder: (context, state) {
             return Row(
               children: [
@@ -43,8 +38,8 @@ class _FilterSectionState extends State<FilterSection> {
                   child: GestureDetector(
                     onTap: () {
                       context.read<DeviceCubit>().changeFilterType(
-                        FilterType.location,
-                      );
+                            FilterType.location,
+                          );
                     },
                     child: AnimatedContainer(
                       duration: const Duration(milliseconds: 200),
@@ -70,8 +65,8 @@ class _FilterSectionState extends State<FilterSection> {
                   child: GestureDetector(
                     onTap: () {
                       context.read<DeviceCubit>().changeFilterType(
-                        FilterType.category,
-                      );
+                            FilterType.category,
+                          );
                     },
                     child: AnimatedContainer(
                       duration: const Duration(milliseconds: 200),
@@ -100,29 +95,31 @@ class _FilterSectionState extends State<FilterSection> {
         const Gap(24),
         BlocBuilder<DeviceCubit, DeviceState>(
           buildWhen: (previous, current) =>
-          previous.filterType != current.filterType ||
+              previous.filterType != current.filterType ||
               previous.selectedCategoryId != current.selectedCategoryId ||
-              previous.selectedLocationId != current.selectedLocationId,
-
+              previous.selectedLocationId != current.selectedLocationId ||
+              previous.allDevices != current.allDevices,
           builder: (context, deviceState) {
             if (deviceState.filterType == FilterType.category) {
               return BlocBuilder<CategoryCubit, CategoryState>(
-                buildWhen: (previous, current) =>
-                    previous.categories != current.categories||
-                    previous.getCategoriesStatus != current.getCategoriesStatus,
                 builder: (context, categoryState) {
-                  final categories = categoryState.categories;
+                  // فلترة التصنيفات اللي ليها أجهزة فعلاً
+                  final usedCategoryIds = deviceState.allDevices
+                      .map((d) => d.categoryId)
+                      .toSet();
+                  
+                  final categories = categoryState.categories
+                      .where((c) => usedCategoryIds.contains(c.id))
+                      .toList();
 
                   return SizedBox(
                     height: 40.h,
                     child: ListView.separated(
                       scrollDirection: Axis.horizontal,
-                      itemCount:
-                          categories.length + 1, // +1 للـ "All Categories"
+                      itemCount: categories.length + 1,
                       separatorBuilder: (_, _) => const SizedBox(width: 8),
                       itemBuilder: (context, index) {
                         if (index == 0) {
-                          // أول عنصر: All Categories
                           return CardItem(
                             label: "All Categories",
                             selected: deviceState.selectedCategoryId == null,
@@ -133,15 +130,11 @@ class _FilterSectionState extends State<FilterSection> {
                         }
 
                         final category = categories[index - 1];
-
                         return CardItem(
                           label: category.name,
-                          selected:
-                              deviceState.selectedCategoryId == category.id,
+                          selected: deviceState.selectedCategoryId == category.id,
                           onTap: () {
-                            context.read<DeviceCubit>().filterByCategory(
-                              category.id,
-                            );
+                            context.read<DeviceCubit>().filterByCategory(category.id);
                           },
                         );
                       },
@@ -151,20 +144,23 @@ class _FilterSectionState extends State<FilterSection> {
               );
             } else {
               return BlocBuilder<LocationCubit, LocationState>(
-                buildWhen: (previous, current) =>
-                    previous.locations != current.locations ||
-                    previous.getLocationsStatus != current.getLocationsStatus
-
-                  ,
                 builder: (context, locationState) {
-                  final locations = locationState.locations;
-                  if (locationState.getLocationsStatus ==
-                      RequestState.loading) {
+                  // فلترة الأماكن اللي ليها أجهزة فعلاً
+                  final usedLocationIds = deviceState.allDevices
+                      .map((d) => d.locationId)
+                      .toSet();
+
+                  final locations = locationState.locations
+                      .where((l) => usedLocationIds.contains(l.id))
+                      .toList();
+
+                  if (locationState.getLocationsStatus == RequestState.loading) {
                     return Skeletonizer(
                       enabled: true,
                       child: listCardLoading(),
                     );
                   }
+                  
                   return SizedBox(
                     height: 40.h,
                     child: ListView.separated(
@@ -183,15 +179,11 @@ class _FilterSectionState extends State<FilterSection> {
                         }
 
                         final location = locations[index - 1];
-
                         return CardItem(
                           label: location.name,
-                          selected:
-                              deviceState.selectedLocationId == location.id,
+                          selected: deviceState.selectedLocationId == location.id,
                           onTap: () {
-                            context.read<DeviceCubit>().filterByLocation(
-                              location.id,
-                            );
+                            context.read<DeviceCubit>().filterByLocation(location.id);
                           },
                         );
                       },
@@ -214,7 +206,7 @@ Widget listCardLoading() {
       children: List.generate(
         5,
         (i) => const Padding(
-          padding: EdgeInsets.only(left: 15,bottom: 5,top: 5),
+          padding: EdgeInsets.only(left: 15, bottom: 5, top: 5),
           child: CardItem(label: "         ", selected: false),
         ),
       ),

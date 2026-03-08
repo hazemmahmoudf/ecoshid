@@ -20,50 +20,41 @@ class AllDevicesScreen extends StatefulWidget {
 }
 
 class _AllDevicesScreenState extends State<AllDevicesScreen> {
-
   @override
   Widget build(BuildContext context) {
-    return BlocListener<DeviceCubit, DeviceState>(
-      listenWhen: (previous, current) =>
-          previous.createDeviceStatus != current.createDeviceStatus ||
-          previous.updateDeviceStatus != current.updateDeviceStatus,
-      listener: (context, state) {
-        // if (state.createDeviceStatus == RequestState.success ||
-        //     state.updateDeviceStatus == RequestState.success) {
-        //   context.read<DeviceCubit>().getDevices();
-        // }
+    return BlocBuilder<DeviceCubit, DeviceState>(
+      builder: (context, state) {
+        if (state.getDevicesStatus == RequestState.loading) {
+          return const Center(child: CircularProgressIndicator());
+        }
+
+        if (state.allDevices.isEmpty &&
+            state.getDevicesStatus == RequestState.success) {
+          return const NoDeviceWidget();
+        }
+
+        return SingleChildScrollView(
+          physics: const AlwaysScrollableScrollPhysics(),
+          child: Column(
+            children: [
+              CustomAppBar(
+                label: 'Devices',
+                showBackIcon: false,
+                isDevices: true,
+                onTap: () async {
+                  await context.push(
+                    AppRouter.kAddNewDevice,
+                  );
+                },
+              ),
+              SizedBox(height: 40.h),
+              const FilterSection(),
+              const DeviceGridSection(),
+              const Gap(100),
+            ],
+          ),
+        );
       },
-      child: BlocBuilder<DeviceCubit, DeviceState>(
-        builder: (context, state) {
-          final devices = state.allDevices;
-          if (state.deleteDeviceStatus == RequestState.success) {
-            if (devices.isEmpty) {
-              return const NoDeviceWidget();
-            }
-          }
-          return SingleChildScrollView(
-            physics: const AlwaysScrollableScrollPhysics(),
-            child: Column(
-              children: [
-                CustomAppBar(
-                  label: 'Devices',
-                  showBackIcon: false,
-                  isDevices: true,
-                  onTap: () async {
-                    await context.push(
-                      AppRouter.kAddNewDevice,
-                    );
-                  },
-                ),
-                SizedBox(height: 40.h),
-                const FilterSection(),
-                const DeviceGridSection(),
-                const Gap(100),
-              ],
-            ),
-          );
-        },
-      ),
     );
   }
 }

@@ -54,11 +54,60 @@ class _DeviceFormState extends State<DeviceForm> {
   @override
   void initState() {
     super.initState();
+    _loadInitialData();
+  }
 
+  void _loadInitialData() {
     final deviceCubit = context.read<DeviceCubit>();
+    final categoryCubit = context.read<CategoryCubit>();
+    final locationCubit = context.read<LocationCubit>();
 
-    if (widget.deviceId != null && deviceCubit.state.device == null) {
-      deviceCubit.getDeviceById(widget.deviceId!);
+    // نضمن إننا بنصفر الاختيارات القديمة لو ده جهاز جديد
+    if (widget.deviceId == null) {
+      // يمكنك إضافة دوال Reset في الـ Cubits لو حبيت
+    } else {
+      // لو بنعمل Edit وجبنا الـ Device فعلاً، نملا الـ Form
+      final device = deviceCubit.state.device;
+      if (device != null && device.id == widget.deviceId) {
+        _fillForm(device);
+      } else {
+        deviceCubit.getDeviceById(widget.deviceId!);
+      }
+    }
+  }
+
+  void _fillForm(device) {
+    _deviceNameController.text = device.name;
+    _descriptionController.text = device.description;
+    _maxPowerController.text = device.thresholds.maxPower.toString();
+    _maxVoltageController.text = device.thresholds.maxVoltage.toString();
+    _minVoltageController.text = device.thresholds.minVoltage.toString();
+    _maxCurrentController.text = device.thresholds.maxCurrent.toString();
+    _minCurrentController.text = device.thresholds.minCurrent.toString();
+
+    _updateDropdowns(device);
+  }
+
+  void _updateDropdowns(device) {
+    final categoryCubit = context.read<CategoryCubit>();
+    final locationCubit = context.read<LocationCubit>();
+
+    if (categoryCubit.state.categories.isNotEmpty) {
+      try {
+        final selectedCategory = categoryCubit.state.categories.firstWhere(
+          (c) => c.id == device.categoryId,
+        );
+        categoryCubit.selectCategory(selectedCategory);
+      } catch (_) {}
+    }
+
+    if (locationCubit.state.locations.isNotEmpty) {
+      try {
+        final selectedLocation = locationCubit.state.locations.firstWhere(
+          (l) => l.id == device.locationId,
+        );
+        locationCubit.selectLocation(selectedLocation);
+      } catch (_) {}
     }
   }
 
@@ -81,42 +130,27 @@ class _DeviceFormState extends State<DeviceForm> {
         BlocListener<DeviceCubit, DeviceState>(
           listenWhen: (p, c) => p.device != c.device,
           listener: (context, state) {
-            final device = state.device;
-
-            if (widget.deviceId != null && device != null) {
-              _deviceNameController.text = device.name;
-              _descriptionController.text = device.description;
-
-              _maxPowerController.text = device.thresholds.maxPower.toString();
-              _maxVoltageController.text = device.thresholds.maxVoltage
-                  .toString();
-              _minVoltageController.text = device.thresholds.minVoltage
-                  .toString();
-              _maxCurrentController.text = device.thresholds.maxCurrent
-                  .toString();
-              _minCurrentController.text = device.thresholds.minCurrent
-                  .toString();
-
-              // تحديث الـ selectedModel مباشرة
-              final categoryCubit = context.read<CategoryCubit>();
-              final locationCubit = context.read<LocationCubit>();
-
-              // إذا كانت البيانات محملة بالفعل، اختر القيمة
-              if (categoryCubit.state.categories.isNotEmpty) {
-                try {
-                  final selectedCategory = categoryCubit.state.categories
-                      .firstWhere((c) => c.id == device.categoryId);
-                  categoryCubit.selectCategory(selectedCategory);
-                } catch (_) {}
-              }
-
-              if (locationCubit.state.locations.isNotEmpty) {
-                try {
-                  final selectedLocation = locationCubit.state.locations
-                      .firstWhere((l) => l.id == device.locationId);
-                  locationCubit.selectLocation(selectedLocation);
-                } catch (_) {}
-              }
+            if (widget.deviceId != null && state.device != null) {
+              _fillForm(state.device!);
+            }
+          },
+        ),
+        // نضيف listeners للـ Categories والـ Locations عشان لو حملوا متأخر
+        BlocListener<CategoryCubit, CategoryState>(
+          listenWhen: (p, c) => p.categories != c.categories,
+          listener: (context, state) {
+            final device = context.read<DeviceCubit>().state.device;
+            if (device != null && widget.deviceId != null) {
+              _updateDropdowns(device);
+            }
+          },
+        ),
+        BlocListener<LocationCubit, LocationState>(
+          listenWhen: (p, c) => p.locations != c.locations,
+          listener: (context, state) {
+            final device = context.read<DeviceCubit>().state.device;
+            if (device != null && widget.deviceId != null) {
+              _updateDropdowns(device);
             }
           },
         ),
@@ -157,14 +191,10 @@ class _DeviceFormState extends State<DeviceForm> {
                     label: "Location",
                     items: state.locations.toList(),
                     hint: "Select location",
-                    value: context
-                        .watch<LocationCubit>()
-                        .state
-                        .selectedLocation,
+                    value: state.selectedLocation,
                     itemLabel: (location) => location.name,
                     onChanged: (location) {
                       if (location == null) return;
-                      if (!context.mounted) return;
                       context.read<LocationCubit>().selectLocation(location);
                       FocusScope.of(context).requestFocus(categoryFocusNode);
                     },
@@ -175,20 +205,15 @@ class _DeviceFormState extends State<DeviceForm> {
 
               // Category Dropdown
               BlocBuilder<CategoryCubit, CategoryState>(
-
                 builder: (context, state) {
                   return CustomDropdownField<CategoryModel>(
                     hint: "Select category",
                     label: "Category",
                     items: state.categories.toList(),
-                    value: context
-                        .watch<CategoryCubit>()
-                        .state
-                        .selectedCategory,
+                    value: state.selectedCategory,
                     itemLabel: (category) => category.name,
                     onChanged: (category) {
                       if (category == null) return;
-                      if (!context.mounted) return;
                       context.read<CategoryCubit>().selectCategory(category);
                       FocusScope.of(context).requestFocus(maxPowerFocusNode);
                     },
@@ -313,7 +338,6 @@ class _DeviceFormState extends State<DeviceForm> {
                     onPressed: () async {
                       if (_formKey.currentState!.validate()) {
                         final deviceCubit = context.read<DeviceCubit>();
-
                         final locationCubit = context.read<LocationCubit>();
                         final categoryCubit = context.read<CategoryCubit>();
 

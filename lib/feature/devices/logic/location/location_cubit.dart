@@ -1,17 +1,15 @@
-import 'package:ecoshid/core/networking/api_result.dart';
-import 'package:ecoshid/core/utils/request_state.dart';
+import 'package:ecoshid/feature/devices/data/models/location_model.dart';
 import 'package:ecoshid/feature/devices/data/repos/devices_repo.dart';
-import 'package:ecoshid/feature/devices/logic/location/location_state.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hydrated_bloc/hydrated_bloc.dart';
-
-import '../../data/models/location_model.dart';
+import '../../../../core/networking/api_result.dart';
+import '../../../../core/utils/request_state.dart';
+import 'location_state.dart';
 
 class LocationCubit extends HydratedCubit<LocationState> {
   final DevicesRepo _devicesRepo;
   LocationCubit({required DevicesRepo devicesRepo})
-    : _devicesRepo = devicesRepo,
-      super(const LocationState());
+      : _devicesRepo = devicesRepo,
+        super(const LocationState());
 
   Future<void> getLocations() async {
     emit(state.copyWith(getLocationsStatus: RequestState.loading));
@@ -36,9 +34,12 @@ class LocationCubit extends HydratedCubit<LocationState> {
     );
   }
 
-  void selectLocation(LocationModel location) {
-    if (isClosed) return;
+  void selectLocation(LocationModel? location) {
     emit(state.copyWith(selectedLocation: location));
+  }
+
+  void clearSelection() {
+    emit(state.copyWith(selectedLocation: null));
   }
 
   @override
@@ -56,6 +57,8 @@ class LocationCubit extends HydratedCubit<LocationState> {
 
   @override
   Map<String, dynamic>? toJson(LocationState state) {
-    return {'locations': state.locations.map((e) => e.toJson()).toList()};
+    return {
+      'locations': state.locations.map((e) => e.toJson()).toList(),
+    };
   }
 }

@@ -55,7 +55,8 @@ class AddedDeviceScreen extends StatelessWidget {
                             context.go(
                               AppRouter.kMainLayout,
                               extra: {'initialIndex': 3},
-                            );}
+                            );
+                          }
                         },
                         child: Text(
                           'Go to device',

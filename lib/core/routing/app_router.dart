@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:ecoshid/core/di/dependency_injection.dart';
 import 'package:ecoshid/feature/auth/logic/login_cubit/auth_cubit.dart';
 import 'package:ecoshid/feature/auth/logic/reset_code_cubit/reset_code_cubit.dart';
@@ -22,9 +20,7 @@ import '../../feature/auth/presentation/ui/screens/otp_verification_screen.dart'
 import '../../feature/auth/presentation/ui/screens/success_screen.dart';
 import '../../feature/auth/presentation/ui/screens/create_new_password_screen.dart';
 
-import '../../feature/devices/logic/category/category_cubit.dart';
 import '../../feature/devices/logic/device/device_cubit.dart';
-import '../../feature/devices/logic/location/location_cubit.dart';
 import '../../feature/devices/presentation/screens/device_details_screen.dart';
 import '../../feature/onboarding/presentation/cubit/onboard_cubit.dart';
 import '../../feature/onboarding/presentation/ui/onboarding_screen.dart';
@@ -38,7 +34,6 @@ import '../../feature/profile/presentation/screens/edit_profile_screen.dart';
 import '../../feature/splash/presentation/ui/splash_screen.dart';
 import '../../feature/devices/presentation/screens/add_new_device_screen.dart';
 import '../../feature/devices/presentation/screens/search_for_sensors_screen.dart';
-import '../../feature/devices/presentation/screens/device_nearby_screen.dart';
 import '../../feature/devices/presentation/screens/connecting_screen.dart';
 import '../../feature/devices/presentation/screens/added_device_screen.dart';
 import '../../feature/plan/presentation/screens/monthly_plan_screen.dart';
@@ -46,8 +41,6 @@ import '../../feature/notification/presentation/ui/notification_screen.dart';
 import '../widgets/main_layout.dart';
 
 abstract class AppRouter {
-  // ================= ROUTE STRINGS =================
-
   static const kSplash = '/';
   static const kOnboarding = '/onboarding';
   static const kLogin = '/login';
@@ -69,8 +62,6 @@ abstract class AppRouter {
   static const kAddedDevice = '/addedDevice';
   static const kNotification = '/notification';
 
-  // ================= GO ROUTER =================
-
   static final router = GoRouter(
     initialLocation: kSplash,
     routes: [
@@ -82,7 +73,6 @@ abstract class AppRouter {
           transitionsBuilder: customNavigateAnimation,
         ),
       ),
-
       GoRoute(
         path: kOnboarding,
         pageBuilder: (context, state) => CustomTransitionPage(
@@ -94,7 +84,6 @@ abstract class AppRouter {
           transitionsBuilder: customNavigateAnimation,
         ),
       ),
-
       GoRoute(
         path: kLogin,
         pageBuilder: (context, state) => CustomTransitionPage(
@@ -109,7 +98,6 @@ abstract class AppRouter {
           transitionsBuilder: customNavigateAnimation,
         ),
       ),
-
       ShellRoute(
         builder: (context, state, child) {
           return MultiBlocProvider(
@@ -184,7 +172,6 @@ abstract class AppRouter {
             path: kMainLayout,
             pageBuilder: (context, state) {
               final extra = state.extra as Map<String, dynamic>?;
-
               final initialIndex = extra?['initialIndex'] ?? 0;
               final fromLogin = extra?['fromLogin'] ?? false;
 
@@ -215,7 +202,6 @@ abstract class AppRouter {
               transitionsBuilder: customNavigateAnimation,
             ),
           ),
-
           GoRoute(
             path: kChangePassword,
             pageBuilder: (context, state) => CustomTransitionPage(
@@ -232,26 +218,25 @@ abstract class AppRouter {
               transitionsBuilder: customNavigateAnimation,
             ),
           ),
-
-          // ====== Internal Screens ======
           GoRoute(
             path: kDeviceDetails,
             pageBuilder: (context, state) {
               final data = state.extra as Map<String, dynamic>;
               final String deviceId = data["deviceId"];
-              final cubit = data["cubit"];
+              final cubit = data["cubit"] ?? getIt<DeviceCubit>();
+              
+              // نستخدم BlocProvider.value عشان نمرر الـ Cubit الموجود فعلاً
+              // بدل ما نكريت واحد جديد يمسح الـ state
               return CustomTransitionPage(
                 key: state.pageKey,
-                child: BlocProvider(
-                  create: (context) =>
-                      getIt<DeviceCubit>()..getDeviceById(deviceId),
+                child: BlocProvider.value(
+                    value: cubit..getDeviceById(deviceId),
                   child: DeviceDetailsScreen(deviceId: deviceId, cubit: cubit),
                 ),
                 transitionsBuilder: customNavigateAnimation,
               );
             },
           ),
-
           GoRoute(
             path: kMonthlyPlan,
             pageBuilder: (context, state) => CustomTransitionPage(
@@ -260,7 +245,6 @@ abstract class AppRouter {
               transitionsBuilder: customNavigateAnimation,
             ),
           ),
-
           GoRoute(
             path: kPrivacyPolicy,
             pageBuilder: (context, state) => CustomTransitionPage(
@@ -282,18 +266,11 @@ abstract class AppRouter {
             pageBuilder: (context, state) {
               final data = state.extra as Map<String, dynamic>?;
               final String? deviceId = data?["deviceId"];
-              final deviceCubit = data?["cubit"] ?? getIt<DeviceCubit>();
-
+              
+              // تم إزالة الـ Providers من هنا لأنهم موجودين Global في ecoshid.dart
               return CustomTransitionPage(
                 key: state.pageKey,
-                child: MultiBlocProvider(
-                  providers: [
-                    BlocProvider(create: (context) => getIt<DeviceCubit>()),
-                    BlocProvider(create: (context) => getIt<CategoryCubit>()),
-                    BlocProvider(create: (context) => getIt<LocationCubit>()),
-                  ],
-                  child: AddNewDeviceScreen(id: deviceId),
-                ),
+                child: AddNewDeviceScreen(id: deviceId),
                 transitionsBuilder: customNavigateAnimation,
               );
             },
@@ -302,7 +279,7 @@ abstract class AppRouter {
             path: kSearchForSensors,
             pageBuilder: (context, state) {
               final data = state.extra as Map<String, dynamic>;
-              final cubit = data["cubit"];
+              final cubit = data["cubit"] ?? getIt<DeviceCubit>();
 
               return CustomTransitionPage(
                 key: state.pageKey,
@@ -311,15 +288,6 @@ abstract class AppRouter {
               );
             },
           ),
-
-          // GoRoute(
-          //   path: kDeviceNearby,
-          //   pageBuilder: (context, state) => CustomTransitionPage(
-          //     key: state.pageKey,
-          //     child: const DeviceNearbyScreen(),
-          //     transitionsBuilder: customNavigateAnimation,
-          //   ),
-          // ),
           GoRoute(
             path: kConnecting,
             pageBuilder: (context, state) {
@@ -330,19 +298,18 @@ abstract class AppRouter {
               );
             },
           ),
-
           GoRoute(
-              path: kAddedDevice,
-              pageBuilder: (context, state) {
-                final data = state.extra as Map<String, dynamic>?;
-                final cubit = data?["cubit"];
+            path: kAddedDevice,
+            pageBuilder: (context, state) {
+              final data = state.extra as Map<String, dynamic>?;
+              final cubit = data?["cubit"] ?? getIt<DeviceCubit>();
 
-                return CustomTransitionPage(
-                  key: state.pageKey,
-                  child: AddedDeviceScreen(cubit: cubit),
-                  transitionsBuilder: customNavigateAnimation,
-                );
-              }
+              return CustomTransitionPage(
+                key: state.pageKey,
+                child: AddedDeviceScreen(cubit: cubit),
+                transitionsBuilder: customNavigateAnimation,
+              );
+            },
           ),
         ],
       ),

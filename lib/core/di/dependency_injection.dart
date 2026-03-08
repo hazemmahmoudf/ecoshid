@@ -61,11 +61,11 @@ Future<void> setupGetIt() async {
   );
 
   getIt.registerLazySingleton(() => DevicesRepo(getIt()));
-  getIt.registerFactory<DeviceCubit>(() => DeviceCubit(getIt()));
-  getIt.registerFactory<LocationCubit>(
+  getIt.registerLazySingleton<DeviceCubit>(() => DeviceCubit(getIt()));
+  getIt.registerLazySingleton<LocationCubit>(
     () => LocationCubit(devicesRepo: getIt()),
   );
-  getIt.registerFactory<CategoryCubit>(
+  getIt.registerLazySingleton<CategoryCubit>(
     () => CategoryCubit(devicesRepo: getIt()),
   );
 }

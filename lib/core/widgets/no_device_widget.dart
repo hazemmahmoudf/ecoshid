@@ -30,12 +30,13 @@ class NoDeviceWidget extends StatelessWidget {
           SizedBox(height: 24.h),
           CustomButton(
             onPressed: () {
-              context.go(AppRouter.kAddNewDevice,
-              extra: {
-                'id': null,
-                'device': null,
-                "cubit": context.read<DeviceCubit>()
-              }
+              context.go(
+                AppRouter.kAddNewDevice,
+                extra: {
+                  'id': null,
+                  'device': null,
+                  "cubit": context.read<DeviceCubit>(),
+                },
               );
             },
             child: Text(
