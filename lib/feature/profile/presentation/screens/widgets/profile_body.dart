@@ -89,16 +89,16 @@ class _ProfileBodyState extends State<ProfileBody> {
                       label: 'Edit profile',
                       iconRight: AppIcons.edit,
                       actionType: TileActionType.navigation,
-                       onTap: () async {
-           final result = await context.push<UserModel>(
-  AppRouter.kEditProfile,
-);
-if (result != null) {
-  final profileCubit = context.read<ProfileCubit>();
+                      onTap: () async {
+                        final result = await context.push<UserModel>(
+                          AppRouter.kEditProfile,
+                        );
+                        if (result != null) {
+                          final profileCubit = context.read<ProfileCubit>();
 
-  profileCubit.updateUsername(result.username ?? '');
-  profileCubit.updateName(result.name ?? '');
-}
+                          profileCubit.updateUsername(result.username ?? '');
+                          profileCubit.updateName(result.name ?? '');
+                        }
                       },
                     ),
                     TileRowModel(
@@ -183,7 +183,7 @@ if (result != null) {
                         ),
                       ],
                     ),
-                 TileRowModel(
+                    TileRowModel(
                       isLogOut: true,
                       label: 'Logout',
                       iconRight: AppIcons.logOut,
@@ -197,7 +197,6 @@ if (result != null) {
                           onCancel: () => context.pop(),
                           onConfirm: () async {
                             context.pop();
-
                             final authCubit = context.read<AuthCubit>();
                             final result = await authCubit.logout();
 
@@ -222,7 +221,8 @@ if (result != null) {
                                   message:
                                       error.apiErrorModel.message ??
                                       "Logout failed",
-                                  backgroundColor: AppColors.errorColor.withOpacity(0.4),
+                                  backgroundColor: AppColors.errorColor
+                                      .withOpacity(0.4),
                                   duration: const Duration(seconds: 2),
                                 );
                               },
@@ -232,7 +232,8 @@ if (result != null) {
                           titleAlign: TextAlign.center,
                         );
                       },
-                    ),],
+                    ),
+                  ],
                 );
               },
             ),

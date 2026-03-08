@@ -31,14 +31,14 @@ class DevicesRepo {
     }
   }
 
-  //   ================== get all categories ================
+  //   ================== get all category ================
   Future<ApiResult<List<CategoryModel>>> getAllCategories() async {
     try {
       final response = await _apiService.getCategories();
       final categories = response.categories;
       log("Categories fetched:$categories");
       log("success");
-      log("response.categories");
+      log("response.category");
       return ApiResult.success(categories);
     } catch (error) {
       return ApiResult.failure(ErrorHandler.handle(error));
@@ -100,6 +100,7 @@ class DevicesRepo {
       log("device fetched:$updateDevice");
       log("success");
       log("response.updateDevice");
+
       return ApiResult.success(updateDevice);
     } catch (error) {
       return ApiResult.failure(ErrorHandler.handle(error));

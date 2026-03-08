@@ -1,6 +1,5 @@
 // ignore_for_file: deprecated_member_use
 import 'package:ecoshid/feature/devices/data/models/device_model.dart';
-import 'package:ecoshid/feature/devices/logic/device_cubit/device_state.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -11,7 +10,9 @@ import '../../../../core/helper/functions/box_decoation.dart';
 import '../../../../core/utils/date_extensions.dart';
 import '../../../../core/utils/request_state.dart';
 import '../../../../core/widgets/icon_widget.dart';
-import '../../logic/device_cubit/device_cubit.dart';
+import '../../logic/device/device_cubit.dart';
+import '../../logic/device/device_state.dart';
+
 
 class CardDetails extends StatelessWidget {
   const CardDetails({super.key, required this.isActive});
@@ -22,7 +23,7 @@ class CardDetails extends StatelessWidget {
     return BlocSelector<DeviceCubit, DeviceState,
         (DeviceModel?, RequestState)>(
       selector: (state) =>
-      (state.device, state.getDeviceState),
+      (state.device, state.getDeviceStatus),
       builder: (context, data) {
         final device = data.$1;
         final requestState = data.$2;

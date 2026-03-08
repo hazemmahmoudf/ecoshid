@@ -2,7 +2,8 @@ import 'package:dio/dio.dart';
 import 'package:ecoshid/core/networking/api_service.dart';
 import 'package:ecoshid/core/networking/dio_factory.dart';
 import 'package:ecoshid/feature/devices/data/repos/devices_repo.dart';
-import 'package:ecoshid/feature/devices/logic/device_cubit/device_cubit.dart';
+import 'package:ecoshid/feature/devices/logic/category/category_cubit.dart';
+import 'package:ecoshid/feature/devices/logic/location/location_cubit.dart';
 import 'package:get_it/get_it.dart';
 
 import '../../feature/auth/data/repos/auth_repo.dart';
@@ -15,6 +16,7 @@ import '../../feature/auth/logic/login_cubit/auth_cubit.dart';
 import '../../feature/auth/logic/register_cubit/register_cubit.dart';
 import '../../feature/auth/logic/reset_code_cubit/reset_code_cubit.dart';
 import '../../feature/auth/logic/reset_password_cubit/reset_password_cubit.dart';
+import '../../feature/devices/logic/device/device_cubit.dart';
 import '../../feature/profile/data/repos/profile_repo.dart';
 import '../../feature/profile/logic/change_password_cubit/change_password_cubit.dart';
 import '../../feature/profile/logic/profile_cubit/profile_cubit.dart';
@@ -59,5 +61,11 @@ Future<void> setupGetIt() async {
   );
 
   getIt.registerLazySingleton(() => DevicesRepo(getIt()));
-  getIt.registerFactory<DeviceCubit>(() => DeviceCubit(getIt()));
+  getIt.registerLazySingleton<DeviceCubit>(() => DeviceCubit(getIt()));
+  getIt.registerLazySingleton<LocationCubit>(
+    () => LocationCubit(devicesRepo: getIt()),
+  );
+  getIt.registerLazySingleton<CategoryCubit>(
+    () => CategoryCubit(devicesRepo: getIt()),
+  );
 }

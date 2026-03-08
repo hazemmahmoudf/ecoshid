@@ -5,7 +5,6 @@ import 'package:ecoshid/feature/auth/logic/reset_password_cubit/reset_password_c
 import 'package:ecoshid/feature/profile/presentation/screens/privacy_policy_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:get_it/get_it.dart';
 import 'package:go_router/go_router.dart';
 import '../../feature/auth/data/repos/forget_password_repo.dart';
 import '../../feature/auth/logic/forget_password_cubit/forget_password_cubit.dart';
@@ -21,6 +20,7 @@ import '../../feature/auth/presentation/ui/screens/otp_verification_screen.dart'
 import '../../feature/auth/presentation/ui/screens/success_screen.dart';
 import '../../feature/auth/presentation/ui/screens/create_new_password_screen.dart';
 
+import '../../feature/devices/logic/device/device_cubit.dart';
 import '../../feature/devices/presentation/screens/device_details_screen.dart';
 import '../../feature/onboarding/presentation/cubit/onboard_cubit.dart';
 import '../../feature/onboarding/presentation/ui/onboarding_screen.dart';
@@ -34,7 +34,6 @@ import '../../feature/profile/presentation/screens/edit_profile_screen.dart';
 import '../../feature/splash/presentation/ui/splash_screen.dart';
 import '../../feature/devices/presentation/screens/add_new_device_screen.dart';
 import '../../feature/devices/presentation/screens/search_for_sensors_screen.dart';
-import '../../feature/devices/presentation/screens/device_nearby_screen.dart';
 import '../../feature/devices/presentation/screens/connecting_screen.dart';
 import '../../feature/devices/presentation/screens/added_device_screen.dart';
 import '../../feature/plan/presentation/screens/monthly_plan_screen.dart';
@@ -42,11 +41,8 @@ import '../../feature/notification/presentation/ui/notification_screen.dart';
 import '../widgets/main_layout.dart';
 
 abstract class AppRouter {
-  // ================= ROUTE STRINGS =================
-
   static const kSplash = '/';
   static const kOnboarding = '/onboarding';
-
   static const kLogin = '/login';
   static const kRegister = '/register';
   static const kForgot = '/forgot';
@@ -66,8 +62,6 @@ abstract class AppRouter {
   static const kAddedDevice = '/addedDevice';
   static const kNotification = '/notification';
 
-  // ================= GO ROUTER =================
-
   static final router = GoRouter(
     initialLocation: kSplash,
     routes: [
@@ -79,7 +73,6 @@ abstract class AppRouter {
           transitionsBuilder: customNavigateAnimation,
         ),
       ),
-
       GoRoute(
         path: kOnboarding,
         pageBuilder: (context, state) => CustomTransitionPage(
@@ -91,7 +84,6 @@ abstract class AppRouter {
           transitionsBuilder: customNavigateAnimation,
         ),
       ),
-
       GoRoute(
         path: kLogin,
         pageBuilder: (context, state) => CustomTransitionPage(
@@ -106,7 +98,6 @@ abstract class AppRouter {
           transitionsBuilder: customNavigateAnimation,
         ),
       ),
-
       ShellRoute(
         builder: (context, state, child) {
           return MultiBlocProvider(
@@ -181,7 +172,6 @@ abstract class AppRouter {
             path: kMainLayout,
             pageBuilder: (context, state) {
               final extra = state.extra as Map<String, dynamic>?;
-
               final initialIndex = extra?['initialIndex'] ?? 0;
               final fromLogin = extra?['fromLogin'] ?? false;
 
@@ -212,7 +202,6 @@ abstract class AppRouter {
               transitionsBuilder: customNavigateAnimation,
             ),
           ),
-
           GoRoute(
             path: kChangePassword,
             pageBuilder: (context, state) => CustomTransitionPage(
@@ -229,20 +218,25 @@ abstract class AppRouter {
               transitionsBuilder: customNavigateAnimation,
             ),
           ),
-
-          // ====== Internal Screens ======
           GoRoute(
             path: kDeviceDetails,
             pageBuilder: (context, state) {
-              final deviceId = state.extra as String;
+              final data = state.extra as Map<String, dynamic>;
+              final String deviceId = data["deviceId"];
+              final cubit = data["cubit"] ?? getIt<DeviceCubit>();
+              
+              // نستخدم BlocProvider.value عشان نمرر الـ Cubit الموجود فعلاً
+              // بدل ما نكريت واحد جديد يمسح الـ state
               return CustomTransitionPage(
                 key: state.pageKey,
-                child: DeviceDetailsScreen(deviceId: deviceId),
+                child: BlocProvider.value(
+                    value: cubit..getDeviceById(deviceId),
+                  child: DeviceDetailsScreen(deviceId: deviceId, cubit: cubit),
+                ),
                 transitionsBuilder: customNavigateAnimation,
               );
             },
           ),
-
           GoRoute(
             path: kMonthlyPlan,
             pageBuilder: (context, state) => CustomTransitionPage(
@@ -251,7 +245,6 @@ abstract class AppRouter {
               transitionsBuilder: customNavigateAnimation,
             ),
           ),
-
           GoRoute(
             path: kPrivacyPolicy,
             pageBuilder: (context, state) => CustomTransitionPage(
@@ -271,48 +264,52 @@ abstract class AppRouter {
           GoRoute(
             path: kAddNewDevice,
             pageBuilder: (context, state) {
-              final deviceId = state.extra as String?;
+              final data = state.extra as Map<String, dynamic>?;
+              final String? deviceId = data?["deviceId"];
+              
+              // تم إزالة الـ Providers من هنا لأنهم موجودين Global في ecoshid.dart
               return CustomTransitionPage(
                 key: state.pageKey,
-                child: AddNewDeviceScreen(id: deviceId,),
+                child: AddNewDeviceScreen(id: deviceId),
                 transitionsBuilder: customNavigateAnimation,
               );
             },
           ),
           GoRoute(
             path: kSearchForSensors,
-            pageBuilder: (context, state) => CustomTransitionPage(
-              key: state.pageKey,
-              child: const SearchForSensorsScreen(),
-              transitionsBuilder: customNavigateAnimation,
-            ),
-          ),
+            pageBuilder: (context, state) {
+              final data = state.extra as Map<String, dynamic>;
+              final cubit = data["cubit"] ?? getIt<DeviceCubit>();
 
-          GoRoute(
-            path: kDeviceNearby,
-            pageBuilder: (context, state) => CustomTransitionPage(
-              key: state.pageKey,
-              child: const DeviceNearbyScreen(),
-              transitionsBuilder: customNavigateAnimation,
-            ),
+              return CustomTransitionPage(
+                key: state.pageKey,
+                child: SearchForSensorsScreen(deviceCubit: cubit),
+                transitionsBuilder: customNavigateAnimation,
+              );
+            },
           ),
-
           GoRoute(
             path: kConnecting,
-            pageBuilder: (context, state) => CustomTransitionPage(
-              key: state.pageKey,
-              child: const ConnectingScreen(),
-              transitionsBuilder: customNavigateAnimation,
-            ),
+            pageBuilder: (context, state) {
+              return CustomTransitionPage(
+                key: state.pageKey,
+                child: const ConnectingScreen(),
+                transitionsBuilder: customNavigateAnimation,
+              );
+            },
           ),
-
           GoRoute(
             path: kAddedDevice,
-            pageBuilder: (context, state) => CustomTransitionPage(
-              key: state.pageKey,
-              child: const AddedDeviceScreen(),
-              transitionsBuilder: customNavigateAnimation,
-            ),
+            pageBuilder: (context, state) {
+              final data = state.extra as Map<String, dynamic>?;
+              final cubit = data?["cubit"] ?? getIt<DeviceCubit>();
+
+              return CustomTransitionPage(
+                key: state.pageKey,
+                child: AddedDeviceScreen(cubit: cubit),
+                transitionsBuilder: customNavigateAnimation,
+              );
+            },
           ),
         ],
       ),

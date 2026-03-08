@@ -124,8 +124,8 @@ class _AppTextFieldState extends State<AppTextField> {
             inputFormatters:
                 widget.inputFormatters ??
                 ((widget.label == "Full Name" || widget.label == "Address"||
-                widget.label=="device name"||
-                widget.label=="description")
+                widget.label=="Device Name"||
+                widget.label=="Description")
                     ? []
                     : [FilteringTextInputFormatter.deny(RegExp(r'\s'))]),
             onTap: () {
