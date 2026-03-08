@@ -6,6 +6,7 @@ import 'package:ecoshid/core/widgets/custom_button.dart';
 import 'package:ecoshid/feature/devices/logic/device/device_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/di/dependency_injection.dart';
@@ -30,7 +31,9 @@ class AddedDeviceScreen extends StatelessWidget {
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
+                    const Gap(100),
                     Image.asset(AppImages.checkMarkSuccess),
+                    const Gap(34),
                     Text(
                       'Device Added Successfully!',
                       style: Theme.of(context).textTheme.headlineMedium,
@@ -59,7 +62,7 @@ class AddedDeviceScreen extends StatelessWidget {
                           }
                         },
                         child: Text(
-                          'Go to device',
+                          'Go to devices',
                           style: Theme.of(context).textTheme.labelLarge,
                         ),
                       ),

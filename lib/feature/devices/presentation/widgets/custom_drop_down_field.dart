@@ -62,11 +62,10 @@ class _CustomDropdownFieldState<T> extends State<CustomDropdownField<T>> {
         DropdownButtonFormField2<T>(
           isExpanded: true,
           isDense: true,
-
           hint: Text(
             widget.hint ?? '',
             style: Theme.of(context).textTheme.bodySmall?.copyWith(
-              color: AppColors.primaryTextColor.withOpacity(0.7),
+              color: AppColors.primaryTextColor.withValues(alpha: 0.7),
               fontSize: 14.sp,
             ),
           ),
@@ -74,8 +73,10 @@ class _CustomDropdownFieldState<T> extends State<CustomDropdownField<T>> {
           decoration: InputDecoration(
             filled: true,
             fillColor: AppColors.backGroundColor,
-            contentPadding:
-            EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+            contentPadding: EdgeInsets.symmetric(
+              horizontal: 12.w,
+              vertical: 12.h,
+            ),
             enabledBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(12.r),
               borderSide: const BorderSide(color: AppColors.secondaryTextColor),
@@ -95,7 +96,7 @@ class _CustomDropdownFieldState<T> extends State<CustomDropdownField<T>> {
           dropdownStyleData: DropdownStyleData(
             maxHeight: 250.h,
             decoration: BoxDecoration(
-              color: AppColors.backGroundColor,
+              color: AppColors.lineColor,
               borderRadius: BorderRadius.circular(12.r),
               border: Border.all(color: AppColors.borderLineColor),
             ),
@@ -103,21 +104,22 @@ class _CustomDropdownFieldState<T> extends State<CustomDropdownField<T>> {
 
           menuItemStyleData: MenuItemStyleData(
             padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 10.h),
+
           ),
 
           items: widget.items
               .map(
                 (item) => DropdownItem<T>(
-              value: item,
-              child: Text(
-                widget.itemLabel(item),
-                style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                  color: AppColors.primaryTextColor,
-                  fontSize: 14.sp,
+                  value: item,
+                  child: Text(
+                    widget.itemLabel(item),
+                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                      color: AppColors.primaryTextColor,
+                      fontSize: 14.sp,
+                    ),
+                  ),
                 ),
-              ),
-            ),
-          )
+              )
               .toList(),
 
           valueListenable: selectedValue,
@@ -126,9 +128,18 @@ class _CustomDropdownFieldState<T> extends State<CustomDropdownField<T>> {
             selectedValue.value = value;
             if (widget.onChanged != null) widget.onChanged!(value);
           },
-
-
-
+          dropdownSeparator: DropdownSeparator(
+            height: 1.h,
+            child: Divider(
+              height: 1.h,
+              thickness: 1.h,
+              color: AppColors.borderLineColor.withValues(
+                alpha: 0.5,
+              ),
+              indent: 10.w,
+              endIndent: 10.w,
+            ),
+          ),
         ),
       ],
     );

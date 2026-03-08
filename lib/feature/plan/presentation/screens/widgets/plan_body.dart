@@ -23,6 +23,11 @@ class PlanBody extends StatelessWidget {
               SizedBox(height: 50.h),
             ],
           )
-        : const NoDeviceWidget();
+        : Column(
+          children: [
+            const CustomAppBar(label: 'My Energy Plan', showBackIcon: false),
+            const NoDeviceWidget(),
+          ],
+        );
   }
 }

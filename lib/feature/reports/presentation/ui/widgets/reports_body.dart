@@ -35,7 +35,13 @@ class ReportsBody extends StatelessWidget {
           Gap(100.h),
         ],
       )
-          : const NoDeviceWidget(),
+          : const Column(
+            children: [
+              CustomAppBar(label: "Reports", showBackIcon: false),
+
+              NoDeviceWidget(),
+            ],
+          ),
     );
   }
 }

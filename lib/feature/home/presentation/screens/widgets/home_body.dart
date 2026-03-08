@@ -36,7 +36,12 @@ class HomeBody extends StatelessWidget {
         }
 
         if (state.allDevices.isEmpty && state.getDevicesStatus == RequestState.success) {
-          return const NoDeviceWidget();
+          return Column(
+            children: [
+              WelcomeCard(),
+              const NoDeviceWidget(),
+            ],
+          );
         }
 
         return SingleChildScrollView(

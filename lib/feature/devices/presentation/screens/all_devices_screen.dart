@@ -42,9 +42,7 @@ class _AllDevicesScreenState extends State<AllDevicesScreen> {
                 showBackIcon: false,
                 isDevices: true,
                 onTap: () async {
-                  await context.push(
-                    AppRouter.kAddNewDevice,
-                  );
+                  await context.push(AppRouter.kAddNewDevice);
                 },
               ),
               SizedBox(height: 40.h),
