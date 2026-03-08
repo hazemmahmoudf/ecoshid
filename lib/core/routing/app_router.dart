@@ -1,0 +1,370 @@
+import 'dart:developer';
+
+import 'package:ecoshid/core/di/dependency_injection.dart';
+import 'package:ecoshid/feature/auth/logic/login_cubit/auth_cubit.dart';
+import 'package:ecoshid/feature/auth/logic/reset_code_cubit/reset_code_cubit.dart';
+import 'package:ecoshid/feature/auth/logic/reset_password_cubit/reset_password_cubit.dart';
+import 'package:ecoshid/feature/profile/presentation/screens/privacy_policy_screen.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
+import '../../feature/auth/data/repos/forget_password_repo.dart';
+import '../../feature/auth/logic/forget_password_cubit/forget_password_cubit.dart';
+import '../../feature/auth/logic/register_cubit/register_cubit.dart';
+import '../../feature/auth/presentation/cubit/login_form/login_form_cubit.dart';
+import '../../feature/auth/presentation/cubit/new_password_form/new_password_form_cubit.dart';
+import '../../feature/auth/presentation/cubit/otp_form/otp_form_cubit.dart';
+import '../../feature/auth/presentation/cubit/register_form/register_form_cubit.dart';
+import '../../feature/auth/presentation/ui/screens/login_screen.dart';
+import '../../feature/auth/presentation/ui/screens/register_screen.dart';
+import '../../feature/auth/presentation/ui/screens/forgot_password_screen.dart';
+import '../../feature/auth/presentation/ui/screens/otp_verification_screen.dart';
+import '../../feature/auth/presentation/ui/screens/success_screen.dart';
+import '../../feature/auth/presentation/ui/screens/create_new_password_screen.dart';
+
+import '../../feature/devices/logic/category/category_cubit.dart';
+import '../../feature/devices/logic/device/device_cubit.dart';
+import '../../feature/devices/logic/location/location_cubit.dart';
+import '../../feature/devices/presentation/screens/device_details_screen.dart';
+import '../../feature/onboarding/presentation/cubit/onboard_cubit.dart';
+import '../../feature/onboarding/presentation/ui/onboarding_screen.dart';
+
+import '../../feature/profile/data/repos/profile_repo.dart';
+import '../../feature/profile/logic/change_password_cubit/change_password_cubit.dart';
+import '../../feature/profile/logic/profile_cubit/profile_cubit.dart';
+import '../../feature/profile/logic/update_profile_cubit/edit_profile_cubit.dart';
+import '../../feature/profile/presentation/screens/change_password_screen.dart';
+import '../../feature/profile/presentation/screens/edit_profile_screen.dart';
+import '../../feature/splash/presentation/ui/splash_screen.dart';
+import '../../feature/devices/presentation/screens/add_new_device_screen.dart';
+import '../../feature/devices/presentation/screens/search_for_sensors_screen.dart';
+import '../../feature/devices/presentation/screens/device_nearby_screen.dart';
+import '../../feature/devices/presentation/screens/connecting_screen.dart';
+import '../../feature/devices/presentation/screens/added_device_screen.dart';
+import '../../feature/plan/presentation/screens/monthly_plan_screen.dart';
+import '../../feature/notification/presentation/ui/notification_screen.dart';
+import '../widgets/main_layout.dart';
+
+abstract class AppRouter {
+  // ================= ROUTE STRINGS =================
+
+  static const kSplash = '/';
+  static const kOnboarding = '/onboarding';
+  static const kLogin = '/login';
+  static const kRegister = '/register';
+  static const kForgot = '/forgot';
+  static const kOtp = '/otp';
+  static const kResetPassword = '/rest_password';
+  static const kSuccess = '/success';
+  static const kMainLayout = '/mainLayout';
+  static const kDeviceDetails = '/deviceDetails';
+  static const kMonthlyPlan = '/monthlyPlan';
+  static const kEditProfile = '/edit-profile';
+  static const kChangePassword = '/change-password';
+  static const kPrivacyPolicy = '/privacy-policy';
+  static const kAddNewDevice = '/addNewDevice';
+  static const kSearchForSensors = '/searchForSensors';
+  static const kDeviceNearby = '/deviceNearby';
+  static const kConnecting = '/connecting';
+  static const kAddedDevice = '/addedDevice';
+  static const kNotification = '/notification';
+
+  // ================= GO ROUTER =================
+
+  static final router = GoRouter(
+    initialLocation: kSplash,
+    routes: [
+      GoRoute(
+        path: kSplash,
+        pageBuilder: (context, state) => CustomTransitionPage(
+          key: state.pageKey,
+          child: const SplashScreen(),
+          transitionsBuilder: customNavigateAnimation,
+        ),
+      ),
+
+      GoRoute(
+        path: kOnboarding,
+        pageBuilder: (context, state) => CustomTransitionPage(
+          key: state.pageKey,
+          child: BlocProvider(
+            create: (_) => OnboardCubit(),
+            child: const OnboardingScreen(),
+          ),
+          transitionsBuilder: customNavigateAnimation,
+        ),
+      ),
+
+      GoRoute(
+        path: kLogin,
+        pageBuilder: (context, state) => CustomTransitionPage(
+          key: state.pageKey,
+          child: MultiBlocProvider(
+            providers: [
+              BlocProvider(create: (_) => LoginFormCubit()),
+              BlocProvider(create: (context) => getIt<AuthCubit>()),
+            ],
+            child: const LoginScreen(),
+          ),
+          transitionsBuilder: customNavigateAnimation,
+        ),
+      ),
+
+      ShellRoute(
+        builder: (context, state, child) {
+          return MultiBlocProvider(
+            providers: [BlocProvider(create: (_) => getIt<RegisterCubit>())],
+            child: child,
+          );
+        },
+        routes: [
+          GoRoute(
+            path: kRegister,
+            pageBuilder: (context, state) => CustomTransitionPage(
+              key: state.pageKey,
+              child: BlocProvider(
+                create: (context) => RegisterFormCubit(),
+                child: const RegisterScreen(),
+              ),
+              transitionsBuilder: customNavigateAnimation,
+            ),
+          ),
+          GoRoute(
+            path: kForgot,
+            pageBuilder: (context, state) => CustomTransitionPage(
+              key: state.pageKey,
+              child: BlocProvider(
+                create: (context) =>
+                    ForgetPasswordCubit(getIt<ForgetPasswordRepo>()),
+                child: const ForgotPasswordScreen(),
+              ),
+              transitionsBuilder: customNavigateAnimation,
+            ),
+          ),
+          GoRoute(
+            path: kOtp,
+            pageBuilder: (context, state) => CustomTransitionPage(
+              key: state.pageKey,
+              child: MultiBlocProvider(
+                providers: [
+                  BlocProvider(create: (_) => getIt<ForgetPasswordCubit>()),
+                  BlocProvider(create: (_) => OtpFormCubit()),
+                  BlocProvider(create: (context) => getIt<ResetCodeCubit>()),
+                ],
+                child: const OtpVerificationScreen(),
+              ),
+              transitionsBuilder: customNavigateAnimation,
+            ),
+          ),
+          GoRoute(
+            path: kResetPassword,
+            pageBuilder: (context, state) => CustomTransitionPage(
+              key: state.pageKey,
+              child: MultiBlocProvider(
+                providers: [
+                  BlocProvider(create: (_) => NewPasswordFormCubit()),
+                  BlocProvider(
+                    create: (context) => getIt<ResetPasswordCubit>(),
+                  ),
+                ],
+                child: const CreateNewPasswordScreen(),
+              ),
+              transitionsBuilder: customNavigateAnimation,
+            ),
+          ),
+          GoRoute(
+            path: kSuccess,
+            pageBuilder: (context, state) => CustomTransitionPage(
+              key: state.pageKey,
+              child: const SuccessScreen(),
+              transitionsBuilder: customNavigateAnimation,
+            ),
+          ),
+          GoRoute(
+            path: kMainLayout,
+            pageBuilder: (context, state) {
+              final extra = state.extra as Map<String, dynamic>?;
+
+              final initialIndex = extra?['initialIndex'] ?? 0;
+              final fromLogin = extra?['fromLogin'] ?? false;
+
+              return CustomTransitionPage(
+                key: state.pageKey,
+                child: MainLayout(
+                  initialIndex: initialIndex,
+                  fromLogin: fromLogin,
+                ),
+                transitionsBuilder: customNavigateAnimation,
+              );
+            },
+          ),
+          GoRoute(
+            path: AppRouter.kEditProfile,
+            pageBuilder: (context, state) => CustomTransitionPage(
+              key: state.pageKey,
+              child: MultiBlocProvider(
+                providers: [
+                  BlocProvider(
+                    create: (context) =>
+                        EditProfileCubit(getIt<ProfileRepo>())..loadFromCache(),
+                  ),
+                  BlocProvider(create: (context) => getIt<ProfileCubit>()),
+                ],
+                child: const EditProfileScreen(),
+              ),
+              transitionsBuilder: customNavigateAnimation,
+            ),
+          ),
+
+          GoRoute(
+            path: kChangePassword,
+            pageBuilder: (context, state) => CustomTransitionPage(
+              key: state.pageKey,
+              child: MultiBlocProvider(
+                providers: [
+                  BlocProvider(
+                    create: (context) => getIt<ChangePasswordCubit>(),
+                  ),
+                  BlocProvider(create: (_) => NewPasswordFormCubit()),
+                ],
+                child: const ChangePasswordScreen(),
+              ),
+              transitionsBuilder: customNavigateAnimation,
+            ),
+          ),
+
+          // ====== Internal Screens ======
+          GoRoute(
+            path: kDeviceDetails,
+            pageBuilder: (context, state) {
+              final data = state.extra as Map<String, dynamic>;
+              final String deviceId = data["deviceId"];
+              final cubit = data["cubit"];
+              return CustomTransitionPage(
+                key: state.pageKey,
+                child: BlocProvider(
+                  create: (context) =>
+                      getIt<DeviceCubit>()..getDeviceById(deviceId),
+                  child: DeviceDetailsScreen(deviceId: deviceId, cubit: cubit),
+                ),
+                transitionsBuilder: customNavigateAnimation,
+              );
+            },
+          ),
+
+          GoRoute(
+            path: kMonthlyPlan,
+            pageBuilder: (context, state) => CustomTransitionPage(
+              key: state.pageKey,
+              child: const MonthlyPlanScreen(),
+              transitionsBuilder: customNavigateAnimation,
+            ),
+          ),
+
+          GoRoute(
+            path: kPrivacyPolicy,
+            pageBuilder: (context, state) => CustomTransitionPage(
+              key: state.pageKey,
+              child: const PrivacyPolicyScreen(),
+              transitionsBuilder: customNavigateAnimation,
+            ),
+          ),
+          GoRoute(
+            path: kNotification,
+            pageBuilder: (context, state) => CustomTransitionPage(
+              key: state.pageKey,
+              child: const NotificationScreen(),
+              transitionsBuilder: customNavigateAnimation,
+            ),
+          ),
+          GoRoute(
+            path: kAddNewDevice,
+            pageBuilder: (context, state) {
+              final data = state.extra as Map<String, dynamic>?;
+              final String? deviceId = data?["deviceId"];
+              final deviceCubit = data?["cubit"] ?? getIt<DeviceCubit>();
+
+              return CustomTransitionPage(
+                key: state.pageKey,
+                child: MultiBlocProvider(
+                  providers: [
+                    BlocProvider(create: (context) => getIt<DeviceCubit>()),
+                    BlocProvider(create: (context) => getIt<CategoryCubit>()),
+                    BlocProvider(create: (context) => getIt<LocationCubit>()),
+                  ],
+                  child: AddNewDeviceScreen(id: deviceId),
+                ),
+                transitionsBuilder: customNavigateAnimation,
+              );
+            },
+          ),
+          GoRoute(
+            path: kSearchForSensors,
+            pageBuilder: (context, state) {
+              final data = state.extra as Map<String, dynamic>;
+              final cubit = data["cubit"];
+
+              return CustomTransitionPage(
+                key: state.pageKey,
+                child: SearchForSensorsScreen(deviceCubit: cubit),
+                transitionsBuilder: customNavigateAnimation,
+              );
+            },
+          ),
+
+          // GoRoute(
+          //   path: kDeviceNearby,
+          //   pageBuilder: (context, state) => CustomTransitionPage(
+          //     key: state.pageKey,
+          //     child: const DeviceNearbyScreen(),
+          //     transitionsBuilder: customNavigateAnimation,
+          //   ),
+          // ),
+          GoRoute(
+            path: kConnecting,
+            pageBuilder: (context, state) {
+              return CustomTransitionPage(
+                key: state.pageKey,
+                child: const ConnectingScreen(),
+                transitionsBuilder: customNavigateAnimation,
+              );
+            },
+          ),
+
+          GoRoute(
+              path: kAddedDevice,
+              pageBuilder: (context, state) {
+                final data = state.extra as Map<String, dynamic>?;
+                final cubit = data?["cubit"];
+
+                return CustomTransitionPage(
+                  key: state.pageKey,
+                  child: AddedDeviceScreen(cubit: cubit),
+                  transitionsBuilder: customNavigateAnimation,
+                );
+              }
+          ),
+        ],
+      ),
+    ],
+  );
+}
+
+Widget customNavigateAnimation(
+  BuildContext context,
+  Animation<double> animation,
+  Animation<double> secondaryAnimation,
+  Widget child,
+) {
+  const begin = Offset(1.0, 0.0);
+  const end = Offset.zero;
+  const curve = Curves.easeInOutCubic;
+
+  final tween = Tween(begin: begin, end: end).chain(CurveTween(curve: curve));
+  final offsetAnimation = animation.drive(tween);
+
+  return SlideTransition(
+    position: offsetAnimation,
+    child: FadeTransition(opacity: animation, child: child),
+  );
+}
