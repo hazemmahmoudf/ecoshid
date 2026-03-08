@@ -77,6 +77,7 @@ class _SplashScreenState extends State<SplashScreen>
     try {
       final token = await SecureStorageService.instance.readAccessToken();
       final prefs = await SharedPreferences.getInstance();
+      final role = prefs.getString('role');
       final hasSeenOnboarding = prefs.getBool('has_seen_onboarding') ?? false;
 
       if (!mounted) return;
@@ -84,7 +85,17 @@ class _SplashScreenState extends State<SplashScreen>
       if (token != null && token.isNotEmpty) {
         final profileCubit = getIt<ProfileCubit>();
         await profileCubit.loadProfileFromCache();
-        context.go(AppRouter.kMainLayout);
+       
+        // Navigate based on role
+        if (role == 'admin') {
+          context.go(AppRouter.kAdminHome);
+        } else if (role == null) {
+          // Token exists but no role - clear tokens and go to login
+          await SecureStorageService.instance.clearTokens();
+          context.go(AppRouter.kLogin);
+        } else {
+          context.go(AppRouter.kMainLayout);
+        }
       } else {
         if (hasSeenOnboarding) {
           context.go(AppRouter.kLogin);
@@ -101,10 +112,9 @@ class _SplashScreenState extends State<SplashScreen>
 
   @override
   Widget build(BuildContext context) {
-    return AppBackground(
-      child: Scaffold(
-        backgroundColor: Colors.transparent,
-        body: FadeTransition(
+    return Scaffold(
+      body: AppBackground(
+        child: FadeTransition(
           opacity: _fadeOutAnimation,
           child: Center(
             child: FadeTransition(

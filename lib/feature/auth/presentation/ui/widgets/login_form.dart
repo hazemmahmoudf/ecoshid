@@ -42,12 +42,16 @@ class LoginForm extends StatelessWidget {
   return BlocListener<AuthCubit, AuthState>(
   listener: (context, state) {
     state.maybeWhen(
-      success: (user) {
+      success: (role) {
         // Redirect to MainLayout
-       context.pushReplacement(
-                  AppRouter.kMainLayout,
-                  extra: {'initialIndex': 0,'fromLogin': true},
-                );
+       if (role != 'admin') {
+  context.pushReplacement(
+             AppRouter.kMainLayout,
+             extra: {'initialIndex': 0,'fromLogin': true},
+           );
+}else if (role == 'admin') {
+              context.go(AppRouter.kAdminHome);
+            }
       },
       orElse: () {},
     );

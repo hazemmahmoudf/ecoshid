@@ -6,6 +6,7 @@ import 'package:ecoshid/feature/profile/presentation/screens/privacy_policy_scre
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import '../../feature/admin/presentation/admin_home_screen.dart';
 import '../../feature/auth/data/repos/forget_password_repo.dart';
 import '../../feature/auth/logic/forget_password_cubit/forget_password_cubit.dart';
 import '../../feature/auth/logic/register_cubit/register_cubit.dart';
@@ -64,6 +65,7 @@ abstract class AppRouter {
   static const kConnecting = '/connecting';
   static const kAddedDevice = '/addedDevice';
   static const kNotification = '/notification';
+  static const kAdminHome = '/adminHome';
 
   // ================= GO ROUTER =================
 
@@ -304,6 +306,17 @@ abstract class AppRouter {
             pageBuilder: (context, state) => CustomTransitionPage(
               key: state.pageKey,
               child: const AddedDeviceScreen(),
+              transitionsBuilder: customNavigateAnimation,
+            ),
+          ),
+          GoRoute(
+            path: kAdminHome,
+            pageBuilder: (context, state) => CustomTransitionPage(
+              key: state.pageKey,
+              child: BlocProvider(
+                create: (context) => getIt<AuthCubit>(),
+                child: const AdminHomeScreen(),
+              ),
               transitionsBuilder: customNavigateAnimation,
             ),
           ),

@@ -186,7 +186,7 @@ if (result != null) {
                  TileRowModel(
                       isLogOut: true,
                       label: 'Logout',
-                      iconRight: AppIcons.logOut,
+                      iconRight: AppIcons.logout2,
                       actionType: TileActionType.dialog,
                       onTap: () {
                         showConfirmDialog(

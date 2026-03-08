@@ -13,7 +13,7 @@ class AppIcons {
   static const String update = "assets/icons/update.svg";
   static const String edit = "assets/icons/edit.svg";
   static const String trash = "assets/icons/trash.svg";
-  static const String logOut = "assets/icons/log_out.svg";
+  static const String logout2 = "assets/icons/log_out.svg";
   static const String password2 = "assets/icons/password_2.svg";
   static const String arrowRigthWhite = "assets/icons/arrow_right_white.svg";
   static const String hour = "assets/icons/hour.svg";
@@ -42,6 +42,7 @@ class AppIcons {
   static const String timer = "assets/icons/timer.svg";
   static const String power_2 = "assets/icons/power_2.svg";
   static const String wifi = "assets/icons/wifi.svg";
+  static const String profile2 = "assets/icons/profile_green.svg";
 
   static const String arrowUpRound = "assets/icons/arrow_up-01_round.svg";
   static const String darkModes = "assets/icons/dark_modes.svg";
