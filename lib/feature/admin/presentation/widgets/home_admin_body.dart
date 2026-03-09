@@ -48,6 +48,7 @@ class HomeAdminBody extends StatelessWidget {
                     borderWidth: 1,
                     color: AppColors.bgCardColor,
                     onPressed: () {
+                      context.push(AppRouter.kAdminLocations);
                     },
                     child: Text(
                       'Manage Locations',

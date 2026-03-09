@@ -50,7 +50,6 @@ class _AddBadgesBodyState extends State<AddBadgesBody> {
       return;
     }
 
-    // TODO: send create badge request to backend
   }
 
   @override

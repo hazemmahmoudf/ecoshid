@@ -3,6 +3,7 @@ import 'package:ecoshid/feature/admin/presentation/badges_screen.dart';
 import 'package:ecoshid/feature/admin/presentation/categories_screen.dart';
 import 'package:ecoshid/feature/admin/presentation/edit_badges_screen.dart';
 import 'package:ecoshid/feature/admin/presentation/edit_categories_screen.dart';
+import 'package:ecoshid/feature/admin/presentation/edit_locations_screen.dart';
 import 'package:ecoshid/feature/auth/logic/login_cubit/auth_cubit.dart';
 import 'package:ecoshid/feature/auth/logic/reset_code_cubit/reset_code_cubit.dart';
 import 'package:ecoshid/feature/auth/logic/reset_password_cubit/reset_password_cubit.dart';
@@ -12,7 +13,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import '../../feature/admin/presentation/add_badges_screen.dart';
 import '../../feature/admin/presentation/add_categories_screen.dart';
+import '../../feature/admin/presentation/add_locations_screen.dart';
 import '../../feature/admin/presentation/admin_home_screen.dart';
+import '../../feature/admin/presentation/locations_screen.dart';
 import '../../feature/auth/data/repos/forget_password_repo.dart';
 import '../../feature/auth/logic/forget_password_cubit/forget_password_cubit.dart';
 import '../../feature/auth/logic/register_cubit/register_cubit.dart';
@@ -78,6 +81,9 @@ abstract class AppRouter {
   static const kAdminBadges = '/adminBadges';
   static const kAddBadges = '/addBadges';
   static const kEditBadges = '/editBadges';
+  static const kAdminLocations = '/adminLocations';
+  static const kAddLocations = '/addLocations';
+  static const kEditLocations = '/editLocations';
 
   // ================= GO ROUTER =================
 
@@ -377,6 +383,30 @@ abstract class AppRouter {
             pageBuilder: (context, state) => CustomTransitionPage(
               key: state.pageKey,
               child: const EditBadgesScreen(),
+              transitionsBuilder: customNavigateAnimation,
+            ),
+          ),
+          GoRoute(
+            path: kAdminLocations,
+            pageBuilder: (context, state) => CustomTransitionPage(
+              key: state.pageKey,
+              child: const LocationsScreen(),
+              transitionsBuilder: customNavigateAnimation,
+            ),
+          ),
+          GoRoute(
+            path: kAddLocations,
+            pageBuilder: (context, state) => CustomTransitionPage(
+              key: state.pageKey,
+              child: const AddLocationsScreen(),
+              transitionsBuilder: customNavigateAnimation,
+            ),
+          ),
+          GoRoute(
+            path: kEditLocations,
+            pageBuilder: (context, state) => CustomTransitionPage(
+              key: state.pageKey,
+              child: const EditLocationsScreen(),
               transitionsBuilder: customNavigateAnimation,
             ),
           ),

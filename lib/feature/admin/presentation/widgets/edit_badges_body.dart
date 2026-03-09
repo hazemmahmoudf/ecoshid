@@ -73,8 +73,6 @@ class _EditBadgesBodyState extends State<EditBadgesBody> {
       return;
     }
 
-    // TODO: send update badge request to backend
-
     CustomSnackbar.showSuccess(context, 'Badge updated successfully');
   }
 
