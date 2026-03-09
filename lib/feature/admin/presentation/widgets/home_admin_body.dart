@@ -64,6 +64,7 @@ class HomeAdminBody extends StatelessWidget {
                     borderWidth: 1,
                     color: AppColors.bgCardColor,
                     onPressed: () {
+                    context.push(AppRouter.kAdminBadges);
                     },
                     child: Text(
                       'Manage Badges',

@@ -17,7 +17,7 @@ class AppIcons {
   static const String password2 = "assets/icons/password_2.svg";
   static const String arrowRigthWhite = "assets/icons/arrow_right_white.svg";
   static const String hour = "assets/icons/hour.svg";
-
+  static const String badge1 = "assets/icons/badge1.svg";
   static const String arrowDown = "assets/icons/arrow_down.svg";
   static const String bluetooth = "assets/icons/bluetooth.svg";
   static const String eyeHide = "assets/icons/eye_hide.svg";
@@ -29,7 +29,7 @@ class AppIcons {
   static const String reports = "assets/icons/Reports.svg";
   static const String timer2 = "assets/icons/Timer_2.svg";
   static const String washingMachine = "assets/icons/washing_machine.svg";
-
+  static const String location = "assets/icons/location.svg";
   static const String arrowRightRound = "assets/icons/arrow_right-01_round.svg";
   static const String devices = "assets/icons/devices.svg";
   static const String eyeShow = "assets/icons/eye_show.svg";
