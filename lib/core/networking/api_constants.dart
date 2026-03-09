@@ -9,6 +9,7 @@ class ApiConstants {
   static const String logout = "auth/logout";
   static const String profile = "users/profile";
   static const String changePassword = "users/profile/change-password";
+  static const String addCategory = "categories";
 }
 
 class ApiErrors {

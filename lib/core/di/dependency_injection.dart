@@ -1,8 +1,10 @@
 import 'package:dio/dio.dart';
 import 'package:ecoshid/core/networking/api_service.dart';
 import 'package:ecoshid/core/networking/dio_factory.dart';
+import 'package:ecoshid/feature/admin/data/repos/category_repo.dart';
 import 'package:get_it/get_it.dart';
 
+import '../../feature/admin/logic/add_category_cubit.dart/add_category_cubit.dart';
 import '../../feature/auth/data/repos/auth_repo.dart';
 import '../../feature/auth/data/repos/forget_password_repo.dart';
 import '../../feature/auth/data/repos/register_repo.dart';
@@ -55,4 +57,6 @@ Future<void> setupGetIt() async {
   getIt.registerFactory<ChangePasswordCubit>(
     () => ChangePasswordCubit(getIt()),
   );
+    getIt.registerLazySingleton<CategoryRepo>(() => CategoryRepo(getIt()));
+  getIt.registerFactory<AddCategoryCubit>(() => AddCategoryCubit(getIt()));
 }

@@ -49,7 +49,7 @@ class CustomSnackbar {
               child: Text(
                 message,
                 style: TextStyle(
-                  color: AppColors.primaryColor,
+                  color: AppColors.primaryTextColor,
                   fontSize: 14.sp,
                   fontWeight: FontWeight.w600,
                 ),

@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:retrofit/error_logger.dart';
 import 'package:retrofit/http.dart';
 
+import '../../feature/admin/data/models/add_category_response_body.dart';
 import '../../feature/auth/data/model/auth_response.dart';
 import '../../feature/auth/data/model/default_response.dart';
 import '../../feature/auth/data/model/forget_password_request_body.dart';
@@ -45,11 +46,11 @@ abstract class ApiService {
     @Body() ResetPasswordRequestBody resetPasswordRequestBody,
   );
 
-    // ================= PROFILE =================
+  // ================= PROFILE =================
 
   @GET(ApiConstants.profile)
   Future<ProfileResponse> getProfile();
-  
+
   @PUT(ApiConstants.profile)
   Future<ProfileResponse> updateProfile(@Body() UpdateProfileRequest request);
 
@@ -58,7 +59,6 @@ abstract class ApiService {
     @Body() ChangePasswordRequest request,
   );
 
-
   // ================= GENERAL =================
 
   @DELETE(ApiConstants.profile)
@@ -66,4 +66,8 @@ abstract class ApiService {
 
   @POST(ApiConstants.logout)
   Future<DefaultResponse> logout();
+
+  @POST(ApiConstants.addCategory)
+  @MultiPart()
+  Future<AddCategoryResponseBody> addCategory(@Body() FormData formData);
 }

@@ -11,6 +11,7 @@ import 'package:ecoshid/feature/profile/presentation/screens/privacy_policy_scre
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import '../../feature/admin/logic/add_category_cubit.dart/add_category_cubit.dart';
 import '../../feature/admin/presentation/add_badges_screen.dart';
 import '../../feature/admin/presentation/add_categories_screen.dart';
 import '../../feature/admin/presentation/add_locations_screen.dart';
@@ -350,10 +351,13 @@ abstract class AppRouter {
             path: kAddCategories,
             pageBuilder: (context, state) => CustomTransitionPage(
               key: state.pageKey,
-              child: const AddCategoriesScreen(),
+              child: BlocProvider(
+                create: (context) => AddCategoryCubit(getIt()),
+                child: const AddCategoriesScreen(),
+              ),
               transitionsBuilder: customNavigateAnimation,
             ),
-            ),
+          ),
           GoRoute(
             path: kEditCategories,
             pageBuilder: (context, state) => CustomTransitionPage(
@@ -361,7 +365,7 @@ abstract class AppRouter {
               child: const EditCategoriesScreen(),
               transitionsBuilder: customNavigateAnimation,
             ),
-            ),
+          ),
           GoRoute(
             path: kAdminBadges,
             pageBuilder: (context, state) => CustomTransitionPage(
