@@ -10,11 +10,15 @@ import '../../../../core/constants/app_colors.dart';
 import '../../../../core/networking/api_result.dart';
 import '../../../../core/routing/app_router.dart';
 import '../../../../core/widgets/app_snackbar.dart';
+import '../../../../core/widgets/icon_widget.dart';
 import '../../../../core/widgets/show_confirm_dialog.dart';
 import '../../../auth/logic/login_cubit/auth_cubit.dart';
 
 class AdminAppbar extends StatelessWidget {
-  const AdminAppbar({super.key});
+  final String text;
+  final bool isHome;
+  final VoidCallback? onTap;
+  const AdminAppbar({super.key, required this.text, this.isHome = false, this.onTap });
 
   void _handleLogout(BuildContext context) {
     showConfirmDialog(
@@ -59,27 +63,51 @@ class AdminAppbar extends StatelessWidget {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        SvgPicture.asset(
-          AppIcons.profile2,
-          width: 37.w,
-          height: 37.h,
-        ),
+        isHome
+            ? SvgPicture.asset(AppIcons.profile2, width: 37.w, height: 37.h)
+            : IconWidget(
+                onTap: () {
+                  if (GoRouter.of(context).canPop()) {
+                    GoRouter.of(context).pop();
+                  }
+                },
+                isDevice: false,
+                icon: AppIcons.lightArrowLeft,
+                borderRadius: 12,
+                width: 26.w,
+                height: 26.h,
+              ),
         Text(
-          "Admin Panel",
+          text,
           style: TextStyle(
             fontSize: 24.sp,
             fontWeight: FontWeight.bold,
             color: Colors.white,
           ),
         ),
-        GestureDetector(
-          onTap: () => _handleLogout(context),
-          child: SvgPicture.asset(
-            AppIcons.logout2,
-            width: 37.w,
-            height: 37.h,
-          ),
-        ),
+        isHome
+            ? GestureDetector(
+                onTap: () => _handleLogout(context),
+                child: SvgPicture.asset(
+                  AppIcons.logout2,
+                  width: 37.w,
+                  height: 37.h,
+                ),
+              )
+            : GestureDetector(
+                onTap: onTap,
+                child: Container(
+                  width: 45.w,
+                  height: 45.h,
+                  decoration: const BoxDecoration(
+                    color: AppColors.primaryColor,
+                    shape: BoxShape.circle,
+                  ),
+                  child: Center(
+                    child: Icon(Icons.add, color: Colors.white, size: 30.sp),
+                  ),
+                ),
+              ),
       ],
     );
   }

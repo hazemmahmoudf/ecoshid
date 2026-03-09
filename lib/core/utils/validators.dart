@@ -131,4 +131,27 @@ class Validators {
     if (!regex.hasMatch(v)) return "Invalid email";
     return null;
   }
+
+  // ================= Category / Location / Badge Name =================
+static String? title(String? value) {
+  final v = _normalizeSpaces(value);
+
+  if (v.isEmpty) return "Enter name";
+
+  if (v.length < 2) {
+    return "Name too short";
+  }
+
+  if (v.length > 40) {
+    return "Name too long";
+  }
+
+  final regex = RegExp(r'^[\p{L}\s]+$', unicode: true);
+
+  if (!regex.hasMatch(v)) {
+    return "Name must contain letters only";
+  }
+
+  return null;
+}
 }

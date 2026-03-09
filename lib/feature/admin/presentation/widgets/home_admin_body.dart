@@ -1,9 +1,11 @@
 import 'package:ecoshid/core/constants/app_colors.dart';
+import 'package:ecoshid/core/routing/app_router.dart';
 import 'package:ecoshid/core/widgets/app_background.dart';
 import 'package:ecoshid/core/widgets/custom_button.dart';
 import 'package:ecoshid/feature/admin/presentation/widgets/admin_appbar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
 
 class HomeAdminBody extends StatelessWidget {
   const HomeAdminBody({super.key});
@@ -22,13 +24,14 @@ class HomeAdminBody extends StatelessWidget {
               ),
               child: Column(
                 children: [
-                  const AdminAppbar(),
+                  const AdminAppbar(text: 'Admin Panel', isHome: true),
                   SizedBox(height: 40.h),
                   CustomButton(
                     isActive: false,
                     borderWidth: 1,
                     color: AppColors.bgCardColor,
                     onPressed: () {
+                    context.push(AppRouter.kAdminCategories);
                     },
                     child: Text(
                       'Manage Categories',

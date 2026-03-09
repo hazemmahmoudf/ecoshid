@@ -1,4 +1,6 @@
 import 'package:ecoshid/core/di/dependency_injection.dart';
+import 'package:ecoshid/feature/admin/presentation/categories_screen.dart';
+import 'package:ecoshid/feature/admin/presentation/edit_categories_screen.dart';
 import 'package:ecoshid/feature/auth/logic/login_cubit/auth_cubit.dart';
 import 'package:ecoshid/feature/auth/logic/reset_code_cubit/reset_code_cubit.dart';
 import 'package:ecoshid/feature/auth/logic/reset_password_cubit/reset_password_cubit.dart';
@@ -6,6 +8,7 @@ import 'package:ecoshid/feature/profile/presentation/screens/privacy_policy_scre
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import '../../feature/admin/presentation/add_categories_screen.dart';
 import '../../feature/admin/presentation/admin_home_screen.dart';
 import '../../feature/auth/data/repos/forget_password_repo.dart';
 import '../../feature/auth/logic/forget_password_cubit/forget_password_cubit.dart';
@@ -66,6 +69,9 @@ abstract class AppRouter {
   static const kAddedDevice = '/addedDevice';
   static const kNotification = '/notification';
   static const kAdminHome = '/adminHome';
+  static const kAdminCategories = '/adminCategories';
+  static const kAddCategories = '/addCategories';
+  static const kEditCategories = '/editCategories';
 
   // ================= GO ROUTER =================
 
@@ -320,6 +326,30 @@ abstract class AppRouter {
               transitionsBuilder: customNavigateAnimation,
             ),
           ),
+           GoRoute(
+            path: kAdminCategories,
+            pageBuilder: (context, state) => CustomTransitionPage(
+              key: state.pageKey,
+              child: const CategoriesScreen(),
+              transitionsBuilder: customNavigateAnimation,
+            ),
+          ),
+            GoRoute(
+            path: kAddCategories,
+            pageBuilder: (context, state) => CustomTransitionPage(
+              key: state.pageKey,
+              child: const AddCategoriesScreen(),
+              transitionsBuilder: customNavigateAnimation,
+            ),
+            ),
+             GoRoute(
+            path: kEditCategories,
+            pageBuilder: (context, state) => CustomTransitionPage(
+              key: state.pageKey,
+              child: const EditCategoriesScreen(),
+              transitionsBuilder: customNavigateAnimation,
+            ),
+            ),
         ],
       ),
     ],

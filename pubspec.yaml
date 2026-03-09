@@ -50,6 +50,7 @@ dependencies:
   retrofit_generator: ^10.2.3
   dio: ^5.9.1
   syncfusion_flutter_gauges: ^32.2.7
+  file_picker: ^10.3.10
 
 dev_dependencies:
   flutter_test:
