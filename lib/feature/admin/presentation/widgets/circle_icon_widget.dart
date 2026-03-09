@@ -30,13 +30,36 @@ class CircularIconWidget extends StatelessWidget {
         shape: BoxShape.circle, 
       ),
       child: Center(
-        child: SvgPicture.asset(
-          icon,
-          width: iconSize.w,  
-          height: iconSize.h,
-          color: iconColor,
-        ),
+        child: _buildIcon(iconColor),
       ),
     );
+  }
+
+  Widget _buildIcon(Color iconColor) {
+    // Check if icon is a URL or a local asset
+    if (icon.startsWith('http://') || icon.startsWith('https://')) {
+      // Network image - use Image.network with svg_flutter or Image.network
+      return Image.network(
+        icon,
+        width: iconSize.w,
+        height: iconSize.h,
+        fit: BoxFit.contain,
+        errorBuilder: (context, error, stackTrace) {
+          return Icon(
+            Icons.image_not_supported,
+            size: iconSize.w,
+            color: iconColor,
+          );
+        },
+      );
+    } else {
+      // Local asset - use SvgPicture.asset
+      return SvgPicture.asset(
+        icon,
+        width: iconSize.w,  
+        height: iconSize.h,
+        color: iconColor,
+      );
+    }
   }
 }

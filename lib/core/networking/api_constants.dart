@@ -10,6 +10,11 @@ class ApiConstants {
   static const String profile = "users/profile";
   static const String changePassword = "users/profile/change-password";
   static const String addCategory = "categories";
+  static const String getCategories = "categories";
+    static const String getCategory = "categories/{id}";
+  static const String deleteCategory = "categories/{id}";
+  static const String putCategory = "categories/{id}";
+
 }
 
 class ApiErrors {

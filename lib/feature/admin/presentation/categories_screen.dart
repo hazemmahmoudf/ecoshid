@@ -1,5 +1,5 @@
-import 'package:ecoshid/feature/admin/presentation/widgets/categories_body.dart';
 import 'package:flutter/material.dart';
+import 'widgets/categories_body.dart';
 
 class CategoriesScreen extends StatelessWidget {
   const CategoriesScreen({super.key});

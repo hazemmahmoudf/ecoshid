@@ -12,6 +12,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import '../../feature/admin/logic/add_category_cubit.dart/add_category_cubit.dart';
+import '../../feature/admin/logic/categories_cubit.dart';
 import '../../feature/admin/presentation/add_badges_screen.dart';
 import '../../feature/admin/presentation/add_categories_screen.dart';
 import '../../feature/admin/presentation/add_locations_screen.dart';
@@ -343,7 +344,10 @@ abstract class AppRouter {
             path: kAdminCategories,
             pageBuilder: (context, state) => CustomTransitionPage(
               key: state.pageKey,
-              child: const CategoriesScreen(),
+              child: BlocProvider(
+               create: (_) => getIt<CategoriesCubit>()..fetchCategories(),
+                child: const CategoriesScreen(),
+              ),
               transitionsBuilder: customNavigateAnimation,
             ),
           ),

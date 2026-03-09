@@ -3,6 +3,7 @@ import 'package:retrofit/error_logger.dart';
 import 'package:retrofit/http.dart';
 
 import '../../feature/admin/data/models/add_category_response_body.dart';
+import '../../feature/admin/data/models/categories_response_body.dart';
 import '../../feature/auth/data/model/auth_response.dart';
 import '../../feature/auth/data/model/default_response.dart';
 import '../../feature/auth/data/model/forget_password_request_body.dart';
@@ -70,4 +71,9 @@ abstract class ApiService {
   @POST(ApiConstants.addCategory)
   @MultiPart()
   Future<AddCategoryResponseBody> addCategory(@Body() FormData formData);
+
+  // ================= CATEGORIES =================
+
+  @GET(ApiConstants.getCategories)
+  Future<CategoriesResponseBody> getCategories();
 }

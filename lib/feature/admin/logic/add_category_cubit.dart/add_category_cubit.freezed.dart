@@ -272,12 +272,12 @@ _$SuccessCopyWith<_Success> get copyWith => __$SuccessCopyWithImpl<_Success>(thi
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Success&&const DeepCollectionEquality().equals(other.category, category));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Success&&(identical(other.category, category) || other.category == category));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(category));
+int get hashCode => Object.hash(runtimeType,category);
 
 @override
 String toString() {
@@ -309,9 +309,9 @@ class __$SuccessCopyWithImpl<$Res>
 
 /// Create a copy of AddCategoryState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? category = freezed,}) {
+@pragma('vm:prefer-inline') $Res call({Object? category = null,}) {
   return _then(_Success(
-freezed == category ? _self.category : category // ignore: cast_nullable_to_non_nullable
+null == category ? _self.category : category // ignore: cast_nullable_to_non_nullable
 as AddCategoryResponseBody,
   ));
 }
