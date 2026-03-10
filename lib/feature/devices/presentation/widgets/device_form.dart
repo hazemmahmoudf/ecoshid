@@ -58,6 +58,8 @@ class _DeviceFormState extends State<DeviceForm> {
   @override
   void initState() {
     super.initState();
+    _categoryCubit = context.read<CategoryCubit>();
+    _locationCubit = context.read<LocationCubit>();
     _loadInitialData();
   }
 
@@ -70,13 +72,13 @@ class _DeviceFormState extends State<DeviceForm> {
 
   void _loadInitialData() {
     final deviceCubit = context.read<DeviceCubit>();
-
-    context.read<CategoryCubit>().getCategories();
-    context.read<LocationCubit>().getLocations();
+    
+    _categoryCubit.getCategories();
+    _locationCubit.getLocations();
 
     if (widget.deviceId == null) {
-      context.read<CategoryCubit>().clearSelection();
-      context.read<LocationCubit>().clearSelection();
+      _categoryCubit.clearSelection();
+      _locationCubit.clearSelection();
     } else {
       final device = deviceCubit.state.device;
       if (device != null && device.id == widget.deviceId) {
@@ -99,11 +101,11 @@ class _DeviceFormState extends State<DeviceForm> {
     _updateDropdowns(device);
   }
 
-  void _updateDropdowns(dynamic device) {
+  void _updateDropdowns(DeviceModel device) {
     if (_categoryCubit.state.categories.isNotEmpty) {
       try {
         final selectedCategory = _categoryCubit.state.categories.firstWhere(
-          (c) => c.id == device.categoryId,
+          (c) => c.id == device.category.id,
         );
         _categoryCubit.selectCategory(selectedCategory);
       } catch (_) {}
@@ -112,7 +114,7 @@ class _DeviceFormState extends State<DeviceForm> {
     if (_locationCubit.state.locations.isNotEmpty) {
       try {
         final selectedLocation = _locationCubit.state.locations.firstWhere(
-          (l) => l.id == device.locationId,
+          (l) => l.id == device.location.id,
         );
         _locationCubit.selectLocation(selectedLocation);
       } catch (_) {}

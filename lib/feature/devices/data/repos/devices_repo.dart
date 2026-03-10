@@ -10,6 +10,7 @@ import 'package:ecoshid/feature/devices/data/models/delete_device_response.dart'
 import 'package:ecoshid/feature/devices/data/models/device_model.dart';
 import 'package:ecoshid/feature/devices/data/models/location_model.dart';
 import 'package:ecoshid/feature/devices/data/models/update_device_request.dart';
+import 'package:ecoshid/feature/devices/data/models/update_device_response.dart';
 
 class DevicesRepo {
   final ApiService _apiService;
@@ -90,19 +91,21 @@ class DevicesRepo {
   }
 
   //   =================== Update device ==============
-  Future<ApiResult<DeviceModel>> updateDeviceById(
+  Future<ApiResult<UpdateDeviceResponse>> updateDeviceById(
     String deviceId,
     UpdateDeviceRequest device,
   ) async {
     try {
       final response = await _apiService.updateDevice(deviceId, device);
-      final updateDevice = response.data;
+      final updateDevice = response;
       log("device fetched:$updateDevice");
       log("success");
       log("response.updateDevice");
 
       return ApiResult.success(updateDevice);
     } catch (error) {
+      log("error");
+      print(error.toString());
       return ApiResult.failure(ErrorHandler.handle(error));
     }
   }
