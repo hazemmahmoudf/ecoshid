@@ -1,60 +1,54 @@
-  import 'package:ecoshid/feature/devices/data/models/threshold_model.dart';
-  import 'package:json_annotation/json_annotation.dart';
+import 'package:ecoshid/feature/devices/data/models/category_model.dart';
+import 'package:ecoshid/feature/devices/data/models/location_model.dart';
+import 'package:ecoshid/feature/devices/data/models/threshold_model.dart';
+import 'package:json_annotation/json_annotation.dart';
 
-  part 'device_model.g.dart';
+part 'device_model.g.dart';
 
-  @JsonSerializable()
+@JsonSerializable()
+class DeviceModel {
+  @JsonKey(name: '_id')
+  final String id;
 
-  class DeviceModel {
-    @JsonKey(name: '_id')
+  final String deviceId;
 
-    final String id;
+  final String name;
 
-    final String deviceId;
+  final String description;
+  @JsonKey(name: 'categoryId')
+  final CategoryModel category;
 
-    final String name;
+  final String userId;
 
-    final String description;
+  final String status;
+  @JsonKey(name: 'location')
+  final LocationModel location;
 
-    final String categoryId;
+  final bool isOnline;
 
-    final String userId;
+  final String createdAt;
 
-    final String status;
-    @JsonKey(name: 'location')
-    final String locationId;
+  final String updatedAt;
 
-    final bool isOnline;
+  final ThresholdsModel thresholds;
 
-    final String createdAt;
+  DeviceModel({
+    required this.id,
+    required this.deviceId,
+    required this.name,
+    required this.description,
+    required this.category,
+    required this.userId,
+    required this.status,
+    required this.location,
+    required this.isOnline,
+    required this.createdAt,
+    required this.updatedAt,
+    required this.thresholds,
+  });
 
-    final String updatedAt;
+  factory DeviceModel.fromJson(Map<String, dynamic> json) =>
+      _$DeviceModelFromJson(json);
 
-    final ThresholdsModel thresholds;
-
-    DeviceModel({
-      required this.id,
-      required this.deviceId,
-      required this.name,
-      required this.description,
-      required this.categoryId,
-      required this.userId,
-      required this.status,
-      required this.locationId,
-      required this.isOnline,
-      required this.createdAt,
-      required this.updatedAt,
-      required this.thresholds,
-    });
-
-
-    factory DeviceModel.fromJson(Map<String, dynamic> json) =>
-        _$DeviceModelFromJson(json);
-
-    Map<String, dynamic> toJson() => _$DeviceModelToJson(this);
-
-  }
-
-
-
-
+  Map<String, dynamic> toJson() => _$DeviceModelToJson(this);
+}

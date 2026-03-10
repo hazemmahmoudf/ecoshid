@@ -50,7 +50,7 @@ class CardDetails extends StatelessWidget {
                       children: [
                       IconWidget(
                           isActive: isDeviceOn,
-                          icon: AppIcons.tvNews,
+                          icon: device?.category.iconUrl ?? '',
                           borderRadius: 50.r,
                           width: 38.w,
                           height: 38.h,

@@ -8,7 +8,7 @@ class CategoryModel {
   final String id;
 
   final String name;
-
+  @JsonKey(name: 'icon')
   final String iconUrl;
 
   CategoryModel({

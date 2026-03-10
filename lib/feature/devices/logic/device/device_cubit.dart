@@ -54,7 +54,7 @@ class DeviceCubit extends Cubit<DeviceState> {
 
   void filterByLocation(String locationId) {
     final filtered = state.allDevices
-        .where((d) => d.locationId == locationId)
+        .where((d) => d.location.id == locationId)
         .toList();
 
     emit(
@@ -64,7 +64,7 @@ class DeviceCubit extends Cubit<DeviceState> {
 
   void filterByCategory(String categoryId) {
     final filtered = state.allDevices
-        .where((device) => device.categoryId == categoryId)
+        .where((device) => device.category.id == categoryId)
         .toList();
 
     emit(

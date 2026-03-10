@@ -5,11 +5,11 @@ import '../../../../core/networking/api_result.dart';
 import '../../../../core/utils/request_state.dart';
 import 'location_state.dart';
 
-class LocationCubit extends HydratedCubit<LocationState> {
+class LocationCubit extends Cubit<LocationState> {
   final DevicesRepo _devicesRepo;
   LocationCubit({required DevicesRepo devicesRepo})
-      : _devicesRepo = devicesRepo,
-        super(const LocationState());
+    : _devicesRepo = devicesRepo,
+      super(const LocationState());
 
   Future<void> getLocations() async {
     emit(state.copyWith(getLocationsStatus: RequestState.loading));
@@ -40,25 +40,5 @@ class LocationCubit extends HydratedCubit<LocationState> {
 
   void clearSelection() {
     emit(state.copyWith(selectedLocation: null));
-  }
-
-  @override
-  LocationState? fromJson(Map<String, dynamic> json) {
-    try {
-      return LocationState(
-        locations: (json['locations'] as List)
-            .map((e) => LocationModel.fromJson(e as Map<String, dynamic>))
-            .toList(),
-      );
-    } catch (_) {
-      return null;
-    }
-  }
-
-  @override
-  Map<String, dynamic>? toJson(LocationState state) {
-    return {
-      'locations': state.locations.map((e) => e.toJson()).toList(),
-    };
   }
 }

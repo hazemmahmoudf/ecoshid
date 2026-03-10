@@ -224,13 +224,13 @@ abstract class AppRouter {
               final data = state.extra as Map<String, dynamic>;
               final String deviceId = data["deviceId"];
               final cubit = data["cubit"] ?? getIt<DeviceCubit>();
-              
+
               // نستخدم BlocProvider.value عشان نمرر الـ Cubit الموجود فعلاً
               // بدل ما نكريت واحد جديد يمسح الـ state
               return CustomTransitionPage(
                 key: state.pageKey,
                 child: BlocProvider.value(
-                    value: cubit..getDeviceById(deviceId),
+                  value: cubit..getDeviceById(deviceId),
                   child: DeviceDetailsScreen(deviceId: deviceId, cubit: cubit),
                 ),
                 transitionsBuilder: customNavigateAnimation,
@@ -266,7 +266,7 @@ abstract class AppRouter {
             pageBuilder: (context, state) {
               final data = state.extra as Map<String, dynamic>?;
               final String? deviceId = data?["deviceId"];
-              
+
               // تم إزالة الـ Providers من هنا لأنهم موجودين Global في ecoshid.dart
               return CustomTransitionPage(
                 key: state.pageKey,

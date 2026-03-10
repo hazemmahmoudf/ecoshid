@@ -35,7 +35,7 @@ class HomeBody extends StatelessWidget {
           );
         }
 
-        if (state.allDevices.isEmpty && state.getDevicesStatus == RequestState.success) {
+        if (state.allDevices.isEmpty) {
           return Column(
             children: [
               WelcomeCard(),

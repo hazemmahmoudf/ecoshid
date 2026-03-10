@@ -38,8 +38,8 @@ class _FilterSectionState extends State<FilterSection> {
                   child: GestureDetector(
                     onTap: () {
                       context.read<DeviceCubit>().changeFilterType(
-                            FilterType.location,
-                          );
+                        FilterType.location,
+                      );
                     },
                     child: AnimatedContainer(
                       duration: const Duration(milliseconds: 200),
@@ -65,8 +65,8 @@ class _FilterSectionState extends State<FilterSection> {
                   child: GestureDetector(
                     onTap: () {
                       context.read<DeviceCubit>().changeFilterType(
-                            FilterType.category,
-                          );
+                        FilterType.category,
+                      );
                     },
                     child: AnimatedContainer(
                       duration: const Duration(milliseconds: 200),
@@ -105,9 +105,9 @@ class _FilterSectionState extends State<FilterSection> {
                 builder: (context, categoryState) {
                   // فلترة التصنيفات اللي ليها أجهزة فعلاً
                   final usedCategoryIds = deviceState.allDevices
-                      .map((d) => d.categoryId)
+                      .map((d) => d.category.id)
                       .toSet();
-                  
+
                   final categories = categoryState.categories
                       .where((c) => usedCategoryIds.contains(c.id))
                       .toList();
@@ -132,9 +132,12 @@ class _FilterSectionState extends State<FilterSection> {
                         final category = categories[index - 1];
                         return CardItem(
                           label: category.name,
-                          selected: deviceState.selectedCategoryId == category.id,
+                          selected:
+                              deviceState.selectedCategoryId == category.id,
                           onTap: () {
-                            context.read<DeviceCubit>().filterByCategory(category.id);
+                            context.read<DeviceCubit>().filterByCategory(
+                              category.id,
+                            );
                           },
                         );
                       },
@@ -147,20 +150,21 @@ class _FilterSectionState extends State<FilterSection> {
                 builder: (context, locationState) {
                   // فلترة الأماكن اللي ليها أجهزة فعلاً
                   final usedLocationIds = deviceState.allDevices
-                      .map((d) => d.locationId)
+                      .map((d) => d.location.id)
                       .toSet();
 
                   final locations = locationState.locations
                       .where((l) => usedLocationIds.contains(l.id))
                       .toList();
 
-                  if (locationState.getLocationsStatus == RequestState.loading) {
+                  if (locationState.getLocationsStatus ==
+                      RequestState.loading) {
                     return Skeletonizer(
                       enabled: true,
                       child: listCardLoading(),
                     );
                   }
-                  
+
                   return SizedBox(
                     height: 40.h,
                     child: ListView.separated(
@@ -181,9 +185,12 @@ class _FilterSectionState extends State<FilterSection> {
                         final location = locations[index - 1];
                         return CardItem(
                           label: location.name,
-                          selected: deviceState.selectedLocationId == location.id,
+                          selected:
+                              deviceState.selectedLocationId == location.id,
                           onTap: () {
-                            context.read<DeviceCubit>().filterByLocation(location.id);
+                            context.read<DeviceCubit>().filterByLocation(
+                              location.id,
+                            );
                           },
                         );
                       },

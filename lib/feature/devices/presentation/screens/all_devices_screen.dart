@@ -7,6 +7,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 import '../../../../../core/routing/app_router.dart';
 import '../../../../core/utils/request_state.dart';
 import '../../logic/device/device_cubit.dart';
@@ -25,12 +26,30 @@ class _AllDevicesScreenState extends State<AllDevicesScreen> {
     return BlocBuilder<DeviceCubit, DeviceState>(
       builder: (context, state) {
         if (state.getDevicesStatus == RequestState.loading) {
-          return const Center(child: CircularProgressIndicator());
+          return SingleChildScrollView(
+            child: Column(
+              children: [
+                CustomAppBar(
+                  label: 'Devices',
+                  showBackIcon: false,
+                  isDevices: true,
+                  onTap: () async {
+                    // await context.push(AppRouter.kAddNewDevice);
+                  },
+                ),
+                Skeletonizer(enabled: true, child: _homeScreen(context)),
+              ],
+            ),
+          );
         }
 
-        if (state.allDevices.isEmpty &&
-            state.getDevicesStatus == RequestState.success) {
-          return const NoDeviceWidget();
+        if (state.allDevices.isEmpty) {
+          return const Column(
+            children: [
+              CustomAppBar(label: 'Devices', showBackIcon: false),
+              NoDeviceWidget(),
+            ],
+          );
         }
 
         return SingleChildScrollView(
@@ -45,14 +64,22 @@ class _AllDevicesScreenState extends State<AllDevicesScreen> {
                   await context.push(AppRouter.kAddNewDevice);
                 },
               ),
-              SizedBox(height: 40.h),
-              const FilterSection(),
-              const DeviceGridSection(),
-              const Gap(100),
+              _homeScreen(context),
             ],
           ),
         );
       },
     );
   }
+}
+
+Widget _homeScreen(BuildContext context) {
+  return Column(
+    children: [
+      SizedBox(height: 40.h),
+      const FilterSection(),
+      const DeviceGridSection(),
+      const Gap(100),
+    ],
+  );
 }

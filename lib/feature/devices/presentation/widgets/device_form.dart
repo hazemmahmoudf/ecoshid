@@ -19,6 +19,7 @@ import '../../../../core/utils/request_state.dart';
 import '../../../../core/utils/validators.dart';
 import '../../../../core/widgets/app_snackbar.dart';
 import '../../../../core/widgets/custom_button.dart';
+import '../../data/models/device_model.dart';
 import '../../logic/category/category_cubit.dart';
 import '../../logic/device/device_cubit.dart';
 import '../../logic/device/device_state.dart';
@@ -51,22 +52,32 @@ class _DeviceFormState extends State<DeviceForm> {
   final maxCurrentFocusNode = FocusNode();
   final minCurrentFocusNode = FocusNode();
 
+  late CategoryCubit _categoryCubit;
+  late LocationCubit _locationCubit;
+
   @override
   void initState() {
     super.initState();
     _loadInitialData();
   }
 
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _categoryCubit = context.read<CategoryCubit>();
+    _locationCubit = context.read<LocationCubit>();
+  }
+
   void _loadInitialData() {
     final deviceCubit = context.read<DeviceCubit>();
-    final categoryCubit = context.read<CategoryCubit>();
-    final locationCubit = context.read<LocationCubit>();
 
-    // نضمن إننا بنصفر الاختيارات القديمة لو ده جهاز جديد
+    context.read<CategoryCubit>().getCategories();
+    context.read<LocationCubit>().getLocations();
+
     if (widget.deviceId == null) {
-      // يمكنك إضافة دوال Reset في الـ Cubits لو حبيت
+      context.read<CategoryCubit>().clearSelection();
+      context.read<LocationCubit>().clearSelection();
     } else {
-      // لو بنعمل Edit وجبنا الـ Device فعلاً، نملا الـ Form
       final device = deviceCubit.state.device;
       if (device != null && device.id == widget.deviceId) {
         _fillForm(device);
@@ -76,7 +87,7 @@ class _DeviceFormState extends State<DeviceForm> {
     }
   }
 
-  void _fillForm(device) {
+  void _fillForm(DeviceModel device) {
     _deviceNameController.text = device.name;
     _descriptionController.text = device.description;
     _maxPowerController.text = device.thresholds.maxPower.toString();
@@ -88,31 +99,31 @@ class _DeviceFormState extends State<DeviceForm> {
     _updateDropdowns(device);
   }
 
-  void _updateDropdowns(device) {
-    final categoryCubit = context.read<CategoryCubit>();
-    final locationCubit = context.read<LocationCubit>();
-
-    if (categoryCubit.state.categories.isNotEmpty) {
+  void _updateDropdowns(dynamic device) {
+    if (_categoryCubit.state.categories.isNotEmpty) {
       try {
-        final selectedCategory = categoryCubit.state.categories.firstWhere(
+        final selectedCategory = _categoryCubit.state.categories.firstWhere(
           (c) => c.id == device.categoryId,
         );
-        categoryCubit.selectCategory(selectedCategory);
+        _categoryCubit.selectCategory(selectedCategory);
       } catch (_) {}
     }
 
-    if (locationCubit.state.locations.isNotEmpty) {
+    if (_locationCubit.state.locations.isNotEmpty) {
       try {
-        final selectedLocation = locationCubit.state.locations.firstWhere(
+        final selectedLocation = _locationCubit.state.locations.firstWhere(
           (l) => l.id == device.locationId,
         );
-        locationCubit.selectLocation(selectedLocation);
+        _locationCubit.selectLocation(selectedLocation);
       } catch (_) {}
     }
   }
 
   @override
   void dispose() {
+    _categoryCubit.clearSelection();
+    _locationCubit.clearSelection();
+
     _deviceNameController.dispose();
     _descriptionController.dispose();
     _maxPowerController.dispose();
@@ -135,9 +146,10 @@ class _DeviceFormState extends State<DeviceForm> {
             }
           },
         ),
-        // نضيف listeners للـ Categories والـ Locations عشان لو حملوا متأخر
         BlocListener<CategoryCubit, CategoryState>(
-          listenWhen: (p, c) => p.categories != c.categories,
+          listenWhen: (p, c) =>
+              p.categories != c.categories ||
+              p.selectedCategory != c.selectedCategory,
           listener: (context, state) {
             final device = context.read<DeviceCubit>().state.device;
             if (device != null && widget.deviceId != null) {
@@ -146,7 +158,9 @@ class _DeviceFormState extends State<DeviceForm> {
           },
         ),
         BlocListener<LocationCubit, LocationState>(
-          listenWhen: (p, c) => p.locations != c.locations,
+          listenWhen: (p, c) =>
+              p.locations != c.locations ||
+              p.selectedLocation != c.selectedLocation,
           listener: (context, state) {
             final device = context.read<DeviceCubit>().state.device;
             if (device != null && widget.deviceId != null) {

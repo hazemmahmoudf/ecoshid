@@ -5,11 +5,11 @@ import '../../../../core/networking/api_result.dart';
 import '../../../../core/utils/request_state.dart';
 import 'category_state.dart';
 
-class CategoryCubit extends HydratedCubit<CategoryState> {
+class CategoryCubit extends Cubit<CategoryState> {
   final DevicesRepo _devicesRepo;
   CategoryCubit({required DevicesRepo devicesRepo})
-      : _devicesRepo = devicesRepo,
-        super(const CategoryState());
+    : _devicesRepo = devicesRepo,
+      super(const CategoryState());
 
   Future<void> getCategories() async {
     emit(state.copyWith(getCategoriesStatus: RequestState.loading));
@@ -40,25 +40,5 @@ class CategoryCubit extends HydratedCubit<CategoryState> {
 
   void clearSelection() {
     emit(state.copyWith(selectedCategory: null));
-  }
-
-  @override
-  CategoryState? fromJson(Map<String, dynamic> json) {
-    try {
-      return CategoryState(
-        categories: (json['categories'] as List)
-            .map((e) => CategoryModel.fromJson(e as Map<String, dynamic>))
-            .toList(),
-      );
-    } catch (_) {
-      return null;
-    }
-  }
-
-  @override
-  Map<String, dynamic>? toJson(CategoryState state) {
-    return {
-      'categories': state.categories.map((e) => e.toJson()).toList(),
-    };
   }
 }
