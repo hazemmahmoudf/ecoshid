@@ -13,17 +13,14 @@ import '../../../../core/widgets/icon_widget.dart';
 import '../../logic/device/device_cubit.dart';
 import '../../logic/device/device_state.dart';
 
-
 class CardDetails extends StatelessWidget {
   const CardDetails({super.key, required this.isActive});
   final bool isActive;
 
   @override
   Widget build(BuildContext context) {
-    return BlocSelector<DeviceCubit, DeviceState,
-        (DeviceModel?, RequestState)>(
-      selector: (state) =>
-      (state.device, state.getDeviceStatus),
+    return BlocSelector<DeviceCubit, DeviceState, (DeviceModel?, RequestState)>(
+      selector: (state) => (state.device, state.getDeviceStatus),
       builder: (context, data) {
         final device = data.$1;
         final requestState = data.$2;
@@ -32,9 +29,8 @@ class CardDetails extends StatelessWidget {
         final status = device?.status.toLowerCase() ?? '';
         final isDeviceOn = status == 'on';
 
-
         return Skeletonizer(
-          enabled:isLoading ,
+          enabled: isLoading,
           child: Container(
             decoration: kBoxDecoration(
               boxShadowColor: AppColors.primaryTextColor.withOpacity(0.1),
@@ -48,7 +44,7 @@ class CardDetails extends StatelessWidget {
                   Expanded(
                     child: Row(
                       children: [
-                      IconWidget(
+                        IconWidget(
                           isActive: isDeviceOn,
                           icon: device?.category.iconUrl ?? '',
                           borderRadius: 50.r,
@@ -62,24 +58,27 @@ class CardDetails extends StatelessWidget {
                             mainAxisSize: MainAxisSize.min,
                             children: [
                               Text(
-                              device?.name.capitalizeFirst()??"",                                style: Theme.of(context).textTheme.bodyMedium!.copyWith(
-                                  fontSize: 14.sp,
-                                  fontWeight: FontWeight.w500,
-                                  color: Colors.white,
-                                ),
+                                device?.name.capitalizeFirst() ?? "",
+                                style: Theme.of(context).textTheme.bodyMedium!
+                                    .copyWith(
+                                      fontSize: 14.sp,
+                                      fontWeight: FontWeight.w500,
+                                      color: Colors.white,
+                                    ),
                                 overflow: TextOverflow.ellipsis,
                                 maxLines: 1,
                               ),
                               SizedBox(height: 4.h),
                               Text(
                                 'Device is ${status.toUpperCase()}',
-                                style: Theme.of(context).textTheme.bodyMedium!.copyWith(
-                                  fontSize: 13.sp,
-                                  fontWeight: FontWeight.bold,
-                                  color: isDeviceOn
-                                      ? AppColors.secondaryColor
-                                      : AppColors.labelsColor,
-                                ),
+                                style: Theme.of(context).textTheme.bodyMedium!
+                                    .copyWith(
+                                      fontSize: 13.sp,
+                                      fontWeight: FontWeight.bold,
+                                      color: isDeviceOn
+                                          ? AppColors.secondaryColor
+                                          : AppColors.labelsColor,
+                                    ),
                               ),
                             ],
                           ),
