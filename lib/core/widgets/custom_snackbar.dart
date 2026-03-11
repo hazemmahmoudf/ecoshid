@@ -29,7 +29,7 @@ class CustomSnackbar {
         ),
         margin: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
         padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 14.h),
-        duration: const Duration(seconds: 3),
+        duration: const Duration(seconds: 2),
       ),
     );
   }
@@ -64,7 +64,7 @@ class CustomSnackbar {
         ),
         margin: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
         padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 14.h),
-        duration: const Duration(seconds: 3),
+        duration: const Duration(seconds: 1),
       ),
     );
   }

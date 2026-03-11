@@ -6,7 +6,7 @@ import 'package:ecoshid/core/widgets/app_Text_field.dart';
 import 'package:ecoshid/core/widgets/app_background.dart';
 import 'package:ecoshid/core/widgets/custom_app_bar.dart';
 import 'package:ecoshid/core/widgets/custom_button.dart';
-import 'package:ecoshid/feature/admin/logic/add_category_cubit.dart/add_category_cubit.dart';
+import 'package:ecoshid/feature/admin/logic/add_category_cubit/add_category_cubit.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';

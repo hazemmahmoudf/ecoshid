@@ -4,8 +4,11 @@ import 'package:ecoshid/core/networking/dio_factory.dart';
 import 'package:ecoshid/feature/admin/data/repos/category_repo.dart';
 import 'package:get_it/get_it.dart';
 
-import '../../feature/admin/logic/add_category_cubit.dart/add_category_cubit.dart';
-import '../../feature/admin/logic/categories_cubit.dart';
+import '../../feature/admin/logic/add_category_cubit/add_category_cubit.dart';
+import '../../feature/admin/logic/categories_cubit/categories_cubit.dart';
+import '../../feature/admin/logic/delete_category_cubit/delete_category_cubit.dart';
+import '../../feature/admin/logic/get_category_cubit/get_category_cubit.dart';
+import '../../feature/admin/logic/update_category_cubit/update_category_cubit.dart';
 import '../../feature/auth/data/repos/auth_repo.dart';
 import '../../feature/auth/data/repos/forget_password_repo.dart';
 import '../../feature/auth/data/repos/register_repo.dart';
@@ -62,4 +65,7 @@ Future<void> setupGetIt() async {
   getIt.registerLazySingleton<CategoryRepo>(() => CategoryRepo(getIt()));
   getIt.registerFactory<AddCategoryCubit>(() => AddCategoryCubit(getIt()));
   getIt.registerFactory<CategoriesCubit>(() => CategoriesCubit(getIt()));
+  getIt.registerFactory<GetCategoryCubit>(() => GetCategoryCubit(getIt()));
+  getIt.registerFactory<DeleteCategoryCubit>(() => DeleteCategoryCubit(getIt()));
+  getIt.registerFactory<UpdateCategoryCubit>(() => UpdateCategoryCubit(getIt()));
 }

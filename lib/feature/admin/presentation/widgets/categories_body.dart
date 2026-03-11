@@ -6,9 +6,11 @@ import 'package:go_router/go_router.dart';
 import '../../../../core/constants/app_colors.dart';
 import '../../../../core/routing/app_router.dart';
 import '../../../../core/widgets/app_background.dart';
+import '../../../../core/widgets/custom_snackbar.dart';
 import '../../../../core/widgets/error_text.dart';
 import '../../../../core/widgets/show_confirm_dialog.dart';
-import '../../logic/categories_cubit.dart';
+import '../../logic/categories_cubit/categories_cubit.dart';
+import '../../logic/delete_category_cubit/delete_category_cubit.dart';
 import 'card_options_sheet.dart';
 import 'card_widget.dart';
 import 'admin_appbar.dart';
@@ -21,14 +23,28 @@ class CategoriesBody extends StatefulWidget {
 }
 
 class _CategoriesBodyState extends State<CategoriesBody> {
+  bool _wasRouteCurrent = false;
+
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    // Refresh categories when returning to this screen from another route
     final route = ModalRoute.of(context);
-    if (route != null && route.isCurrent) {
-      context.read<CategoriesCubit>().fetchCategories();
+    final isRouteCurrent = route != null && route.isCurrent;
+
+    // Fetch when route transitions from not-current to current
+    // Only fetch if the cubit is not already loading
+    if (isRouteCurrent && !_wasRouteCurrent) {
+      final cubit = context.read<CategoriesCubit>();
+      // Check if not already loading to avoid duplicate API calls
+      final isLoading = cubit.state.maybeWhen(
+        loading: () => true,
+        orElse: () => false,
+      );
+      if (!isLoading) {
+        cubit.fetchCategories();
+      }
     }
+    _wasRouteCurrent = isRouteCurrent;
   }
 
   @override
@@ -36,32 +52,47 @@ class _CategoriesBodyState extends State<CategoriesBody> {
     return Scaffold(
       body: AppBackground(
         child: SafeArea(
-          child: SingleChildScrollView(
-            child: Padding(
-              padding: EdgeInsets.only(top: 40.h, left: 16.w, right: 16.w),
-              child: Column(
-                children: [
-                  AdminAppbar(
-                    text: 'Categories',
-                    onTap: () {
-                      context.push(AppRouter.kAddCategories);
-                    },
-                  ),
-                  SizedBox(height: 40.h),
-                  BlocBuilder<CategoriesCubit, CategoriesState>(
-                    builder: (context, state) {
-                      return state.maybeWhen(
-                        loading: () => _buildLoadingIndicator(),
-                        success: (categories) => _buildCategoriesList(
-                          context,
-                          categories,
-                        ),
-                        error: (message) => _buildErrorWidget(message),
-                        orElse: () => const SizedBox.shrink(),
-                      );
-                    },
-                  ),
-                ],
+          child: BlocListener<DeleteCategoryCubit, DeleteCategoryState>(
+            listener: (context, state) {
+              state.maybeWhen(
+                success: (response) {
+                  CustomSnackbar.showSuccess(context, response.message ?? 'Category deleted successfully');
+                  // Refresh categories list after successful deletion
+                  context.read<CategoriesCubit>().fetchCategories();
+                },
+                error: (message) {
+                  CustomSnackbar.showError(context, message);
+                },
+                orElse: () {},
+              );
+            },
+            child: SingleChildScrollView(
+              child: Padding(
+                padding: EdgeInsets.only(top: 40.h, left: 16.w, right: 16.w),
+                child: Column(
+                  children: [
+                    AdminAppbar(
+                      text: 'Categories',
+                      onTap: () {
+                        context.push(AppRouter.kAddCategories);
+                      },
+                    ),
+                    SizedBox(height: 40.h),
+                    BlocBuilder<CategoriesCubit, CategoriesState>(
+                      builder: (context, state) {
+                        return state.maybeWhen(
+                          loading: () => _buildLoadingIndicator(),
+                          success: (categories) => _buildCategoriesList(
+                            context,
+                            categories,
+                          ),
+                          error: (message) => _buildErrorWidget(message),
+                          orElse: () => const SizedBox.shrink(),
+                        );
+                      },
+                    ),
+                  ],
+                ),
               ),
             ),
           ),
@@ -100,15 +131,15 @@ class _CategoriesBodyState extends State<CategoriesBody> {
             padding: EdgeInsets.only(bottom: 20.h),
             child: CardWidget(
               title: category.name,
-              icon: category.icon,
+              icon: category.categoryIcon,
               onTap: () {
                 CardOptionsSheet.show(
                   context,
                   title: category.name,
-                  iconPath: category.icon,
+                  iconPath: category.categoryIcon,
                   onEdit: () {
                     context.pop();
-                    context.push(AppRouter.kEditCategories);
+                    context.push('${AppRouter.kEditCategories}/${category.id}');
                   },
                   onDelete: () {
                     showConfirmDialog(
@@ -121,6 +152,7 @@ class _CategoriesBodyState extends State<CategoriesBody> {
                       titleAlign: TextAlign.center,
                       onCancel: () => context.pop(),
                       onConfirm: () {
+                      context.read<DeleteCategoryCubit>().deleteCategory(category.id);
                         context.pop(); // close dialog
                         context.pop(); // close sheet
                       },

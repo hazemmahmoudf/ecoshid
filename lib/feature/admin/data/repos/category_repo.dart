@@ -3,8 +3,11 @@ import 'package:dio/dio.dart';
 import '../../../../core/networking/api_error_handler.dart';
 import '../../../../core/networking/api_result.dart';
 import '../../../../core/networking/api_service.dart';
+import '../../../../feature/auth/data/model/default_response.dart';
 import '../models/add_category_response_body.dart';
 import '../models/categories_response_body.dart';
+import '../models/category_details_response_body.dart';
+import '../models/update_category_response_body.dart';
 
 class CategoryRepo {
   final ApiService _apiService;
@@ -18,7 +21,7 @@ class CategoryRepo {
     try {
       final formData = FormData.fromMap({
         "name": name,
-        "icon": await MultipartFile.fromFile(
+        "categoryIcon": await MultipartFile.fromFile(
           iconPath,
           filename: iconPath.split('/').last,
         ),
@@ -35,6 +38,48 @@ class CategoryRepo {
   Future<ApiResult<CategoriesResponseBody>> getCategories() async {
     try {
       final response = await _apiService.getCategories();
+      return ApiResult.success(response);
+    } catch (error) {
+      return ApiResult.failure(ErrorHandler.handle(error));
+    }
+  }
+
+  Future<ApiResult<CategoryDetailsResponseBody>> getCategory(String id) async {
+    try {
+      final response = await _apiService.getCategory(id);
+      return ApiResult.success(response);
+    } catch (error) {
+      return ApiResult.failure(ErrorHandler.handle(error));
+    }
+  }
+
+  Future<ApiResult<DefaultResponse>> deleteCategory(String id) async {
+    try {
+      final response = await _apiService.deleteCategory(id);
+      return ApiResult.success(response);
+    } catch (error) {
+      return ApiResult.failure(ErrorHandler.handle(error));
+    }
+  }
+
+  Future<ApiResult<UpdateCategoryResponseBody>> updateCategory({
+    required String id,
+    required String name,
+    String? iconPath,
+  }) async {
+    try {
+      final Map<String, dynamic> data = {"name": name};
+
+      if (iconPath != null && iconPath.isNotEmpty) {
+        data["categoryIcon"] = await MultipartFile.fromFile(
+          iconPath,
+          filename: iconPath.split('/').last,
+        );
+      }
+
+      final formData = FormData.fromMap(data);
+      final response = await _apiService.updateCategory(id, formData);
+
       return ApiResult.success(response);
     } catch (error) {
       return ApiResult.failure(ErrorHandler.handle(error));

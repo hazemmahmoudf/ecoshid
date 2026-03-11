@@ -21,22 +21,3 @@ Map<String, dynamic> _$AddCategoryResponseBodyToJson(
   'message': instance.message,
   'data': instance.data.toJson(),
 };
-
-CategoryData _$CategoryDataFromJson(Map<String, dynamic> json) => CategoryData(
-  name: json['name'] as String,
-  icon: json['icon'] as String,
-  id: json['_id'] as String,
-  createdAt: json['createdAt'] as String,
-  updatedAt: json['updatedAt'] as String,
-  version: (json['__v'] as num).toInt(),
-);
-
-Map<String, dynamic> _$CategoryDataToJson(CategoryData instance) =>
-    <String, dynamic>{
-      'name': instance.name,
-      'icon': instance.icon,
-      '_id': instance.id,
-      'createdAt': instance.createdAt,
-      'updatedAt': instance.updatedAt,
-      '__v': instance.version,
-    };

@@ -38,13 +38,22 @@ class CircularIconWidget extends StatelessWidget {
   Widget _buildIcon(Color iconColor) {
     // Check if icon is a URL or a local asset
     if (icon.startsWith('http://') || icon.startsWith('https://')) {
-      // Network image - use Image.network with svg_flutter or Image.network
-      return Image.network(
+      // Network SVG image - use SvgPicture.network
+      return SvgPicture.network(
         icon,
         width: iconSize.w,
         height: iconSize.h,
-        fit: BoxFit.contain,
+        color: iconColor,
+        placeholderBuilder: (context) => SizedBox(
+          width: iconSize.w,
+          height: iconSize.h,
+          child: const CircularProgressIndicator(
+            strokeWidth: 2,
+          ),
+        ),
+        colorFilter: ColorFilter.mode(iconColor, BlendMode.srcIn),
         errorBuilder: (context, error, stackTrace) {
+          // Fallback icon when SVG fails to load
           return Icon(
             Icons.image_not_supported,
             size: iconSize.w,

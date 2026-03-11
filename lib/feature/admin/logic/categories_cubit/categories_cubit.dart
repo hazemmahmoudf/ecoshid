@@ -1,9 +1,9 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
-import '../../../../core/networking/api_result.dart';
-import '../data/models/categories_response_body.dart';
-import '../data/repos/category_repo.dart';
+import '../../../../../core/networking/api_result.dart';
+import '../../data/models/category_data.dart';
+import '../../data/repos/category_repo.dart';
 
 
 part 'categories_state.dart';

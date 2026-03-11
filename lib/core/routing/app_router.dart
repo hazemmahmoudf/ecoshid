@@ -11,8 +11,9 @@ import 'package:ecoshid/feature/profile/presentation/screens/privacy_policy_scre
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import '../../feature/admin/logic/add_category_cubit.dart/add_category_cubit.dart';
-import '../../feature/admin/logic/categories_cubit.dart';
+import '../../feature/admin/logic/add_category_cubit/add_category_cubit.dart';
+import '../../feature/admin/logic/categories_cubit/categories_cubit.dart';
+import '../../feature/admin/logic/delete_category_cubit/delete_category_cubit.dart';
 import '../../feature/admin/presentation/add_badges_screen.dart';
 import '../../feature/admin/presentation/add_categories_screen.dart';
 import '../../feature/admin/presentation/add_locations_screen.dart';
@@ -344,8 +345,15 @@ abstract class AppRouter {
             path: kAdminCategories,
             pageBuilder: (context, state) => CustomTransitionPage(
               key: state.pageKey,
-              child: BlocProvider(
-               create: (_) => getIt<CategoriesCubit>()..fetchCategories(),
+              child: MultiBlocProvider(
+                providers: [
+                  BlocProvider(
+                    create: (_) => getIt<CategoriesCubit>(),
+                  ),
+                  BlocProvider(
+                    create: (_) => getIt<DeleteCategoryCubit>(),
+                  ),
+                ],
                 child: const CategoriesScreen(),
               ),
               transitionsBuilder: customNavigateAnimation,
@@ -363,10 +371,12 @@ abstract class AppRouter {
             ),
           ),
           GoRoute(
-            path: kEditCategories,
+            path: '$kEditCategories/:categoryId',
             pageBuilder: (context, state) => CustomTransitionPage(
               key: state.pageKey,
-              child: const EditCategoriesScreen(),
+              child: EditCategoriesScreen(
+                categoryId: state.pathParameters['categoryId'] ?? '',
+              ),
               transitionsBuilder: customNavigateAnimation,
             ),
           ),
