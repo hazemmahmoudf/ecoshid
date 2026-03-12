@@ -119,7 +119,7 @@ class _CategoriesBodyState extends State<CategoriesBody> {
 
   Widget _buildCategoriesList(BuildContext context, List categories) {
     if (categories.isEmpty) {
-      return const NoWidget(text: 'No categories available yet', secondryText: 'categories');
+      return const NoWidget(text: 'No categories available yet', secondryText: 'category');
     }
 
     return Column(

@@ -3,9 +3,13 @@ import 'package:retrofit/error_logger.dart';
 import 'package:retrofit/http.dart';
 
 import '../../feature/admin/data/models/add_category_response_body.dart';
+import '../../feature/admin/data/models/add_location_response_body.dart';
 import '../../feature/admin/data/models/categories_response_body.dart';
 import '../../feature/admin/data/models/category_details_response_body.dart';
+import '../../feature/admin/data/models/location_details_response_body.dart';
+import '../../feature/admin/data/models/locations_response_body.dart';
 import '../../feature/admin/data/models/update_category_response_body.dart';
+import '../../feature/admin/data/models/update_location_response_body.dart';
 import '../../feature/auth/data/model/auth_response.dart';
 import '../../feature/auth/data/model/default_response.dart';
 import '../../feature/auth/data/model/forget_password_request_body.dart';
@@ -90,5 +94,25 @@ abstract class ApiService {
   Future<UpdateCategoryResponseBody> updateCategory(
     @Path('id') String id,
     @Body() FormData formData,
+  );
+
+  // ================= LOCATIONS =================
+
+  @POST(ApiConstants.addLocation)
+  Future<AddLocationResponseBody> addLocation(@Body() Map<String, dynamic> body);
+
+  @GET(ApiConstants.getLocations)
+  Future<LocationsResponseBody> getLocations();
+
+  @GET(ApiConstants.getLocation)
+  Future<LocationDetailsResponseBody> getLocation(@Path('id') String id);
+
+  @DELETE(ApiConstants.deleteLocation)
+  Future<DefaultResponse> deleteLocation(@Path('id') String id);
+
+  @PUT(ApiConstants.putLocation)
+  Future<UpdateLocationResponseBody> updateLocation(
+    @Path('id') String id,
+    @Body() Map<String, dynamic> body,
   );
 }

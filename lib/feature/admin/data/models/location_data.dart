@@ -1,0 +1,28 @@
+import 'package:json_annotation/json_annotation.dart';
+
+part 'location_data.g.dart';
+
+@JsonSerializable()
+class LocationData {
+  @JsonKey(name: '_id')
+  final String id;
+  final String name;
+  final String createdAt;
+  final String updatedAt;
+
+  @JsonKey(name: '__v')
+  final int version;
+
+  LocationData({
+    required this.id,
+    required this.name,
+    required this.createdAt,
+    required this.updatedAt,
+    required this.version,
+  });
+
+  factory LocationData.fromJson(Map<String, dynamic> json) =>
+      _$LocationDataFromJson(json);
+
+  Map<String, dynamic> toJson() => _$LocationDataToJson(this);
+}

@@ -14,6 +14,9 @@ import 'package:go_router/go_router.dart';
 import '../../feature/admin/logic/add_category_cubit/add_category_cubit.dart';
 import '../../feature/admin/logic/categories_cubit/categories_cubit.dart';
 import '../../feature/admin/logic/delete_category_cubit/delete_category_cubit.dart';
+import '../../feature/admin/logic/add_location_cubit/add_location_cubit.dart';
+import '../../feature/admin/logic/locations_cubit/locations_cubit.dart';
+import '../../feature/admin/logic/delete_location_cubit/delete_location_cubit.dart';
 import '../../feature/admin/presentation/add_badges_screen.dart';
 import '../../feature/admin/presentation/add_categories_screen.dart';
 import '../../feature/admin/presentation/add_locations_screen.dart';
@@ -408,7 +411,17 @@ abstract class AppRouter {
             path: kAdminLocations,
             pageBuilder: (context, state) => CustomTransitionPage(
               key: state.pageKey,
-              child: const LocationsScreen(),
+              child: MultiBlocProvider(
+                providers: [
+                  BlocProvider(
+                    create: (_) => getIt<LocationsCubit>(),
+                  ),
+                  BlocProvider(
+                    create: (_) => getIt<DeleteLocationCubit>(),
+                  ),
+                ],
+                child: const LocationsScreen(),
+              ),
               transitionsBuilder: customNavigateAnimation,
             ),
           ),
@@ -416,7 +429,10 @@ abstract class AppRouter {
             path: kAddLocations,
             pageBuilder: (context, state) => CustomTransitionPage(
               key: state.pageKey,
-              child: const AddLocationsScreen(),
+              child: BlocProvider(
+                create: (context) => getIt<AddLocationCubit>(),
+                child: const AddLocationsScreen(),
+              ),
               transitionsBuilder: customNavigateAnimation,
             ),
           ),
@@ -424,7 +440,9 @@ abstract class AppRouter {
             path: kEditLocations,
             pageBuilder: (context, state) => CustomTransitionPage(
               key: state.pageKey,
-              child: const EditLocationsScreen(),
+              child: EditLocationsScreen(
+                locationId: state.extra as String,
+              ),
               transitionsBuilder: customNavigateAnimation,
             ),
           ),

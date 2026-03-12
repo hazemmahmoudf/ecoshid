@@ -14,6 +14,11 @@ class ApiConstants {
   static const String getCategory = "categories/{id}";
   static const String deleteCategory = "categories/{id}";
   static const String putCategory = "categories/{id}";
+  static const String addLocation = "locations";
+  static const String getLocations = "locations";
+  static const String getLocation = "locations/{id}";
+  static const String deleteLocation = "locations/{id}";
+  static const String putLocation = "locations/{id}";
 }
 
 class ApiErrors {
