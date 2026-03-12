@@ -8,14 +8,10 @@ class CategoryModel {
   final String id;
 
   final String name;
-  @JsonKey(name: 'icon')
+  @JsonKey(name: 'categoryIcon')
   final String iconUrl;
 
-  CategoryModel({
-    required this.id,
-    required this.name,
-    required this.iconUrl,
-  });
+  CategoryModel({required this.id, required this.name, required this.iconUrl});
 
   factory CategoryModel.fromJson(Map<String, dynamic> json) =>
       _$CategoryModelFromJson(json);

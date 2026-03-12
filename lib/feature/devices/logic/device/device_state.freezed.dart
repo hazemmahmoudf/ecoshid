@@ -14,7 +14,12 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$DeviceState {
 
- List<DeviceModel> get allDevices; List<DeviceModel> get filteredDevices; DeviceModel? get device; bool get devicesLoading; String? get selectedCategoryId; String? get selectedLocationId; FilterType get filterType; RequestState get getDevicesStatus; RequestState get getDeviceStatus; RequestState get createDeviceStatus; RequestState get deleteDeviceStatus; RequestState get updateDeviceStatus; String? get errorMessage;
+// Lists
+ List<DeviceModel> get allDevices; List<DeviceModel> get filteredDevices; List<CategoryModel> get activeCategories; List<LocationModel> get activeLocations;// Single Object
+ DeviceModel? get device;// Filter Status
+ String? get selectedCategoryId; String? get selectedLocationId; FilterType get filterType;// Request Statuses
+ RequestState get getDevicesStatus; RequestState get getDeviceStatus; RequestState get createDeviceStatus; RequestState get deleteDeviceStatus; RequestState get updateDeviceStatus;// Error Handling
+ String? get errorMessage;
 /// Create a copy of DeviceState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -25,16 +30,16 @@ $DeviceStateCopyWith<DeviceState> get copyWith => _$DeviceStateCopyWithImpl<Devi
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is DeviceState&&const DeepCollectionEquality().equals(other.allDevices, allDevices)&&const DeepCollectionEquality().equals(other.filteredDevices, filteredDevices)&&(identical(other.device, device) || other.device == device)&&(identical(other.devicesLoading, devicesLoading) || other.devicesLoading == devicesLoading)&&(identical(other.selectedCategoryId, selectedCategoryId) || other.selectedCategoryId == selectedCategoryId)&&(identical(other.selectedLocationId, selectedLocationId) || other.selectedLocationId == selectedLocationId)&&(identical(other.filterType, filterType) || other.filterType == filterType)&&(identical(other.getDevicesStatus, getDevicesStatus) || other.getDevicesStatus == getDevicesStatus)&&(identical(other.getDeviceStatus, getDeviceStatus) || other.getDeviceStatus == getDeviceStatus)&&(identical(other.createDeviceStatus, createDeviceStatus) || other.createDeviceStatus == createDeviceStatus)&&(identical(other.deleteDeviceStatus, deleteDeviceStatus) || other.deleteDeviceStatus == deleteDeviceStatus)&&(identical(other.updateDeviceStatus, updateDeviceStatus) || other.updateDeviceStatus == updateDeviceStatus)&&(identical(other.errorMessage, errorMessage) || other.errorMessage == errorMessage));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is DeviceState&&const DeepCollectionEquality().equals(other.allDevices, allDevices)&&const DeepCollectionEquality().equals(other.filteredDevices, filteredDevices)&&const DeepCollectionEquality().equals(other.activeCategories, activeCategories)&&const DeepCollectionEquality().equals(other.activeLocations, activeLocations)&&(identical(other.device, device) || other.device == device)&&(identical(other.selectedCategoryId, selectedCategoryId) || other.selectedCategoryId == selectedCategoryId)&&(identical(other.selectedLocationId, selectedLocationId) || other.selectedLocationId == selectedLocationId)&&(identical(other.filterType, filterType) || other.filterType == filterType)&&(identical(other.getDevicesStatus, getDevicesStatus) || other.getDevicesStatus == getDevicesStatus)&&(identical(other.getDeviceStatus, getDeviceStatus) || other.getDeviceStatus == getDeviceStatus)&&(identical(other.createDeviceStatus, createDeviceStatus) || other.createDeviceStatus == createDeviceStatus)&&(identical(other.deleteDeviceStatus, deleteDeviceStatus) || other.deleteDeviceStatus == deleteDeviceStatus)&&(identical(other.updateDeviceStatus, updateDeviceStatus) || other.updateDeviceStatus == updateDeviceStatus)&&(identical(other.errorMessage, errorMessage) || other.errorMessage == errorMessage));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(allDevices),const DeepCollectionEquality().hash(filteredDevices),device,devicesLoading,selectedCategoryId,selectedLocationId,filterType,getDevicesStatus,getDeviceStatus,createDeviceStatus,deleteDeviceStatus,updateDeviceStatus,errorMessage);
+int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(allDevices),const DeepCollectionEquality().hash(filteredDevices),const DeepCollectionEquality().hash(activeCategories),const DeepCollectionEquality().hash(activeLocations),device,selectedCategoryId,selectedLocationId,filterType,getDevicesStatus,getDeviceStatus,createDeviceStatus,deleteDeviceStatus,updateDeviceStatus,errorMessage);
 
 @override
 String toString() {
-  return 'DeviceState(allDevices: $allDevices, filteredDevices: $filteredDevices, device: $device, devicesLoading: $devicesLoading, selectedCategoryId: $selectedCategoryId, selectedLocationId: $selectedLocationId, filterType: $filterType, getDevicesStatus: $getDevicesStatus, getDeviceStatus: $getDeviceStatus, createDeviceStatus: $createDeviceStatus, deleteDeviceStatus: $deleteDeviceStatus, updateDeviceStatus: $updateDeviceStatus, errorMessage: $errorMessage)';
+  return 'DeviceState(allDevices: $allDevices, filteredDevices: $filteredDevices, activeCategories: $activeCategories, activeLocations: $activeLocations, device: $device, selectedCategoryId: $selectedCategoryId, selectedLocationId: $selectedLocationId, filterType: $filterType, getDevicesStatus: $getDevicesStatus, getDeviceStatus: $getDeviceStatus, createDeviceStatus: $createDeviceStatus, deleteDeviceStatus: $deleteDeviceStatus, updateDeviceStatus: $updateDeviceStatus, errorMessage: $errorMessage)';
 }
 
 
@@ -45,7 +50,7 @@ abstract mixin class $DeviceStateCopyWith<$Res>  {
   factory $DeviceStateCopyWith(DeviceState value, $Res Function(DeviceState) _then) = _$DeviceStateCopyWithImpl;
 @useResult
 $Res call({
- List<DeviceModel> allDevices, List<DeviceModel> filteredDevices, DeviceModel? device, bool devicesLoading, String? selectedCategoryId, String? selectedLocationId, FilterType filterType, RequestState getDevicesStatus, RequestState getDeviceStatus, RequestState createDeviceStatus, RequestState deleteDeviceStatus, RequestState updateDeviceStatus, String? errorMessage
+ List<DeviceModel> allDevices, List<DeviceModel> filteredDevices, List<CategoryModel> activeCategories, List<LocationModel> activeLocations, DeviceModel? device, String? selectedCategoryId, String? selectedLocationId, FilterType filterType, RequestState getDevicesStatus, RequestState getDeviceStatus, RequestState createDeviceStatus, RequestState deleteDeviceStatus, RequestState updateDeviceStatus, String? errorMessage
 });
 
 
@@ -62,13 +67,14 @@ class _$DeviceStateCopyWithImpl<$Res>
 
 /// Create a copy of DeviceState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? allDevices = null,Object? filteredDevices = null,Object? device = freezed,Object? devicesLoading = null,Object? selectedCategoryId = freezed,Object? selectedLocationId = freezed,Object? filterType = null,Object? getDevicesStatus = null,Object? getDeviceStatus = null,Object? createDeviceStatus = null,Object? deleteDeviceStatus = null,Object? updateDeviceStatus = null,Object? errorMessage = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? allDevices = null,Object? filteredDevices = null,Object? activeCategories = null,Object? activeLocations = null,Object? device = freezed,Object? selectedCategoryId = freezed,Object? selectedLocationId = freezed,Object? filterType = null,Object? getDevicesStatus = null,Object? getDeviceStatus = null,Object? createDeviceStatus = null,Object? deleteDeviceStatus = null,Object? updateDeviceStatus = null,Object? errorMessage = freezed,}) {
   return _then(_self.copyWith(
 allDevices: null == allDevices ? _self.allDevices : allDevices // ignore: cast_nullable_to_non_nullable
 as List<DeviceModel>,filteredDevices: null == filteredDevices ? _self.filteredDevices : filteredDevices // ignore: cast_nullable_to_non_nullable
-as List<DeviceModel>,device: freezed == device ? _self.device : device // ignore: cast_nullable_to_non_nullable
-as DeviceModel?,devicesLoading: null == devicesLoading ? _self.devicesLoading : devicesLoading // ignore: cast_nullable_to_non_nullable
-as bool,selectedCategoryId: freezed == selectedCategoryId ? _self.selectedCategoryId : selectedCategoryId // ignore: cast_nullable_to_non_nullable
+as List<DeviceModel>,activeCategories: null == activeCategories ? _self.activeCategories : activeCategories // ignore: cast_nullable_to_non_nullable
+as List<CategoryModel>,activeLocations: null == activeLocations ? _self.activeLocations : activeLocations // ignore: cast_nullable_to_non_nullable
+as List<LocationModel>,device: freezed == device ? _self.device : device // ignore: cast_nullable_to_non_nullable
+as DeviceModel?,selectedCategoryId: freezed == selectedCategoryId ? _self.selectedCategoryId : selectedCategoryId // ignore: cast_nullable_to_non_nullable
 as String?,selectedLocationId: freezed == selectedLocationId ? _self.selectedLocationId : selectedLocationId // ignore: cast_nullable_to_non_nullable
 as String?,filterType: null == filterType ? _self.filterType : filterType // ignore: cast_nullable_to_non_nullable
 as FilterType,getDevicesStatus: null == getDevicesStatus ? _self.getDevicesStatus : getDevicesStatus // ignore: cast_nullable_to_non_nullable
@@ -159,10 +165,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( List<DeviceModel> allDevices,  List<DeviceModel> filteredDevices,  DeviceModel? device,  bool devicesLoading,  String? selectedCategoryId,  String? selectedLocationId,  FilterType filterType,  RequestState getDevicesStatus,  RequestState getDeviceStatus,  RequestState createDeviceStatus,  RequestState deleteDeviceStatus,  RequestState updateDeviceStatus,  String? errorMessage)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( List<DeviceModel> allDevices,  List<DeviceModel> filteredDevices,  List<CategoryModel> activeCategories,  List<LocationModel> activeLocations,  DeviceModel? device,  String? selectedCategoryId,  String? selectedLocationId,  FilterType filterType,  RequestState getDevicesStatus,  RequestState getDeviceStatus,  RequestState createDeviceStatus,  RequestState deleteDeviceStatus,  RequestState updateDeviceStatus,  String? errorMessage)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _DeviceState() when $default != null:
-return $default(_that.allDevices,_that.filteredDevices,_that.device,_that.devicesLoading,_that.selectedCategoryId,_that.selectedLocationId,_that.filterType,_that.getDevicesStatus,_that.getDeviceStatus,_that.createDeviceStatus,_that.deleteDeviceStatus,_that.updateDeviceStatus,_that.errorMessage);case _:
+return $default(_that.allDevices,_that.filteredDevices,_that.activeCategories,_that.activeLocations,_that.device,_that.selectedCategoryId,_that.selectedLocationId,_that.filterType,_that.getDevicesStatus,_that.getDeviceStatus,_that.createDeviceStatus,_that.deleteDeviceStatus,_that.updateDeviceStatus,_that.errorMessage);case _:
   return orElse();
 
 }
@@ -180,10 +186,10 @@ return $default(_that.allDevices,_that.filteredDevices,_that.device,_that.device
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( List<DeviceModel> allDevices,  List<DeviceModel> filteredDevices,  DeviceModel? device,  bool devicesLoading,  String? selectedCategoryId,  String? selectedLocationId,  FilterType filterType,  RequestState getDevicesStatus,  RequestState getDeviceStatus,  RequestState createDeviceStatus,  RequestState deleteDeviceStatus,  RequestState updateDeviceStatus,  String? errorMessage)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( List<DeviceModel> allDevices,  List<DeviceModel> filteredDevices,  List<CategoryModel> activeCategories,  List<LocationModel> activeLocations,  DeviceModel? device,  String? selectedCategoryId,  String? selectedLocationId,  FilterType filterType,  RequestState getDevicesStatus,  RequestState getDeviceStatus,  RequestState createDeviceStatus,  RequestState deleteDeviceStatus,  RequestState updateDeviceStatus,  String? errorMessage)  $default,) {final _that = this;
 switch (_that) {
 case _DeviceState():
-return $default(_that.allDevices,_that.filteredDevices,_that.device,_that.devicesLoading,_that.selectedCategoryId,_that.selectedLocationId,_that.filterType,_that.getDevicesStatus,_that.getDeviceStatus,_that.createDeviceStatus,_that.deleteDeviceStatus,_that.updateDeviceStatus,_that.errorMessage);}
+return $default(_that.allDevices,_that.filteredDevices,_that.activeCategories,_that.activeLocations,_that.device,_that.selectedCategoryId,_that.selectedLocationId,_that.filterType,_that.getDevicesStatus,_that.getDeviceStatus,_that.createDeviceStatus,_that.deleteDeviceStatus,_that.updateDeviceStatus,_that.errorMessage);}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -197,10 +203,10 @@ return $default(_that.allDevices,_that.filteredDevices,_that.device,_that.device
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( List<DeviceModel> allDevices,  List<DeviceModel> filteredDevices,  DeviceModel? device,  bool devicesLoading,  String? selectedCategoryId,  String? selectedLocationId,  FilterType filterType,  RequestState getDevicesStatus,  RequestState getDeviceStatus,  RequestState createDeviceStatus,  RequestState deleteDeviceStatus,  RequestState updateDeviceStatus,  String? errorMessage)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( List<DeviceModel> allDevices,  List<DeviceModel> filteredDevices,  List<CategoryModel> activeCategories,  List<LocationModel> activeLocations,  DeviceModel? device,  String? selectedCategoryId,  String? selectedLocationId,  FilterType filterType,  RequestState getDevicesStatus,  RequestState getDeviceStatus,  RequestState createDeviceStatus,  RequestState deleteDeviceStatus,  RequestState updateDeviceStatus,  String? errorMessage)?  $default,) {final _that = this;
 switch (_that) {
 case _DeviceState() when $default != null:
-return $default(_that.allDevices,_that.filteredDevices,_that.device,_that.devicesLoading,_that.selectedCategoryId,_that.selectedLocationId,_that.filterType,_that.getDevicesStatus,_that.getDeviceStatus,_that.createDeviceStatus,_that.deleteDeviceStatus,_that.updateDeviceStatus,_that.errorMessage);case _:
+return $default(_that.allDevices,_that.filteredDevices,_that.activeCategories,_that.activeLocations,_that.device,_that.selectedCategoryId,_that.selectedLocationId,_that.filterType,_that.getDevicesStatus,_that.getDeviceStatus,_that.createDeviceStatus,_that.deleteDeviceStatus,_that.updateDeviceStatus,_that.errorMessage);case _:
   return null;
 
 }
@@ -212,10 +218,12 @@ return $default(_that.allDevices,_that.filteredDevices,_that.device,_that.device
 
 
 class _DeviceState implements DeviceState {
-  const _DeviceState({final  List<DeviceModel> allDevices = const [], final  List<DeviceModel> filteredDevices = const [], this.device, this.devicesLoading = false, this.selectedCategoryId, this.selectedLocationId, this.filterType = FilterType.location, this.getDevicesStatus = RequestState.initial, this.getDeviceStatus = RequestState.initial, this.createDeviceStatus = RequestState.initial, this.deleteDeviceStatus = RequestState.initial, this.updateDeviceStatus = RequestState.initial, this.errorMessage}): _allDevices = allDevices,_filteredDevices = filteredDevices;
+  const _DeviceState({final  List<DeviceModel> allDevices = const [], final  List<DeviceModel> filteredDevices = const [], final  List<CategoryModel> activeCategories = const [], final  List<LocationModel> activeLocations = const [], this.device, this.selectedCategoryId, this.selectedLocationId, this.filterType = FilterType.location, this.getDevicesStatus = RequestState.initial, this.getDeviceStatus = RequestState.initial, this.createDeviceStatus = RequestState.initial, this.deleteDeviceStatus = RequestState.initial, this.updateDeviceStatus = RequestState.initial, this.errorMessage}): _allDevices = allDevices,_filteredDevices = filteredDevices,_activeCategories = activeCategories,_activeLocations = activeLocations;
   
 
+// Lists
  final  List<DeviceModel> _allDevices;
+// Lists
 @override@JsonKey() List<DeviceModel> get allDevices {
   if (_allDevices is EqualUnmodifiableListView) return _allDevices;
   // ignore: implicit_dynamic_type
@@ -229,16 +237,33 @@ class _DeviceState implements DeviceState {
   return EqualUnmodifiableListView(_filteredDevices);
 }
 
+ final  List<CategoryModel> _activeCategories;
+@override@JsonKey() List<CategoryModel> get activeCategories {
+  if (_activeCategories is EqualUnmodifiableListView) return _activeCategories;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_activeCategories);
+}
+
+ final  List<LocationModel> _activeLocations;
+@override@JsonKey() List<LocationModel> get activeLocations {
+  if (_activeLocations is EqualUnmodifiableListView) return _activeLocations;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_activeLocations);
+}
+
+// Single Object
 @override final  DeviceModel? device;
-@override@JsonKey() final  bool devicesLoading;
+// Filter Status
 @override final  String? selectedCategoryId;
 @override final  String? selectedLocationId;
 @override@JsonKey() final  FilterType filterType;
+// Request Statuses
 @override@JsonKey() final  RequestState getDevicesStatus;
 @override@JsonKey() final  RequestState getDeviceStatus;
 @override@JsonKey() final  RequestState createDeviceStatus;
 @override@JsonKey() final  RequestState deleteDeviceStatus;
 @override@JsonKey() final  RequestState updateDeviceStatus;
+// Error Handling
 @override final  String? errorMessage;
 
 /// Create a copy of DeviceState
@@ -251,16 +276,16 @@ _$DeviceStateCopyWith<_DeviceState> get copyWith => __$DeviceStateCopyWithImpl<_
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _DeviceState&&const DeepCollectionEquality().equals(other._allDevices, _allDevices)&&const DeepCollectionEquality().equals(other._filteredDevices, _filteredDevices)&&(identical(other.device, device) || other.device == device)&&(identical(other.devicesLoading, devicesLoading) || other.devicesLoading == devicesLoading)&&(identical(other.selectedCategoryId, selectedCategoryId) || other.selectedCategoryId == selectedCategoryId)&&(identical(other.selectedLocationId, selectedLocationId) || other.selectedLocationId == selectedLocationId)&&(identical(other.filterType, filterType) || other.filterType == filterType)&&(identical(other.getDevicesStatus, getDevicesStatus) || other.getDevicesStatus == getDevicesStatus)&&(identical(other.getDeviceStatus, getDeviceStatus) || other.getDeviceStatus == getDeviceStatus)&&(identical(other.createDeviceStatus, createDeviceStatus) || other.createDeviceStatus == createDeviceStatus)&&(identical(other.deleteDeviceStatus, deleteDeviceStatus) || other.deleteDeviceStatus == deleteDeviceStatus)&&(identical(other.updateDeviceStatus, updateDeviceStatus) || other.updateDeviceStatus == updateDeviceStatus)&&(identical(other.errorMessage, errorMessage) || other.errorMessage == errorMessage));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _DeviceState&&const DeepCollectionEquality().equals(other._allDevices, _allDevices)&&const DeepCollectionEquality().equals(other._filteredDevices, _filteredDevices)&&const DeepCollectionEquality().equals(other._activeCategories, _activeCategories)&&const DeepCollectionEquality().equals(other._activeLocations, _activeLocations)&&(identical(other.device, device) || other.device == device)&&(identical(other.selectedCategoryId, selectedCategoryId) || other.selectedCategoryId == selectedCategoryId)&&(identical(other.selectedLocationId, selectedLocationId) || other.selectedLocationId == selectedLocationId)&&(identical(other.filterType, filterType) || other.filterType == filterType)&&(identical(other.getDevicesStatus, getDevicesStatus) || other.getDevicesStatus == getDevicesStatus)&&(identical(other.getDeviceStatus, getDeviceStatus) || other.getDeviceStatus == getDeviceStatus)&&(identical(other.createDeviceStatus, createDeviceStatus) || other.createDeviceStatus == createDeviceStatus)&&(identical(other.deleteDeviceStatus, deleteDeviceStatus) || other.deleteDeviceStatus == deleteDeviceStatus)&&(identical(other.updateDeviceStatus, updateDeviceStatus) || other.updateDeviceStatus == updateDeviceStatus)&&(identical(other.errorMessage, errorMessage) || other.errorMessage == errorMessage));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_allDevices),const DeepCollectionEquality().hash(_filteredDevices),device,devicesLoading,selectedCategoryId,selectedLocationId,filterType,getDevicesStatus,getDeviceStatus,createDeviceStatus,deleteDeviceStatus,updateDeviceStatus,errorMessage);
+int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_allDevices),const DeepCollectionEquality().hash(_filteredDevices),const DeepCollectionEquality().hash(_activeCategories),const DeepCollectionEquality().hash(_activeLocations),device,selectedCategoryId,selectedLocationId,filterType,getDevicesStatus,getDeviceStatus,createDeviceStatus,deleteDeviceStatus,updateDeviceStatus,errorMessage);
 
 @override
 String toString() {
-  return 'DeviceState(allDevices: $allDevices, filteredDevices: $filteredDevices, device: $device, devicesLoading: $devicesLoading, selectedCategoryId: $selectedCategoryId, selectedLocationId: $selectedLocationId, filterType: $filterType, getDevicesStatus: $getDevicesStatus, getDeviceStatus: $getDeviceStatus, createDeviceStatus: $createDeviceStatus, deleteDeviceStatus: $deleteDeviceStatus, updateDeviceStatus: $updateDeviceStatus, errorMessage: $errorMessage)';
+  return 'DeviceState(allDevices: $allDevices, filteredDevices: $filteredDevices, activeCategories: $activeCategories, activeLocations: $activeLocations, device: $device, selectedCategoryId: $selectedCategoryId, selectedLocationId: $selectedLocationId, filterType: $filterType, getDevicesStatus: $getDevicesStatus, getDeviceStatus: $getDeviceStatus, createDeviceStatus: $createDeviceStatus, deleteDeviceStatus: $deleteDeviceStatus, updateDeviceStatus: $updateDeviceStatus, errorMessage: $errorMessage)';
 }
 
 
@@ -271,7 +296,7 @@ abstract mixin class _$DeviceStateCopyWith<$Res> implements $DeviceStateCopyWith
   factory _$DeviceStateCopyWith(_DeviceState value, $Res Function(_DeviceState) _then) = __$DeviceStateCopyWithImpl;
 @override @useResult
 $Res call({
- List<DeviceModel> allDevices, List<DeviceModel> filteredDevices, DeviceModel? device, bool devicesLoading, String? selectedCategoryId, String? selectedLocationId, FilterType filterType, RequestState getDevicesStatus, RequestState getDeviceStatus, RequestState createDeviceStatus, RequestState deleteDeviceStatus, RequestState updateDeviceStatus, String? errorMessage
+ List<DeviceModel> allDevices, List<DeviceModel> filteredDevices, List<CategoryModel> activeCategories, List<LocationModel> activeLocations, DeviceModel? device, String? selectedCategoryId, String? selectedLocationId, FilterType filterType, RequestState getDevicesStatus, RequestState getDeviceStatus, RequestState createDeviceStatus, RequestState deleteDeviceStatus, RequestState updateDeviceStatus, String? errorMessage
 });
 
 
@@ -288,13 +313,14 @@ class __$DeviceStateCopyWithImpl<$Res>
 
 /// Create a copy of DeviceState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? allDevices = null,Object? filteredDevices = null,Object? device = freezed,Object? devicesLoading = null,Object? selectedCategoryId = freezed,Object? selectedLocationId = freezed,Object? filterType = null,Object? getDevicesStatus = null,Object? getDeviceStatus = null,Object? createDeviceStatus = null,Object? deleteDeviceStatus = null,Object? updateDeviceStatus = null,Object? errorMessage = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? allDevices = null,Object? filteredDevices = null,Object? activeCategories = null,Object? activeLocations = null,Object? device = freezed,Object? selectedCategoryId = freezed,Object? selectedLocationId = freezed,Object? filterType = null,Object? getDevicesStatus = null,Object? getDeviceStatus = null,Object? createDeviceStatus = null,Object? deleteDeviceStatus = null,Object? updateDeviceStatus = null,Object? errorMessage = freezed,}) {
   return _then(_DeviceState(
 allDevices: null == allDevices ? _self._allDevices : allDevices // ignore: cast_nullable_to_non_nullable
 as List<DeviceModel>,filteredDevices: null == filteredDevices ? _self._filteredDevices : filteredDevices // ignore: cast_nullable_to_non_nullable
-as List<DeviceModel>,device: freezed == device ? _self.device : device // ignore: cast_nullable_to_non_nullable
-as DeviceModel?,devicesLoading: null == devicesLoading ? _self.devicesLoading : devicesLoading // ignore: cast_nullable_to_non_nullable
-as bool,selectedCategoryId: freezed == selectedCategoryId ? _self.selectedCategoryId : selectedCategoryId // ignore: cast_nullable_to_non_nullable
+as List<DeviceModel>,activeCategories: null == activeCategories ? _self._activeCategories : activeCategories // ignore: cast_nullable_to_non_nullable
+as List<CategoryModel>,activeLocations: null == activeLocations ? _self._activeLocations : activeLocations // ignore: cast_nullable_to_non_nullable
+as List<LocationModel>,device: freezed == device ? _self.device : device // ignore: cast_nullable_to_non_nullable
+as DeviceModel?,selectedCategoryId: freezed == selectedCategoryId ? _self.selectedCategoryId : selectedCategoryId // ignore: cast_nullable_to_non_nullable
 as String?,selectedLocationId: freezed == selectedLocationId ? _self.selectedLocationId : selectedLocationId // ignore: cast_nullable_to_non_nullable
 as String?,filterType: null == filterType ? _self.filterType : filterType // ignore: cast_nullable_to_non_nullable
 as FilterType,getDevicesStatus: null == getDevicesStatus ? _self.getDevicesStatus : getDevicesStatus // ignore: cast_nullable_to_non_nullable

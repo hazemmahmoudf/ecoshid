@@ -30,7 +30,7 @@ class NoDeviceWidget extends StatelessWidget {
           SizedBox(height: 24.h),
           CustomButton(
             onPressed: () {
-              context.go(
+              context.push(
                 AppRouter.kAddNewDevice,
                 extra: {
                   'id': null,

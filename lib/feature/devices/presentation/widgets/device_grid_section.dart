@@ -1,4 +1,3 @@
-import 'package:ecoshid/feature/devices/presentation/screens/device_details_screen.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
@@ -17,35 +16,31 @@ import '../../logic/device/device_state.dart';
 class DeviceGridSection extends StatelessWidget {
   const DeviceGridSection({super.key});
 
-
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<DeviceCubit, DeviceState>(
       buildWhen: (previous, current) =>
           previous.getDevicesStatus != current.getDevicesStatus||
           previous.filteredDevices != current.filteredDevices||
-          previous.device != current.device
-      ,
+          previous.device != current.device,
       builder: (context, state) {
         final devices = state.filteredDevices;
-
         if (state.getDevicesStatus == RequestState.loading) {
           return Skeletonizer(enabled: true, child: gridCardLoad());
         }
-
         return GridView.builder(
+          padding: EdgeInsets.zero,
           shrinkWrap: true,
           physics: const NeverScrollableScrollPhysics(),
           gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
             crossAxisCount: 2,
             crossAxisSpacing: 16.w,
             mainAxisSpacing: 16.h,
-            childAspectRatio: 0.75,
+            childAspectRatio: 0.8,
           ),
           itemCount: devices.length,
           itemBuilder: (context, index) {
             final device = devices[index];
-
             return DeviceCard(
                   title: device.name.capitalizeFirst(),
                   consumption: '17.4 Kwh',
@@ -80,7 +75,6 @@ class DeviceGridSection extends StatelessWidget {
     );
   }
 }
-
 Widget gridCardLoad() {
   return GridView.builder(
     shrinkWrap: true,

@@ -1,9 +1,11 @@
 // ignore_for_file: deprecated_member_use
-
 import 'package:ecoshid/core/constants/app_colors.dart';
+import 'package:ecoshid/core/networking/api_constants.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+
+import '../constants/app_icons.dart';
 
 class IconWidget extends StatelessWidget {
   const IconWidget({
@@ -40,6 +42,14 @@ class IconWidget extends StatelessWidget {
     final double glowOpacity = isDevice ? (isActive ? 0.35 : 0.18) : 0.0;
 
     final double glowRadius = isDevice ? (isActive ? 0.85 : 0.65) : 0.0;
+
+    String effectiveIcon = icon.trim().isEmpty ? AppIcons.noIconCategory : icon;
+
+    if (!effectiveIcon.startsWith('http') &&
+        !effectiveIcon.startsWith('assets/')) {
+      effectiveIcon =
+          ApiConstants.apiBaseUrl.replaceAll('api/', '') + effectiveIcon;
+    }
 
     return GestureDetector(
       onTap: onTap,
@@ -89,30 +99,51 @@ class IconWidget extends StatelessWidget {
                     ]
                   : [],
             ),
-            child: icon.startsWith('http')
-                ? SvgPicture.network(
-                    icon,
-                    width: width.w,
-                    height: height.h,
-                    placeholderBuilder: (BuildContext context) => SizedBox(
-                      width: width.w,
-                      height: height.h,
-                      child: const Center(
-                        child: CircularProgressIndicator(strokeWidth: 2,
-                          color: AppColors.primaryColor,),
-                      ),
-                    ),
-                    colorFilter: ColorFilter.mode(iconColor, BlendMode.srcIn),
-                  )
-                : SvgPicture.asset(
-                    icon,
-                    width: width.w,
-                    height: height.h,
-                    colorFilter: ColorFilter.mode(iconColor, BlendMode.srcIn),
-                  ),
+            child: _buildSvgContent(effectiveIcon, iconColor),
           ),
         ],
       ),
+    );
+  }
+
+  Widget _buildSvgContent(String iconPath, Color iconColor) {
+    if (iconPath.startsWith('http')) {
+      return SvgPicture.network(
+        iconPath,
+        width: width.w,
+        height: height.h,
+        placeholderBuilder: (context) => SizedBox(
+          width: width.w,
+          height: height.h,
+          child: const Center(
+            child: CircularProgressIndicator(
+              strokeWidth: 2,
+              color: AppColors.primaryColor,
+            ),
+          ),
+        ),
+        colorFilter: ColorFilter.mode(iconColor, BlendMode.srcIn),
+        errorBuilder: (context, error, stackTrace) =>
+            _buildFallbackIcon(iconColor),
+      );
+    } else {
+      return SvgPicture.asset(
+        iconPath,
+        width: width.w,
+        height: height.h,
+        colorFilter: ColorFilter.mode(iconColor, BlendMode.srcIn),
+        errorBuilder: (context, error, stackTrace) =>
+            _buildFallbackIcon(iconColor),
+      );
+    }
+  }
+
+  Widget _buildFallbackIcon(Color iconColor) {
+    return SvgPicture.asset(
+      AppIcons.noIconCategory,
+      width: width.w,
+      height: height.h,
+      colorFilter: ColorFilter.mode(iconColor, BlendMode.srcIn),
     );
   }
 }

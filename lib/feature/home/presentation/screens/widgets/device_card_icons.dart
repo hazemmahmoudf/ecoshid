@@ -20,17 +20,17 @@
         children: [
           IconWidget(
             icon: leftIcon,
-            borderRadius: 30,
-            width: 32.w,
-            height: 32.h,
+            borderRadius: 25,
+            width: 25.w,
+            height: 25.h,
             isActive :isOn,
           ),
           const Spacer(),
           IconWidget(
             icon: rightIcon,
-            borderRadius: 30,
-            width: 32.w,
-            height: 32.h,
+            borderRadius: 25,
+            width: 25.w,
+            height: 25.h,
              isActive :isOn,
           ),
         ],
