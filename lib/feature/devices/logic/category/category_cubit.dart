@@ -1,25 +1,25 @@
-import 'package:ecoshid/feature/devices/data/models/category_model.dart';
-import 'package:ecoshid/feature/devices/data/repos/devices_repo.dart';
-import 'package:hydrated_bloc/hydrated_bloc.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../core/networking/api_result.dart';
 import '../../../../core/utils/request_state.dart';
+import '../../../admin/data/models/category_data.dart';
+import '../../../admin/data/repos/category_repo.dart';
 import 'category_state.dart';
 
 class CategoryCubit extends Cubit<CategoryState> {
-  final DevicesRepo _devicesRepo;
-  CategoryCubit({required DevicesRepo devicesRepo})
-    : _devicesRepo = devicesRepo,
+  final CategoryRepo _categoryRepo;
+  CategoryCubit({ required CategoryRepo categoryRepo})
+    : _categoryRepo = categoryRepo,
       super(const CategoryState());
 
   Future<void> getCategories() async {
     emit(state.copyWith(getCategoriesStatus: RequestState.loading));
-    final result = await _devicesRepo.getAllCategories();
+    final result = await _categoryRepo.getCategories();
     result.when(
       success: (categories) {
         emit(
           state.copyWith(
             getCategoriesStatus: RequestState.success,
-            categories: categories,
+            categories: categories.data,
           ),
         );
       },
@@ -34,7 +34,7 @@ class CategoryCubit extends Cubit<CategoryState> {
     );
   }
 
-  void selectCategory(CategoryModel? category) {
+  void selectCategory(CategoryData? category) {
     emit(state.copyWith(selectedCategory: category));
   }
 

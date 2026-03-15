@@ -1,5 +1,5 @@
-import 'package:ecoshid/feature/devices/data/models/category_model.dart';
-import 'package:ecoshid/feature/devices/data/models/location_model.dart';
+import 'package:ecoshid/feature/admin/data/models/category_data.dart';
+import 'package:ecoshid/feature/admin/data/models/location_data.dart';
 import 'package:ecoshid/feature/devices/data/models/threshold_model.dart';
 import 'package:json_annotation/json_annotation.dart';
 
@@ -15,13 +15,13 @@ class DeviceModel {
   final String description;
 
   @JsonKey(name: 'categoryId', fromJson: _categoryFromJson)
-  final CategoryModel category;
+  final CategoryData category;
 
   final String userId;
   final String status;
 
   @JsonKey(name: 'location', fromJson: _locationFromJson)
-  final LocationModel location;
+  final LocationData location;
 
   final bool isOnline;
   final String createdAt;
@@ -43,40 +43,52 @@ class DeviceModel {
     required this.thresholds,
   });
 
-  static CategoryModel _categoryFromJson(dynamic json) {
+  static CategoryData _categoryFromJson(dynamic json) {
     if (json == null) {
-      return CategoryModel(id: '', name: 'Deleted Category', iconUrl: '');
+      return CategoryData(id: '', name: 'Deleted Category', categoryIcon: '',
+          createdAt: '', updatedAt: '', version: 0);
     }
 
     if (json is String) {
-      return CategoryModel(id: json, name: '', iconUrl: '');
+      return CategoryData(id: json, name: '', categoryIcon: '',
+          createdAt: '', updatedAt: '', version: 0);
     }
 
     if (json is Map<String, dynamic>) {
-      return CategoryModel(
+      return CategoryData(
         id: (json['_id'] ?? json['id'] ?? '').toString(),
         name: (json['name'] ?? '').toString(),
-        iconUrl: (json['categoryIcon'] ?? '').toString(),
+        categoryIcon: (json['categoryIcon'] ?? '').toString(),
+        createdAt: (json['createdAt'] ?? '').toString(),
+        updatedAt: (json['updatedAt'] ?? '').toString(),
+        version: (json['__v'] ?? 0) as int,
       );
     }
 
-    return CategoryModel(id: '', name: 'Unknown', iconUrl: '');
+    return CategoryData(id: '', name: 'Unknown',
+    categoryIcon: '', createdAt: '', updatedAt: '', version: 0);
   }
 
-  static LocationModel _locationFromJson(dynamic json) {
+  static LocationData _locationFromJson(dynamic json) {
     if (json == null) {
-      return LocationModel(id: '', name: 'No Location');
+      return LocationData(id: '', name: 'No Location',
+      createdAt: '', updatedAt: '', version: 0);
     }
     if (json is String) {
-      return LocationModel(id: json, name: '');
+      return LocationData(id: json, name: '',
+      createdAt: '', updatedAt: '', version: 0);
     }
     if (json is Map) {
-      return LocationModel(
+      return LocationData(
         id: (json['_id'] ?? json['id'] ?? '').toString(),
         name: (json['name'] ?? '').toString(),
+        createdAt: (json['createdAt'] ?? '').toString(),
+        updatedAt: (json['updatedAt'] ?? '').toString(),
+version: 0
       );
     }
-    return LocationModel(id: '', name: 'Unknown');
+    return LocationData(id: '', name: 'Unknown',
+    createdAt: '', updatedAt: '', version: 0);
   }
 
   factory DeviceModel.fromJson(Map<String, dynamic> json) =>

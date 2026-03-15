@@ -46,7 +46,7 @@ class CardDetails extends StatelessWidget {
                       children: [
                         IconWidget(
                           isActive: isDeviceOn,
-                          icon: device?.category.iconUrl ?? '',
+                          icon: device?.category.categoryIcon??"",
                           borderRadius: 50.r,
                           width: 38.w,
                           height: 38.h,

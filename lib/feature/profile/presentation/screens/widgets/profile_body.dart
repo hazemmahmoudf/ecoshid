@@ -186,7 +186,7 @@ class _ProfileBodyState extends State<ProfileBody> {
                     TileRowModel(
                       isLogOut: true,
                       label: 'Logout',
-                      iconRight: AppIcons.logOut,
+                      iconRight: AppIcons.logout2,
                       actionType: TileActionType.dialog,
                       onTap: () {
                         showConfirmDialog(

@@ -1,7 +1,6 @@
 import 'package:ecoshid/core/utils/validators.dart';
+import 'package:ecoshid/feature/admin/data/models/category_data.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-
-import '../../data/models/category_model.dart';
 import '../../logic/category/category_cubit.dart';
 import '../../logic/category/category_state.dart';
 import 'package:flutter/material.dart';
@@ -15,7 +14,7 @@ class CategoryDropDownField extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocBuilder<CategoryCubit, CategoryState>(
       builder: (context, state) {
-        return CustomDropdownField<CategoryModel>(
+        return CustomDropdownField<CategoryData>(
           label: "Category",
           items: state.categories.toList(),
           hint: "Select category",

@@ -42,12 +42,16 @@ class LoginForm extends StatelessWidget {
     return BlocListener<AuthCubit, AuthState>(
       listener: (context, state) {
         state.maybeWhen(
-          success: (user) {
+          success: (role) {
             // Redirect to MainLayout
-            context.pushReplacement(
-              AppRouter.kMainLayout,
-              extra: {'initialIndex': 0, 'fromLogin': true},
-            );
+            if (role != 'admin') {
+              context.pushReplacement(
+                AppRouter.kMainLayout,
+                extra: {'initialIndex': 0,'fromLogin': true},
+              );
+            }else if (role == 'admin') {
+              context.go(AppRouter.kAdminHome);
+            }
           },
           orElse: () {},
         );
@@ -107,6 +111,7 @@ class LoginForm extends StatelessWidget {
                     cubit.resetState();
                     if (cubit.formKey.currentState!.validate()) {
                       HapticFeedback.lightImpact();
+
                       cubit.login(
                         LoginRequestBody(
                           email: cubit.emailController.text.trim(),
@@ -132,9 +137,7 @@ class LoginForm extends StatelessWidget {
                 return state.when(
                   initial: () => const SizedBox.shrink(),
                   loading: () => const SizedBox.shrink(),
-                  success: (_) {
-                    return const SizedBox.shrink();
-                  },
+                  success: (_) => const SizedBox.shrink(),
                   error: (message) => ErrorText(message: message),
                 );
               },

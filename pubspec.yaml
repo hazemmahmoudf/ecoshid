@@ -50,11 +50,10 @@ dependencies:
   retrofit_generator: ^10.2.3
   dio: ^5.9.1
   syncfusion_flutter_gauges: ^32.2.7
-  hydrated_bloc: ^10.1.1
-  path_provider: ^2.0.15
-  shimmer: ^3.0.0
   flutter_animate: ^4.5.2
   dropdown_button2: ^3.0.0
+  file_picker: ^10.3.10
+
 
 dev_dependencies:
   flutter_test:

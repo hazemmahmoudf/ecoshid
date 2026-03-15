@@ -1,7 +1,7 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 import '../../../../core/utils/request_state.dart';
-import '../../data/models/category_model.dart';
+import '../../../admin/data/models/category_data.dart';
 
 part 'category_state.freezed.dart';
 
@@ -9,10 +9,10 @@ part 'category_state.freezed.dart';
 @freezed
 sealed class CategoryState with _$CategoryState {
   const factory CategoryState({
-    @Default([]) List<CategoryModel> categories,
+    @Default([]) List<CategoryData> categories,
     @Default(RequestState.initial) RequestState getCategoriesStatus,
     String? errorMessage,
 
-    CategoryModel? selectedCategory,
+    CategoryData? selectedCategory,
   }) = _CategoryState;
 }

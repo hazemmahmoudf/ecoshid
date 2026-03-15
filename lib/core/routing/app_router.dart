@@ -1,4 +1,9 @@
 import 'package:ecoshid/core/di/dependency_injection.dart';
+import 'package:ecoshid/feature/admin/presentation/badges_screen.dart';
+import 'package:ecoshid/feature/admin/presentation/categories_screen.dart';
+import 'package:ecoshid/feature/admin/presentation/edit_badges_screen.dart';
+import 'package:ecoshid/feature/admin/presentation/edit_categories_screen.dart';
+import 'package:ecoshid/feature/admin/presentation/edit_locations_screen.dart';
 import 'package:ecoshid/feature/auth/logic/login_cubit/auth_cubit.dart';
 import 'package:ecoshid/feature/auth/logic/reset_code_cubit/reset_code_cubit.dart';
 import 'package:ecoshid/feature/auth/logic/reset_password_cubit/reset_password_cubit.dart';
@@ -6,6 +11,20 @@ import 'package:ecoshid/feature/profile/presentation/screens/privacy_policy_scre
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import '../../feature/admin/logic/add_badge_cubit/add_badge_cubit.dart';
+import '../../feature/admin/logic/add_category_cubit/add_category_cubit.dart';
+import '../../feature/admin/logic/badges_cubit/badges_cubit.dart';
+import '../../feature/admin/logic/categories_cubit/categories_cubit.dart';
+import '../../feature/admin/logic/delete_badge_cubit/delete_badge_cubit.dart';
+import '../../feature/admin/logic/delete_category_cubit/delete_category_cubit.dart';
+import '../../feature/admin/logic/add_location_cubit/add_location_cubit.dart';
+import '../../feature/admin/logic/locations_cubit/locations_cubit.dart';
+import '../../feature/admin/logic/delete_location_cubit/delete_location_cubit.dart';
+import '../../feature/admin/presentation/add_badges_screen.dart';
+import '../../feature/admin/presentation/add_categories_screen.dart';
+import '../../feature/admin/presentation/add_locations_screen.dart';
+import '../../feature/admin/presentation/admin_home_screen.dart';
+import '../../feature/admin/presentation/locations_screen.dart';
 import '../../feature/auth/data/repos/forget_password_repo.dart';
 import '../../feature/auth/logic/forget_password_cubit/forget_password_cubit.dart';
 import '../../feature/auth/logic/register_cubit/register_cubit.dart';
@@ -61,6 +80,16 @@ abstract class AppRouter {
   static const kConnecting = '/connecting';
   static const kAddedDevice = '/addedDevice';
   static const kNotification = '/notification';
+  static const kAdminHome = '/adminHome';
+  static const kAdminCategories = '/adminCategories';
+  static const kAddCategories = '/addCategories';
+  static const kEditCategories = '/editCategories';
+  static const kAdminBadges = '/adminBadges';
+  static const kAddBadges = '/addBadges';
+  static const kEditBadges = '/editBadges';
+  static const kAdminLocations = '/adminLocations';
+  static const kAddLocations = '/addLocations';
+  static const kEditLocations = '/editLocations';
 
   static final router = GoRouter(
     initialLocation: kSplash,
@@ -309,6 +338,134 @@ abstract class AppRouter {
                 transitionsBuilder: customNavigateAnimation,
               );
             },
+          ),
+          GoRoute(
+            path: kAdminHome,
+            pageBuilder: (context, state) => CustomTransitionPage(
+              key: state.pageKey,
+              child: BlocProvider(
+                create: (context) => getIt<AuthCubit>(),
+                child: const AdminHomeScreen(),
+              ),
+              transitionsBuilder: customNavigateAnimation,
+            ),
+          ),
+          GoRoute(
+            path: kAdminCategories,
+            pageBuilder: (context, state) => CustomTransitionPage(
+              key: state.pageKey,
+              child: MultiBlocProvider(
+                providers: [
+                  BlocProvider(
+                    create: (_) => getIt<CategoriesCubit>(),
+                  ),
+                  BlocProvider(
+                    create: (_) => getIt<DeleteCategoryCubit>(),
+                  ),
+                ],
+                child: const CategoriesScreen(),
+              ),
+              transitionsBuilder: customNavigateAnimation,
+            ),
+          ),
+          GoRoute(
+            path: kAddCategories,
+            pageBuilder: (context, state) => CustomTransitionPage(
+              key: state.pageKey,
+              child: BlocProvider(
+                create: (context) => AddCategoryCubit(getIt()),
+                child: const AddCategoriesScreen(),
+              ),
+              transitionsBuilder: customNavigateAnimation,
+            ),
+          ),
+          GoRoute(
+            path: '$kEditCategories/:categoryId',
+            pageBuilder: (context, state) => CustomTransitionPage(
+              key: state.pageKey,
+              child: EditCategoriesScreen(
+                categoryId: state.pathParameters['categoryId'] ?? '',
+              ),
+              transitionsBuilder: customNavigateAnimation,
+            ),
+          ),
+          GoRoute(
+            path: kAdminBadges,
+            pageBuilder: (context, state) => CustomTransitionPage(
+              key: state.pageKey,
+              child: MultiBlocProvider(
+                providers: [
+                  BlocProvider(
+                    create: (_) => getIt<BadgesCubit>(),
+                  ),
+                  BlocProvider(
+                    create: (_) => getIt<DeleteBadgeCubit>(),
+                  ),
+                ],
+                child: const BadgesScreen(),
+              ),
+              transitionsBuilder: customNavigateAnimation,
+            ),
+          ),
+          GoRoute(
+            path: kAddBadges,
+            pageBuilder: (context, state) => CustomTransitionPage(
+              key: state.pageKey,
+              child: BlocProvider(
+                create: (context) => AddBadgeCubit(getIt()),
+                child: const AddBadgesScreen(),
+              ),
+              transitionsBuilder: customNavigateAnimation,
+            ),
+          ),
+          GoRoute(
+            path: '$kEditBadges/:badgeId',
+            pageBuilder: (context, state) => CustomTransitionPage(
+              key: state.pageKey,
+              child: EditBadgesScreen(
+                badgeId: state.pathParameters['badgeId'] ?? '',
+              ),
+              transitionsBuilder: customNavigateAnimation,
+            ),
+          ),
+          GoRoute(
+            path: kAdminLocations,
+            pageBuilder: (context, state) => CustomTransitionPage(
+              key: state.pageKey,
+              child: MultiBlocProvider(
+                providers: [
+                  BlocProvider(
+                    create: (_) => getIt<LocationsCubit>(),
+                  ),
+                  BlocProvider(
+                    create: (_) => getIt<DeleteLocationCubit>(),
+                  ),
+                ],
+                child: const LocationsScreen(),
+              ),
+              transitionsBuilder: customNavigateAnimation,
+            ),
+          ),
+          GoRoute(
+            path: kAddLocations,
+            pageBuilder: (context, state) => CustomTransitionPage(
+              key: state.pageKey,
+              child: BlocProvider(
+                create: (context) => getIt<AddLocationCubit>(),
+                child: const AddLocationsScreen(),
+              ),
+              transitionsBuilder: customNavigateAnimation,
+            ),
+          ),
+          GoRoute(
+            path: '$kEditLocations/:locationId',
+            pageBuilder: (context, state) => CustomTransitionPage(
+              key: state.pageKey,
+              child: EditLocationsScreen(
+                locationId: state.pathParameters['locationId'] ?? '',
+              ),
+              transitionsBuilder: customNavigateAnimation,
+            ),
           ),
         ],
       ),

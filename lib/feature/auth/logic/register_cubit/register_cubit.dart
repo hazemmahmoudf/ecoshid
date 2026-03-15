@@ -79,7 +79,6 @@ class RegisterCubit extends Cubit<RegisterState> {
         if (role != null) {
           final prefs = await SharedPreferences.getInstance();
           await prefs.setString('role', role);
-          await prefs.setBool('is_guest', false);
         }
 
         emit(RegisterState.success(authResponse));

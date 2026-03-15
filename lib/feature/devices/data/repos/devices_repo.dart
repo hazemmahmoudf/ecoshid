@@ -5,10 +5,8 @@ import 'package:ecoshid/core/networking/api_result.dart';
 import 'package:ecoshid/core/networking/api_service.dart';
 import 'package:ecoshid/feature/devices/data/models/add_device_request.dart';
 import 'package:ecoshid/feature/devices/data/models/add_device_response.dart';
-import 'package:ecoshid/feature/devices/data/models/category_model.dart';
 import 'package:ecoshid/feature/devices/data/models/delete_device_response.dart';
 import 'package:ecoshid/feature/devices/data/models/device_model.dart';
-import 'package:ecoshid/feature/devices/data/models/location_model.dart';
 import 'package:ecoshid/feature/devices/data/models/update_device_request.dart';
 import 'package:ecoshid/feature/devices/data/models/update_device_response.dart';
 
@@ -27,34 +25,6 @@ class DevicesRepo {
       log("response.devices");
 
       return ApiResult.success(response.data);
-    } catch (error) {
-      return ApiResult.failure(ErrorHandler.handle(error));
-    }
-  }
-
-  //   ================== get all category ================
-  Future<ApiResult<List<CategoryModel>>> getAllCategories() async {
-    try {
-      final response = await _apiService.getCategories();
-      final categories = response.categories;
-      log("Categories fetched:$categories");
-      log("success");
-      log("response.category");
-      return ApiResult.success(categories);
-    } catch (error) {
-      return ApiResult.failure(ErrorHandler.handle(error));
-    }
-  }
-
-  //   ================== get all Locations ================
-  Future<ApiResult<List<LocationModel>>> getAllLocations() async {
-    try {
-      final response = await _apiService.getLocations();
-      final locations = response.locations;
-      log("locations fetched:$locations");
-      log("success");
-      log("response.locations");
-      return ApiResult.success(locations);
     } catch (error) {
       return ApiResult.failure(ErrorHandler.handle(error));
     }

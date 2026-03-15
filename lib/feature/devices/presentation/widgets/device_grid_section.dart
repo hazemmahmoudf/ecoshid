@@ -41,7 +41,7 @@ class DeviceGridSection extends StatelessWidget {
             return DeviceCard(
                   title: device.name.capitalizeFirst(),
                   consumption: '17.4 Kwh',
-                  leftIcon: device.category.iconUrl,
+                  leftIcon: device.category.categoryIcon,
                   rightIcon: AppIcons.bluetooth,
                   location: '',
                   onTap: () {

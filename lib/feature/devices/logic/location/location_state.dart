@@ -1,8 +1,7 @@
-import 'package:ecoshid/feature/devices/data/models/location_model.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 import '../../../../core/utils/request_state.dart';
-import '../../data/models/category_model.dart';
+import '../../../admin/data/models/location_data.dart';
 
 part 'location_state.freezed.dart';
 
@@ -10,11 +9,11 @@ part 'location_state.freezed.dart';
 @freezed
 sealed class LocationState with _$LocationState {
   const factory LocationState({
-    @Default([]) List<LocationModel> locations,
+    @Default([]) List<LocationData> locations,
     @Default(RequestState.initial) RequestState getLocationsStatus,
     String? errorMessage,
 
-    LocationModel? selectedLocation,
+    LocationData? selectedLocation,
 
   }) = _LocationState;
 }

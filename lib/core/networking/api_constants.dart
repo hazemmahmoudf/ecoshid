@@ -10,13 +10,34 @@ class ApiConstants {
   static const String profile = "users/profile";
   static const String changePassword = "users/profile/change-password";
 
+  // DEVICES
   static const String getDevices = "devices";
   static const String addDevice = "devices";
-  static const String getCategories = "categories";
-  static const String getLocation = "locations";
   static const String deleteDevice = "devices/{deviceId}";
   static const String updateDevice = "devices/{deviceId}";
   static const String getDeviceById = "devices/{deviceId}";
+
+  // CATEGORIES
+  static const String addCategory = "categories";
+  static const String getCategories = "categories";
+  static const String getCategory = "categories/{id}";
+  static const String deleteCategory = "categories/{id}";
+  static const String putCategory = "categories/{id}";
+
+  // LOCATIONS
+  static const String addLocation = "locations";
+  static const String getLocations = "locations";
+  static const String getLocation = "locations/{id}";
+  static const String deleteLocation = "locations/{id}";
+  static const String putLocation = "locations/{id}";
+
+  // BADGES
+  static const String addBadges = "badges";
+  static const String getBadges = "badges";
+  static const String getBadge = "badges/{id}";
+  static const String deleteBadge = "badges/{id}";
+  static const String putBadge = "badges/{id}";
+  static const String assignBadge = "badges/assign";
 }
 
 class ApiErrors {

@@ -1,6 +1,6 @@
-import 'package:ecoshid/feature/devices/data/models/category_model.dart';
+import 'package:ecoshid/feature/admin/data/models/category_data.dart';
+import 'package:ecoshid/feature/admin/data/models/location_data.dart';
 import 'package:ecoshid/feature/devices/data/models/device_model.dart';
-import 'package:ecoshid/feature/devices/data/models/location_model.dart';
 import 'package:ecoshid/feature/devices/data/models/update_device_request.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../core/networking/api_result.dart';
@@ -243,8 +243,8 @@ class DeviceCubit extends Cubit<DeviceState> {
     );
   }
 
-  List<CategoryModel> _extractActiveCategories(List<DeviceModel> devices) {
-    final Map<String, CategoryModel> categoriesMap = {};
+  List<CategoryData> _extractActiveCategories(List<DeviceModel> devices) {
+    final Map<String, CategoryData> categoriesMap = {};
     for (var device in devices) {
       if (device.category.id.isNotEmpty) {
         categoriesMap[device.category.id] = device.category;
@@ -253,8 +253,8 @@ class DeviceCubit extends Cubit<DeviceState> {
     return categoriesMap.values.toList();
   }
 
-  List<LocationModel> _extractActiveLocations(List<DeviceModel> devices) {
-    final Map<String, LocationModel> locationsMap = {};
+  List<LocationData> _extractActiveLocations(List<DeviceModel> devices) {
+    final Map<String, LocationData> locationsMap = {};
     for (var device in devices) {
       if (device.location.id.isNotEmpty) {
         locationsMap[device.location.id] = device.location;

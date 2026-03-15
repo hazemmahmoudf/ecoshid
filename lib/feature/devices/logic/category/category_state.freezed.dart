@@ -14,7 +14,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$CategoryState {
 
- List<CategoryModel> get categories; RequestState get getCategoriesStatus; String? get errorMessage; CategoryModel? get selectedCategory;
+ List<CategoryData> get categories; RequestState get getCategoriesStatus; String? get errorMessage; CategoryData? get selectedCategory;
 /// Create a copy of CategoryState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -45,7 +45,7 @@ abstract mixin class $CategoryStateCopyWith<$Res>  {
   factory $CategoryStateCopyWith(CategoryState value, $Res Function(CategoryState) _then) = _$CategoryStateCopyWithImpl;
 @useResult
 $Res call({
- List<CategoryModel> categories, RequestState getCategoriesStatus, String? errorMessage, CategoryModel? selectedCategory
+ List<CategoryData> categories, RequestState getCategoriesStatus, String? errorMessage, CategoryData? selectedCategory
 });
 
 
@@ -65,10 +65,10 @@ class _$CategoryStateCopyWithImpl<$Res>
 @pragma('vm:prefer-inline') @override $Res call({Object? categories = null,Object? getCategoriesStatus = null,Object? errorMessage = freezed,Object? selectedCategory = freezed,}) {
   return _then(_self.copyWith(
 categories: null == categories ? _self.categories : categories // ignore: cast_nullable_to_non_nullable
-as List<CategoryModel>,getCategoriesStatus: null == getCategoriesStatus ? _self.getCategoriesStatus : getCategoriesStatus // ignore: cast_nullable_to_non_nullable
+as List<CategoryData>,getCategoriesStatus: null == getCategoriesStatus ? _self.getCategoriesStatus : getCategoriesStatus // ignore: cast_nullable_to_non_nullable
 as RequestState,errorMessage: freezed == errorMessage ? _self.errorMessage : errorMessage // ignore: cast_nullable_to_non_nullable
 as String?,selectedCategory: freezed == selectedCategory ? _self.selectedCategory : selectedCategory // ignore: cast_nullable_to_non_nullable
-as CategoryModel?,
+as CategoryData?,
   ));
 }
 
@@ -150,7 +150,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( List<CategoryModel> categories,  RequestState getCategoriesStatus,  String? errorMessage,  CategoryModel? selectedCategory)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( List<CategoryData> categories,  RequestState getCategoriesStatus,  String? errorMessage,  CategoryData? selectedCategory)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _CategoryState() when $default != null:
 return $default(_that.categories,_that.getCategoriesStatus,_that.errorMessage,_that.selectedCategory);case _:
@@ -171,7 +171,7 @@ return $default(_that.categories,_that.getCategoriesStatus,_that.errorMessage,_t
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( List<CategoryModel> categories,  RequestState getCategoriesStatus,  String? errorMessage,  CategoryModel? selectedCategory)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( List<CategoryData> categories,  RequestState getCategoriesStatus,  String? errorMessage,  CategoryData? selectedCategory)  $default,) {final _that = this;
 switch (_that) {
 case _CategoryState():
 return $default(_that.categories,_that.getCategoriesStatus,_that.errorMessage,_that.selectedCategory);}
@@ -188,7 +188,7 @@ return $default(_that.categories,_that.getCategoriesStatus,_that.errorMessage,_t
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( List<CategoryModel> categories,  RequestState getCategoriesStatus,  String? errorMessage,  CategoryModel? selectedCategory)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( List<CategoryData> categories,  RequestState getCategoriesStatus,  String? errorMessage,  CategoryData? selectedCategory)?  $default,) {final _that = this;
 switch (_that) {
 case _CategoryState() when $default != null:
 return $default(_that.categories,_that.getCategoriesStatus,_that.errorMessage,_that.selectedCategory);case _:
@@ -203,11 +203,11 @@ return $default(_that.categories,_that.getCategoriesStatus,_that.errorMessage,_t
 
 
 class _CategoryState implements CategoryState {
-  const _CategoryState({final  List<CategoryModel> categories = const [], this.getCategoriesStatus = RequestState.initial, this.errorMessage, this.selectedCategory}): _categories = categories;
+  const _CategoryState({final  List<CategoryData> categories = const [], this.getCategoriesStatus = RequestState.initial, this.errorMessage, this.selectedCategory}): _categories = categories;
   
 
- final  List<CategoryModel> _categories;
-@override@JsonKey() List<CategoryModel> get categories {
+ final  List<CategoryData> _categories;
+@override@JsonKey() List<CategoryData> get categories {
   if (_categories is EqualUnmodifiableListView) return _categories;
   // ignore: implicit_dynamic_type
   return EqualUnmodifiableListView(_categories);
@@ -215,7 +215,7 @@ class _CategoryState implements CategoryState {
 
 @override@JsonKey() final  RequestState getCategoriesStatus;
 @override final  String? errorMessage;
-@override final  CategoryModel? selectedCategory;
+@override final  CategoryData? selectedCategory;
 
 /// Create a copy of CategoryState
 /// with the given fields replaced by the non-null parameter values.
@@ -247,7 +247,7 @@ abstract mixin class _$CategoryStateCopyWith<$Res> implements $CategoryStateCopy
   factory _$CategoryStateCopyWith(_CategoryState value, $Res Function(_CategoryState) _then) = __$CategoryStateCopyWithImpl;
 @override @useResult
 $Res call({
- List<CategoryModel> categories, RequestState getCategoriesStatus, String? errorMessage, CategoryModel? selectedCategory
+ List<CategoryData> categories, RequestState getCategoriesStatus, String? errorMessage, CategoryData? selectedCategory
 });
 
 
@@ -267,10 +267,10 @@ class __$CategoryStateCopyWithImpl<$Res>
 @override @pragma('vm:prefer-inline') $Res call({Object? categories = null,Object? getCategoriesStatus = null,Object? errorMessage = freezed,Object? selectedCategory = freezed,}) {
   return _then(_CategoryState(
 categories: null == categories ? _self._categories : categories // ignore: cast_nullable_to_non_nullable
-as List<CategoryModel>,getCategoriesStatus: null == getCategoriesStatus ? _self.getCategoriesStatus : getCategoriesStatus // ignore: cast_nullable_to_non_nullable
+as List<CategoryData>,getCategoriesStatus: null == getCategoriesStatus ? _self.getCategoriesStatus : getCategoriesStatus // ignore: cast_nullable_to_non_nullable
 as RequestState,errorMessage: freezed == errorMessage ? _self.errorMessage : errorMessage // ignore: cast_nullable_to_non_nullable
 as String?,selectedCategory: freezed == selectedCategory ? _self.selectedCategory : selectedCategory // ignore: cast_nullable_to_non_nullable
-as CategoryModel?,
+as CategoryData?,
   ));
 }
 

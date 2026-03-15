@@ -1,7 +1,7 @@
+import 'package:ecoshid/feature/admin/data/models/category_data.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
+import '../../../admin/data/models/location_data.dart';
 import '../../data/models/device_model.dart';
-import '../../data/models/category_model.dart';
-import '../../data/models/location_model.dart';
 import '../../../../core/utils/request_state.dart';
 
 part 'device_state.freezed.dart';
@@ -14,8 +14,8 @@ sealed class DeviceState with _$DeviceState {
     // Lists
     @Default([]) List<DeviceModel> allDevices,
     @Default([]) List<DeviceModel> filteredDevices,
-    @Default([]) List<CategoryModel> activeCategories,
-    @Default([]) List<LocationModel> activeLocations,
+    @Default([]) List<CategoryData> activeCategories,
+    @Default([]) List<LocationData> activeLocations,
     
     // Single Object
     DeviceModel? device,

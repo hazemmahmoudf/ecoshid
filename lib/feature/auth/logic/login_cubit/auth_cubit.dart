@@ -39,7 +39,6 @@ class AuthCubit extends Cubit<AuthState> {
         if (role != null) {
           final prefs = await SharedPreferences.getInstance();
           await prefs.setString('role', role);
-          await prefs.setBool('is_guest', false);
         }
         if (!isClosed) {
           emit(AuthState.success(role));

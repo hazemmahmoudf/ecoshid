@@ -14,7 +14,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$LocationState {
 
- List<LocationModel> get locations; RequestState get getLocationsStatus; String? get errorMessage; LocationModel? get selectedLocation;
+ List<LocationData> get locations; RequestState get getLocationsStatus; String? get errorMessage; LocationData? get selectedLocation;
 /// Create a copy of LocationState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -45,7 +45,7 @@ abstract mixin class $LocationStateCopyWith<$Res>  {
   factory $LocationStateCopyWith(LocationState value, $Res Function(LocationState) _then) = _$LocationStateCopyWithImpl;
 @useResult
 $Res call({
- List<LocationModel> locations, RequestState getLocationsStatus, String? errorMessage, LocationModel? selectedLocation
+ List<LocationData> locations, RequestState getLocationsStatus, String? errorMessage, LocationData? selectedLocation
 });
 
 
@@ -65,10 +65,10 @@ class _$LocationStateCopyWithImpl<$Res>
 @pragma('vm:prefer-inline') @override $Res call({Object? locations = null,Object? getLocationsStatus = null,Object? errorMessage = freezed,Object? selectedLocation = freezed,}) {
   return _then(_self.copyWith(
 locations: null == locations ? _self.locations : locations // ignore: cast_nullable_to_non_nullable
-as List<LocationModel>,getLocationsStatus: null == getLocationsStatus ? _self.getLocationsStatus : getLocationsStatus // ignore: cast_nullable_to_non_nullable
+as List<LocationData>,getLocationsStatus: null == getLocationsStatus ? _self.getLocationsStatus : getLocationsStatus // ignore: cast_nullable_to_non_nullable
 as RequestState,errorMessage: freezed == errorMessage ? _self.errorMessage : errorMessage // ignore: cast_nullable_to_non_nullable
 as String?,selectedLocation: freezed == selectedLocation ? _self.selectedLocation : selectedLocation // ignore: cast_nullable_to_non_nullable
-as LocationModel?,
+as LocationData?,
   ));
 }
 
@@ -150,7 +150,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( List<LocationModel> locations,  RequestState getLocationsStatus,  String? errorMessage,  LocationModel? selectedLocation)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( List<LocationData> locations,  RequestState getLocationsStatus,  String? errorMessage,  LocationData? selectedLocation)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _LocationState() when $default != null:
 return $default(_that.locations,_that.getLocationsStatus,_that.errorMessage,_that.selectedLocation);case _:
@@ -171,7 +171,7 @@ return $default(_that.locations,_that.getLocationsStatus,_that.errorMessage,_tha
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( List<LocationModel> locations,  RequestState getLocationsStatus,  String? errorMessage,  LocationModel? selectedLocation)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( List<LocationData> locations,  RequestState getLocationsStatus,  String? errorMessage,  LocationData? selectedLocation)  $default,) {final _that = this;
 switch (_that) {
 case _LocationState():
 return $default(_that.locations,_that.getLocationsStatus,_that.errorMessage,_that.selectedLocation);}
@@ -188,7 +188,7 @@ return $default(_that.locations,_that.getLocationsStatus,_that.errorMessage,_tha
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( List<LocationModel> locations,  RequestState getLocationsStatus,  String? errorMessage,  LocationModel? selectedLocation)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( List<LocationData> locations,  RequestState getLocationsStatus,  String? errorMessage,  LocationData? selectedLocation)?  $default,) {final _that = this;
 switch (_that) {
 case _LocationState() when $default != null:
 return $default(_that.locations,_that.getLocationsStatus,_that.errorMessage,_that.selectedLocation);case _:
@@ -203,11 +203,11 @@ return $default(_that.locations,_that.getLocationsStatus,_that.errorMessage,_tha
 
 
 class _LocationState implements LocationState {
-  const _LocationState({final  List<LocationModel> locations = const [], this.getLocationsStatus = RequestState.initial, this.errorMessage, this.selectedLocation}): _locations = locations;
+  const _LocationState({final  List<LocationData> locations = const [], this.getLocationsStatus = RequestState.initial, this.errorMessage, this.selectedLocation}): _locations = locations;
   
 
- final  List<LocationModel> _locations;
-@override@JsonKey() List<LocationModel> get locations {
+ final  List<LocationData> _locations;
+@override@JsonKey() List<LocationData> get locations {
   if (_locations is EqualUnmodifiableListView) return _locations;
   // ignore: implicit_dynamic_type
   return EqualUnmodifiableListView(_locations);
@@ -215,7 +215,7 @@ class _LocationState implements LocationState {
 
 @override@JsonKey() final  RequestState getLocationsStatus;
 @override final  String? errorMessage;
-@override final  LocationModel? selectedLocation;
+@override final  LocationData? selectedLocation;
 
 /// Create a copy of LocationState
 /// with the given fields replaced by the non-null parameter values.
@@ -247,7 +247,7 @@ abstract mixin class _$LocationStateCopyWith<$Res> implements $LocationStateCopy
   factory _$LocationStateCopyWith(_LocationState value, $Res Function(_LocationState) _then) = __$LocationStateCopyWithImpl;
 @override @useResult
 $Res call({
- List<LocationModel> locations, RequestState getLocationsStatus, String? errorMessage, LocationModel? selectedLocation
+ List<LocationData> locations, RequestState getLocationsStatus, String? errorMessage, LocationData? selectedLocation
 });
 
 
@@ -267,10 +267,10 @@ class __$LocationStateCopyWithImpl<$Res>
 @override @pragma('vm:prefer-inline') $Res call({Object? locations = null,Object? getLocationsStatus = null,Object? errorMessage = freezed,Object? selectedLocation = freezed,}) {
   return _then(_LocationState(
 locations: null == locations ? _self._locations : locations // ignore: cast_nullable_to_non_nullable
-as List<LocationModel>,getLocationsStatus: null == getLocationsStatus ? _self.getLocationsStatus : getLocationsStatus // ignore: cast_nullable_to_non_nullable
+as List<LocationData>,getLocationsStatus: null == getLocationsStatus ? _self.getLocationsStatus : getLocationsStatus // ignore: cast_nullable_to_non_nullable
 as RequestState,errorMessage: freezed == errorMessage ? _self.errorMessage : errorMessage // ignore: cast_nullable_to_non_nullable
 as String?,selectedLocation: freezed == selectedLocation ? _self.selectedLocation : selectedLocation // ignore: cast_nullable_to_non_nullable
-as LocationModel?,
+as LocationData?,
   ));
 }
 
