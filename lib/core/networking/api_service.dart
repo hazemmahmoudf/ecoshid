@@ -2,12 +2,16 @@ import 'package:dio/dio.dart';
 import 'package:retrofit/error_logger.dart';
 import 'package:retrofit/http.dart';
 
+import '../../feature/admin/data/models/add_badge_response_body.dart';
 import '../../feature/admin/data/models/add_category_response_body.dart';
 import '../../feature/admin/data/models/add_location_response_body.dart';
+import '../../feature/admin/data/models/badge_details_response_body.dart';
+import '../../feature/admin/data/models/badges_response_body.dart';
 import '../../feature/admin/data/models/categories_response_body.dart';
 import '../../feature/admin/data/models/category_details_response_body.dart';
 import '../../feature/admin/data/models/location_details_response_body.dart';
 import '../../feature/admin/data/models/locations_response_body.dart';
+import '../../feature/admin/data/models/update_badge_response_body.dart';
 import '../../feature/admin/data/models/update_category_response_body.dart';
 import '../../feature/admin/data/models/update_location_response_body.dart';
 import '../../feature/auth/data/model/auth_response.dart';
@@ -92,6 +96,28 @@ abstract class ApiService {
   @PUT(ApiConstants.putCategory)
   @MultiPart()
   Future<UpdateCategoryResponseBody> updateCategory(
+    @Path('id') String id,
+    @Body() FormData formData,
+  );
+
+  // ================= BADGES =================
+
+  @POST(ApiConstants.addBadges)
+  @MultiPart()
+  Future<AddBadgeResponseBody> addBadge(@Body() FormData formData);
+
+  @GET(ApiConstants.getBadges)
+  Future<BadgesResponseBody> getBadges();
+
+  @GET(ApiConstants.getBadge)
+  Future<BadgeDetailsResponseBody> getBadge(@Path('id') String id);
+
+  @DELETE(ApiConstants.deleteBadge)
+  Future<DefaultResponse> deleteBadge(@Path('id') String id);
+
+  @PUT(ApiConstants.putBadge)
+  @MultiPart()
+  Future<UpdateBadgeResponseBody> updateBadge(
     @Path('id') String id,
     @Body() FormData formData,
   );

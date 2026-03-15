@@ -1,6 +1,6 @@
 class ApiConstants {
   static const String apiBaseUrl =
-      "https://ecoshid-apis-production.up.railway.app/api/";
+      "https://ecoshid-apis-production-0757.up.railway.app/api/";
   static const String login = "auth/login";
   static const String signup = "auth/signup";
   static const String forgetPassword = "auth/forgot-password";
@@ -19,6 +19,12 @@ class ApiConstants {
   static const String getLocation = "locations/{id}";
   static const String deleteLocation = "locations/{id}";
   static const String putLocation = "locations/{id}";
+  static const String addBadges = "badges";
+  static const String getBadges = "badges";
+  static const String getBadge = "badges/{id}";
+  static const String deleteBadge = "badges/{id}";
+  static const String putBadge = "badges/{id}";
+  static const String assignBadge = "badges/assign";
 }
 
 class ApiErrors {

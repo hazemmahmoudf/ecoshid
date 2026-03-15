@@ -112,10 +112,7 @@ class _LocationsBodyState extends State<LocationsBody> {
                                         iconPath: AppIcons.location,
                                         onEdit: () {
                                           context.pop();
-                                          context.push(
-                                            AppRouter.kEditLocations,
-                                            extra: location.id,
-                                          );
+                                          context.push('${AppRouter.kEditLocations}/${location.id}');
                                         },
                                         onDelete: () {
                                           showConfirmDialog(

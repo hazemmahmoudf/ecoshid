@@ -11,8 +11,11 @@ import 'package:ecoshid/feature/profile/presentation/screens/privacy_policy_scre
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import '../../feature/admin/logic/add_badge_cubit/add_badge_cubit.dart';
 import '../../feature/admin/logic/add_category_cubit/add_category_cubit.dart';
+import '../../feature/admin/logic/badges_cubit/badges_cubit.dart';
 import '../../feature/admin/logic/categories_cubit/categories_cubit.dart';
+import '../../feature/admin/logic/delete_badge_cubit/delete_badge_cubit.dart';
 import '../../feature/admin/logic/delete_category_cubit/delete_category_cubit.dart';
 import '../../feature/admin/logic/add_location_cubit/add_location_cubit.dart';
 import '../../feature/admin/logic/locations_cubit/locations_cubit.dart';
@@ -387,7 +390,17 @@ abstract class AppRouter {
             path: kAdminBadges,
             pageBuilder: (context, state) => CustomTransitionPage(
               key: state.pageKey,
-              child: const BadgesScreen(),
+              child: MultiBlocProvider(
+                providers: [
+                  BlocProvider(
+                    create: (_) => getIt<BadgesCubit>(),
+                  ),
+                  BlocProvider(
+                    create: (_) => getIt<DeleteBadgeCubit>(),
+                  ),
+                ],
+                child: const BadgesScreen(),
+              ),
               transitionsBuilder: customNavigateAnimation,
             ),
           ),
@@ -395,15 +408,20 @@ abstract class AppRouter {
             path: kAddBadges,
             pageBuilder: (context, state) => CustomTransitionPage(
               key: state.pageKey,
-              child: const AddBadgesScreen(),
+              child: BlocProvider(
+                create: (context) => AddBadgeCubit(getIt()),
+                child: const AddBadgesScreen(),
+              ),
               transitionsBuilder: customNavigateAnimation,
             ),
           ),
           GoRoute(
-            path: kEditBadges,
+            path: '$kEditBadges/:badgeId',
             pageBuilder: (context, state) => CustomTransitionPage(
               key: state.pageKey,
-              child: const EditBadgesScreen(),
+              child: EditBadgesScreen(
+                badgeId: state.pathParameters['badgeId'] ?? '',
+              ),
               transitionsBuilder: customNavigateAnimation,
             ),
           ),
@@ -437,11 +455,11 @@ abstract class AppRouter {
             ),
           ),
           GoRoute(
-            path: kEditLocations,
+            path: '$kEditLocations/:locationId',
             pageBuilder: (context, state) => CustomTransitionPage(
               key: state.pageKey,
               child: EditLocationsScreen(
-                locationId: state.extra as String,
+                locationId: state.pathParameters['locationId'] ?? '',
               ),
               transitionsBuilder: customNavigateAnimation,
             ),

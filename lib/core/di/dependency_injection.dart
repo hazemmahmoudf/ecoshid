@@ -1,18 +1,24 @@
 import 'package:dio/dio.dart';
 import 'package:ecoshid/core/networking/api_service.dart';
 import 'package:ecoshid/core/networking/dio_factory.dart';
+import 'package:ecoshid/feature/admin/data/repos/badge_repo.dart';
 import 'package:ecoshid/feature/admin/data/repos/category_repo.dart';
 import 'package:ecoshid/feature/admin/data/repos/location_repo.dart';
 import 'package:get_it/get_it.dart';
 
+import '../../feature/admin/logic/add_badge_cubit/add_badge_cubit.dart';
 import '../../feature/admin/logic/add_category_cubit/add_category_cubit.dart';
 import '../../feature/admin/logic/add_location_cubit/add_location_cubit.dart';
+import '../../feature/admin/logic/badges_cubit/badges_cubit.dart';
 import '../../feature/admin/logic/categories_cubit/categories_cubit.dart';
+import '../../feature/admin/logic/delete_badge_cubit/delete_badge_cubit.dart';
 import '../../feature/admin/logic/delete_category_cubit/delete_category_cubit.dart';
 import '../../feature/admin/logic/delete_location_cubit/delete_location_cubit.dart';
+import '../../feature/admin/logic/get_badge_cubit/get_badge_cubit.dart';
 import '../../feature/admin/logic/get_category_cubit/get_category_cubit.dart';
 import '../../feature/admin/logic/get_location_cubit/get_location_cubit.dart';
 import '../../feature/admin/logic/locations_cubit/locations_cubit.dart';
+import '../../feature/admin/logic/update_badge_cubit/update_badge_cubit.dart';
 import '../../feature/admin/logic/update_category_cubit/update_category_cubit.dart';
 import '../../feature/admin/logic/update_location_cubit/update_location_cubit.dart';
 import '../../feature/auth/data/repos/auth_repo.dart';
@@ -74,6 +80,13 @@ Future<void> setupGetIt() async {
   getIt.registerFactory<GetCategoryCubit>(() => GetCategoryCubit(getIt()));
   getIt.registerFactory<DeleteCategoryCubit>(() => DeleteCategoryCubit(getIt()));
   getIt.registerFactory<UpdateCategoryCubit>(() => UpdateCategoryCubit(getIt()));
+
+  getIt.registerLazySingleton<BadgeRepo>(() => BadgeRepo(getIt()));
+  getIt.registerFactory<AddBadgeCubit>(() => AddBadgeCubit(getIt()));
+  getIt.registerFactory<BadgesCubit>(() => BadgesCubit(getIt()));
+  getIt.registerFactory<GetBadgeCubit>(() => GetBadgeCubit(getIt()));
+  getIt.registerFactory<DeleteBadgeCubit>(() => DeleteBadgeCubit(getIt()));
+  getIt.registerFactory<UpdateBadgeCubit>(() => UpdateBadgeCubit(getIt()));
 
   getIt.registerLazySingleton<LocationRepo>(() => LocationRepo(getIt()));
   getIt.registerFactory<AddLocationCubit>(() => AddLocationCubit(getIt()));
