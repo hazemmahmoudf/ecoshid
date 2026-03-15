@@ -34,7 +34,15 @@ class MainLayout extends StatefulWidget {
 class _MainLayoutState extends State<MainLayout> with WidgetsBindingObserver {
   late int currentIndex;
   late PageController _pageController;
+  
+  // Cubit Instances
   late AuthCubit _authCubit;
+  late DeviceCubit _deviceCubit;
+  late LocationCubit _locationCubit;
+  late CategoryCubit _categoryCubit;
+  late ProfileCubit _profileCubit;
+  late ReportsCubit _reportsCubit;
+
   bool hasToken = false;
   bool isLoading = true;
 
@@ -43,7 +51,15 @@ class _MainLayoutState extends State<MainLayout> with WidgetsBindingObserver {
     super.initState();
     currentIndex = widget.initialIndex;
     _pageController = PageController(initialPage: currentIndex);
+    
+    // Initialize Cubits from DI
     _authCubit = getIt<AuthCubit>();
+    _deviceCubit = getIt<DeviceCubit>();
+    _locationCubit = getIt<LocationCubit>();
+    _categoryCubit = getIt<CategoryCubit>();
+    _profileCubit = getIt<ProfileCubit>();
+    _reportsCubit = getIt<ReportsCubit>();
+
     WidgetsBinding.instance.addObserver(this);
 
     if (widget.fromLogin) {
@@ -60,10 +76,10 @@ class _MainLayoutState extends State<MainLayout> with WidgetsBindingObserver {
   }
 
   void _refreshAllData() {
-    // نطلب البيانات يدوياً للتأكد إنها جت بعد تسجيل الدخول
-    context.read<DeviceCubit>().getDevices();
-    context.read<LocationCubit>().getLocations();
-    context.read<CategoryCubit>().getCategories();
+    // نطلب البيانات يدوياً باستخدام المراجع المخزنة لضمان عملها في initState
+    _deviceCubit.getDevices();
+    _locationCubit.getLocations();
+    _categoryCubit.getCategories();
   }
 
   @override
@@ -93,18 +109,12 @@ class _MainLayoutState extends State<MainLayout> with WidgetsBindingObserver {
   }
 
   List<Widget> _buildScreens() {
-    return [
-      const HomeScreen(),
-      BlocProvider(
-        create: (context) => getIt<ReportsCubit>(),
-        child: const ReportsScreen(),
-      ),
-      const PlanScreen(),
-      const AllDevicesScreen(),
-      BlocProvider(
-        create: (context) => getIt<AuthCubit>(),
-        child: const ProfileScreen(),
-      ),
+    return const [
+      HomeScreen(),
+      ReportsScreen(),
+      PlanScreen(),
+      AllDevicesScreen(),
+      ProfileScreen(),
     ];
   }
 
@@ -125,7 +135,11 @@ class _MainLayoutState extends State<MainLayout> with WidgetsBindingObserver {
     return MultiBlocProvider(
       providers: [
         BlocProvider.value(value: _authCubit),
-        BlocProvider(create: (_) => getIt<ProfileCubit>()),
+        BlocProvider.value(value: _deviceCubit),
+        BlocProvider.value(value: _locationCubit),
+        BlocProvider.value(value: _categoryCubit),
+        BlocProvider.value(value: _profileCubit),
+        BlocProvider.value(value: _reportsCubit),
       ],
       child: Scaffold(
         body: Stack(

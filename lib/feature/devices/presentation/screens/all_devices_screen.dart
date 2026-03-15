@@ -29,6 +29,7 @@ class _AllDevicesScreenState extends State<AllDevicesScreen> {
           return const Column(
             children: [
               CustomAppBar(label: 'Devices', showBackIcon: false),
+              Gap(50),
               NoDeviceWidget(),
             ],
           );

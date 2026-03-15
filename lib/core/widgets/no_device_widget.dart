@@ -16,7 +16,6 @@ class NoDeviceWidget extends StatelessWidget {
     return Center(
       child: Column(
         children: [
-          const Gap(100),
           Image.asset(
             'assets/images/home_no_device.png',
             height: 300.h,

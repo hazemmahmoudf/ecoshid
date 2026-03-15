@@ -1,3 +1,4 @@
+import 'package:ecoshid/core/utils/validators.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../data/models/category_model.dart';
@@ -20,6 +21,10 @@ class CategoryDropDownField extends StatelessWidget {
           hint: "Select category",
           itemLabel: (category) => category.name,
           value: state.selectedCategory,
+          validator: (value) => Validators.validateSelector(
+            value?.name,
+            "category",
+          ),
           onChanged: (category) {
             if (category == null) return;
             context.read<CategoryCubit>().selectCategory(category);

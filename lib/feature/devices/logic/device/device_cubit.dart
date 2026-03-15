@@ -19,6 +19,7 @@ class DeviceCubit extends Cubit<DeviceState> {
   /// Fetch all devices and extract active categories/locations
   Future<void> getDevices() async {
     if (isClosed) return;
+    
     emit(state.copyWith(getDevicesStatus: RequestState.loading));
 
     final result = await _deviceRepo.getAllDevices();
@@ -30,12 +31,10 @@ class DeviceCubit extends Cubit<DeviceState> {
       },
       failure: (error) {
         if (isClosed) return;
-        emit(
-          state.copyWith(
-            getDevicesStatus: RequestState.failure,
-            errorMessage: error.apiErrorModel.message,
-          ),
-        );
+        emit(state.copyWith(
+          getDevicesStatus: RequestState.failure,
+          errorMessage: error.apiErrorModel.message,
+        ));
       },
     );
   }
@@ -47,55 +46,44 @@ class DeviceCubit extends Cubit<DeviceState> {
     result.when(
       success: (_) async {
         emit(state.copyWith(createDeviceStatus: RequestState.success));
-        await getDevices(); // Refresh lists
+        await getDevices(); 
       },
-      failure: (error) => emit(
-        state.copyWith(
-          createDeviceStatus: RequestState.failure,
-          errorMessage: error.apiErrorModel.message,
-        ),
-      ),
+      failure: (error) => emit(state.copyWith(
+        createDeviceStatus: RequestState.failure,
+        errorMessage: error.apiErrorModel.message,
+      )),
     );
   }
 
   /// Update an existing device
-  Future<void> updateDevice(String deviceId, UpdateDeviceRequest newDevice,) async {
+  Future<void> updateDevice(String deviceId, UpdateDeviceRequest newDevice) async {
     emit(state.copyWith(updateDeviceStatus: RequestState.loading));
     final result = await _deviceRepo.updateDeviceById(deviceId, newDevice);
     result.when(
       success: (_) async {
         emit(state.copyWith(updateDeviceStatus: RequestState.success));
-        await getDevices(); // Refresh lists
+        await getDevices(); 
       },
-      failure: (error) => emit(
-        state.copyWith(
-          updateDeviceStatus: RequestState.failure,
-          errorMessage: error.apiErrorModel.message,
-        ),
-      ),
+      failure: (error) => emit(state.copyWith(
+        updateDeviceStatus: RequestState.failure,
+        errorMessage: error.apiErrorModel.message,
+      )),
     );
   }
 
   /// Delete a device
   Future<void> deleteDevice(String deviceId) async {
-    emit(
-      state.copyWith(
-        deleteDeviceStatus: RequestState.loading,
-        errorMessage: null,
-      ),
-    );
+    emit(state.copyWith(deleteDeviceStatus: RequestState.loading, errorMessage: null));
     final result = await _deviceRepo.deleteDeviceById(deviceId);
     result.when(
       success: (_) async {
         emit(state.copyWith(deleteDeviceStatus: RequestState.success));
-        await getDevices(); // Refresh lists
+        await getDevices(); 
       },
-      failure: (error) => emit(
-        state.copyWith(
-          deleteDeviceStatus: RequestState.failure,
-          errorMessage: error.apiErrorModel.message,
-        ),
-      ),
+      failure: (error) => emit(state.copyWith(
+        deleteDeviceStatus: RequestState.failure,
+        errorMessage: error.apiErrorModel.message,
+      )),
     );
   }
 
@@ -104,67 +92,52 @@ class DeviceCubit extends Cubit<DeviceState> {
     emit(state.copyWith(getDeviceStatus: RequestState.loading));
     final result = await _deviceRepo.getDeviceDetailsById(deviceId);
     result.when(
-      success: (device) => emit(
-        state.copyWith(getDeviceStatus: RequestState.success, device: device),
-      ),
-      failure: (error) => emit(
-        state.copyWith(
-          getDeviceStatus: RequestState.failure,
-          errorMessage: error.apiErrorModel.message,
-        ),
-      ),
+      success: (device) => emit(state.copyWith(
+        getDeviceStatus: RequestState.success,
+        device: device,
+      )),
+      failure: (error) => emit(state.copyWith(
+        getDeviceStatus: RequestState.failure,
+        errorMessage: error.apiErrorModel.message,
+      )),
     );
   }
 
   // ==================== Filter Logic ====================
 
   void changeFilterType(FilterType type) {
-    emit(
-      state.copyWith(
-        filterType: type,
-        selectedCategoryId: null,
-        selectedLocationId: null,
-        filteredDevices: state.allDevices,
-      ),
-    );
+    emit(state.copyWith(
+      filterType: type,
+      selectedCategoryId: null,
+      selectedLocationId: null,
+      filteredDevices: state.allDevices,
+    ));
   }
 
   void filterByLocation(String locationId) {
-    final filtered = state.allDevices
-        .where((d) => d.location.id == locationId)
-        .toList();
-    emit(
-      state.copyWith(selectedLocationId: locationId, filteredDevices: filtered),
-    );
+    final filtered = state.allDevices.where((d) => d.location.id == locationId).toList();
+    emit(state.copyWith(selectedLocationId: locationId, filteredDevices: filtered));
   }
 
   void filterByCategory(String categoryId) {
-    final filtered = state.allDevices
-        .where((device) => device.category.id == categoryId)
-        .toList();
-    emit(
-      state.copyWith(selectedCategoryId: categoryId, filteredDevices: filtered),
-    );
+    final filtered = state.allDevices.where((device) => device.category.id == categoryId).toList();
+    emit(state.copyWith(selectedCategoryId: categoryId, filteredDevices: filtered));
   }
 
   void showAllDevices() {
-    emit(
-      state.copyWith(
-        filteredDevices: state.allDevices,
-        selectedCategoryId: null,
-        selectedLocationId: null,
-      ),
-    );
+    emit(state.copyWith(
+      filteredDevices: state.allDevices,
+      selectedCategoryId: null,
+      selectedLocationId: null,
+    ));
   }
 
   void resetCUDSStatus() {
-    emit(
-      state.copyWith(
-        createDeviceStatus: RequestState.initial,
-        updateDeviceStatus: RequestState.initial,
-        deleteDeviceStatus: RequestState.initial,
-      ),
-    );
+    emit(state.copyWith(
+      createDeviceStatus: RequestState.initial,
+      updateDeviceStatus: RequestState.initial,
+      deleteDeviceStatus: RequestState.initial,
+    ));
   }
 
   // ==================== Private Helpers ====================
@@ -173,17 +146,15 @@ class DeviceCubit extends Cubit<DeviceState> {
     final activeCategories = _extractActiveCategories(allDevices);
     final activeLocations = _extractActiveLocations(allDevices);
 
-    emit(
-      state.copyWith(
-        allDevices: allDevices,
-        filteredDevices: allDevices,
-        activeCategories: activeCategories,
-        activeLocations: activeLocations,
-        getDevicesStatus: RequestState.success,
-        selectedCategoryId: null,
-        selectedLocationId: null,
-      ),
-    );
+    emit(state.copyWith(
+      allDevices: allDevices,
+      filteredDevices: allDevices,
+      activeCategories: activeCategories,
+      activeLocations: activeLocations,
+      getDevicesStatus: RequestState.success,
+      selectedCategoryId: null,
+      selectedLocationId: null,
+    ));
   }
 
   List<CategoryModel> _extractActiveCategories(List<DeviceModel> devices) {

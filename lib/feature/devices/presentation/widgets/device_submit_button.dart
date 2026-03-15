@@ -15,10 +15,16 @@ import '../../logic/device/device_state.dart';
 import '../../logic/location/location_cubit.dart';
 
 class DeviceSubmitButton extends StatelessWidget {
-  const DeviceSubmitButton({super.key, required this.formKey, required this.deviceId,
-    required this.deviceNameController, required this.descriptionController,
-    required this.maxPowerController,required this.maxVoltageController,
-    required this.minVoltageController, required this.maxCurrentController,
+  const DeviceSubmitButton({
+    super.key,
+    required this.formKey,
+    required this.deviceId,
+    required this.deviceNameController,
+    required this.descriptionController,
+    required this.maxPowerController,
+    required this.maxVoltageController,
+    required this.minVoltageController,
+    required this.maxCurrentController,
     required this.minCurrentController,
   });
 
@@ -114,7 +120,8 @@ class DeviceSubmitButton extends StatelessWidget {
           prev.updateDeviceStatus != curr.updateDeviceStatus,
       listener: (context, state) => _handleStateChange(context, state),
       builder: (context, state) {
-        final isLoading = state.createDeviceStatus == RequestState.loading ||
+        final isLoading =
+            state.createDeviceStatus == RequestState.loading ||
             state.updateDeviceStatus == RequestState.loading;
         return CustomButton(
           isLoading: isLoading,

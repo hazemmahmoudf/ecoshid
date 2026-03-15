@@ -150,4 +150,10 @@ class Validators {
     }
     return null;
   }
+  static String? validateSelector(String? value,String fieldName){
+    if(value==null|| value.trim().isEmpty){
+      return "Please select $fieldName";
+    }
+    return null;
+  }
 }

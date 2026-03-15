@@ -38,7 +38,7 @@ class ReportsBody extends StatelessWidget {
           : const Column(
             children: [
               CustomAppBar(label: "Reports", showBackIcon: false),
-
+              Gap(50),
               NoDeviceWidget(),
             ],
           ),

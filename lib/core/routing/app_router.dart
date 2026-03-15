@@ -266,7 +266,6 @@ abstract class AppRouter {
             pageBuilder: (context, state) {
               final data = state.extra as Map<String, dynamic>?;
               final String? deviceId = data?["deviceId"];
-
               // تم إزالة الـ Providers من هنا لأنهم موجودين Global في ecoshid.dart
               return CustomTransitionPage(
                 key: state.pageKey,

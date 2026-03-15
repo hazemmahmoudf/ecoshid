@@ -2,6 +2,7 @@ import 'package:ecoshid/core/widgets/custom_app_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:gap/gap.dart';
 import '../../../../../core/widgets/no_device_widget.dart';
 import '../../../../../core/widgets/tips_widget.dart';
 import '../../../../devices/logic/device/device_cubit.dart';
@@ -23,10 +24,11 @@ class PlanBody extends StatelessWidget {
               SizedBox(height: 50.h),
             ],
           )
-        : Column(
+        : const Column(
           children: [
-            const CustomAppBar(label: 'My Energy Plan', showBackIcon: false),
-            const NoDeviceWidget(),
+            CustomAppBar(label: 'My Energy Plan', showBackIcon: false),
+            Gap(50),
+            NoDeviceWidget(),
           ],
         );
   }

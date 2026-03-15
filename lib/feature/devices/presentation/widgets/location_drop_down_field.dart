@@ -1,3 +1,4 @@
+import 'package:ecoshid/core/utils/validators.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../data/models/location_model.dart';
@@ -19,6 +20,10 @@ class LocationDropDownField extends StatelessWidget {
           hint: "Select location",
           itemLabel: (location) => location.name,
           value: state.selectedLocation,
+          validator: (value) => Validators.validateSelector(
+            value?.name,
+            "location",
+          ),
           onChanged: (location) {
             if (location == null) return;
             context.read<LocationCubit>().selectLocation(location);
