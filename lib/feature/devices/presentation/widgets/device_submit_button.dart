@@ -15,16 +15,10 @@ import '../../logic/device/device_state.dart';
 import '../../logic/location/location_cubit.dart';
 
 class DeviceSubmitButton extends StatelessWidget {
-  const DeviceSubmitButton({
-    super.key,
-    required this.formKey,
-    required this.deviceId,
-    required this.deviceNameController,
-    required this.descriptionController,
-    required this.maxPowerController,
-    required this.maxVoltageController,
-    required this.minVoltageController,
-    required this.maxCurrentController,
+  const DeviceSubmitButton({super.key, required this.formKey, required this.deviceId,
+    required this.deviceNameController, required this.descriptionController,
+    required this.maxPowerController,required this.maxVoltageController,
+    required this.minVoltageController, required this.maxCurrentController,
     required this.minCurrentController,
   });
 
@@ -45,11 +39,14 @@ class DeviceSubmitButton extends StatelessWidget {
     minCurrent: int.tryParse(minCurrentController.text.trim()) ?? 0,
     maxPower: int.tryParse(maxPowerController.text.trim()) ?? 0,
   );
+
   Future<void> _onSubmit(BuildContext context) async {
     if (!formKey.currentState!.validate()) return;
+    
     final deviceCubit = context.read<DeviceCubit>();
     final locationId = context.read<LocationCubit>().state.selectedLocation?.id;
     final categoryId = context.read<CategoryCubit>().state.selectedCategory?.id;
+    
     if (locationId == null || categoryId == null) {
       AppSnackBar.show(
         context,
@@ -58,7 +55,9 @@ class DeviceSubmitButton extends StatelessWidget {
       );
       return;
     }
+
     final thresholds = _buildThresholds();
+    
     if (deviceId == null) {
       await deviceCubit.createDevice(
         AddDeviceRequest(
@@ -93,12 +92,17 @@ class DeviceSubmitButton extends StatelessWidget {
     }
 
     if (state.updateDeviceStatus == RequestState.success) {
-      context.read<DeviceCubit>()
-        ..resetCUDSStatus()
-        ..getDevices();
+      context.read<DeviceCubit>().resetCUDSStatus();
+      
       context.pushReplacement(
         AppRouter.kMainLayout,
         extra: {"initialIndex": 3},
+      );
+
+      AppSnackBar.show(
+        context,
+        message: 'Device updated successfully.',
+        backgroundColor: AppColors.primaryColor,
       );
     }
 
@@ -120,8 +124,7 @@ class DeviceSubmitButton extends StatelessWidget {
           prev.updateDeviceStatus != curr.updateDeviceStatus,
       listener: (context, state) => _handleStateChange(context, state),
       builder: (context, state) {
-        final isLoading =
-            state.createDeviceStatus == RequestState.loading ||
+        final isLoading = state.createDeviceStatus == RequestState.loading ||
             state.updateDeviceStatus == RequestState.loading;
         return CustomButton(
           isLoading: isLoading,

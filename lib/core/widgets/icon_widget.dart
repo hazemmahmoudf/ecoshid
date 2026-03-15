@@ -1,4 +1,5 @@
 // ignore_for_file: deprecated_member_use
+
 import 'package:ecoshid/core/constants/app_colors.dart';
 import 'package:ecoshid/core/networking/api_constants.dart';
 import 'package:flutter/material.dart';
@@ -43,12 +44,12 @@ class IconWidget extends StatelessWidget {
 
     final double glowRadius = isDevice ? (isActive ? 0.85 : 0.65) : 0.0;
 
+    // 1. هندلة المسار الأساسي (إذا كان فارغاً)
     String effectiveIcon = icon.trim().isEmpty ? AppIcons.noIconCategory : icon;
 
-    if (!effectiveIcon.startsWith('http') &&
-        !effectiveIcon.startsWith('assets/')) {
-      effectiveIcon =
-          ApiConstants.apiBaseUrl.replaceAll('api/', '') + effectiveIcon;
+    // 2. هندلة الروابط النسبية من السيرفر
+    if (!effectiveIcon.startsWith('http') && !effectiveIcon.startsWith('assets/')) {
+      effectiveIcon = ApiConstants.apiBaseUrl.replaceAll('api/', '') + effectiveIcon;
     }
 
     return GestureDetector(
@@ -123,8 +124,7 @@ class IconWidget extends StatelessWidget {
           ),
         ),
         colorFilter: ColorFilter.mode(iconColor, BlendMode.srcIn),
-        errorBuilder: (context, error, stackTrace) =>
-            _buildFallbackIcon(iconColor),
+        errorBuilder: (context, error, stackTrace) => _buildFallbackIcon(iconColor),
       );
     } else {
       return SvgPicture.asset(
@@ -132,8 +132,7 @@ class IconWidget extends StatelessWidget {
         width: width.w,
         height: height.h,
         colorFilter: ColorFilter.mode(iconColor, BlendMode.srcIn),
-        errorBuilder: (context, error, stackTrace) =>
-            _buildFallbackIcon(iconColor),
+        errorBuilder: (context, error, stackTrace) => _buildFallbackIcon(iconColor),
       );
     }
   }

@@ -12,4 +12,6 @@ class AppImages {
   static const String homeNoDevice = "assets/images/home_no_device.png";
   static const String searchingForSensors = "assets/images/searching_for_sensors.gif";
   static const String connecting = "assets/images/connecting.gif";
+  static const String circleLoading = "assets/lottie/progress_circle_loading.json";
+
 }

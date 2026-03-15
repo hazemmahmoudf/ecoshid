@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
-import 'package:skeletonizer/skeletonizer.dart';
 import '../../../../core/utils/request_state.dart';
 import '../../logic/device/device_state.dart';
 import 'card_item.dart';
@@ -59,9 +58,9 @@ class _FilterSectionState extends State<FilterSection> {
           builder: (context, state) {
             final bool isLoading =
                 state.getDevicesStatus == RequestState.loading;
-            if (isLoading) {
-              return listCardLoading();
-            }
+            // if (isLoading) {
+            //   return listCardLoading();
+            // }
             final isCategory = state.filterType == FilterType.category;
             final List<dynamic> items = isCategory
                 ? state.activeCategories
@@ -107,23 +106,4 @@ class _FilterSectionState extends State<FilterSection> {
     );
   }
 
-  Widget listCardLoading() {
-    return Skeletonizer(
-      enabled: true,
-      child: SizedBox(
-        height: 40.h,
-        child: ListView.separated(
-          scrollDirection: Axis.horizontal,
-          physics: const NeverScrollableScrollPhysics(),
-          itemCount: 5,
-          separatorBuilder: (_, _) => const SizedBox(width: 8),
-          itemBuilder: (context, index) => CardItem(
-            label: "Category Name",
-            selected: index == 0,
-            onTap: () {},
-          ),
-        ),
-      ),
-    );
-  }
 }

@@ -24,7 +24,6 @@ class _AllDevicesScreenState extends State<AllDevicesScreen> {
   Widget build(BuildContext context) {
     return BlocBuilder<DeviceCubit, DeviceState>(
       builder: (context, state) {
-        // حالة عدم وجود أجهزة نهائياً (ليست في حالة تحميل)
         if (state.getDevicesStatus != RequestState.loading && state.allDevices.isEmpty) {
           return const Column(
             children: [
@@ -34,7 +33,6 @@ class _AllDevicesScreenState extends State<AllDevicesScreen> {
             ],
           );
         }
-
         return SingleChildScrollView(
           physics: const AlwaysScrollableScrollPhysics(),
           child: Column(
@@ -50,13 +48,9 @@ class _AllDevicesScreenState extends State<AllDevicesScreen> {
               Column(
                 children: [
                   SizedBox(height: 24.h),
-                  // الـ FilterSection يظهر دائماً بدون Loading
                   const FilterSection(),
                   SizedBox(height: 32.h),
-
-                  // الـ DeviceGridSection هو اللي هيتعامل مع حالة الـ Loading داخلياً
                   const DeviceGridSection(),
-
                   const Gap(100),
                 ],
               ),

@@ -29,9 +29,6 @@ class _ConnectingScreenState extends State<ConnectingScreen> {
     Future.delayed(const Duration(seconds: 5), () {
       if (!mounted) return;
       context.pushReplacement(AppRouter.kAddedDevice,);
-      // Navigator.of(
-      //   context,
-      // ).pushReplacement(slideFromBottomRightRoute(const AddedDeviceScreen()));
     });
   }
 
@@ -46,14 +43,7 @@ class _ConnectingScreenState extends State<ConnectingScreen> {
               children: [
                 const CustomAppBar(label: 'Connecting'),
                 SizedBox(height: 170.h),
-                //will add loading animation here
                 Image.asset(AppImages.connecting),
-                // SvgPicture.asset(
-                //   AppIcons.wifi,
-                //   width: 160.w,
-                //   height: 160.h,
-                //   color: Colors.blue,
-                // ),
                 SizedBox(height: 16.h),
                 Text(
                   'Please wait while we connect your device',

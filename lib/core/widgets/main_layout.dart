@@ -35,7 +35,6 @@ class _MainLayoutState extends State<MainLayout> with WidgetsBindingObserver {
   late int currentIndex;
   late PageController _pageController;
   
-  // Cubit Instances
   late AuthCubit _authCubit;
   late DeviceCubit _deviceCubit;
   late LocationCubit _locationCubit;
@@ -52,7 +51,6 @@ class _MainLayoutState extends State<MainLayout> with WidgetsBindingObserver {
     currentIndex = widget.initialIndex;
     _pageController = PageController(initialPage: currentIndex);
     
-    // Initialize Cubits from DI
     _authCubit = getIt<AuthCubit>();
     _deviceCubit = getIt<DeviceCubit>();
     _locationCubit = getIt<LocationCubit>();
@@ -76,8 +74,9 @@ class _MainLayoutState extends State<MainLayout> with WidgetsBindingObserver {
   }
 
   void _refreshAllData() {
-    // نطلب البيانات يدوياً باستخدام المراجع المخزنة لضمان عملها في initState
-    _deviceCubit.getDevices();
+    final bool hasDevices = _deviceCubit.state.allDevices.isNotEmpty;
+    _deviceCubit.getDevices(showLoading: !hasDevices);
+
     _locationCubit.getLocations();
     _categoryCubit.getCategories();
   }

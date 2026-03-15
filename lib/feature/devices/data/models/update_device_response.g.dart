@@ -11,8 +11,13 @@ UpdateDeviceResponse _$UpdateDeviceResponseFromJson(
 ) => UpdateDeviceResponse(
   status: json['status'] as String,
   message: json['message'] as String,
+  data: DeviceModel.fromJson(json['data'] as Map<String, dynamic>),
 );
 
 Map<String, dynamic> _$UpdateDeviceResponseToJson(
   UpdateDeviceResponse instance,
-) => <String, dynamic>{'status': instance.status, 'message': instance.message};
+) => <String, dynamic>{
+  'status': instance.status,
+  'message': instance.message,
+  'data': instance.data,
+};

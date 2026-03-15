@@ -46,20 +46,19 @@ class AddedDeviceScreen extends StatelessWidget {
                     Padding(
                       padding: EdgeInsets.symmetric(vertical: 28.h),
                       child: CustomButton(
-                        onPressed: () async {
+                        onPressed: () {
+                          // Silent refresh in the background
                           if (cubit != null) {
-                            await cubit!.getDevices();
+                            cubit!.getDevices(showLoading: false);
                           } else {
-                            // محاولة استخدام getIt كـ fallback
-                            await getIt<DeviceCubit>().getDevices();
+                            getIt<DeviceCubit>().getDevices(showLoading: false);
                           }
 
-                          if (context.mounted) {
-                            context.go(
-                              AppRouter.kMainLayout,
-                              extra: {'initialIndex': 3},
-                            );
-                          }
+                          // Immediate navigation
+                          context.go(
+                            AppRouter.kMainLayout,
+                            extra: {'initialIndex': 3},
+                          );
                         },
                         child: Text(
                           'Go to devices',
@@ -69,7 +68,7 @@ class AddedDeviceScreen extends StatelessWidget {
                     ),
                     CustomButton(
                       onPressed: () {
-                        context.pushReplacement(AppRouter.kAddNewDevice);
+                        context.push(AppRouter.kAddNewDevice);
                       },
                       isActive: false,
                       color: AppColors.lineColor,

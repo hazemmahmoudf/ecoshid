@@ -25,9 +25,6 @@ class DeviceGridSection extends StatelessWidget {
           previous.device != current.device,
       builder: (context, state) {
         final devices = state.filteredDevices;
-        if (state.getDevicesStatus == RequestState.loading) {
-          return Skeletonizer(enabled: true, child: gridCardLoad());
-        }
         return GridView.builder(
           padding: EdgeInsets.zero,
           shrinkWrap: true,
@@ -74,27 +71,4 @@ class DeviceGridSection extends StatelessWidget {
       },
     );
   }
-}
-Widget gridCardLoad() {
-  return GridView.builder(
-    shrinkWrap: true,
-    physics: const NeverScrollableScrollPhysics(),
-    gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-      crossAxisCount: 2,
-      crossAxisSpacing: 16.w,
-      mainAxisSpacing: 16.h,
-      childAspectRatio: 0.75,
-    ),
-    itemCount: 4,
-    itemBuilder: (context, index) {
-      return DeviceCard(
-        title: "    ",
-        consumption: '17.4 Kwh',
-        leftIcon: AppIcons.devices,
-        rightIcon: AppIcons.bluetooth,
-        onTap: () {},
-        location: '',
-      );
-    },
-  );
 }
