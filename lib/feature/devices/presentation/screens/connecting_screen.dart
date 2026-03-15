@@ -9,9 +9,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../../core/utils/route_animations.dart';
-import 'added_device_screen.dart';
-
 class ConnectingScreen extends StatefulWidget {
   final DeviceCubit? deviceCubit;
   const ConnectingScreen({super.key, this.deviceCubit});
@@ -24,7 +21,6 @@ class ConnectingScreen extends StatefulWidget {
 class _ConnectingScreenState extends State<ConnectingScreen> {
   @override
   void initState() {
-    // TODO: implement initState
     super.initState();
     Future.delayed(const Duration(seconds: 5), () {
       if (!mounted) return;

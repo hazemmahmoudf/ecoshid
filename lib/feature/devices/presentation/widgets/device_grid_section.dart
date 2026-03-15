@@ -1,3 +1,5 @@
+// ignore_for_file: unnecessary_import
+
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
@@ -8,7 +10,6 @@ import 'package:skeletonizer/skeletonizer.dart';
 import '../../../../core/constants/app_icons.dart';
 import '../../../../core/routing/app_router.dart';
 import '../../../../core/utils/date_extensions.dart';
-import '../../../../core/utils/request_state.dart';
 import '../../../home/presentation/screens/widgets/device_card.dart';
 import '../../logic/device/device_cubit.dart';
 import '../../logic/device/device_state.dart';
