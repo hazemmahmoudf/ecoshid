@@ -98,7 +98,7 @@ class _EditCategoriesBodyState extends State<EditCategoriesBody> {
   Widget _buildLoadingState() {
     return SingleChildScrollView(
       child: Padding(
-        padding: EdgeInsets.only(left: 16.w, right: 16.w, top: 60.h),
+        padding: EdgeInsets.only(left: 16.w, right: 16.w, top: 25.h),
         child: Column(
           children: [
             const CustomAppBar(label: 'Edit Category'),
@@ -117,7 +117,7 @@ class _EditCategoriesBodyState extends State<EditCategoriesBody> {
   Widget _buildErrorState(String message) {
     return SingleChildScrollView(
       child: Padding(
-        padding: EdgeInsets.only(left: 16.w, right: 16.w, top: 60.h),
+       padding: EdgeInsets.only(left: 16.w, right: 16.w, top: 25.h),
         child: Column(
           children: [
             const CustomAppBar(label: 'Edit Category'),
@@ -165,7 +165,7 @@ class _EditCategoriesBodyState extends State<EditCategoriesBody> {
       },
       child: SingleChildScrollView(
         child: Padding(
-          padding: EdgeInsets.only(left: 16.w, right: 16.w, top: 60.h),
+          padding: EdgeInsets.only(left: 16.w, right: 16.w, top: 25.h),
           child: Column(
             children: [
               const CustomAppBar(label: 'Edit Category'),

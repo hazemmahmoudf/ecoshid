@@ -59,7 +59,7 @@ class _EditLocationsBodyState extends State<EditLocationsBody> {
         child: SafeArea(
           child: SingleChildScrollView(
             child: Padding(
-              padding: EdgeInsets.only(left: 16.w, right: 16.w, top: 60.h),
+              padding: EdgeInsets.only(left: 16.w, right: 16.w, top: 25.h),
               child: BlocListener<UpdateLocationCubit, UpdateLocationState>(
                 listener: (context, state) {
                   state.maybeWhen(
@@ -101,7 +101,7 @@ class _EditLocationsBodyState extends State<EditLocationsBody> {
   Widget _buildLoadingState() {
     return SingleChildScrollView(
       child: Padding(
-        padding: EdgeInsets.only(left: 16.w, right: 16.w, top: 60.h),
+        padding: EdgeInsets.only(left: 16.w, right: 16.w, top: 25.h),
         child: Column(
           children: [
             const CustomAppBar(label: 'Edit Location'),

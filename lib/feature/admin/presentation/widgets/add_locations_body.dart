@@ -42,7 +42,7 @@ class _AddLocationsBodyState extends State<AddLocationsBody> {
         child: SafeArea(
           child: SingleChildScrollView(
             child: Padding(
-              padding: EdgeInsets.only(left: 16.w, right: 16.w, top: 60.h),
+              padding: EdgeInsets.only(left: 16.w, right: 16.w, top: 25.h),
               child: BlocListener<AddLocationCubit, AddLocationState>(
                 listener: (context, state) {
                   state.maybeWhen(

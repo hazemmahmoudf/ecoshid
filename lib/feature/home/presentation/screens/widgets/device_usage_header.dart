@@ -21,7 +21,7 @@ class DeviceUsageHeader extends StatelessWidget {
               style: Theme.of(context).textTheme.headlineMedium),
         GestureDetector(
           onTap: () {
-            context.go( AppRouter.kMainLayout, extra: {'initialIndex': 3},);
+            context.push( AppRouter.kMainLayout, extra: {'initialIndex': 3},);
           },
           child: Text('All',
               style: Theme.of(context).textTheme.bodyMedium?.copyWith(

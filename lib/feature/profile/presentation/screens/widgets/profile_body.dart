@@ -191,7 +191,7 @@ class _ProfileBodyState extends State<ProfileBody> {
                       onTap: () {
                         showConfirmDialog(
                           context: context,
-                          title: 'Are you sure you want to log out?',
+                          title: 'Are you sure you want to\n log out?',
                           cancelText: 'Cancel',
                           confirmText: 'Confirm',
                           onCancel: () => context.pop(),

@@ -28,13 +28,14 @@ class _HomeScreenState extends State<HomeScreen> {
   void didChangeDependencies() {
     super.didChangeDependencies();
 
-    final extra = GoRouterState.of(context).extra;
+    final state = GoRouterState.of(context);
+    final extra = state.extra as Map<String, dynamic>?;
 
-    if (!_snackBarShown &&
-        extra is Map<String, dynamic> &&
-        extra['message'] is String) {
+    if (!_snackBarShown && extra != null && extra['message'] is String) {
       _snackBarShown = true;
       AppSnackBar.show(context, message: extra['message']);
+
+      extra.remove('message');
     }
   }
 

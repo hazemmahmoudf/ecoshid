@@ -14,22 +14,24 @@ class PlanBody extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final devices = context.watch<DeviceCubit>().state.allDevices;
-    return (devices.isNotEmpty)
-        ? Column(
+    return SingleChildScrollView(
+      child: (devices.isNotEmpty)
+          ? Column(
+              children: [
+                const CustomAppBar(label: 'My Energy Plan', showBackIcon: false),
+                SizedBox(height: 24.h),
+                const EnergyPlanOverviewCard(),
+                const TipsWidget(),
+                Gap(100.h),
+              ],
+            )
+          : const Column(
             children: [
-              const CustomAppBar(label: 'My Energy Plan', showBackIcon: false),
-              SizedBox(height: 24.h),
-              const EnergyPlanOverviewCard(),
-              const TipsWidget(),
-              SizedBox(height: 50.h),
+              CustomAppBar(label: 'My Energy Plan', showBackIcon: false),
+              Gap(50),
+              NoDeviceWidget(),
             ],
-          )
-        : const Column(
-          children: [
-            CustomAppBar(label: 'My Energy Plan', showBackIcon: false),
-            Gap(50),
-            NoDeviceWidget(),
-          ],
-        );
+          ),
+    );
   }
 }

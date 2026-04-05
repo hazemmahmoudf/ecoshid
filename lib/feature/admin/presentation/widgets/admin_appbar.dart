@@ -23,7 +23,7 @@ class AdminAppbar extends StatelessWidget {
   void _handleLogout(BuildContext context) {
     showConfirmDialog(
       context: context,
-      title: 'Are you sure you want to log out?',
+      title: 'Are you sure you want to\n log out?',
       cancelText: 'Cancel',
       confirmText: 'Logout',
       onCancel: () => context.pop(),

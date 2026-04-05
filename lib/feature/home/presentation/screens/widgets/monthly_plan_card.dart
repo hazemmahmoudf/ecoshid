@@ -50,7 +50,7 @@ class MonthlyPlanCard extends StatelessWidget {
             SizedBox(height: 32.h),
             CustomButton(
               onPressed: () {
-                context.go( AppRouter.kMainLayout ,
+                context.push( AppRouter.kMainLayout ,
                 extra: {'initialIndex': 2},
                 );
               },

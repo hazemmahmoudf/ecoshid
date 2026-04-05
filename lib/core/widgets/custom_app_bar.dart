@@ -25,7 +25,7 @@ class CustomAppBar extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       height: kToolbarHeight,
-      padding: EdgeInsets.symmetric(horizontal: 16.w),
+     // padding: EdgeInsets.symmetric(horizontal: 16.w),
       alignment: Alignment.center,
       child: Row(
         children: [

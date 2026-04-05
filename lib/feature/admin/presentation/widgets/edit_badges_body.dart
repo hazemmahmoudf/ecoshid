@@ -113,7 +113,7 @@ class _EditBadgesBodyState extends State<EditBadgesBody> {
   Widget _buildLoadingState() {
     return SingleChildScrollView(
       child: Padding(
-        padding: EdgeInsets.only(left: 16.w, right: 16.w, top: 60.h),
+        padding: EdgeInsets.only(left: 16.w, right: 16.w, top: 25.h),
         child: Column(
           children: [
             const CustomAppBar(label: 'Edit Badge'),
@@ -132,7 +132,7 @@ class _EditBadgesBodyState extends State<EditBadgesBody> {
   Widget _buildErrorState(String message) {
     return SingleChildScrollView(
       child: Padding(
-        padding: EdgeInsets.only(left: 16.w, right: 16.w, top: 60.h),
+        padding: EdgeInsets.only(left: 16.w, right: 16.w, top: 25.h),
         child: Column(
           children: [
             const CustomAppBar(label: 'Edit Badge'),
@@ -183,7 +183,7 @@ class _EditBadgesBodyState extends State<EditBadgesBody> {
       },
       child: SingleChildScrollView(
         child: Padding(
-          padding: EdgeInsets.only(left: 16.w, right: 16.w, top: 60.h),
+          padding: EdgeInsets.only(left: 16.w, right: 16.w, top: 25.h),
           child: Column(
             children: [
               const CustomAppBar(label: 'Edit Badge'),
