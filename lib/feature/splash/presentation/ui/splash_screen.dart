@@ -1,0 +1,122 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
+import 'package:ecoshid/core/constants/app_images.dart';
+import 'package:ecoshid/core/widgets/app_background.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import '../../../../core/networking/secure_storage_service.dart';
+import '../../../../core/routing/app_router.dart';
+
+class SplashScreen extends StatefulWidget {
+  const SplashScreen({super.key});
+
+  @override
+  State<SplashScreen> createState() => _SplashScreenState();
+}
+
+class _SplashScreenState extends State<SplashScreen>
+    with SingleTickerProviderStateMixin {
+  late AnimationController _controller;
+  late Animation<double> _logoScale;
+  late Animation<double> _logoOpacity;
+  late Animation<double> _blurEffect;
+
+  @override
+  void initState() {
+    super.initState();
+
+    _controller = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 1500),
+    );
+
+    _logoScale = Tween<double>(begin: 0.5, end: 1.0).animate(
+      CurvedAnimation(
+        parent: _controller,
+        curve: const Interval(0.0, 0.8, curve: Curves.easeInOut),
+      ),
+    );
+
+    _logoOpacity = Tween<double>(begin: 0.0, end: 1.0).animate(
+      CurvedAnimation(
+        parent: _controller,
+        curve: const Interval(0.0, 0.5, curve: Curves.easeIn),
+      ),
+    );
+
+    _blurEffect = Tween<double>(begin: 10.0, end: 0.0).animate(
+      CurvedAnimation(
+        parent: _controller,
+        curve: const Interval(0.2, 0.8, curve: Curves.easeInOut),
+      ),
+    );
+
+    _controller.forward();
+    _navigateToNext();
+  }
+
+  Future<void> _navigateToNext() async {
+    await Future.delayed(const Duration(milliseconds: 2500));
+    if (!mounted) return;
+
+    final token = await SecureStorageService.instance.readAccessToken();
+    final prefs = await SharedPreferences.getInstance();
+    final role = prefs.getString('role');
+    final hasSeenOnboarding = prefs.getBool('has_seen_onboarding') ?? false;
+
+    String nextRoute;
+
+    if (token != null && token.isNotEmpty) {
+      nextRoute = (role == 'admin')
+          ? AppRouter.kAdminHome
+          : AppRouter.kMainLayout;
+    } else {
+      nextRoute = hasSeenOnboarding ? AppRouter.kLogin : AppRouter.kOnboarding;
+    }
+
+    if (!mounted) return;
+    context.go(nextRoute);
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: AppBackground(
+        child: AnimatedBuilder(
+          animation: _controller,
+          builder: (context, child) {
+            return Center(
+              child: Opacity(
+                opacity: _logoOpacity.value,
+                child: Transform.scale(
+                  scale: _logoScale.value,
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      ImageFiltered(
+                        imageFilter: const ColorFilter.mode(
+                          Colors.transparent,
+                          BlendMode.multiply,
+                        ),
+                        child: Hero(
+                          tag: 'app_logo',
+                          child: Image.asset(AppImages.logo, width: 180.w),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            );
+          },
+        ),
+      ),
+    );
+  }
+}
