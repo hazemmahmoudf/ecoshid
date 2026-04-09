@@ -6,11 +6,9 @@ import 'package:ecoshid/core/widgets/widget_failure.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
-import '../../../../../core/constants/app_colors.dart';
 import '../../../../../core/routing/app_router.dart';
 import '../../../../../core/widgets/no_device_widget.dart';
 import '../../../../devices/logic/device/device_cubit.dart';

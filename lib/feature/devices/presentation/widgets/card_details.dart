@@ -1,5 +1,4 @@
 // ignore_for_file: deprecated_member_use
-import 'package:ecoshid/feature/devices/data/models/device_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';

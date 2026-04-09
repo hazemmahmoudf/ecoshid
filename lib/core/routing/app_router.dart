@@ -1,3 +1,5 @@
+// ignore_for_file: unused_local_variable
+
 import 'package:ecoshid/core/di/dependency_injection.dart';
 import 'package:ecoshid/feature/admin/presentation/badges_screen.dart';
 import 'package:ecoshid/feature/admin/presentation/categories_screen.dart';
@@ -223,7 +225,7 @@ abstract class AppRouter {
             },
             routes: [
               GoRoute(
-                path: '${kDeviceDetails}/:id',
+                path: '$kDeviceDetails/:id',
                 builder: (context, state) {
                   return BlocProvider.value(
                     value: getIt<DeviceCubit>(),

@@ -1,6 +1,5 @@
 import 'package:ecoshid/feature/admin/data/models/category_data.dart';
 import 'package:ecoshid/feature/devices/data/models/device_recommendation_model.dart';
-import 'package:ecoshid/feature/devices/data/models/recommendation_response.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import '../../../admin/data/models/location_data.dart';
 import '../../data/models/device_model.dart';

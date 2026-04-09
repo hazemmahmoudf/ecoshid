@@ -1,4 +1,4 @@
-// ignore_for_file: avoid_print
+// ignore_for_file: avoid_print, unused_local_variable
 
 import 'dart:developer';
 
@@ -14,7 +14,6 @@ import 'package:ecoshid/feature/devices/data/models/recommendation_response.dart
 import 'package:ecoshid/feature/devices/data/models/update_device_request.dart';
 import 'package:ecoshid/feature/devices/data/models/update_device_response.dart';
 
-import '../models/device_recommendation_model.dart';
 
 class DevicesRepo {
   final ApiService _apiService;
