@@ -18,6 +18,8 @@ class PlanProgressCard extends StatelessWidget {
               _buildInfo(context, 'Limit:', '350 kWh'),
               SizedBox(height: 12.h),
               _buildInfo(context, 'Used:', '245 kWh'),
+              SizedBox(height: 4.h),
+              Text('335 EGP', style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold)),
               SizedBox(height: 12.h),
               _buildInfo(context, 'Remaining:', '145 kWh'),
             ],

@@ -31,12 +31,15 @@ class DailyConsumptionCard extends StatelessWidget {
                 const  Spacer(),
                 Text(
                   "${DateTime.now().day} ${DataConstants.months[DateTime.now().month-1]} , ${DateTime.now().year}",
-                  style: Theme.of(context).textTheme.bodySmall,
+                  style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                      color: AppColors.primaryTextColor,
+                      fontSize: 14.sp
+                  ),
                 ),
               ],
             ),
             Padding(
-              padding: EdgeInsets.symmetric(vertical: 10.h),
+              padding: EdgeInsets.symmetric(vertical: 6.h),
               child: const Divider(color: AppColors.borderLineColor, thickness: 1),
             ),
             Row(
@@ -46,6 +49,8 @@ class DailyConsumptionCard extends StatelessWidget {
                     iconName: AppIcons.power,
                     label: 'Consumption',
                     value: '12.4 kWh',
+                    isConsumption: true,
+                    consumption: '335 EGP',
                   ),
                 ),
                 SizedBox(

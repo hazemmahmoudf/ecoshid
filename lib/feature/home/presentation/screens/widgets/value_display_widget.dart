@@ -11,17 +11,22 @@ class ValueDisplayWidget extends StatelessWidget {
     required this.label,
     required this.value,
     this.isWhiteIcon = false,
+    this.isConsumption = false,
+    this.consumption = '',
   });
 
   final String iconName;
   final String label;
   final String value;
   final bool isWhiteIcon;
+  final bool isConsumption;
+  final String consumption;
 
   @override
   Widget build(BuildContext context) {
     return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
+      crossAxisAlignment: CrossAxisAlignment.center,
+      mainAxisAlignment: MainAxisAlignment.center,
       children: [
         SvgPicture.asset(
           iconName,
@@ -41,12 +46,23 @@ class ValueDisplayWidget extends StatelessWidget {
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
               ),
+              SizedBox(height: 4.h),
               Text(
                 value,
                 style: Theme.of(context).textTheme.titleMedium,
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
               ),
+              if (isConsumption == true)
+               ...[
+    SizedBox(height: 4.h),
+    Text(
+      consumption,
+      style: Theme.of(context).textTheme.titleMedium,
+      maxLines: 2,
+      overflow: TextOverflow.ellipsis,
+    ),
+  ],
             ],
           ),
         ),

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import '../../../../../core/constants/app_colors.dart';
+import '../../../../../core/constants/data_constants.dart';
 import '../../../../../core/routing/app_router.dart';
 import '../../../../../core/widgets/custom_button.dart';
 import 'plan_progress_card.dart';
@@ -29,8 +30,8 @@ class MonthlyPlanCard extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Text(
-                  'Monthly Plan – september 2025 ',
-                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                  'Monthly Plan – ${DataConstants.months[DateTime.now().month-1]} ${DateTime.now().year}',
+                  style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                       color: AppColors.primaryTextColor
                   ),
                   overflow: TextOverflow.ellipsis,
