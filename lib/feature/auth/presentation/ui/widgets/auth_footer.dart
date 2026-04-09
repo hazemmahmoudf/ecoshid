@@ -1,4 +1,3 @@
-import 'package:auto_size_text/auto_size_text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
@@ -43,12 +42,10 @@ class AuthFooter extends StatelessWidget {
             children: [
               Flexible(
                 flex: 5,
-                child: AutoSizeText(
+                child: Text(
                   subtext,
                   style: Theme.of(context).textTheme.bodySmall,
-                  minFontSize: 10,
-                  maxFontSize: 18,
-                  overflow: TextOverflow.ellipsis,
+                                    overflow: TextOverflow.ellipsis,
                 ),
               ),
               Gap(4.w),
@@ -56,7 +53,7 @@ class AuthFooter extends StatelessWidget {
                 flex: 2,
                 child: GestureDetector(
                   onTap: onTap,
-                  child: AutoSizeText(
+                  child: Text(
                     text,
                     style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                       fontSize: 18,
@@ -64,8 +61,6 @@ class AuthFooter extends StatelessWidget {
                       color: AppColors.primaryColor,
                       decoration: TextDecoration.underline,
                     ),
-                    minFontSize: 10,
-                    maxFontSize: 18,
                     overflow: TextOverflow.ellipsis,
                   ),
                 ),

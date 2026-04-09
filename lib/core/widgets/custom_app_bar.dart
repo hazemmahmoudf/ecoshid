@@ -25,7 +25,6 @@ class CustomAppBar extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       height: kToolbarHeight,
-     // padding: EdgeInsets.symmetric(horizontal: 16.w),
       alignment: Alignment.center,
       child: Row(
         children: [
@@ -42,8 +41,8 @@ class CustomAppBar extends StatelessWidget {
               isDevice: false,
               icon: AppIcons.lightArrowLeft,
               borderRadius: 12,
-              width: 20.w,
-              height: 20.h,
+              width: 25,
+              height: 25,
             )
           else
             SizedBox(width: 36.w),
@@ -63,7 +62,9 @@ class CustomAppBar extends StatelessWidget {
           /// Add Button
           if (isDevices)
             GestureDetector(
-              onTap: onTap,
+              onTap: () {
+                context.push('${AppRouter.kMainLayout}${AppRouter.kAddNewDevice}');
+              },
               child: Container(
                 width: 45.w,
                 height: 45.h,

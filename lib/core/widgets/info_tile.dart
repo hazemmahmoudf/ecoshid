@@ -1,4 +1,3 @@
-import 'package:auto_size_text/auto_size_text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
@@ -25,11 +24,15 @@ class InfoTile extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             SvgPicture.asset(icon, width: 22.w, height: 22.h),
-            AutoSizeText(
-              ' $label :',
-              style: Theme.of(
-                context,
-              ).textTheme.bodyMedium!.copyWith(fontSize: 14),
+            Expanded(
+              child: Text(
+                ' $label :',
+                style: Theme.of(
+                  context,
+                ).textTheme.bodyMedium,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
             ),
           ],
         ),
@@ -48,10 +51,7 @@ class InfoTile extends StatelessWidget {
         SizedBox(height: 4.h),
         Text(
           value,
-          style: Theme.of(context).textTheme.labelLarge!.copyWith(
-            fontSize: 19,
-            fontWeight: FontWeight.bold,
-          ),
+          style: Theme.of(context).textTheme.titleMedium
         ),
       ],
     );

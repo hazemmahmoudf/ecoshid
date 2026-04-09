@@ -61,7 +61,8 @@ class _SettingsItemRowState extends State<SettingsItemRow>
                 if (widget.item.isToggle)
                   ToggleSwitch(
                     hasText: false,
-                    isOn: widget.item.toggleValue,
+
+                    // isOn: widget.item.toggleValue,
                     onChanged: widget.item.onToggle,
                   )
                 else if (widget.item.actionType == TileActionType.expand ||

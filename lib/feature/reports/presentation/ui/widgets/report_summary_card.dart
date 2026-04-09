@@ -1,4 +1,3 @@
-import 'package:auto_size_text/auto_size_text.dart';
 import 'package:ecoshid/feature/reports/presentation/ui/widgets/animated_semi_circle.dart';
 import 'package:ecoshid/feature/reports/presentation/ui/widgets/period_selector.dart';
 import 'package:ecoshid/feature/reports/presentation/ui/widgets/stat_card.dart';
@@ -18,8 +17,8 @@ class ReportSummaryCard extends StatelessWidget {
       width: double.infinity,
       padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 16.h),
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: AppColors.borderLineColor, width: 0.2),
+        color:AppColors.secondaryTextColor.withValues(alpha: 0.026),
+        borderRadius: BorderRadius.circular(20.r),
       ),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.start,
@@ -40,19 +39,14 @@ class ReportSummaryCard extends StatelessWidget {
                       child: Column(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          AutoSizeText(
+                          Text(
                             'Complete',
                             style: Theme.of(context).textTheme.bodySmall,
-                            minFontSize: 1,
-                            maxFontSize: 15,
-                            maxLines: 1,
                           ),
-                          AutoSizeText(
+                          Text(
                             '${70}%',
-                            style: Theme.of(context).textTheme.labelMedium
+                            style: Theme.of(context).textTheme.labelLarge
                                 ?.copyWith(fontWeight: FontWeight.w700),
-                            minFontSize: 1,
-                            maxFontSize: 13,
                           ),
                         ],
                       ),
@@ -61,28 +55,31 @@ class ReportSummaryCard extends StatelessWidget {
                 ],
               ),
               Gap(20.h),
-              AutoSizeText(
+              Text(
                 "You’ve used 70% of your monthly plan.",
                 style: Theme.of(
                   context,
-                ).textTheme.headlineMedium?.copyWith(fontSize: 14),
-                minFontSize: 5,
-                maxLines: 1,
+                ).textTheme.labelLarge?.copyWith(
+                  fontSize: 14.sp,
+                ),
               ),
               Gap(19.h),
-              const Row(
-                mainAxisAlignment: MainAxisAlignment.center,
+              Row(
                 children: [
-                  StatCard(
-                    label: "Total Cost :  ",
-                    value: "43.75 EGP",
-                    iconPath: AppIcons.power,
+                  Expanded(
+                    child: StatCard(
+                      label: "Total Cost",
+                      value: "43.75 EGP",
+                      iconPath: AppIcons.power,
+                    ),
                   ),
-                  Spacer(),
-                  StatCard(
-                    label: "Total Consumption : ",
-                    value: "254 KWh",
-                    iconPath: AppIcons.power,
+                  Gap(12.w),
+                  Expanded(
+                    child: StatCard(
+                      label: "Total Consumption",
+                      value: "254 KWh",
+                      iconPath: AppIcons.power,
+                    ),
                   ),
                 ],
               ),

@@ -1,8 +1,7 @@
-import 'package:auto_size_text/auto_size_text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
-import '../../../../../core/constants/app_colors.dart'; 
+import '../../../../../core/constants/app_colors.dart';
 import '../../../../../core/routing/app_router.dart';
 import '../../../../../core/widgets/custom_button.dart';
 import 'plan_progress_card.dart';
@@ -14,6 +13,7 @@ class MonthlyPlanCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
+      width: double.infinity,
       decoration: BoxDecoration(
         color: Colors.white.withAlpha(10),
         borderRadius: BorderRadius.circular(12),
@@ -28,11 +28,11 @@ class MonthlyPlanCard extends StatelessWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                AutoSizeText(
+                Text(
                   'Monthly Plan – september 2025 ',
-                  style: Theme.of(context).textTheme.titleMedium,
-                  minFontSize: 10,
-                  maxFontSize: 15,
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                      color: AppColors.primaryTextColor
+                  ),
                   overflow: TextOverflow.ellipsis,
                   maxLines: 1,
                 ),
@@ -51,7 +51,7 @@ class MonthlyPlanCard extends StatelessWidget {
             CustomButton(
               onPressed: () {
                 context.push( AppRouter.kMainLayout ,
-                extra: {'initialIndex': 2},
+                  extra: {'initialIndex': 2},
                 );
               },
               child: Text(

@@ -1,42 +1,101 @@
+import 'package:ecoshid/core/routing/app_router.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_animate/flutter_animate.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 import '../../../../../core/constants/app_icons.dart';
- import 'device_card.dart';
+import '../../../../../core/utils/date_extensions.dart';
+import '../../../../../core/utils/request_state.dart';
+import '../../../../devices/logic/device/device_cubit.dart';
+import '../../../../devices/logic/device/device_state.dart';
+import 'device_card.dart';
 
 class DeviceCardListView extends StatelessWidget {
-  const DeviceCardListView({
-    super.key,
-  });
+  const DeviceCardListView({super.key});
 
   @override
   Widget build(BuildContext context) {
+    return BlocBuilder<DeviceCubit, DeviceState>(
+      buildWhen: (previous, current) =>
+      previous.getDevicesStatus != current.getDevicesStatus ||
+          previous.filteredDevices != current.filteredDevices,
+      builder: (context, state) {
+        final devices = state.filteredDevices;
 
-    return   GridView.builder(
-        shrinkWrap: true,
-        physics:
-        const NeverScrollableScrollPhysics(),
-        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-          crossAxisCount: 2, // عمودين
-          crossAxisSpacing: 16.w, // مسافة أفقية بين الأعمدة
-          mainAxisSpacing: 16.h, // مسافة عمودية بين الصفوف
-          childAspectRatio: 0.75,
+        if (state.getDevicesStatus == RequestState.loading) {
+          return gridIsLoading();
+        }
 
-        ),
-        itemCount: 4,
-        itemBuilder: (context, index) {
-          return DeviceCard(
-            onTap: () {
-              // context.push( AppRouter.kDeviceDetails);
-            
-            },
-            title: 'Smart Light',
-            consumption: '15 kWh',
-            location: 'Living Room',
-            leftIcon: AppIcons.tvNews,
-            rightIcon: AppIcons.bluetooth,
-            isOn: index % 2 == 0, // تشغيل وإيقاف بالتناوب للأمثلة
-          );
-        },
-      );
+        if (state.getDevicesStatus == RequestState.failure) {
+          return const SizedBox.shrink();
+        }
+
+        return GridView.builder(
+          padding: EdgeInsets.zero,
+          shrinkWrap: true,
+          physics: const NeverScrollableScrollPhysics(),
+          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+            crossAxisCount: 2,
+            crossAxisSpacing: 16.w,
+            mainAxisSpacing: 16.h,
+            childAspectRatio: 0.8,
+          ),
+          itemCount: devices.length.clamp(0, 4),
+          itemBuilder: (context, index) {
+            final device = devices[index];
+            return DeviceCard(
+              id: device.id,
+              title: device.name.capitalizeFirst(),
+              consumption: '17.4 Kwh',
+              leftIcon: device.category.categoryIcon,
+              rightIcon: AppIcons.bluetooth,
+              location: device.location.name,
+              status: device.status,
+              onTap: () {
+                context.read<DeviceCubit>().getDeviceById(device.id);
+                context.push(
+                  "${AppRouter.kMainLayout}/device-details/${device.id}",
+                );
+              },
+            )
+                .animate()
+                .fade(duration: 300.ms, delay: (index * 100).ms)
+                .slideY(begin: 0.2, end: 0)
+                .scale(begin: const Offset(.95, .95));
+          },
+        );
+      },
+    );
   }
+}
+Widget gridIsLoading() {
+  return Skeletonizer(
+    enabled: true,
+    child: GridView.builder(
+      padding: EdgeInsets.zero,
+      shrinkWrap: true,
+      physics: const NeverScrollableScrollPhysics(),
+      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+        crossAxisCount: 2,
+        crossAxisSpacing: 16.w,
+        mainAxisSpacing: 16.h,
+        childAspectRatio: 0.8,
+      ),
+      itemCount: 4,
+      itemBuilder: (context, index) {
+        return const DeviceCard(
+          id: '',
+          isLoading: true,
+          title: "         ",
+          consumption: '17.4 Kwh',
+          leftIcon: "    ",
+          rightIcon: AppIcons.bluetooth,
+          location: '',
+          status: '',
+        );
+      },
+    ),
+  );
 }

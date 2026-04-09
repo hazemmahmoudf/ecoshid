@@ -5,27 +5,24 @@ import '../../../../../core/constants/data_constants.dart';
 
 class ElegantMonthYearPicker {
   static void show(
-    BuildContext context, {
-    DateTime? initialDate,
-    required int minYear,
-    required int maxYear,
-
-    required Color primaryColor,
-    required Color backgroundStartColor, // ← للـ gradient
-    required Color backgroundEndColor, // ← للـ gradient
-    required Color selectedItemColor,
-    required Color textColor,
-    required Color unselectedTextColor,
-
-    required double borderRadius,
-    required double heightFactor,
-    required double titleFontSize,
-    required double itemFontSize,
-    required double buttonFontSize,
-    required double buttonHeight,
-
-    required ValueChanged<DateTime> onDateSelected,
-  }) {
+      BuildContext context, {
+        DateTime? initialDate,
+        required int minYear,
+        required int maxYear,
+        required Color primaryColor,
+        required Color backgroundStartColor,
+        required Color backgroundEndColor,
+        required Color selectedItemColor,
+        required Color textColor,
+        required Color unselectedTextColor,
+        required double borderRadius,
+        required double heightFactor,
+        required double titleFontSize,
+        required double itemFontSize,
+        required double buttonFontSize,
+        required double buttonHeight,
+        required ValueChanged<DateTime> onDateSelected,
+      }) {
     final years = List.generate(maxYear - minYear + 1, (i) => minYear + i);
 
     int selectedMonth = (initialDate?.month ?? DateTime.now().month) - 1;
@@ -34,148 +31,117 @@ class ElegantMonthYearPicker {
 
     showModalBottomSheet(
       context: context,
-      barrierColor: Colors.black.withValues(alpha: 0.6),
       backgroundColor: Colors.transparent,
       isScrollControlled: true,
       builder: (_) {
         return StatefulBuilder(
           builder: (context, setState) {
             return Container(
-              height: MediaQuery.of(context).size.height * heightFactor,
+              constraints: BoxConstraints(
+                maxHeight: MediaQuery.of(context).size.height * heightFactor,
+              ),
               decoration: BoxDecoration(
-                gradient: RadialGradient(
-                  radius: 1.0,
-                  center: Alignment.topCenter,
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
                   colors: [backgroundStartColor, backgroundEndColor],
                 ),
                 borderRadius: BorderRadius.vertical(
-                  top: Radius.circular(borderRadius),
+                  top: Radius.circular(borderRadius.r),
                 ),
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black.withOpacity(0.2),
+                    blurRadius: 12,
+                    offset: const Offset(0, -4),
+                  ),
+                ],
               ),
-              child: Column(
-                children: [
-                  // Drag Handle
-                  Padding(
-                    padding: const EdgeInsets.only(top: 8, bottom: 8),
-                    child: Container(
-                      width: 42,
-                      height: 5,
+              child: SafeArea(
+                child: Column(
+                  children: [
+                    Container(
+                      width: 50.w,
+                      height: 6.h,
                       decoration: BoxDecoration(
-                        color: Colors.white.withValues(alpha: 0.25),
-                        borderRadius: BorderRadius.circular(10),
+                        color: Colors.white.withOpacity(0.3),
+                        borderRadius: BorderRadius.circular(10.r),
                       ),
                     ),
-                  ),
-
-                  // Title
-                  Padding(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 24,
-                      vertical: 12,
-                    ),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text(
-                          'Select Month & Year',
-                          style: TextStyle(
-                            fontSize: titleFontSize,
-                            fontWeight: FontWeight.w600,
-                            color: textColor,
-                          ),
-                        ),
-                        Icon(
-                          Icons.calendar_month_rounded,
-                          color: primaryColor,
-                          size: 28,
-                        ),
-                      ],
-                    ),
-                  ),
-
-                  Divider(
-                    color: Colors.white.withValues(alpha: 0.15),
-                    height: 1,
-                    thickness: 0.8,
-                  ),
-
-                  Expanded(
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 20,
-                        vertical: 16,
-                      ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
+                    Gap(16.h),
+                    // Header مع زرار Done
+                    Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 24.w),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Text('Month', style: _sectionStyle(textColor)),
-                          SizedBox(height: 10.h),
-                          _HorizontalSelector(
-                            items: DataConstants.months,
-                            selectedIndex: selectedMonth,
-                            onSelect: (i) => setState(() => selectedMonth = i),
-                            selectedColor: selectedItemColor,
-                            textColor: textColor,
-                            unselectedColor: unselectedTextColor,
-                            itemFontSize: itemFontSize,
-                            initialIndex: selectedMonth,
+                          Text(
+                            'Select Month & Year',
+                            style: TextStyle(
+                              fontSize: titleFontSize.sp,
+                              fontWeight: FontWeight.bold,
+                              color: textColor,
+                            ),
                           ),
-                          const Gap(15),
-                          Text('Year', style: _sectionStyle(textColor)),
-                          const SizedBox(height: 12),
-                          _HorizontalSelector(
-                            items: years.map((y) => y.toString()).toList(),
-                            selectedIndex: years.indexOf(selectedYear),
-                            onSelect: (i) =>
-                                setState(() => selectedYear = years[i]),
-                            selectedColor: selectedItemColor,
-                            textColor: textColor,
-                            unselectedColor: unselectedTextColor,
-                            itemFontSize: itemFontSize,
-                            initialIndex: years.indexOf(selectedYear),
+                          IconButton(
+                            onPressed: () {
+                              onDateSelected(DateTime(selectedYear, selectedMonth + 1));
+                              Navigator.pop(context);
+                            },
+                            icon: Icon(
+                              Icons.check_circle,
+                              color: primaryColor,
+                              size: 32.r,
+                            ),
                           ),
-
-                          const Spacer(),
                         ],
                       ),
                     ),
-                  ),
 
-                  // Buttons
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(24, 16, 24, 32),
-                    child: Row(
-                      children: [
-                        Expanded(
-                          child: _ActionButton(
-                            text: 'Cancel',
-                            color: Colors.grey.withValues(alpha: 0.2),
-                            textColor: unselectedTextColor,
-                            height: buttonHeight,
-                            fontSize: buttonFontSize,
-                            onPressed: () => Navigator.pop(context),
-                          ),
+                    Divider(
+                      color: Colors.white.withValues(alpha: 0.15),
+                      thickness: 1,
+                    ),Gap(10),
+                    Flexible(
+                      child: SingleChildScrollView(
+                        physics: const BouncingScrollPhysics(),
+                        padding: EdgeInsets.symmetric(horizontal: 20.w),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text('Month',
+                                style: _sectionStyle(textColor, 15.sp)),
+                            Gap(12.h),
+                            _HorizontalSelector(
+                              items: DataConstants.months,
+                              selectedIndex: selectedMonth,
+                              onSelect: (i) => setState(() => selectedMonth = i),
+                              selectedColor: selectedItemColor,
+                              textColor: textColor,
+                              unselectedColor: unselectedTextColor,
+                              itemFontSize: itemFontSize.sp,
+                            ),
+                            Gap(24.h),
+                            Text('Year',
+                                style: _sectionStyle(textColor, 15.sp)),
+                            Gap(12.h),
+                            _HorizontalSelector(
+                              items: years.map((y) => y.toString()).toList(),
+                              selectedIndex: years.indexOf(selectedYear),
+                              onSelect: (i) =>
+                                  setState(() => selectedYear = years[i]),
+                              selectedColor: selectedItemColor,
+                              textColor: textColor,
+                              unselectedColor: unselectedTextColor,
+                              itemFontSize: itemFontSize.sp,
+                            ),
+                            Gap(20.h),
+                          ],
                         ),
-                        const SizedBox(width: 16),
-                        Expanded(
-                          child: _ActionButton(
-                            text: 'Done',
-                            color: primaryColor,
-                            textColor: Colors.white,
-                            height: buttonHeight,
-                            fontSize: buttonFontSize,
-                            onPressed: () {
-                              onDateSelected(
-                                DateTime(selectedYear, selectedMonth + 1),
-                              );
-                              Navigator.pop(context);
-                            },
-                          ),
-                        ),
-                      ],
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             );
           },
@@ -184,12 +150,12 @@ class ElegantMonthYearPicker {
     );
   }
 
-  static TextStyle _sectionStyle(Color color) =>
-      TextStyle(fontSize: 15, fontWeight: FontWeight.w500, color: color);
+  static TextStyle _sectionStyle(Color color, double size) =>
+      TextStyle(fontSize: size, fontWeight: FontWeight.w600, color: color);
 }
 
-class _HorizontalSelector extends StatefulWidget {
-  // نفس الـ parameters اللي قبل كده
+// --- Horizontal Selector Widget ---
+class _HorizontalSelector extends StatelessWidget {
   final List<String> items;
   final int selectedIndex;
   final ValueChanged<int> onSelect;
@@ -197,7 +163,6 @@ class _HorizontalSelector extends StatefulWidget {
   final Color textColor;
   final Color unselectedColor;
   final double itemFontSize;
-  final int initialIndex;
 
   const _HorizontalSelector({
     required this.items,
@@ -207,165 +172,54 @@ class _HorizontalSelector extends StatefulWidget {
     required this.textColor,
     required this.unselectedColor,
     required this.itemFontSize,
-    required this.initialIndex,
   });
-
-  @override
-  State<_HorizontalSelector> createState() => _HorizontalSelectorState();
-}
-
-class _HorizontalSelectorState extends State<_HorizontalSelector> {
-  late ScrollController _controller;
-  final List<GlobalKey> _keys = [];
-
-  @override
-  void initState() {
-    super.initState();
-    _controller = ScrollController();
-    _keys.addAll(List.generate(widget.items.length, (_) => GlobalKey()));
-    WidgetsBinding.instance.addPostFrameCallback((_) => _scrollToSelected());
-  }
-
-  void _scrollToSelected() {
-    if (!_controller.hasClients) return;
-
-    final selectedKey = _keys[widget.selectedIndex];
-    if (selectedKey.currentContext == null) return;
-
-    final RenderBox box =
-        selectedKey.currentContext!.findRenderObject() as RenderBox;
-    final RenderBox listBox = context.findRenderObject() as RenderBox;
-
-    final position = box.localToGlobal(Offset.zero, ancestor: listBox);
-    final offset =
-        position.dx + (box.size.width / 2) - (listBox.size.width / 2);
-
-    _controller.animateTo(
-      (offset + _controller.offset).clamp(
-        0.0,
-        _controller.position.maxScrollExtent,
-      ),
-      duration: const Duration(milliseconds: 450),
-      curve: Curves.easeOutCubic,
-    );
-  }
-
-  @override
-  void didUpdateWidget(covariant _HorizontalSelector oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    if (widget.selectedIndex != oldWidget.selectedIndex) {
-      _scrollToSelected();
-    }
-  }
-
-  @override
-  void dispose() {
-    _controller.dispose();
-    super.dispose();
-  }
 
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      height: 40,
+      height: 40.h,
       child: ListView.builder(
-        controller: _controller,
         scrollDirection: Axis.horizontal,
         physics: const BouncingScrollPhysics(),
-        itemCount: widget.items.length,
+        itemCount: items.length,
         itemBuilder: (context, index) {
-          final isSelected = index == widget.selectedIndex;
+          final isSelected = index == selectedIndex;
           return Padding(
-            padding: const EdgeInsets.only(right: 14),
+            padding: EdgeInsets.only(right: 12.w),
             child: GestureDetector(
-              onTap: () => widget.onSelect(index),
-              child: Container(
-                key: _keys[index], // ← ده اللي هيخلينا نحسب الموقع بدقة
-                child: AnimatedContainer(
-                  duration: const Duration(milliseconds: 280),
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 20,
-                    vertical: 5,
-                  ),
-                  decoration: BoxDecoration(
+              onTap: () => onSelect(index),
+              child: AnimatedContainer(
+                duration: const Duration(milliseconds: 250),
+                padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 8.h),
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  gradient: isSelected
+                      ? LinearGradient(
+                    colors: [selectedColor, selectedColor.withOpacity(0.7)],
+                  )
+                      : null,
+                  color: isSelected ? null : Colors.transparent,
+                  borderRadius: BorderRadius.circular(18.r),
+                  border: Border.all(
                     color: isSelected
-                        ? widget.selectedColor
-                        : Colors.transparent,
-                    borderRadius: BorderRadius.circular(18),
-                    border: Border.all(
-                      color: isSelected
-                          ? Colors.transparent
-                          : Colors.white.withValues(alpha: 0.15),
-                      width: 1.4,
-                    ),
+                        ? Colors.transparent
+                        : Colors.white.withOpacity(0.15),
+                    width: 1.5.w,
                   ),
-                  child: Center(
-                    child: Text(
-                      widget.items[index],
-                      style: TextStyle(
-                        color: isSelected
-                            ? widget.textColor
-                            : widget.unselectedColor,
-                        fontSize: widget.itemFontSize,
-                        fontWeight: isSelected
-                            ? FontWeight.w800
-                            : FontWeight.w500,
-                      ),
-                    ),
+                ),
+                child: Text(
+                  items[index],
+                  style: TextStyle(
+                    color: isSelected ? textColor : unselectedColor,
+                    fontSize: itemFontSize,
+                    fontWeight:
+                    isSelected ? FontWeight.w800 : FontWeight.w500,
                   ),
                 ),
               ),
             ),
           );
         },
-      ),
-    );
-  }
-}
-
-class _ActionButton extends StatelessWidget {
-  final String text;
-  final Color color;
-  final Color textColor;
-  final double height;
-  final double fontSize;
-  final VoidCallback onPressed;
-
-  const _ActionButton({
-    required this.text,
-    required this.color,
-    required this.textColor,
-    required this.height,
-    required this.fontSize,
-    required this.onPressed,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: onPressed,
-      child: Container(
-        height: height,
-        decoration: BoxDecoration(
-          color: color,
-          borderRadius: BorderRadius.circular(16),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withValues(alpha: 0.2),
-              blurRadius: 8,
-              offset: const Offset(0, 3),
-            ),
-          ],
-        ),
-        alignment: Alignment.center,
-        child: Text(
-          text,
-          style: TextStyle(
-            color: textColor,
-            fontSize: fontSize,
-            fontWeight: FontWeight.w700,
-          ),
-        ),
       ),
     );
   }

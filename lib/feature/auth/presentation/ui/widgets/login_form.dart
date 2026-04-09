@@ -67,9 +67,9 @@ class LoginForm extends StatelessWidget {
               hint: "Example@gmail.com",
               controller: cubit.emailController,
               textInputAction: TextInputAction.next,
+              keyboardType: TextInputType.emailAddress,
               validator: Validators.email,
             ),
-
             Gap(16.h),
             AppTextField(
               label: "Password",
@@ -79,7 +79,6 @@ class LoginForm extends StatelessWidget {
               controller: cubit.passwordController,
               validator: Validators.loginPassword,
             ),
-
             Gap(16.h),
             GestureDetector(
               onTap: () {
@@ -142,7 +141,6 @@ class LoginForm extends StatelessWidget {
                 );
               },
             ),
-
             Gap(16.h),
           ],
         ),
@@ -150,3 +148,4 @@ class LoginForm extends StatelessWidget {
     );
   }
 }
+

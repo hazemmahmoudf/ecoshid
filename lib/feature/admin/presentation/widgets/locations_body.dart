@@ -72,14 +72,15 @@ class _LocationsBodyState extends State<LocationsBody> {
                     listener: (context, state) {
                       state.maybeWhen(
                         success: (response) {
-                          CustomSnackbar.showSuccess(
+
+                          CustomSnackBar.showSuccess(
                             context,
                             response.message ?? 'Location deleted successfully',
                           );
                           context.read<LocationsCubit>().fetchLocations();
                         },
                         error: (message) {
-                          CustomSnackbar.showError(context, message);
+                          CustomSnackBar.showError(context, message);
                         },
                         orElse: () {},
                       );

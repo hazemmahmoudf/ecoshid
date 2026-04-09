@@ -56,12 +56,13 @@ class _CategoriesBodyState extends State<CategoriesBody> {
             listener: (context, state) {
               state.maybeWhen(
                 success: (response) {
-                  CustomSnackbar.showSuccess(context, response.message ?? 'Category deleted successfully');
+                  CustomSnackBar.showSuccess(context, response.message ?? 'Category deleted successfully');
                   // Refresh categories list after successful deletion
                   context.read<CategoriesCubit>().fetchCategories();
                 },
                 error: (message) {
-                  CustomSnackbar.showError(context, message);
+
+                  CustomSnackBar.showError(context, message);
                 },
                 orElse: () {},
               );

@@ -48,17 +48,19 @@ class _AddBadgesBodyState extends State<AddBadgesBody> {
     final badgeDescription = badgeDescriptionController.text;
 
     if (badgeName.isEmpty) {
-      CustomSnackbar.showError(context, 'Please add badge name');
+
+      CustomSnackBar.showError(context, 'Please add badge name');
       return;
     }
 
     if (badgeDescription.isEmpty) {
-      CustomSnackbar.showError(context, 'Please add badge description');
+      CustomSnackBar.showError(context, 'Please add badge description');
       return;
     }
 
     if (selectedIcon == null) {
-      CustomSnackbar.showError(context, 'Please upload a badge icon');
+
+      CustomSnackBar.showError(context, 'Please upload a badge icon');
       return;
     }
 
@@ -88,7 +90,7 @@ class _AddBadgesBodyState extends State<AddBadgesBody> {
                 listener: (context, state) {
                   state.maybeWhen(
                     success: (response) {
-                      CustomSnackbar.showSuccess(context, response.message);
+                      CustomSnackBar.showSuccess(context, response.message);
                       badgeNameController.clear();
                       badgeDescriptionController.clear();
                       setState(() {
@@ -97,7 +99,8 @@ class _AddBadgesBodyState extends State<AddBadgesBody> {
                       context.pop();
                     },
                     error: (message) {
-                      CustomSnackbar.showError(context, message);
+
+                      CustomSnackBar.showError(context, message);
                     },
                     orElse: () {},
                   );

@@ -10,10 +10,7 @@ import 'widgets/edit_categories_body.dart';
 class EditCategoriesScreen extends StatelessWidget {
   final String categoryId;
 
-  const EditCategoriesScreen({
-    super.key,
-    required this.categoryId,
-  });
+  const EditCategoriesScreen({super.key, required this.categoryId});
 
   @override
   Widget build(BuildContext context) {
@@ -22,19 +19,17 @@ class EditCategoriesScreen extends StatelessWidget {
         BlocProvider(
           create: (_) => getIt<GetCategoryCubit>()..getCategory(categoryId),
         ),
-        BlocProvider(
-          create: (_) => getIt<UpdateCategoryCubit>(),
-        ),
+        BlocProvider(create: (_) => getIt<UpdateCategoryCubit>()),
       ],
       child: BlocListener<UpdateCategoryCubit, UpdateCategoryState>(
         listener: (context, state) {
           state.maybeWhen(
             success: (response) {
-              CustomSnackbar.showSuccess(context, response.message); 
+              CustomSnackBar.showSuccess(context, response.message);
               context.pop();
             },
             error: (message) {
-              CustomSnackbar.showError(context, message);
+              CustomSnackBar.showError(context, message);
             },
             orElse: () {},
           );

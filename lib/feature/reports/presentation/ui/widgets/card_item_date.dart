@@ -1,4 +1,3 @@
-import 'package:auto_size_text/auto_size_text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../../core/constants/app_colors.dart';
@@ -36,13 +35,9 @@ class CardItemDate extends StatelessWidget {
             color: bgColor,
             borderRadius: BorderRadius.circular(20.r),
           ),
-          child: AutoSizeText(
-            label,
-            style: Theme.of(context).textTheme.labelSmall?.copyWith(
-              fontSize: 20,
-            ),
-            maxFontSize: 15,
-            minFontSize: 10,
+          child: Text(
+              label,
+              style: Theme.of(context).textTheme.labelSmall
           ),        ),
       ),
     );

@@ -30,6 +30,7 @@ class SuccessScreen extends StatelessWidget {
               Gap(8.h),
               Text(
                 "Your password has been created.",
+
                 style: Theme.of(context).textTheme.bodyMedium,
               ),
               Gap(100.h),

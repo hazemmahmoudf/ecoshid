@@ -8,12 +8,14 @@ part 'devices_response.g.dart';
 class DevicesResponse {
   final String? status;
   final String? message;
+  final int totalElements;
   final List<DeviceModel> data;
 
 
   DevicesResponse({
     this.status,
     this.message,
+    required this.totalElements,
     required this. data,
   }) ;
 

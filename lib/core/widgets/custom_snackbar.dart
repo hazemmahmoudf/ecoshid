@@ -2,34 +2,37 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../constants/app_colors.dart';
 
-class CustomSnackbar {
+
+class CustomSnackBar {
   static void showError(BuildContext context, String message) {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Row(
           children: [
-            Icon(Icons.error_outline, color: AppColors.errorColor, size: 24.sp),
+            Icon(Icons.error_outline, color: AppColors.errorColor, size: 22.sp),
             SizedBox(width: 12.w),
             Expanded(
               child: Text(
                 message,
                 style: TextStyle(
                   color: AppColors.primaryTextColor,
-                  fontSize: 14.sp,
-                  fontWeight: FontWeight.w600,
+                  fontSize: 13.sp,
+                  fontWeight: FontWeight.w500,
                 ),
               ),
             ),
           ],
         ),
-        backgroundColor: AppColors.errorColor,
+        backgroundColor: AppColors.bgCardColor,
         behavior: SnackBarBehavior.floating,
+        elevation: 0,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(12.r),
+          side: const BorderSide(color: AppColors.errorColor, width: 1),
         ),
-        margin: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
+        margin: EdgeInsets.symmetric(horizontal: 16.w, vertical: 24.h),
         padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 14.h),
-        duration: const Duration(seconds: 2),
+        duration: const Duration(seconds: 3),
       ),
     );
   }
@@ -41,8 +44,8 @@ class CustomSnackbar {
           children: [
             Icon(
               Icons.check_circle_outline,
-              color: AppColors.primaryTextColor,
-              size: 24.sp,
+              color: AppColors.primaryColor,
+              size: 22.sp,
             ),
             SizedBox(width: 12.w),
             Expanded(
@@ -50,21 +53,23 @@ class CustomSnackbar {
                 message,
                 style: TextStyle(
                   color: AppColors.primaryTextColor,
-                  fontSize: 14.sp,
-                  fontWeight: FontWeight.w600,
+                  fontSize: 13.sp,
+                  fontWeight: FontWeight.w500,
                 ),
               ),
             ),
           ],
         ),
-        backgroundColor: AppColors.primaryColor,
+        backgroundColor: AppColors.bgCardColor,
         behavior: SnackBarBehavior.floating,
+        elevation: 0,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(12.r),
+          side: const BorderSide(color: AppColors.primaryColor, width: 1),
         ),
-        margin: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
+        margin: EdgeInsets.symmetric(horizontal: 16.w, vertical: 24.h),
         padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 14.h),
-        duration: const Duration(seconds: 1),
+        duration: const Duration(seconds: 2),
       ),
     );
   }
@@ -74,26 +79,28 @@ class CustomSnackbar {
       SnackBar(
         content: Row(
           children: [
-            Icon(Icons.info_outline, color: Colors.white, size: 24.sp),
+            Icon(Icons.info_outline, color: AppColors.skyBlueColor, size: 22.sp),
             SizedBox(width: 12.w),
             Expanded(
               child: Text(
                 message,
                 style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 14.sp,
-                  fontWeight: FontWeight.w600,
+                  color: AppColors.primaryTextColor,
+                  fontSize: 13.sp,
+                  fontWeight: FontWeight.w500,
                 ),
               ),
             ),
           ],
         ),
-        backgroundColor: AppColors.secondaryColor,
+        backgroundColor: AppColors.bgCardColor,
         behavior: SnackBarBehavior.floating,
+        elevation: 0,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(12.r),
+          side: const BorderSide(color: AppColors.skyBlueColor, width: 1),
         ),
-        margin: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
+        margin: EdgeInsets.symmetric(horizontal: 16.w, vertical: 24.h),
         padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 14.h),
         duration: const Duration(seconds: 3),
       ),

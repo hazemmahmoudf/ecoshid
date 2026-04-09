@@ -1,4 +1,3 @@
-import 'package:auto_size_text/auto_size_text.dart';
 import 'package:ecoshid/core/constants/app_icons.dart';
 import 'package:ecoshid/core/constants/app_images.dart';
 import 'package:ecoshid/core/widgets/icon_widget.dart';
@@ -44,18 +43,17 @@ class HeaderForgot extends StatelessWidget {
           ],
         ),
         Gap(40.h),
-        AutoSizeText(
+
+        Text(
           title,
           style: Theme.of(context).textTheme.headlineMedium?.copyWith(
             fontWeight: FontWeight.bold,
           ),
           maxLines: 2,
-          minFontSize: 18,
-          maxFontSize: 32,
           overflow: TextOverflow.ellipsis,
         ),        Gap(8.h),
 
-            AutoSizeText(des, style: Theme.of(context).textTheme.bodySmall,maxLines: 2,
+            Text(des, style: Theme.of(context).textTheme.bodySmall,maxLines: 2,
             overflow: TextOverflow.ellipsis,),
 
       ],

@@ -7,12 +7,12 @@ part 'device_details_response.g.dart';
 class DeviceDetailsResponse {
   final String status;
   final String message;
-  final DeviceModel data;
+  final DeviceModel? data;
 
   DeviceDetailsResponse({
     required this.status,
     required this.message,
-    required this.data,
+     this.data,
   });
 
   factory DeviceDetailsResponse.fromJson(Map<String, dynamic> json) =>

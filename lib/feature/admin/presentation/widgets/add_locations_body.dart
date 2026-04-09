@@ -22,7 +22,7 @@ class _AddLocationsBodyState extends State<AddLocationsBody> {
 
   void _handleSubmit(String locationName) {
     if (locationName.isEmpty) {
-      CustomSnackbar.showError(context, 'Please add location name');
+      CustomSnackBar.showError(context, 'Please add location name');
       return;
     }
 
@@ -42,17 +42,18 @@ class _AddLocationsBodyState extends State<AddLocationsBody> {
         child: SafeArea(
           child: SingleChildScrollView(
             child: Padding(
-              padding: EdgeInsets.only(left: 16.w, right: 16.w, top: 25.h),
+
+              padding: EdgeInsets.only(left: 16.w, right: 16.w, top: 60.h),
               child: BlocListener<AddLocationCubit, AddLocationState>(
                 listener: (context, state) {
                   state.maybeWhen(
                     success: (response) {
-                      CustomSnackbar.showSuccess(context, response.message);
+                      CustomSnackBar.showSuccess(context, response.message);
                       locationController.clear();
                       context.pop();
                     },
                     error: (message) {
-                      CustomSnackbar.showError(context, message);
+                      CustomSnackBar.showError(context, message);
                     },
                     orElse: () {},
                   );

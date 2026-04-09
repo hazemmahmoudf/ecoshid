@@ -1,7 +1,5 @@
-import 'package:auto_size_text/auto_size_text.dart';
 import 'package:ecoshid/core/constants/app_colors.dart';
 import 'package:ecoshid/core/constants/app_icons.dart';
-import 'package:ecoshid/core/helper/functions/box_decoation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -25,10 +23,10 @@ class PeriodSelector extends StatelessWidget {
         ElegantMonthYearPicker.show(
           context,
           initialDate: DateTime.now(),
-          minYear: 2000,
+          minYear: 2026,
           maxYear: 2090,
 
-          primaryColor: AppColors.kColor,
+          primaryColor: AppColors.secondaryColor,
           selectedItemColor: AppColors.kColor,
           textColor: AppColors.background2Color,
           unselectedTextColor: AppColors.secondaryTextColor,
@@ -49,16 +47,12 @@ class PeriodSelector extends StatelessWidget {
       },
       child: Container(
         width: double.infinity,
-        decoration: kBoxDecoration(
-          hasBoxShadow: false,
-          isGradient: false,
-        ).copyWith(
-            color: AppColors.primaryColor.withAlpha(25),
-            border: Border.all(color: AppColors.borderLineColor, width: 0.3),
-            borderRadius: BorderRadius.circular(12)
+        decoration: BoxDecoration(
+          color: Colors.white.withValues(alpha: 0.04),
+          borderRadius: BorderRadius.circular(20.r),
         ),
         child: Padding(
-          padding: const EdgeInsets.all(16),
+          padding:  EdgeInsets.all(10.r),
           child: Column(
             children: [
               Row(
@@ -83,14 +77,14 @@ class PeriodSelector extends StatelessWidget {
               BlocBuilder<ReportsCubit, ReportsState>(
                 builder: (context, state) {
                   DateTime selectedDate = state.selectedDate;
-                  return AutoSizeText(
+                  return Text(
                     "${selectedDate.monthName} ${selectedDate.year}",
                     style: const TextStyle(
                       color: Colors.white,
                       fontSize: 16,
                       fontWeight: FontWeight.w600,
                     ),
-                    minFontSize: 10,
+
                   );
                 },
               ),

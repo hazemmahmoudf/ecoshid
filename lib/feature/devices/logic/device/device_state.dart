@@ -1,4 +1,6 @@
 import 'package:ecoshid/feature/admin/data/models/category_data.dart';
+import 'package:ecoshid/feature/devices/data/models/device_recommendation_model.dart';
+import 'package:ecoshid/feature/devices/data/models/recommendation_response.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import '../../../admin/data/models/location_data.dart';
 import '../../data/models/device_model.dart';
@@ -16,9 +18,10 @@ sealed class DeviceState with _$DeviceState {
     @Default([]) List<DeviceModel> filteredDevices,
     @Default([]) List<CategoryData> activeCategories,
     @Default([]) List<LocationData> activeLocations,
-    
+
     // Single Object
     DeviceModel? device,
+    DeviceRecommendationModel? recommendation,
 
     // Filter Status
     String? selectedCategoryId,
@@ -31,6 +34,13 @@ sealed class DeviceState with _$DeviceState {
     @Default(RequestState.initial) RequestState createDeviceStatus,
     @Default(RequestState.initial) RequestState deleteDeviceStatus,
     @Default(RequestState.initial) RequestState updateDeviceStatus,
+    @Default(RequestState.initial) RequestState getDeviceRecommendationStatus,
+
+    @Default({}) Map<String, RequestState> devicePowerStatusById,
+
+    String? loadingDeviceId,
+
+
 
     // Error Handling
     String? errorMessage,

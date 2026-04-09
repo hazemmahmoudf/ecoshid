@@ -43,12 +43,13 @@ class _AddCategoriesBodyState extends State<AddCategoriesBody> {
     final categoryName = categoryController.text;
 
     if (categoryName.isEmpty) {
-      CustomSnackbar.showError(context, 'Please add category name');
+
+      CustomSnackBar.showError(context, 'Please add category name');
       return;
     }
 
     if (selectedIcon == null) {
-      CustomSnackbar.showError(context, 'Please upload a category icon');
+      CustomSnackBar.showError(context, 'Please upload a category icon');
       return;
     }
 
@@ -65,12 +66,14 @@ class _AddCategoriesBodyState extends State<AddCategoriesBody> {
         child: SafeArea(
           child: SingleChildScrollView(
             child: Padding(
+
               padding: EdgeInsets.only(left: 16.w, right: 16.w, top: 25.h),
+
               child: BlocConsumer<AddCategoryCubit, AddCategoryState>(
                 listener: (context, state) {
                   state.maybeWhen(
                     success: (response) {
-                      CustomSnackbar.showSuccess(context, response.message);
+                      CustomSnackBar.showSuccess(context, response.message);
                       categoryController.clear();
                       setState(() {
                         selectedIcon = null;
@@ -78,7 +81,8 @@ class _AddCategoriesBodyState extends State<AddCategoriesBody> {
                       context.pop();
                     },
                     error: (message) {
-                      CustomSnackbar.showError(context, message);
+
+                      CustomSnackBar.showError(context, message);
                     },
                     orElse: () {},
                   );

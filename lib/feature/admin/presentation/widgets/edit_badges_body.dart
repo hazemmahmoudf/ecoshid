@@ -62,12 +62,13 @@ class _EditBadgesBodyState extends State<EditBadgesBody> {
 
   void _handleUpdate(Object badge) {
     if (badgeNameController.text.isEmpty) {
-      CustomSnackbar.showError(context, 'Please enter badge name');
+
+      CustomSnackBar.showError(context, 'Please enter badge name');
       return;
     }
 
     if (badgeDescriptionController.text.isEmpty) {
-      CustomSnackbar.showError(context, 'Please enter badge description');
+      CustomSnackBar.showError(context, 'Please enter badge description');
       return;
     }
 
@@ -114,6 +115,7 @@ class _EditBadgesBodyState extends State<EditBadgesBody> {
     return SingleChildScrollView(
       child: Padding(
         padding: EdgeInsets.only(left: 16.w, right: 16.w, top: 25.h),
+
         child: Column(
           children: [
             const CustomAppBar(label: 'Edit Badge'),
@@ -168,7 +170,7 @@ class _EditBadgesBodyState extends State<EditBadgesBody> {
       listener: (context, state) {
         state.maybeWhen(
           success: (response) {
-            CustomSnackbar.showSuccess(context, response.message);
+            CustomSnackBar.showSuccess(context, response.message);
             setState(() {
               selectedIcon = null;
             });
@@ -176,7 +178,8 @@ class _EditBadgesBodyState extends State<EditBadgesBody> {
             context.pop();
           },
           error: (message) {
-            CustomSnackbar.showError(context, message);
+
+            CustomSnackBar.showError(context, message);
           },
           orElse: () {},
         );

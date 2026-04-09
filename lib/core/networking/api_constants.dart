@@ -17,6 +17,11 @@ class ApiConstants {
   static const String updateDevice = "devices/{deviceId}";
   static const String getDeviceById = "devices/{deviceId}";
 
+  static const String getDeviceRecommendation='devices/{deviceId}/recommendation';
+  static const String updateDeviceStatus = "devices/{deviceId}/status";
+
+
+
   // CATEGORIES
   static const String addCategory = "categories";
   static const String getCategories = "categories";
@@ -30,6 +35,7 @@ class ApiConstants {
   static const String getLocation = "locations/{id}";
   static const String deleteLocation = "locations/{id}";
   static const String putLocation = "locations/{id}";
+
 
   // BADGES
   static const String addBadges = "badges";

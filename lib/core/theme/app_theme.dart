@@ -40,41 +40,51 @@ class AppTheme {
         borderRadius: BorderRadius.circular(8.r),
         borderSide: const BorderSide(color: AppColors.errorColor, width: 1.8),
       ),
-      hintStyle:const TextStyle(fontSize: 14, color: AppColors.secondaryTextColor),
+      hintStyle: TextStyle(fontSize: 14.sp, color: AppColors.secondaryTextColor),
     ),
-    textTheme:const TextTheme(
+    textTheme: TextTheme(
       headlineLarge: TextStyle(
         color: AppColors.primaryTextColor,
-        fontSize: 24,
+        fontSize: 24.sp,
         fontWeight: AppFontWeight.bold, // w700
       ),
       headlineMedium: TextStyle(
         color: AppColors.primaryTextColor,
-        fontSize: 20,
+        fontSize: 20.sp,
         fontWeight: AppFontWeight.semiBold, // w600
       ),
+      titleMedium: TextStyle(
+        color: AppColors.primaryTextColor,
+        fontSize: 16.sp,
+        fontWeight: AppFontWeight.bold, // w700
+      ),
+      bodyLarge: TextStyle(
+        fontSize: 16.sp,
+        fontWeight: AppFontWeight.regular, // w400
+        color: AppColors.primaryTextColor,
+      ),
       bodyMedium: TextStyle(
-        fontSize: 16,
+        fontSize: 14.sp,
         fontWeight: AppFontWeight.regular, // w400
         color: AppColors.secondaryTextColor,
       ),
       bodySmall: TextStyle(
-        fontSize: 14,
+        fontSize: 12.sp,
         fontWeight: AppFontWeight.regular, // w400
         color: AppColors.secondaryTextColor,
       ),
       labelLarge: TextStyle(
-        fontSize: 15,
+        fontSize: 15.sp,
         fontWeight: AppFontWeight.semiBold, // w600
         color: AppColors.primaryTextColor,
       ),
       labelMedium: TextStyle(
-        fontSize: 18,
+        fontSize: 18.sp,
         fontWeight: AppFontWeight.regular, // w400
         color: AppColors.primaryTextColor,
       ),
       labelSmall: TextStyle(
-        fontSize: 12,
+        fontSize: 12.sp,
         fontWeight: AppFontWeight.semiBold, // w600
         color: AppColors.primaryTextColor,
       ),

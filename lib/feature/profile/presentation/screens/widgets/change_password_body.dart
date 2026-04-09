@@ -10,9 +10,10 @@ import '../../../../../core/constants/app_colors.dart';
 import '../../../../../core/routing/app_router.dart';
 import '../../../../../core/utils/validators.dart';
 import '../../../../../core/widgets/app_Text_field.dart';
-import '../../../../../core/widgets/app_snackbar.dart';
+
 import '../../../../../core/widgets/custom_app_bar.dart';
 import '../../../../../core/widgets/custom_button.dart';
+import '../../../../../core/widgets/custom_snackbar.dart';
 import '../../../../../core/widgets/error_text.dart';
 import '../../../../auth/presentation/cubit/new_password_form/new_password_form_cubit.dart';
 import '../../../../auth/presentation/ui/widgets/validation_item.dart';
@@ -131,11 +132,9 @@ class ChangePasswordBody extends StatelessWidget {
                 state.maybeWhen(
                   success: (response) async {
                     context.go(AppRouter.kLogin);
-                    AppSnackBar.show(
+                    CustomSnackBar.showSuccess(
                       context,
-                      message:
-                          response.message ?? "Password changed successfully",
-                      backgroundColor: Colors.green,
+                    response.message ?? "Password changed successfully",
                     );
                   },
                   orElse: () {},

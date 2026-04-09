@@ -20,7 +20,10 @@
   <string>????</string>
   <key>CFBundleVersion</key>
   <string>1.0</string>
+<<<<<<< HEAD
   <key>MinimumOSVersion</key>
   <string>13.0</string>
+=======
+>>>>>>> test
 </dict>
 </plist>

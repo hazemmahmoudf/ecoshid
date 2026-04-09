@@ -1,11 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import '../../../../core/constants/app_colors.dart';
 import '../../../../core/routing/app_router.dart';
 import '../../../../core/utils/request_state.dart';
-import '../../../../core/widgets/app_snackbar.dart';
 import '../../../../core/widgets/custom_button.dart';
+import '../../../../core/widgets/custom_snackbar.dart';
 import '../../data/models/add_device_request.dart';
 import '../../data/models/threshold_model.dart';
 import '../../data/models/update_device_request.dart';
@@ -42,22 +41,21 @@ class DeviceSubmitButton extends StatelessWidget {
 
   Future<void> _onSubmit(BuildContext context) async {
     if (!formKey.currentState!.validate()) return;
-    
+
     final deviceCubit = context.read<DeviceCubit>();
     final locationId = context.read<LocationCubit>().state.selectedLocation?.id;
     final categoryId = context.read<CategoryCubit>().state.selectedCategory?.id;
-    
+
     if (locationId == null || categoryId == null) {
-      AppSnackBar.show(
+      CustomSnackBar.showError(
         context,
-        message: "Please select location and category",
-        backgroundColor: AppColors.errorColor,
+        "Please select location and category",
       );
       return;
     }
 
     final thresholds = _buildThresholds();
-    
+
     if (deviceId == null) {
       await deviceCubit.createDevice(
         AddDeviceRequest(
@@ -86,32 +84,30 @@ class DeviceSubmitButton extends StatelessWidget {
     if (state.createDeviceStatus == RequestState.success) {
       context.read<DeviceCubit>().resetCUDSStatus();
       context.pushReplacement(
-        AppRouter.kSearchForSensors,
+        "${AppRouter.kMainLayout}${AppRouter.kSearchForSensors}",
         extra: {"cubit": context.read<DeviceCubit>()},
       );
     }
 
     if (state.updateDeviceStatus == RequestState.success) {
       context.read<DeviceCubit>().resetCUDSStatus();
-      
+
       context.pushReplacement(
         AppRouter.kMainLayout,
         extra: {"initialIndex": 3},
       );
 
-      AppSnackBar.show(
+      CustomSnackBar.showSuccess(
         context,
-        message: 'Device updated successfully.',
-        backgroundColor: AppColors.primaryColor,
+        "Device updated successfully",
       );
     }
 
     if (state.createDeviceStatus == RequestState.failure ||
         state.updateDeviceStatus == RequestState.failure) {
-      AppSnackBar.show(
+      CustomSnackBar.showError(
         context,
-        message: state.errorMessage.toString(),
-        backgroundColor: AppColors.errorColor,
+        state.errorMessage.toString(),
       );
     }
   }
@@ -120,7 +116,7 @@ class DeviceSubmitButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocConsumer<DeviceCubit, DeviceState>(
       listenWhen: (prev, curr) =>
-          prev.createDeviceStatus != curr.createDeviceStatus ||
+      prev.createDeviceStatus != curr.createDeviceStatus ||
           prev.updateDeviceStatus != curr.updateDeviceStatus,
       listener: (context, state) => _handleStateChange(context, state),
       builder: (context, state) {

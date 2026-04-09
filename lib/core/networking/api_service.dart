@@ -31,6 +31,8 @@ import '../../feature/auth/data/model/reset_password_response.dart';
 import '../../feature/devices/data/models/add_device_request.dart';
 import '../../feature/devices/data/models/add_device_response.dart';
 import '../../feature/devices/data/models/delete_device_response.dart';
+
+import '../../feature/devices/data/models/recommendation_response.dart';
 import '../../feature/profile/data/model/change_password_request.dart';
 import '../../feature/profile/data/model/change_password_response.dart';
 import '../../feature/profile/data/model/profile_response.dart';
@@ -105,6 +107,15 @@ abstract class ApiService {
   Future<AddDeviceResponse> addDevice(@Body() AddDeviceRequest newDevice);
 
 
+  @GET(ApiConstants.getDeviceRecommendation)
+  Future<RecommendationResponse> getDeviceRecommendation(
+    @Path() String deviceId,
+  );
+  @PUT(ApiConstants.updateDeviceStatus)
+  Future<DeviceDetailsResponse> updateDeviceStatus(
+    @Path() String deviceId,  @Body() Map<String, dynamic> body,
+      );
+
   @POST(ApiConstants.addCategory)
   @MultiPart()
   Future<AddCategoryResponseBody> addCategory(@Body() FormData formData);
@@ -151,6 +162,7 @@ abstract class ApiService {
 
   @POST(ApiConstants.addLocation)
   Future<AddLocationResponseBody> addLocation(@Body() Map<String, dynamic> body);
+
 
   @GET(ApiConstants.getLocations)
   Future<LocationsResponseBody> getLocations();

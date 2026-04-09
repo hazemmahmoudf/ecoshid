@@ -71,14 +71,15 @@ class _BadgesBodyState extends State<BadgesBody> {
                     listener: (context, state) {
                       state.maybeWhen(
                         success: (response) {
-                          CustomSnackbar.showSuccess(
+                          CustomSnackBar.showSuccess(
                             context,
                             response.message ?? 'Badge deleted successfully',
                           );
                           context.read<BadgesCubit>().fetchBadges();
                         },
                         error: (message) {
-                          CustomSnackbar.showError(context, message);
+
+                          CustomSnackBar.showError(context, message);
                         },
                         orElse: () {},
                       );

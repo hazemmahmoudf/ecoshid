@@ -5,6 +5,7 @@ import 'package:ecoshid/core/networking/api_constants.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 
 import '../constants/app_icons.dart';
 
@@ -19,6 +20,8 @@ class IconWidget extends StatelessWidget {
     this.isActive = false,
     this.isDevice = true,
     this.padding = 8,
+
+    this.isLoading = false,
     this.bgColor = AppColors.bgCardColor,
   });
 
@@ -32,6 +35,8 @@ class IconWidget extends StatelessWidget {
   final Color bgColor;
   final double padding;
 
+  final bool isLoading;
+
   @override
   Widget build(BuildContext context) {
     final Color iconColor = isDevice
@@ -41,28 +46,37 @@ class IconWidget extends StatelessWidget {
     final Color glowColor = AppColors.primaryColor;
 
     final double glowOpacity = isDevice ? (isActive ? 0.35 : 0.18) : 0.0;
-
     final double glowRadius = isDevice ? (isActive ? 0.85 : 0.65) : 0.0;
 
-    // 1. هندلة المسار الأساسي (إذا كان فارغاً)
     String effectiveIcon = icon.trim().isEmpty ? AppIcons.noIconCategory : icon;
 
-    // 2. هندلة الروابط النسبية من السيرفر
     if (!effectiveIcon.startsWith('http') && !effectiveIcon.startsWith('assets/')) {
       effectiveIcon = ApiConstants.apiBaseUrl.replaceAll('api/', '') + effectiveIcon;
     }
 
-    return GestureDetector(
+
+      if (isLoading) {
+        return Container(
+          width: (width + padding * 2).sp,
+          height: (height + padding * 2).sp,
+          decoration: BoxDecoration(
+            color: AppColors.bgCardColor.withOpacity(0.3),
+            borderRadius: BorderRadius.circular(borderRadius.sp),
+          ),
+        );
+      }
+      return GestureDetector(
       onTap: onTap,
       child: Stack(
         alignment: Alignment.center,
         children: [
+          // Glow Effect
           if (isDevice && glowOpacity > 0)
             Container(
-              width: (width + padding * 2).w,
-              height: (height + padding * 2).h,
+              width: (width + padding * 2).sp,
+              height: (height + padding * 2).sp,
               decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(borderRadius.r),
+                borderRadius: BorderRadius.circular(borderRadius.sp),
                 gradient: RadialGradient(
                   center: Alignment.center,
                   radius: glowRadius,
@@ -75,29 +89,29 @@ class IconWidget extends StatelessWidget {
                 ),
               ),
             ),
+
+          // Main Container
           Container(
-            padding: EdgeInsets.all(padding.w),
+            padding: EdgeInsets.all(padding.sp),
             decoration: BoxDecoration(
               color: isDevice ? bgColor.withOpacity(0.35) : Colors.transparent,
-              borderRadius: BorderRadius.circular(borderRadius.r),
+              borderRadius: BorderRadius.circular(borderRadius.sp),
               border: !isDevice
-                  ? Border.all(color: AppColors.labelsColor, width: 1.w)
+                  ? Border.all(color: AppColors.labelsColor, width: 1.sp)
                   : null,
               boxShadow: isDevice
                   ? [
-                      isActive
-                          ? BoxShadow(
-                              color: AppColors.primaryColor.withOpacity(0.3),
-                              blurRadius: 10.r,
-                            )
-                          : BoxShadow(
-                              color: AppColors.secondaryTextColor.withOpacity(
-                                0.1,
-                              ),
-                              blurRadius: 4.r,
-                              offset: Offset(0, 5.h),
-                            ),
-                    ]
+                isActive
+                    ? BoxShadow(
+                  color: AppColors.primaryColor.withOpacity(0.3),
+                  blurRadius: 10.sp,
+                )
+                    : BoxShadow(
+                  color: AppColors.secondaryTextColor.withOpacity(0.1),
+                  blurRadius: 4.sp,
+                  offset: Offset(0, 5.sp),
+                ),
+              ]
                   : [],
             ),
             child: _buildSvgContent(effectiveIcon, iconColor),
@@ -108,14 +122,17 @@ class IconWidget extends StatelessWidget {
   }
 
   Widget _buildSvgContent(String iconPath, Color iconColor) {
+    final double finalWidth = width.sp;
+    final double finalHeight = height.sp;
+
     if (iconPath.startsWith('http')) {
       return SvgPicture.network(
         iconPath,
-        width: width.w,
-        height: height.h,
+        width: finalWidth,
+        height: finalHeight,
         placeholderBuilder: (context) => SizedBox(
-          width: width.w,
-          height: height.h,
+          width: finalWidth,
+          height: finalHeight,
           child: const Center(
             child: CircularProgressIndicator(
               strokeWidth: 2,
@@ -129,8 +146,8 @@ class IconWidget extends StatelessWidget {
     } else {
       return SvgPicture.asset(
         iconPath,
-        width: width.w,
-        height: height.h,
+        width: finalWidth,
+        height: finalHeight,
         colorFilter: ColorFilter.mode(iconColor, BlendMode.srcIn),
         errorBuilder: (context, error, stackTrace) => _buildFallbackIcon(iconColor),
       );
@@ -140,8 +157,8 @@ class IconWidget extends StatelessWidget {
   Widget _buildFallbackIcon(Color iconColor) {
     return SvgPicture.asset(
       AppIcons.noIconCategory,
-      width: width.w,
-      height: height.h,
+      width: width.sp,
+      height: height.sp,
       colorFilter: ColorFilter.mode(iconColor, BlendMode.srcIn),
     );
   }

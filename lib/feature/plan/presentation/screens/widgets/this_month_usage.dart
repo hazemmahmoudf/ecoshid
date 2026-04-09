@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../../core/constants/app_colors.dart';
-import '../../../../home/presentation/screens/widgets/present_indicator.dart';
+import '../../../../../core/widgets/present_indicator.dart';
 
 class ThisMonthUsage extends StatelessWidget {
   const ThisMonthUsage({
@@ -33,7 +33,7 @@ class ThisMonthUsage extends StatelessWidget {
             SizedBox(height: 18.h),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
-             // crossAxisAlignment: CrossAxisAlignment.start,
+              // crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Column(
                   children: [

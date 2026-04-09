@@ -46,17 +46,21 @@ class UsageSummary extends StatelessWidget {
                 const Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    InfoTile(
-                      label: 'Current Power',
-                      value: '250W',
-                      isPower: true,
-                      icon: AppIcons.power_2,
+                    Expanded(
+                      child: InfoTile(
+                        label: 'Current Power',
+                        value: '250W',
+                        isPower: true,
+                        icon: AppIcons.power_2,
+                      ),
                     ),
-                    InfoTile(
-                      label: 'Current Voltage',
-                      value: '250V',
-                      isPower: true,
-                      icon: AppIcons.power,
+                    Expanded(
+                      child: InfoTile(
+                        label: 'Current Voltage',
+                        value: '250V',
+                        isPower: true,
+                        icon: AppIcons.power,
+                      ),
                     ),
                   ],
                 ),
@@ -64,15 +68,19 @@ class UsageSummary extends StatelessWidget {
                 const Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    InfoTile(
-                      label: 'Usage Time Today',
-                      value: '2h 30m',
-                      icon: AppIcons.timer2,
+                    Expanded(
+                      child: InfoTile(
+                        label: 'Usage Time Today',
+                        value: '2h 30m',
+                        icon: AppIcons.timer2,
+                      ),
                     ),
-                    InfoTile(
-                      label: 'Estimmated Cost',
-                      value: '4.75 EGP',
-                      icon: AppIcons.money,
+                    Expanded(
+                      child: InfoTile(
+                        label: 'Estimmated Cost',
+                        value: '4.75 EGP',
+                        icon: AppIcons.money,
+                      ),
                     ),
                   ],
                 ),

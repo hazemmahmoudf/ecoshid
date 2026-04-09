@@ -15,13 +15,14 @@ class AuthHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        Gap(16.h),
-        Image.asset(AppImages.logo, height: 70.h),
+        Gap(32.h),
+        Image.asset(AppImages.logo, width: 120.w),
         Text(
           title,
           style: Theme.of(context).textTheme.headlineLarge,
         ),
-        const Gap(4),
+
+        const Gap(8),
         Text(
           subtitle,
           style: Theme.of(

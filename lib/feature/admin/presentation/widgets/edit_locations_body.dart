@@ -36,7 +36,8 @@ class _EditLocationsBodyState extends State<EditLocationsBody> {
 
   void _handleUpdate() {
     if (locationController.text.isEmpty) {
-      CustomSnackbar.showError(context, 'Please enter location name');
+
+      CustomSnackBar.showError(context, 'Please enter location name');
       return;
     }
 
@@ -59,16 +60,17 @@ class _EditLocationsBodyState extends State<EditLocationsBody> {
         child: SafeArea(
           child: SingleChildScrollView(
             child: Padding(
-              padding: EdgeInsets.only(left: 16.w, right: 16.w, top: 25.h),
+
+              padding: EdgeInsets.only(left: 16.w, right: 16.w, top: 60.h),
               child: BlocListener<UpdateLocationCubit, UpdateLocationState>(
                 listener: (context, state) {
                   state.maybeWhen(
                     success: (response) {
-                      CustomSnackbar.showSuccess(context, response.message);
+                      CustomSnackBar.showSuccess(context, response.message);
                       context.pop();
                     },
                     error: (message) {
-                      CustomSnackbar.showError(context, message);
+                      CustomSnackBar.showError(context, message);
                     },
                     orElse: () {},
                   );

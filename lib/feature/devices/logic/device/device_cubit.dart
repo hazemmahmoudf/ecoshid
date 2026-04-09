@@ -1,21 +1,18 @@
-import 'package:ecoshid/feature/admin/data/models/category_data.dart';
-import 'package:ecoshid/feature/admin/data/models/location_data.dart';
-import 'package:ecoshid/feature/devices/data/models/device_model.dart';
-import 'package:ecoshid/feature/devices/data/models/update_device_request.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../core/networking/api_result.dart';
 import '../../../../core/utils/request_state.dart';
 import '../../data/models/add_device_request.dart';
+import '../../data/models/device_model.dart';
+import '../../data/models/update_device_request.dart';
 import '../../data/repos/devices_repo.dart';
+import '../helpers/device_helper.dart';
 import 'device_state.dart';
 
 class DeviceCubit extends Cubit<DeviceState> {
   final DevicesRepo _deviceRepo;
-
   DeviceCubit(this._deviceRepo) : super(const DeviceState());
 
-  // ==================== Public Methods ====================
-
+  // --- GET ALL DEVICES ---
   Future<void> getDevices({bool showLoading = true}) async {
     if (isClosed) return;
     if (showLoading) {
@@ -39,6 +36,7 @@ class DeviceCubit extends Cubit<DeviceState> {
     );
   }
 
+  // --- CREATE DEVICE ---
   Future<void> createDevice(AddDeviceRequest addDeviceRequest) async {
     emit(state.copyWith(createDeviceStatus: RequestState.loading));
     final result = await _deviceRepo.addDevice(addDeviceRequest);
@@ -56,10 +54,11 @@ class DeviceCubit extends Cubit<DeviceState> {
     );
   }
 
+  // --- UPDATE DEVICE ---
   Future<void> updateDevice(
-    String deviceId,
-    UpdateDeviceRequest newDevice,
-  ) async {
+      String deviceId,
+      UpdateDeviceRequest newDevice,
+      ) async {
     emit(state.copyWith(updateDeviceStatus: RequestState.loading));
     final result = await _deviceRepo.updateDeviceById(deviceId, newDevice);
     result.when(
@@ -68,26 +67,20 @@ class DeviceCubit extends Cubit<DeviceState> {
             .map((d) => d.id == deviceId ? updatedResponse.data : d)
             .toList();
 
-        final List<DeviceModel> updatedFilteredDevices = state.filteredDevices
-            .map((d) => d.id == deviceId ? updatedResponse.data : d)
-            .toList();
-
-        DeviceModel? currentDevice = state.device;
-        if (currentDevice?.id == deviceId) {
-          currentDevice = updatedResponse.data;
-        }
-
         emit(
           state.copyWith(
             allDevices: updatedAllDevices,
-            filteredDevices: updatedFilteredDevices,
-            activeCategories: _extractActiveCategories(updatedAllDevices),
-            activeLocations: _extractActiveLocations(updatedAllDevices),
-            device: currentDevice,
+            filteredDevices: updatedAllDevices,
+            activeCategories: DeviceDataHelper.extractActiveCategories(
+              updatedAllDevices,
+            ),
+            activeLocations: DeviceDataHelper.extractActiveLocations(
+              updatedAllDevices,
+            ),
+            device: updatedResponse.data,
             updateDeviceStatus: RequestState.success,
           ),
         );
-
         getDevices(showLoading: false);
       },
       failure: (error) => emit(
@@ -99,41 +92,29 @@ class DeviceCubit extends Cubit<DeviceState> {
     );
   }
 
+  // --- DELETE DEVICE ---
   Future<void> deleteDevice(String deviceId) async {
-    emit(
-      state.copyWith(
-        deleteDeviceStatus: RequestState.loading,
-        errorMessage: null,
-      ),
-    );
+    emit(state.copyWith(deleteDeviceStatus: RequestState.loading));
     final result = await _deviceRepo.deleteDeviceById(deviceId);
     result.when(
       success: (_) {
         final List<DeviceModel> updatedAllDevices = state.allDevices
             .where((d) => d.id != deviceId)
             .toList();
-
-        // 2. حذف الجهاز من القائمة المفلترة فوراً (الأهم لمنع ظهوره ثانية)
-        final List<DeviceModel> updatedFilteredDevices = state.filteredDevices
-            .where((d) => d.id != deviceId)
-            .toList();
-
-        DeviceModel? currentDevice = state.device;
-        if (currentDevice?.id == deviceId) {
-          currentDevice = null;
-        }
-
         emit(
           state.copyWith(
             allDevices: updatedAllDevices,
-            filteredDevices: updatedFilteredDevices,
-            activeCategories: _extractActiveCategories(updatedAllDevices),
-            activeLocations: _extractActiveLocations(updatedAllDevices),
-            device: currentDevice,
+            filteredDevices: updatedAllDevices,
+            activeCategories: DeviceDataHelper.extractActiveCategories(
+              updatedAllDevices,
+            ),
+            activeLocations: DeviceDataHelper.extractActiveLocations(
+              updatedAllDevices,
+            ),
+            device: state.device?.id == deviceId ? null : state.device,
             deleteDeviceStatus: RequestState.success,
           ),
         );
-
         getDevices(showLoading: false);
       },
       failure: (error) => emit(
@@ -145,6 +126,7 @@ class DeviceCubit extends Cubit<DeviceState> {
     );
   }
 
+  // -- GET DEVICE BY ID --
   Future<void> getDeviceById(String deviceId) async {
     final localDevice = state.allDevices
         .where((d) => d.id == deviceId)
@@ -164,7 +146,10 @@ class DeviceCubit extends Cubit<DeviceState> {
     final result = await _deviceRepo.getDeviceDetailsById(deviceId);
     result.when(
       success: (device) => emit(
-        state.copyWith(getDeviceStatus: RequestState.success, device: device),
+        state.copyWith(
+          getDeviceStatus: RequestState.success,
+          device: device.data,
+        ),
       ),
       failure: (error) => emit(
         state.copyWith(
@@ -175,10 +160,97 @@ class DeviceCubit extends Cubit<DeviceState> {
     );
   }
 
-  void clearCurrentDevice() {
-    emit(state.copyWith(device: null, getDeviceStatus: RequestState.initial));
+  // -- DEVICE RECOMMENDATION --
+  void getDeviceRecommendation(String deviceId) async {
+    emit(state.copyWith(getDeviceRecommendationStatus: RequestState.loading));
+    final result = await _deviceRepo.getDeviceRecommendation(deviceId);
+    result.when(
+      success: (recommendation) => emit(
+        state.copyWith(
+          getDeviceRecommendationStatus: RequestState.success,
+          recommendation: recommendation.data,
+        ),
+      ),
+      failure: (error) {
+        emit(
+          state.copyWith(
+            getDeviceRecommendationStatus: RequestState.failure,
+            errorMessage: error.apiErrorModel.message,
+          ),
+        );
+      },
+    );
   }
 
+  // --- UPDATE DEVICE STATUS ---
+  Future<void> updateDeviceStatus(String deviceId, String status) async {
+    emit(
+      state.copyWith(
+        devicePowerStatusById: {
+          ...state.devicePowerStatusById,
+          deviceId: RequestState.loading,
+        },
+      ),
+    );
+
+    final result = await _deviceRepo.updateDeviceStatus(deviceId, status);
+
+    result.when(
+      success: (device) {
+        final updatedMap = Map<String, RequestState>.from(
+          state.devicePowerStatusById,
+        );
+
+        updatedMap[deviceId] = RequestState.success;
+
+        if (device.data == null) return;
+        final updatedList = state.allDevices.map((d) {
+          if (d.id == deviceId) {
+            return DeviceModel(
+              id: d.id,
+              name: device.data?.name ?? d.name,
+              status: device.data?.status ?? d.status,
+              category: d.category,
+              location: d.location,
+              deviceId: device.data?.deviceId ?? d.deviceId,
+              description: device.data?.description?? d.description,
+              userId: device.data?.userId?? d.userId,
+              isOnline: device.data?.isOnline?? d.isOnline,
+              createdAt: device.data!.createdAt,
+              updatedAt: device.data!.updatedAt,
+              thresholds: device.data!.thresholds,
+            );
+          }
+          return d;
+        }).toList();
+        final updatedDevice = updatedList.firstWhere((d) => d.id == deviceId);
+        emit(
+          state.copyWith(
+            devicePowerStatusById: updatedMap,
+            allDevices: updatedList,
+            filteredDevices: updatedList,
+            device: updatedDevice,
+          ),
+        );
+      },
+      failure: (error) {
+        final updatedMap = Map<String, RequestState>.from(
+          state.devicePowerStatusById,
+        );
+
+        updatedMap[deviceId] = RequestState.failure;
+
+        emit(
+          state.copyWith(
+            devicePowerStatusById: updatedMap,
+            errorMessage: error.apiErrorModel.message,
+          ),
+        );
+      },
+    );
+  }
+
+  // -- CHANGE FILTER TYPE --
   void changeFilterType(FilterType type) {
     emit(
       state.copyWith(
@@ -190,19 +262,22 @@ class DeviceCubit extends Cubit<DeviceState> {
     );
   }
 
+  // --- FILTERING LOGIC ---
   void filterByLocation(String locationId) {
-    final filtered = state.allDevices
-        .where((d) => d.location.id == locationId)
-        .toList();
+    final filtered = DeviceDataHelper.filterDevices(
+      allDevices: state.allDevices,
+      locationId: locationId,
+    );
     emit(
       state.copyWith(selectedLocationId: locationId, filteredDevices: filtered),
     );
   }
 
   void filterByCategory(String categoryId) {
-    final filtered = state.allDevices
-        .where((device) => device.category.id == categoryId)
-        .toList();
+    final filtered = DeviceDataHelper.filterDevices(
+      allDevices: state.allDevices,
+      categoryId: categoryId,
+    );
     emit(
       state.copyWith(selectedCategoryId: categoryId, filteredDevices: filtered),
     );
@@ -218,48 +293,28 @@ class DeviceCubit extends Cubit<DeviceState> {
     );
   }
 
+  // --- HELPERS ---
+  void _updateStateWithDevices(List<DeviceModel> allDevices) {
+    emit(
+      state.copyWith(
+        allDevices: allDevices,
+        filteredDevices: allDevices,
+        activeCategories: DeviceDataHelper.extractActiveCategories(allDevices),
+        activeLocations: DeviceDataHelper.extractActiveLocations(allDevices),
+        getDevicesStatus: RequestState.success,
+      ),
+    );
+  }
+
   void resetCUDSStatus() {
     emit(
       state.copyWith(
         createDeviceStatus: RequestState.initial,
         updateDeviceStatus: RequestState.initial,
         deleteDeviceStatus: RequestState.initial,
+        devicePowerStatusById: {},
+        errorMessage: null,
       ),
     );
-  }
-
-  void _updateStateWithDevices(List<DeviceModel> allDevices) {
-    final activeCategories = _extractActiveCategories(allDevices);
-    final activeLocations = _extractActiveLocations(allDevices);
-
-    emit(
-      state.copyWith(
-        allDevices: allDevices,
-        filteredDevices: allDevices,
-        activeCategories: activeCategories,
-        activeLocations: activeLocations,
-        getDevicesStatus: RequestState.success,
-      ),
-    );
-  }
-
-  List<CategoryData> _extractActiveCategories(List<DeviceModel> devices) {
-    final Map<String, CategoryData> categoriesMap = {};
-    for (var device in devices) {
-      if (device.category.id.isNotEmpty) {
-        categoriesMap[device.category.id] = device.category;
-      }
-    }
-    return categoriesMap.values.toList();
-  }
-
-  List<LocationData> _extractActiveLocations(List<DeviceModel> devices) {
-    final Map<String, LocationData> locationsMap = {};
-    for (var device in devices) {
-      if (device.location.id.isNotEmpty) {
-        locationsMap[device.location.id] = device.location;
-      }
-    }
-    return locationsMap.values.toList();
   }
 }

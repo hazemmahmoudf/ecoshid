@@ -3,19 +3,15 @@ import 'package:ecoshid/core/constants/app_images.dart' show AppImages;
 
 import 'package:ecoshid/core/widgets/app_background.dart';
 import 'package:ecoshid/core/widgets/custom_button.dart';
-import 'package:ecoshid/feature/devices/logic/device/device_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
-
-import '../../../../core/di/dependency_injection.dart';
 import '../../../../core/routing/app_router.dart';
 
 class AddedDeviceScreen extends StatelessWidget {
-  final DeviceCubit? cubit;
 
-  const AddedDeviceScreen({super.key, this.cubit});
+  const AddedDeviceScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -47,12 +43,12 @@ class AddedDeviceScreen extends StatelessWidget {
                       padding: EdgeInsets.symmetric(vertical: 28.h),
                       child: CustomButton(
                         onPressed: () {
-                          // Silent refresh in the background
-                          if (cubit != null) {
-                            cubit!.getDevices(showLoading: false);
-                          } else {
-                            getIt<DeviceCubit>().getDevices(showLoading: false);
-                          }
+                          // // Silent refresh in the background
+                          // if (cubit != null) {
+                          //   cubit!.getDevices(showLoading: false);
+                          // } else {
+                          //   getIt<DeviceCubit>().getDevices(showLoading: false);
+                          // }
 
                           // Immediate navigation
                           context.go(
@@ -68,7 +64,8 @@ class AddedDeviceScreen extends StatelessWidget {
                     ),
                     CustomButton(
                       onPressed: () {
-                        context.push(AppRouter.kAddNewDevice);
+
+                        context.push('${AppRouter.kMainLayout}${AppRouter.kAddNewDevice}');
                       },
                       isActive: false,
                       color: AppColors.lineColor,

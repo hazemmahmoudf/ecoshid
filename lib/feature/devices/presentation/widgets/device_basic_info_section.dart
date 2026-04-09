@@ -23,7 +23,7 @@ class DeviceBasicInfoSection extends StatelessWidget {
       children: [
         AppTextField(
           label: 'Device Name',
-          hint: 'Enter device name',
+          hint: 'device name',
           controller: deviceNameController,
           focusNode: nameFocusNode,
           textInputAction: TextInputAction.next,

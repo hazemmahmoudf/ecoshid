@@ -8,8 +8,8 @@ import '../../../../../core/constants/app_colors.dart';
 import '../../../../../core/constants/app_icons.dart';
 import '../../../../../core/networking/api_result.dart';
 import '../../../../../core/routing/app_router.dart';
-import '../../../../../core/widgets/app_snackbar.dart';
 import '../../../../../core/widgets/custom_app_bar.dart';
+import '../../../../../core/widgets/custom_snackbar.dart';
 import '../../../../../core/widgets/show_confirm_dialog.dart';
 import '../../../../auth/logic/login_cubit/auth_cubit.dart';
 import '../../../data/model/tile_row_model.dart';
@@ -133,20 +133,17 @@ class _ProfileBodyState extends State<ProfileBody> {
                                   AppRouter.kLogin,
                                   extra: {'resetDone': true},
                                 );
-                                AppSnackBar.show(
+
+                                CustomSnackBar.showSuccess(
                                   context,
-                                  message: 'Account deleted successfully.',
-                                  backgroundColor: AppColors.errorColor,
+                                  "Account deleted successfully",
                                 );
                               },
                               failure: (error) {
-                                AppSnackBar.show(
+                                CustomSnackBar.showError(
                                   context,
-                                  message:
-                                      error.apiErrorModel.message ??
-                                      "Delete failed",
-                                  backgroundColor: AppColors.errorColor
-                                      .withOpacity(0.4),
+                                  error.apiErrorModel.message ??
+                                      "Failed to delete account",
                                 );
                               },
                             );
@@ -192,7 +189,7 @@ class _ProfileBodyState extends State<ProfileBody> {
                         showConfirmDialog(
                           context: context,
                           title: 'Are you sure you want to\n log out?',
-                          cancelText: 'Cancel',
+           cancelText: 'Cancel',
                           confirmText: 'Confirm',
                           onCancel: () => context.pop(),
                           onConfirm: () async {
@@ -207,23 +204,17 @@ class _ProfileBodyState extends State<ProfileBody> {
                                   AppRouter.kLogin,
                                   extra: {'resetDone': true},
                                 );
-                                AppSnackBar.show(
+
+                                CustomSnackBar.showSuccess(
                                   context,
-                                  message: 'Logged out successfully.',
-                                  backgroundColor: AppColors.errorColor
-                                      .withOpacity(0.4),
-                                  duration: const Duration(seconds: 2),
+                                  "Logout successful",
                                 );
                               },
                               failure: (error) {
-                                AppSnackBar.show(
+                                CustomSnackBar.showError(
                                   context,
-                                  message:
-                                      error.apiErrorModel.message ??
-                                      "Logout failed",
-                                  backgroundColor: AppColors.errorColor
-                                      .withOpacity(0.4),
-                                  duration: const Duration(seconds: 2),
+                                  error.apiErrorModel.message ??
+                                      "Failed to log out",
                                 );
                               },
                             );

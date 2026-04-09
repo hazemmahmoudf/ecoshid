@@ -32,9 +32,7 @@ class DeviceCardText extends StatelessWidget {
               Flexible(
                 child: Text(
                   title,
-                  style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                    fontSize: 16.sp
-                  ),
+                  style: Theme.of(context).textTheme.bodyLarge,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   softWrap: true,
@@ -44,11 +42,10 @@ class DeviceCardText extends StatelessWidget {
               Flexible(
                 child: Text(
                   consumption,
-                  style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
                     color: isOn
                         ? AppColors.secondaryColorLight
                         : AppColors.background2Color,
-                    fontSize: 16.sp
                   ),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,

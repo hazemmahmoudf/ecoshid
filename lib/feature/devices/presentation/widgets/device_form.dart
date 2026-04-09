@@ -13,9 +13,10 @@ import 'device_submit_button.dart';
 import 'device_thresholds_section.dart';
 
 class DeviceForm extends StatefulWidget {
-  const DeviceForm({super.key, required this.deviceId, this.deviceCubit});
+  const DeviceForm({super.key, required this.deviceId, this.device});
   final String? deviceId;
-  final DeviceCubit? deviceCubit;
+  final DeviceModel? device;
+  // final DeviceCubit? deviceCubit;
 
   @override
   State<DeviceForm> createState() => _DeviceFormState();
@@ -47,9 +48,15 @@ class _DeviceFormState extends State<DeviceForm> {
   @override
   void initState() {
     super.initState();
-    _categoryCubit = context.read<CategoryCubit>();
-    _locationCubit = context.read<LocationCubit>();
-    _loadInitialData();
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+
+      _categoryCubit = context.read<CategoryCubit>();
+      _locationCubit = context.read<LocationCubit>();
+
+      _loadInitialData();
+    });
   }
 
   void _loadInitialData() {
@@ -61,9 +68,9 @@ class _DeviceFormState extends State<DeviceForm> {
       _locationCubit.clearSelection();
     } else {
       final deviceCubit = context.read<DeviceCubit>();
-      final device = deviceCubit.state.device;
-      if (device != null && device.id == widget.deviceId) {
-        _fillForm(device);
+      // final device = deviceCubit.state.device;
+      if (widget.device != null && widget.device?.id == widget.deviceId) {
+        _fillForm(widget.device!);
       } else {
         deviceCubit.getDeviceById(widget.deviceId!);
       }

@@ -1,4 +1,3 @@
-import 'package:auto_size_text/auto_size_text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
@@ -41,11 +40,9 @@ class ValidationItem extends StatelessWidget {
         ),
         Gap(4.w),
         Flexible(
-          child: AutoSizeText(title,style: Theme.of(context).textTheme.bodySmall?.copyWith(
+          child: Text(title,style: Theme.of(context).textTheme.bodySmall?.copyWith(
               color: color
           ),
-          minFontSize: 10,
-          maxFontSize: 20,
           overflow: TextOverflow.ellipsis,),
         )
       ],

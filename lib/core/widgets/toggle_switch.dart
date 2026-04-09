@@ -2,87 +2,70 @@ import 'package:flutter/material.dart';
 import 'package:ecoshid/core/constants/app_colors.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-class ToggleSwitch extends StatefulWidget {
+class ToggleSwitch extends StatelessWidget {
   const ToggleSwitch({
     super.key,
-    this.isOn = false,
+    this.isOn = "OFF",
     this.onChanged,
     this.hasText = true,
   });
 
-  final bool isOn;
+
+  final String isOn;
   final ValueChanged<bool>? onChanged;
   final bool hasText;
 
   @override
-  State<ToggleSwitch> createState() => _ToggleSwitchState();
-}
 
-class _ToggleSwitchState extends State<ToggleSwitch> {
-  late bool _isOn;
-
-  @override
-  void initState() {
-    super.initState();
-    _isOn = widget.isOn;
-  }
-
-  @override
-  void didUpdateWidget(ToggleSwitch oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    if (oldWidget.isOn != widget.isOn) {
-      setState(() {
-        _isOn = widget.isOn;
-      });
-    }
-  }
-
-  void _toggle() {
-    setState(() {
-      _isOn = !_isOn;
-    });
-    if (widget.onChanged != null) widget.onChanged!(_isOn);
-  }
-
-  @override
   Widget build(BuildContext context) {
+    final bool isToggled = isOn == "ON";
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         GestureDetector(
-          onTap: _toggle,
+
+          onTap: () {
+            if (onChanged != null) {
+              onChanged!(!isToggled);
+            }
+          },
           child: Container(
             width: 52.w,
             height: 28.h,
             decoration: BoxDecoration(
-              color: _isOn ? AppColors.primaryColor : AppColors.labelsColor,
+              color: isToggled ? AppColors.primaryColor : AppColors.labelsColor,
               borderRadius: BorderRadius.circular(14.r),
             ),
-            child: Align(
-              alignment: _isOn ? Alignment.centerRight : Alignment.centerLeft,
-              child: Container(
-                width: 22.w,
-                height: 22.h,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(30.r),
-                  color: Colors.white,
+            child: AnimatedAlign(
+              duration: const Duration(milliseconds: 200),
+              alignment: isToggled ? Alignment.centerRight : Alignment.centerLeft,
+              child: Padding(
+                padding: EdgeInsets.symmetric(horizontal: 2.w),
+                child: Container(
+                  width: 22.w,
+                  height: 22.h,
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(30.r),
+                    color: Colors.white,
+                  ),
                 ),
               ),
             ),
           ),
         ),
-        if (widget.hasText)
+
+        if (hasText)
           Flexible(
             child: Padding(
               padding: EdgeInsets.only(left: 8.w),
               child: Text(
-                _isOn ? 'ON' : 'OFF',
+                isOn,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
-                  color: _isOn ? AppColors.orangeColor : AppColors.labelsColor,
+                  color: isToggled ? AppColors.orangeColor : AppColors.labelsColor,
                   fontWeight: FontWeight.w800,
-                  fontSize: 16.sp
+                  fontSize: 16.sp,
                 ),
               ),
             ),

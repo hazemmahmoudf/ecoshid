@@ -12,16 +12,17 @@ class ConsumptionSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return         Container(
-      padding: EdgeInsets.symmetric(horizontal: 8.w,vertical: 16.h),
+    return Container(
+      padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 16.h),
       decoration: BoxDecoration(
-    color: Colors.white.withAlpha(10),
-    borderRadius: BorderRadius.circular(12),
-    border: Border.all(color: AppColors.borderLineColor, width: 0.1),
-    ),
-      child:Column(
+        color: Colors.white.withAlpha(10),
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: Column(
         children: [
-          Text("Consumption",style: Theme.of(context).textTheme.headlineMedium,
+          Text(
+            "Consumption",
+            style: Theme.of(context).textTheme.headlineMedium,
           ),
           Gap(16.h),
           const DateSelector(),
@@ -29,18 +30,14 @@ class ConsumptionSection extends StatelessWidget {
           Container(
             padding: const EdgeInsets.all(25),
             decoration: kBoxDecoration(
-                boxShadowColor: AppColors.primaryColor.withValues(alpha: 0.1),
-                hasBoxShadow: true,
-                isGradient: true
-            ).copyWith(
-              border: Border.all(
-                color: AppColors.borderLineColor
-              )
-            ),
+              boxShadowColor: AppColors.primaryColor.withValues(alpha: 0.1),
+              hasBoxShadow: true,
+              isGradient: true,
+            ).copyWith(border: Border.all(color: AppColors.borderLineColor)),
             child: const CustomBarChart(),
-          )
+          ),
         ],
-      ) ,
+      ),
     );
   }
 }

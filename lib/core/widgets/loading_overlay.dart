@@ -12,10 +12,9 @@ class LoadingOverlay extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        Lottie.asset(
-          AppImages.circleLoading,
-          width: 150,
-          height: 150,
+        ColorFiltered(
+          colorFilter: const ColorFilter.mode(Colors.white, BlendMode.srcIn),
+          child: Lottie.asset(AppImages.circleLoading),
         ),
         const SizedBox(height: 16),
         Text(
