@@ -3,10 +3,29 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../../core/widgets/present_indicator.dart';
 
 class PlanProgressCard extends StatelessWidget {
-  const PlanProgressCard({super.key});
+  final double maxKwh;
+  final double currentUsage;
+  final double remainingKwh;
+  final double usedCost;
+  final double percentageUsed;
+
+  const PlanProgressCard({
+    super.key,
+    this.maxKwh = 350.0,
+    this.currentUsage = 0.0,
+    this.remainingKwh = 350.0,
+    this.usedCost = 0.0,
+    this.percentageUsed = 0.0,
+  });
 
   @override
   Widget build(BuildContext context) {
+    final formattedLimit = maxKwh;
+    final formattedUsed = currentUsage.toStringAsFixed(4);
+    final formattedRemaining = remainingKwh.toStringAsFixed(4);
+    final formattedCost = usedCost.toStringAsFixed(4);
+    final percentageDisplay = (percentageUsed * 100).toStringAsFixed(0);
+
     return Row(
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
@@ -15,13 +34,13 @@ class PlanProgressCard extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisSize: MainAxisSize.min,
             children: [
-              _buildInfo(context, 'Limit:', '350 kWh'),
+              _buildInfo(context, 'Limit:', '$formattedLimit kWh'),
               SizedBox(height: 12.h),
-              _buildInfo(context, 'Used:', '245 kWh'),
+              _buildInfo(context, 'Used:', '$formattedUsed kWh'),
               SizedBox(height: 4.h),
-              Text('335 EGP', style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold)),
+              Text('$formattedCost EGP', style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold)),
               SizedBox(height: 12.h),
-              _buildInfo(context, 'Remaining:', '145 kWh'),
+              _buildInfo(context, 'Remaining:', '$formattedRemaining kWh'),
             ],
           ),
         ),
@@ -30,9 +49,9 @@ class PlanProgressCard extends StatelessWidget {
         Padding(
           padding: EdgeInsets.only(right: 8.w),
           child: PresentIndicator(
-            percent: 0.7,
+            percent: percentageUsed.clamp(0.0, 1.0),
             label: 'Complete',
-            value: '70%',
+            value: '$percentageDisplay%',
             radius: 70,
           ),
         ),

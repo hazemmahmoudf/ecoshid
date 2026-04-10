@@ -1,3 +1,4 @@
+import 'package:ecoshid/feature/home/logic/home/home_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -35,6 +36,7 @@ class _MainLayoutState extends State<MainLayout> {
   late final ProfileCubit _profileCubit;
   late final ReportsCubit _reportsCubit;
   late final AuthCubit _authCubit;
+  late final HomeCubit _homeCubit;
 
   @override
   void initState() {
@@ -45,6 +47,7 @@ class _MainLayoutState extends State<MainLayout> {
     _locationCubit = getIt<LocationCubit>()..getLocations();
     _profileCubit = getIt<ProfileCubit>();
     _reportsCubit = getIt<ReportsCubit>();
+    _homeCubit = getIt<HomeCubit>();
   }
 
   @override
@@ -66,6 +69,7 @@ class _MainLayoutState extends State<MainLayout> {
         BlocProvider.value(value: _locationCubit),
         BlocProvider.value(value: _profileCubit),
         BlocProvider.value(value: _reportsCubit),
+        BlocProvider.value(value: _homeCubit)
       ],
       child: MainLayoutView(
         initialIndex: widget.initialIndex,

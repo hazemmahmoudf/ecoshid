@@ -9,7 +9,12 @@ import 'plan_progress_card.dart';
 import 'usage_tips_card.dart';
 
 class MonthlyPlanCard extends StatelessWidget {
-  const MonthlyPlanCard({super.key});
+  final dynamic planLimit;
+
+  const MonthlyPlanCard({
+    super.key,
+    this.planLimit,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -40,15 +45,23 @@ class MonthlyPlanCard extends StatelessWidget {
               ],
             ),
             SizedBox(height: 32.h),
-            const PlanProgressCard(),
+            PlanProgressCard(
+              maxKwh: planLimit?.maxKwh ?? 350.0,
+              currentUsage: planLimit?.currentUsage ?? 0.0,
+              remainingKwh: planLimit?.remainingKwh ?? 350.0,
+              usedCost: (planLimit?.maxCost ?? 0.0) - (planLimit?.remainingCost ?? 0.0),
+              percentageUsed: (planLimit?.maxKwh ?? 350.0) > 0 
+                ? ((planLimit?.currentUsage ?? 0.0) / (planLimit?.maxKwh ?? 350.0)) 
+                : 0.0,
+            ),
             SizedBox(height: 24.h),
-            const UsageTipsCard(
+            UsageTipsCard(
               tips: [
-                'You’ve used 70% of your monthly limit.',
+                'You\'ve used ${((planLimit?.maxKwh ?? 350.0) > 0 ? (((planLimit?.currentUsage ?? 0.0) / (planLimit?.maxKwh ?? 350.0)) * 100).toStringAsFixed(0) : '0')}% of your monthly limit.',
                 'Keep saving to avoid extra charges.',
               ],
             ),
-            SizedBox(height: 32.h),
+            SizedBox(height: 20.h),
             CustomButton(
               onPressed: () {
                 context.push( AppRouter.kMainLayout ,

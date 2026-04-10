@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../profile/logic/profile_cubit/profile_cubit.dart';
+import '../../logic/home/home_cubit.dart';
 
 class HomeScreen extends StatefulWidget {
   final bool isNewUser;
@@ -25,6 +26,9 @@ class _HomeScreenState extends State<HomeScreen> {
     final profileCubit = context.read<ProfileCubit>();
     profileCubit.loadProfileFromCache();
     profileCubit.fetchAndCacheProfile();
+
+    final homeCubit = context.read<HomeCubit>();
+    homeCubit.getDashboard();
   }
 
   @override

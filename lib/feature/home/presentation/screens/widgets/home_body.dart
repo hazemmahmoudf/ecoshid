@@ -1,8 +1,9 @@
 // ignore_for_file: prefer_const_constructors
 
-import 'package:ecoshid/core/utils/request_state.dart';
+import 'package:ecoshid/core/constants/app_colors.dart';
 import 'package:ecoshid/core/widgets/custom_button.dart';
 import 'package:ecoshid/core/widgets/widget_failure.dart';
+import 'package:ecoshid/feature/home/data/models/dashboard_response.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -11,8 +12,11 @@ import 'package:skeletonizer/skeletonizer.dart';
 
 import '../../../../../core/routing/app_router.dart';
 import '../../../../../core/widgets/no_device_widget.dart';
+import '../../../logic/home/home_cubit.dart';
+import '../../../logic/home/home_state.dart';
 import '../../../../devices/logic/device/device_cubit.dart';
 import '../../../../devices/logic/device/device_state.dart';
+
 import 'daily_consumption_card.dart';
 import 'device_card_list_view.dart';
 import 'device_usage_header.dart';
@@ -26,39 +30,64 @@ class HomeBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<DeviceCubit, DeviceState>(
-      builder: (context, state) {
-        if(state.getDevicesStatus==RequestState.loading){
-          return Skeletonizer(
-              enabled: true,
-              child: _buildHomeContent(context));
-        }
-        if(state.getDevicesStatus==RequestState.success) {
-          if (state.allDevices.isEmpty) {
-            return NoDeviceWidget(appBar: const WelcomeCard());
-          }
-          return _buildHomeContent(context);
-        }
-        else{
-          return WidgetFailure(appBar: const WelcomeCard(),);
-        }
+    return BlocBuilder<HomeCubit, HomeState>(
+      builder: (context, homeState) {
+        // Also listen to DeviceCubit for status updates (toggle switch changes)
+        return BlocBuilder<DeviceCubit, DeviceState>(
+          builder: (context, deviceState) {
+            return homeState.when(
+              initial: () => Skeletonizer(
+                enabled: true,
+                child: _buildHomeContent(context, null, ),
+              ),
+              loading: () => Skeletonizer(
+                enabled: true,
+                child: _buildHomeContent(context, null,),
+              ),
+              success: (dashboard) {
+                if (dashboard.data.devices.isEmpty) {
+                  return NoDeviceWidget(appBar: const WelcomeCard());
+                }
+
+          
+                return RefreshIndicator(
+                  color: AppColors.kColor,
+                  onRefresh: () async {
+                    await context.read<HomeCubit>().getDashboard();
+                  },
+                  child: _buildHomeContent(context, dashboard),
+                );
+              },
+              error: (message) => WidgetFailure(appBar: const WelcomeCard()),
+            );
+          },
+        );
       },
     );
   }
 
-  Widget _buildHomeContent(BuildContext context) {
+  Widget _buildHomeContent(
+    BuildContext context,
+    DashboardResponse? dashboardResponse,
+  ) {
     return SingleChildScrollView(
+      physics: const AlwaysScrollableScrollPhysics(),
       child: Column(
         children: [
           WelcomeCard(),
           SizedBox(height: 32.h),
-          const DailyConsumptionCard(),
+          DailyConsumptionCard(
+            consumption: dashboardResponse?.data.consumption,
+          ),
           SizedBox(height: 32.h),
-          const MonthlyPlanCard(),
+          MonthlyPlanCard(
+            planLimit: dashboardResponse?.data.consumption.planLimit,
+          ),
           SizedBox(height: 22.h),
           const DeviceUsageHeader(),
           SizedBox(height: 36.h),
-          const DeviceCardListView(),
+          DeviceCardListView(
+          ),
           SizedBox(height: 24.h),
           CustomButton(
             onPressed: () {
@@ -66,10 +95,7 @@ class HomeBody extends StatelessWidget {
             },
             child: Text(
               'Add New Device',
-              style: Theme
-                  .of(context)
-                  .textTheme
-                  .labelLarge,
+              style: Theme.of(context).textTheme.labelLarge,
             ),
           ),
           SizedBox(height: 50.h),
@@ -77,5 +103,4 @@ class HomeBody extends StatelessWidget {
       ),
     );
   }
-
 }

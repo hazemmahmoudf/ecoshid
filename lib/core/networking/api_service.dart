@@ -112,6 +112,7 @@ abstract class ApiService {
   Future<RecommendationResponse> getDeviceRecommendation(
     @Path() String deviceId,
   );
+  
   @PUT(ApiConstants.updateDeviceStatus)
   Future<DeviceDetailsResponse> updateDeviceStatus(
     @Path() String deviceId,  @Body() Map<String, dynamic> body,
