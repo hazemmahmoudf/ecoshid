@@ -44,6 +44,9 @@ class ApiConstants {
   static const String deleteBadge = "badges/{id}";
   static const String putBadge = "badges/{id}";
   static const String assignBadge = "badges/assign";
+
+  //home
+  static const String getDashboard = "dashboard";
 }
 
 class ApiErrors {

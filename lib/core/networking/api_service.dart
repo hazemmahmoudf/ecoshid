@@ -33,6 +33,7 @@ import '../../feature/devices/data/models/add_device_response.dart';
 import '../../feature/devices/data/models/delete_device_response.dart';
 
 import '../../feature/devices/data/models/recommendation_response.dart';
+import '../../feature/home/data/models/dashboard_response.dart';
 import '../../feature/profile/data/model/change_password_request.dart';
 import '../../feature/profile/data/model/change_password_response.dart';
 import '../../feature/profile/data/model/profile_response.dart';
@@ -178,4 +179,7 @@ abstract class ApiService {
     @Path('id') String id,
     @Body() Map<String, dynamic> body,
   );
+
+  @GET(ApiConstants.getDashboard)
+  Future<DashboardResponse> getDashboard();
 }
