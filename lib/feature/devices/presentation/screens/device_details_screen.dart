@@ -27,7 +27,7 @@ class _DeviceDetailsScreenState extends State<DeviceDetailsScreen> {
     return BlocConsumer<DeviceCubit, DeviceState>(
       listenWhen: (previous, current) =>
       previous.deleteDeviceStatus != current.deleteDeviceStatus ||
-          previous.getDeviceStatus != current.getDeviceStatus ||
+          previous.getDevicesStatus != current.getDevicesStatus ||
           previous.devicePowerStatusById[widget.deviceId] != current.devicePowerStatusById[widget.deviceId],
       listener: (context, state) {
         if (state.deleteDeviceStatus == RequestState.success) {
