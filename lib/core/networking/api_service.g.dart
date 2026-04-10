@@ -334,33 +334,6 @@ class _ApiService implements ApiService {
   }
 
   @override
-  Future<DeviceDetailsResponse> getDeviceDetails(String deviceId) async {
-    final _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{};
-    final _headers = <String, dynamic>{};
-    const Map<String, dynamic>? _data = null;
-    final _options = _setStreamType<DeviceDetailsResponse>(
-      Options(method: 'GET', headers: _headers, extra: _extra)
-          .compose(
-            _dio.options,
-            'devices/${deviceId}',
-            queryParameters: queryParameters,
-            data: _data,
-          )
-          .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
-    );
-    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
-    late DeviceDetailsResponse _value;
-    try {
-      _value = DeviceDetailsResponse.fromJson(_result.data!);
-    } on Object catch (e, s) {
-      errorLogger?.logError(e, s, _options, response: _result);
-      rethrow;
-    }
-    return _value;
-  }
-
-  @override
   Future<DeleteDeviceResponse> deleteDevice(String deviceId) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
@@ -447,27 +420,25 @@ class _ApiService implements ApiService {
   }
 
   @override
-  Future<RecommendationResponse> getDeviceRecommendation(
-    String deviceId,
-  ) async {
+  Future<DeviceHealthResponse> getDeviceHealth(String deviceId) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
     const Map<String, dynamic>? _data = null;
-    final _options = _setStreamType<RecommendationResponse>(
+    final _options = _setStreamType<DeviceHealthResponse>(
       Options(method: 'GET', headers: _headers, extra: _extra)
           .compose(
             _dio.options,
-            'devices/${deviceId}/recommendation',
+            'devices/${deviceId}/health',
             queryParameters: queryParameters,
             data: _data,
           )
           .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
     );
     final _result = await _dio.fetch<Map<String, dynamic>>(_options);
-    late RecommendationResponse _value;
+    late DeviceHealthResponse _value;
     try {
-      _value = RecommendationResponse.fromJson(_result.data!);
+      _value = DeviceHealthResponse.fromJson(_result.data!);
     } on Object catch (e, s) {
       errorLogger?.logError(e, s, _options, response: _result);
       rethrow;
@@ -476,7 +447,7 @@ class _ApiService implements ApiService {
   }
 
   @override
-  Future<DeviceDetailsResponse> updateDeviceStatus(
+  Future<DeviceStatusResponse> updateDeviceStatus(
     String deviceId,
     Map<String, dynamic> body,
   ) async {
@@ -485,7 +456,7 @@ class _ApiService implements ApiService {
     final _headers = <String, dynamic>{};
     final _data = <String, dynamic>{};
     _data.addAll(body);
-    final _options = _setStreamType<DeviceDetailsResponse>(
+    final _options = _setStreamType<DeviceStatusResponse>(
       Options(method: 'PUT', headers: _headers, extra: _extra)
           .compose(
             _dio.options,
@@ -496,9 +467,9 @@ class _ApiService implements ApiService {
           .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
     );
     final _result = await _dio.fetch<Map<String, dynamic>>(_options);
-    late DeviceDetailsResponse _value;
+    late DeviceStatusResponse _value;
     try {
-      _value = DeviceDetailsResponse.fromJson(_result.data!);
+      _value = DeviceStatusResponse.fromJson(_result.data!);
     } on Object catch (e, s) {
       errorLogger?.logError(e, s, _options, response: _result);
       rethrow;

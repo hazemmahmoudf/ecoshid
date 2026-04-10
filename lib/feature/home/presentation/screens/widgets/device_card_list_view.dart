@@ -54,9 +54,9 @@ class DeviceCardListView extends StatelessWidget {
               location: device.location.name,
               status: device.status,
               onTap: () {
-                context.read<DeviceCubit>().getDeviceById(device.id);
+                context.read<DeviceCubit>().getDeviceHealth(device.id);
                 context.push(
-                  "${AppRouter.kMainLayout}/device-details/${device.id}",
+                  "${AppRouter.kMainLayout}${AppRouter.kDeviceDetails}/${device.id}",
                 );
               },
             )

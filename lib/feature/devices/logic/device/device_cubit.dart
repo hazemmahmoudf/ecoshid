@@ -36,6 +36,30 @@ class DeviceCubit extends Cubit<DeviceState> {
     );
   }
 
+  // --- GET DEVICE HEALTH ---
+  Future<void> getDeviceHealth(String deviceId) async {
+    emit(state.copyWith(getDeviceHealthStatus: RequestState.loading));
+
+    final result = await _deviceRepo.getDeviceHealth(deviceId);
+    result.when(
+      success: (response) {
+        emit(state.copyWith(
+          getDeviceHealthStatus: RequestState.success,
+          device: response.data.device,
+          recommendation: response.data.recommendation,
+          health: response.data.health,
+          analyzeReadings: response.data.analyzeReadings,
+        ));
+      },
+      failure: (error) {
+        emit(state.copyWith(
+          getDeviceHealthStatus: RequestState.failure,
+          errorMessage: error.apiErrorModel.message,
+        ));
+      },
+    );
+  }
+
   // --- CREATE DEVICE ---
   Future<void> createDevice(AddDeviceRequest addDeviceRequest) async {
     emit(state.copyWith(createDeviceStatus: RequestState.loading));
@@ -56,9 +80,9 @@ class DeviceCubit extends Cubit<DeviceState> {
 
   // --- UPDATE DEVICE ---
   Future<void> updateDevice(
-      String deviceId,
-      UpdateDeviceRequest newDevice,
-      ) async {
+    String deviceId,
+    UpdateDeviceRequest newDevice,
+  ) async {
     emit(state.copyWith(updateDeviceStatus: RequestState.loading));
     final result = await _deviceRepo.updateDeviceById(deviceId, newDevice);
     result.when(
@@ -126,62 +150,6 @@ class DeviceCubit extends Cubit<DeviceState> {
     );
   }
 
-  // -- GET DEVICE BY ID --
-  Future<void> getDeviceById(String deviceId) async {
-    final localDevice = state.allDevices
-        .where((d) => d.id == deviceId)
-        .firstOrNull;
-
-    if (localDevice != null) {
-      emit(
-        state.copyWith(
-          device: localDevice,
-          getDeviceStatus: RequestState.success,
-        ),
-      );
-    } else {
-      emit(state.copyWith(getDeviceStatus: RequestState.loading));
-    }
-
-    final result = await _deviceRepo.getDeviceDetailsById(deviceId);
-    result.when(
-      success: (device) => emit(
-        state.copyWith(
-          getDeviceStatus: RequestState.success,
-          device: device.data,
-        ),
-      ),
-      failure: (error) => emit(
-        state.copyWith(
-          getDeviceStatus: RequestState.failure,
-          errorMessage: error.apiErrorModel.message,
-        ),
-      ),
-    );
-  }
-
-  // -- DEVICE RECOMMENDATION --
-  void getDeviceRecommendation(String deviceId) async {
-    emit(state.copyWith(getDeviceRecommendationStatus: RequestState.loading));
-    final result = await _deviceRepo.getDeviceRecommendation(deviceId);
-    result.when(
-      success: (recommendation) => emit(
-        state.copyWith(
-          getDeviceRecommendationStatus: RequestState.success,
-          recommendation: recommendation.data,
-        ),
-      ),
-      failure: (error) {
-        emit(
-          state.copyWith(
-            getDeviceRecommendationStatus: RequestState.failure,
-            errorMessage: error.apiErrorModel.message,
-          ),
-        );
-      },
-    );
-  }
-
   // --- UPDATE DEVICE STATUS ---
   Future<void> updateDeviceStatus(String deviceId, String status) async {
     emit(
@@ -202,23 +170,22 @@ class DeviceCubit extends Cubit<DeviceState> {
         );
 
         updatedMap[deviceId] = RequestState.success;
-
-        if (device.data == null) return;
         final updatedList = state.allDevices.map((d) {
           if (d.id == deviceId) {
             return DeviceModel(
               id: d.id,
-              name: device.data?.name ?? d.name,
-              status: device.data?.status ?? d.status,
+              name:  d.name,
+              status: device.data.status ,
               category: d.category,
               location: d.location,
-              deviceId: device.data?.deviceId ?? d.deviceId,
-              description: device.data?.description?? d.description,
-              userId: device.data?.userId?? d.userId,
-              isOnline: device.data?.isOnline?? d.isOnline,
-              createdAt: device.data!.createdAt,
-              updatedAt: device.data!.updatedAt,
-              thresholds: device.data!.thresholds,
+              deviceId:  d.deviceId,
+              description: d.description,
+              userId:d.userId,
+              isOnline:  d.isOnline,
+              createdAt:d.createdAt,
+              updatedAt: d.updatedAt,
+              thresholds: d.thresholds,
+              lastReading:d.lastReading,
             );
           }
           return d;

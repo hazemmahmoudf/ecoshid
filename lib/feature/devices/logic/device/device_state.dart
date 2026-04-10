@@ -1,9 +1,10 @@
 import 'package:ecoshid/feature/admin/data/models/category_data.dart';
-import 'package:ecoshid/feature/devices/data/models/device_recommendation_model.dart';
+import 'package:ecoshid/feature/devices/data/models/analyze_reading_model.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import '../../../admin/data/models/location_data.dart';
 import '../../data/models/device_model.dart';
 import '../../../../core/utils/request_state.dart';
+import '../../data/models/health_model.dart';
 
 part 'device_state.freezed.dart';
 
@@ -17,10 +18,12 @@ sealed class DeviceState with _$DeviceState {
     @Default([]) List<DeviceModel> filteredDevices,
     @Default([]) List<CategoryData> activeCategories,
     @Default([]) List<LocationData> activeLocations,
+    @Default([])List<AnalyzeReadingModel?> analyzeReadings,
 
-    // Single Object
+    // Single Objects
     DeviceModel? device,
-    DeviceRecommendationModel? recommendation,
+    HealthModel? health,
+    String? recommendation,
 
     // Filter Status
     String? selectedCategoryId,
@@ -29,17 +32,13 @@ sealed class DeviceState with _$DeviceState {
 
     // Request Statuses
     @Default(RequestState.initial) RequestState getDevicesStatus,
-    @Default(RequestState.initial) RequestState getDeviceStatus,
     @Default(RequestState.initial) RequestState createDeviceStatus,
     @Default(RequestState.initial) RequestState deleteDeviceStatus,
     @Default(RequestState.initial) RequestState updateDeviceStatus,
-    @Default(RequestState.initial) RequestState getDeviceRecommendationStatus,
-
+    @Default(RequestState.initial) RequestState getDeviceHealthStatus,
     @Default({}) Map<String, RequestState> devicePowerStatusById,
 
     String? loadingDeviceId,
-
-
 
     // Error Handling
     String? errorMessage,

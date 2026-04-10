@@ -50,18 +50,21 @@ class EnergyPlanOverviewCard extends StatelessWidget {
                   child: Column(
                     children: [
                       const InfoTile(
+                        type: "",
                         label: 'Average Daily Use',
                         value: '12.5 kWh',
                         icon: AppIcons.power,
                       ),
                       Gap(14.h),
                       const InfoTile(
+                        type: "",
                         label: 'Estimated Cost',
                         value: '4.75 EGP',
                         icon: AppIcons.money,
                       ),
                       Gap(14.h),
                       const InfoTile(
+                        type: "",
                         label: 'Billing Cycle',
                         value: '1 Oct – 31 Oct',
                         icon: AppIcons.timer2,

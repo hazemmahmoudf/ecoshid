@@ -21,10 +21,6 @@ class DeviceDetailsScreen extends StatefulWidget {
 
 class _DeviceDetailsScreenState extends State<DeviceDetailsScreen> {
   @override
-  void initState() {
-    super.initState();
-    context.read<DeviceCubit>().getDeviceRecommendation(widget.deviceId);
-  }
 
   @override
   Widget build(BuildContext context) {

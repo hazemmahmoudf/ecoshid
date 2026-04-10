@@ -2,6 +2,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 import '../../../../core/constants/app_colors.dart';
 import '../../../../core/constants/app_icons.dart';
@@ -16,14 +17,13 @@ class CardDetails extends StatelessWidget {
   const CardDetails({super.key, required this.id});
   final String id;
 
-
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<DeviceCubit, DeviceState>(
       builder: (context, state) {
-
-
-        final isLoading =state.devicePowerStatusById[id] == RequestState.loading;
+        final isLoading =
+            state.devicePowerStatusById[id] == RequestState.loading ||
+            state.getDeviceHealthStatus == RequestState.loading;
         final status = state.device?.status.toLowerCase() ?? '';
         final isDeviceOn = status == 'on';
 
@@ -44,7 +44,7 @@ class CardDetails extends StatelessWidget {
                       children: [
                         IconWidget(
                           isActive: isDeviceOn,
-                          icon: state.device?.category.categoryIcon??"",
+                          icon: state.device?.category.categoryIcon ?? "",
                           borderRadius: 50.r,
                           width: 38.w,
                           height: 38.h,
@@ -56,27 +56,43 @@ class CardDetails extends StatelessWidget {
                             mainAxisSize: MainAxisSize.min,
                             children: [
                               Text(
-                                state. device?.name.capitalizeFirst()??"device name",
+                                state.device?.name.capitalizeFirst() ??
+                                    "device name",
                                 style: Theme.of(context).textTheme.bodyMedium!
                                     .copyWith(
-                                  fontSize: 14.sp,
-                                  fontWeight: FontWeight.w500,
-                                  color: Colors.white,
-                                ),
+                                      fontSize: 14.sp,
+                                      fontWeight: FontWeight.w500,
+                                      color: Colors.white,
+                                    ),
                                 overflow: TextOverflow.ellipsis,
                                 maxLines: 1,
                               ),
                               SizedBox(height: 4.h),
                               Text(
-                                'Device is ${isDeviceOn ? 'ON' : 'OFF'}',
+                                "Category: ${state.device?.category.name} ",
                                 style: Theme.of(context).textTheme.bodyMedium!
                                     .copyWith(
-                                  fontSize: 13.sp,
-                                  fontWeight: FontWeight.bold,
-                                  color: isDeviceOn
-                                      ? AppColors.secondaryColor
-                                      : AppColors.labelsColor,
+                                  // fontSize: 13.sp,
+                                  fontWeight: FontWeight.w500,
+                                  // color: Colors.white
+                                  // color: isDeviceOn
+                                  //     ? AppColors.secondaryColor
+                                  //     : AppColors.labelsColor,
                                 ),
+                              ),
+                              SizedBox(height: 2.w),
+                              Text(
+                               "Location: ${state.device?.location.name} ",
+                                style: Theme.of(context).textTheme.bodyMedium!
+                                    .copyWith(
+                                      // fontSize: 13.sp,
+                                      fontWeight: FontWeight.w500,
+                                      // color: isDeviceOn
+                                      //     ? AppColors.secondaryColor
+                                      //     : AppColors.labelsColor,
+                                    ),
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
                               ),
                             ],
                           ),

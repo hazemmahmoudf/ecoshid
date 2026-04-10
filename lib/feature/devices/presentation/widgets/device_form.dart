@@ -16,14 +16,14 @@ class DeviceForm extends StatefulWidget {
   const DeviceForm({super.key, required this.deviceId, this.device});
   final String? deviceId;
   final DeviceModel? device;
-  // final DeviceCubit? deviceCubit;
 
   @override
   State<DeviceForm> createState() => _DeviceFormState();
 }
+
 class _DeviceFormState extends State<DeviceForm> {
   late final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
-// Controllers
+  // Controllers
   final _deviceNameController = TextEditingController();
   final _descriptionController = TextEditingController();
   final _maxPowerController = TextEditingController();
@@ -68,11 +68,10 @@ class _DeviceFormState extends State<DeviceForm> {
       _locationCubit.clearSelection();
     } else {
       final deviceCubit = context.read<DeviceCubit>();
-      // final device = deviceCubit.state.device;
       if (widget.device != null && widget.device?.id == widget.deviceId) {
         _fillForm(widget.device!);
       } else {
-        deviceCubit.getDeviceById(widget.deviceId!);
+        deviceCubit.getDeviceHealth(widget.deviceId!);
       }
     }
   }
@@ -80,11 +79,11 @@ class _DeviceFormState extends State<DeviceForm> {
   void _fillForm(DeviceModel device) {
     _deviceNameController.text = device.name;
     _descriptionController.text = device.description;
-    _maxPowerController.text = device.thresholds.maxPower.toString();
-    _maxVoltageController.text = device.thresholds.maxVoltage.toString();
-    _minVoltageController.text = device.thresholds.minVoltage.toString();
-    _maxCurrentController.text = device.thresholds.maxCurrent.toString();
-    _minCurrentController.text = device.thresholds.minCurrent.toString();
+    _maxPowerController.text = device.thresholds!.maxPower.toString();
+    _maxVoltageController.text = device.thresholds!.maxVoltage.toString();
+    _minVoltageController.text = device.thresholds!.minVoltage.toString();
+    _maxCurrentController.text = device.thresholds!.maxCurrent.toString();
+    _minCurrentController.text = device.thresholds!.minCurrent.toString();
     _syncDropdowns(device);
   }
 
@@ -110,6 +109,7 @@ class _DeviceFormState extends State<DeviceForm> {
       _locationCubit.selectLocation(match);
     } catch (_) {}
   }
+
   @override
   void dispose() {
     _categoryCubit.clearSelection();
@@ -137,7 +137,7 @@ class _DeviceFormState extends State<DeviceForm> {
 
   @override
   Widget build(BuildContext context) {
-    return  MultiBlocListener(
+    return MultiBlocListener(
       listeners: [
         BlocListener<DeviceCubit, DeviceState>(
           listenWhen: (p, c) => p.device != c.device,
@@ -151,14 +151,16 @@ class _DeviceFormState extends State<DeviceForm> {
           listenWhen: (p, c) => p.categories != c.categories,
           listener: (context, _) {
             final device = context.read<DeviceCubit>().state.device;
-            if (device != null && widget.deviceId != null) _syncDropdowns(device);
+            if (device != null && widget.deviceId != null)
+              _syncDropdowns(device);
           },
         ),
         BlocListener<LocationCubit, LocationState>(
           listenWhen: (p, c) => p.locations != c.locations,
           listener: (context, _) {
             final device = context.read<DeviceCubit>().state.device;
-            if (device != null && widget.deviceId != null) _syncDropdowns(device);
+            if (device != null && widget.deviceId != null)
+              _syncDropdowns(device);
           },
         ),
       ],

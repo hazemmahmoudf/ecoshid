@@ -40,7 +40,7 @@ Widget displayState(DeviceState state, BuildContext context) {
         isDevices: false,
       ),);
     } else {
-      return devicesScreen();
+      return devicesScreen(context);
     }
   } else if (state.getDevicesStatus == RequestState.failure) {
     return SingleChildScrollView(
@@ -83,26 +83,33 @@ Widget displayState(DeviceState state, BuildContext context) {
       ),
     );
   } else {
-    return devicesScreen();
+    return devicesScreen(context);
   }
 }
 
-Widget devicesScreen() {
-  return SingleChildScrollView(
-    physics: const AlwaysScrollableScrollPhysics(),
-    child: Column(
-      children: [
-        const CustomAppBar(
-          label: 'Devices',
-          showBackIcon: false,
-          isDevices: true,
-        ),
-        SizedBox(height: 24.h),
-        const FilterSection(),
-        SizedBox(height: 32.h),
-        const DeviceGridSection(),
-        const Gap(100),
-      ],
+Widget devicesScreen(BuildContext context) {
+  return RefreshIndicator(
+    color: AppColors.primaryColor,
+    backgroundColor: Colors.transparent,
+    onRefresh: () async {
+      context.read<DeviceCubit>().getDevices();
+    },
+    child: SingleChildScrollView(
+      physics: const AlwaysScrollableScrollPhysics(),
+      child: Column(
+        children: [
+          const CustomAppBar(
+            label: 'Devices',
+            showBackIcon: false,
+            isDevices: true,
+          ),
+          SizedBox(height: 24.h),
+          const FilterSection(),
+          SizedBox(height: 32.h),
+          const DeviceGridSection(),
+          const Gap(100),
+        ],
+      ),
     ),
   );
 }
