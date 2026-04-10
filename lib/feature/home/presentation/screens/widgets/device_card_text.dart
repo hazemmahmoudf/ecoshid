@@ -10,12 +10,14 @@ class DeviceCardText extends StatelessWidget {
     required this.consumption,
     required this.location,
     required this.isOn,
+    this.forHome = false,
   });
 
   final String title;
   final String consumption;
   final String location;
   final bool isOn;
+  final bool forHome ;
 
   @override
   Widget build(BuildContext context) {
@@ -38,7 +40,7 @@ class DeviceCardText extends StatelessWidget {
                   softWrap: true,
                 ),
               ),
-              const Gap(10),
+              const Gap(4),
               Flexible(
                 child: Text(
                   consumption,
@@ -52,16 +54,18 @@ class DeviceCardText extends StatelessWidget {
                   softWrap: true,
                 ),
               ),
-              // Flexible(
-              //   child: AutoSizeText(
-              //     location,
-              //     style: Theme.of(context).textTheme.bodyMedium,
-              //     maxLines: 1,
-              //     minFontSize: 10,
-              //     overflow: TextOverflow.ellipsis,
-              //     softWrap: true,
-              //   ),
-              // ),
+           if (forHome==true)
+            ... [
+              const Gap(4),
+              Flexible(
+                child: Text(
+                  location,
+                  style: Theme.of(context).textTheme.bodyMedium,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  softWrap: true,
+                ),
+              ),]
             ],
           ),
         );

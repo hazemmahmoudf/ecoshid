@@ -8,11 +8,12 @@ import 'package:ecoshid/core/networking/api_service.dart';
 import 'package:ecoshid/feature/devices/data/models/add_device_request.dart';
 import 'package:ecoshid/feature/devices/data/models/add_device_response.dart';
 import 'package:ecoshid/feature/devices/data/models/delete_device_response.dart';
-import 'package:ecoshid/feature/devices/data/models/device_details_response.dart';
 import 'package:ecoshid/feature/devices/data/models/device_model.dart';
-import 'package:ecoshid/feature/devices/data/models/recommendation_response.dart';
+import 'package:ecoshid/feature/devices/data/models/device_status_response.dart';
 import 'package:ecoshid/feature/devices/data/models/update_device_request.dart';
 import 'package:ecoshid/feature/devices/data/models/update_device_response.dart';
+
+import '../models/device_health_response.dart';
 
 
 class DevicesRepo {
@@ -37,19 +38,6 @@ class DevicesRepo {
     }
   }
 
-  //   =================== get device details ==============
-  Future<ApiResult<DeviceDetailsResponse>> getDeviceDetailsById(String deviceId) async {
-    try {
-      final response = await _apiService.getDeviceDetails(deviceId);
-      final device = response;
-      log("device fetched:$device");
-      log("success");
-      log("response.device");
-      return ApiResult.success(device);
-    } catch (error) {
-      return ApiResult.failure(ErrorHandler.handle(error));
-    }
-  }
 
   //   =================== delete device ==============
   Future<ApiResult<DeleteDeviceResponse>> deleteDeviceById(
@@ -103,23 +91,8 @@ class DevicesRepo {
     }
   }
 
-  //   =================== get device recommendation ==============
-  Future<ApiResult<RecommendationResponse>> getDeviceRecommendation(
-    String deviceId,
-  ) async {
-    try {
-      final response = await _apiService.getDeviceRecommendation(deviceId);
-      final recommendation = response;
-      log("device recommendation fetched:$recommendation");
-      log("success");
-      log("response.recommendation");
-      return ApiResult.success(recommendation);
-    } catch (error) {
-      return ApiResult.failure(ErrorHandler.handle(error));
-    }
-  }
 //   ---- UPDATE DEVICE STATUS ----
-Future<ApiResult<DeviceDetailsResponse>> updateDeviceStatus(
+Future<ApiResult<DeviceStatusResponse>> updateDeviceStatus(
     String deviceId, String status) async {
   try {
     final response = await _apiService.updateDeviceStatus(
@@ -136,5 +109,21 @@ Future<ApiResult<DeviceDetailsResponse>> updateDeviceStatus(
     return ApiResult.failure(ErrorHandler.handle(error));
   }
 }
+
+  // ------ get device health ------
+  Future<ApiResult<DeviceHealthResponse>> getDeviceHealth(
+      String deviceId,
+      ) async {
+    try {
+      final response = await _apiService.getDeviceHealth(deviceId);
+
+      log("Device health fetched successfully for: $deviceId");
+
+      return ApiResult.success(response);
+    } catch (error) {
+      log("Error fetching device health: $error");
+      return ApiResult.failure(ErrorHandler.handle(error));
+    }
+  }
 
 }

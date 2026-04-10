@@ -15,10 +15,10 @@ T _$identity<T>(T value) => value;
 mixin _$DeviceState {
 
 // Lists
- List<DeviceModel> get allDevices; List<DeviceModel> get filteredDevices; List<CategoryData> get activeCategories; List<LocationData> get activeLocations;// Single Object
- DeviceModel? get device; DeviceRecommendationModel? get recommendation;// Filter Status
+ List<DeviceModel> get allDevices; List<DeviceModel> get filteredDevices; List<CategoryData> get activeCategories; List<LocationData> get activeLocations; List<AnalyzeReadingModel?> get analyzeReadings;// Single Objects
+ DeviceModel? get device; HealthModel? get health; String? get recommendation;// Filter Status
  String? get selectedCategoryId; String? get selectedLocationId; FilterType get filterType;// Request Statuses
- RequestState get getDevicesStatus; RequestState get getDeviceStatus; RequestState get createDeviceStatus; RequestState get deleteDeviceStatus; RequestState get updateDeviceStatus; RequestState get getDeviceRecommendationStatus; Map<String, RequestState> get devicePowerStatusById; String? get loadingDeviceId;// Error Handling
+ RequestState get getDevicesStatus; RequestState get getDeviceStatus; RequestState get createDeviceStatus; RequestState get deleteDeviceStatus; RequestState get updateDeviceStatus; RequestState get getDeviceRecommendationStatus; RequestState get getDeviceHealthStatus; Map<String, RequestState> get devicePowerStatusById; String? get loadingDeviceId;// Error Handling
  String? get errorMessage;
 /// Create a copy of DeviceState
 /// with the given fields replaced by the non-null parameter values.
@@ -30,16 +30,16 @@ $DeviceStateCopyWith<DeviceState> get copyWith => _$DeviceStateCopyWithImpl<Devi
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is DeviceState&&const DeepCollectionEquality().equals(other.allDevices, allDevices)&&const DeepCollectionEquality().equals(other.filteredDevices, filteredDevices)&&const DeepCollectionEquality().equals(other.activeCategories, activeCategories)&&const DeepCollectionEquality().equals(other.activeLocations, activeLocations)&&(identical(other.device, device) || other.device == device)&&(identical(other.recommendation, recommendation) || other.recommendation == recommendation)&&(identical(other.selectedCategoryId, selectedCategoryId) || other.selectedCategoryId == selectedCategoryId)&&(identical(other.selectedLocationId, selectedLocationId) || other.selectedLocationId == selectedLocationId)&&(identical(other.filterType, filterType) || other.filterType == filterType)&&(identical(other.getDevicesStatus, getDevicesStatus) || other.getDevicesStatus == getDevicesStatus)&&(identical(other.getDeviceStatus, getDeviceStatus) || other.getDeviceStatus == getDeviceStatus)&&(identical(other.createDeviceStatus, createDeviceStatus) || other.createDeviceStatus == createDeviceStatus)&&(identical(other.deleteDeviceStatus, deleteDeviceStatus) || other.deleteDeviceStatus == deleteDeviceStatus)&&(identical(other.updateDeviceStatus, updateDeviceStatus) || other.updateDeviceStatus == updateDeviceStatus)&&(identical(other.getDeviceRecommendationStatus, getDeviceRecommendationStatus) || other.getDeviceRecommendationStatus == getDeviceRecommendationStatus)&&const DeepCollectionEquality().equals(other.devicePowerStatusById, devicePowerStatusById)&&(identical(other.loadingDeviceId, loadingDeviceId) || other.loadingDeviceId == loadingDeviceId)&&(identical(other.errorMessage, errorMessage) || other.errorMessage == errorMessage));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is DeviceState&&const DeepCollectionEquality().equals(other.allDevices, allDevices)&&const DeepCollectionEquality().equals(other.filteredDevices, filteredDevices)&&const DeepCollectionEquality().equals(other.activeCategories, activeCategories)&&const DeepCollectionEquality().equals(other.activeLocations, activeLocations)&&const DeepCollectionEquality().equals(other.analyzeReadings, analyzeReadings)&&(identical(other.device, device) || other.device == device)&&(identical(other.health, health) || other.health == health)&&(identical(other.recommendation, recommendation) || other.recommendation == recommendation)&&(identical(other.selectedCategoryId, selectedCategoryId) || other.selectedCategoryId == selectedCategoryId)&&(identical(other.selectedLocationId, selectedLocationId) || other.selectedLocationId == selectedLocationId)&&(identical(other.filterType, filterType) || other.filterType == filterType)&&(identical(other.getDevicesStatus, getDevicesStatus) || other.getDevicesStatus == getDevicesStatus)&&(identical(other.getDeviceStatus, getDeviceStatus) || other.getDeviceStatus == getDeviceStatus)&&(identical(other.createDeviceStatus, createDeviceStatus) || other.createDeviceStatus == createDeviceStatus)&&(identical(other.deleteDeviceStatus, deleteDeviceStatus) || other.deleteDeviceStatus == deleteDeviceStatus)&&(identical(other.updateDeviceStatus, updateDeviceStatus) || other.updateDeviceStatus == updateDeviceStatus)&&(identical(other.getDeviceRecommendationStatus, getDeviceRecommendationStatus) || other.getDeviceRecommendationStatus == getDeviceRecommendationStatus)&&(identical(other.getDeviceHealthStatus, getDeviceHealthStatus) || other.getDeviceHealthStatus == getDeviceHealthStatus)&&const DeepCollectionEquality().equals(other.devicePowerStatusById, devicePowerStatusById)&&(identical(other.loadingDeviceId, loadingDeviceId) || other.loadingDeviceId == loadingDeviceId)&&(identical(other.errorMessage, errorMessage) || other.errorMessage == errorMessage));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(allDevices),const DeepCollectionEquality().hash(filteredDevices),const DeepCollectionEquality().hash(activeCategories),const DeepCollectionEquality().hash(activeLocations),device,recommendation,selectedCategoryId,selectedLocationId,filterType,getDevicesStatus,getDeviceStatus,createDeviceStatus,deleteDeviceStatus,updateDeviceStatus,getDeviceRecommendationStatus,const DeepCollectionEquality().hash(devicePowerStatusById),loadingDeviceId,errorMessage);
+int get hashCode => Object.hashAll([runtimeType,const DeepCollectionEquality().hash(allDevices),const DeepCollectionEquality().hash(filteredDevices),const DeepCollectionEquality().hash(activeCategories),const DeepCollectionEquality().hash(activeLocations),const DeepCollectionEquality().hash(analyzeReadings),device,health,recommendation,selectedCategoryId,selectedLocationId,filterType,getDevicesStatus,getDeviceStatus,createDeviceStatus,deleteDeviceStatus,updateDeviceStatus,getDeviceRecommendationStatus,getDeviceHealthStatus,const DeepCollectionEquality().hash(devicePowerStatusById),loadingDeviceId,errorMessage]);
 
 @override
 String toString() {
-  return 'DeviceState(allDevices: $allDevices, filteredDevices: $filteredDevices, activeCategories: $activeCategories, activeLocations: $activeLocations, device: $device, recommendation: $recommendation, selectedCategoryId: $selectedCategoryId, selectedLocationId: $selectedLocationId, filterType: $filterType, getDevicesStatus: $getDevicesStatus, getDeviceStatus: $getDeviceStatus, createDeviceStatus: $createDeviceStatus, deleteDeviceStatus: $deleteDeviceStatus, updateDeviceStatus: $updateDeviceStatus, getDeviceRecommendationStatus: $getDeviceRecommendationStatus, devicePowerStatusById: $devicePowerStatusById, loadingDeviceId: $loadingDeviceId, errorMessage: $errorMessage)';
+  return 'DeviceState(allDevices: $allDevices, filteredDevices: $filteredDevices, activeCategories: $activeCategories, activeLocations: $activeLocations, analyzeReadings: $analyzeReadings, device: $device, health: $health, recommendation: $recommendation, selectedCategoryId: $selectedCategoryId, selectedLocationId: $selectedLocationId, filterType: $filterType, getDevicesStatus: $getDevicesStatus, getDeviceStatus: $getDeviceStatus, createDeviceStatus: $createDeviceStatus, deleteDeviceStatus: $deleteDeviceStatus, updateDeviceStatus: $updateDeviceStatus, getDeviceRecommendationStatus: $getDeviceRecommendationStatus, getDeviceHealthStatus: $getDeviceHealthStatus, devicePowerStatusById: $devicePowerStatusById, loadingDeviceId: $loadingDeviceId, errorMessage: $errorMessage)';
 }
 
 
@@ -50,7 +50,7 @@ abstract mixin class $DeviceStateCopyWith<$Res>  {
   factory $DeviceStateCopyWith(DeviceState value, $Res Function(DeviceState) _then) = _$DeviceStateCopyWithImpl;
 @useResult
 $Res call({
- List<DeviceModel> allDevices, List<DeviceModel> filteredDevices, List<CategoryData> activeCategories, List<LocationData> activeLocations, DeviceModel? device, DeviceRecommendationModel? recommendation, String? selectedCategoryId, String? selectedLocationId, FilterType filterType, RequestState getDevicesStatus, RequestState getDeviceStatus, RequestState createDeviceStatus, RequestState deleteDeviceStatus, RequestState updateDeviceStatus, RequestState getDeviceRecommendationStatus, Map<String, RequestState> devicePowerStatusById, String? loadingDeviceId, String? errorMessage
+ List<DeviceModel> allDevices, List<DeviceModel> filteredDevices, List<CategoryData> activeCategories, List<LocationData> activeLocations, List<AnalyzeReadingModel?> analyzeReadings, DeviceModel? device, HealthModel? health, String? recommendation, String? selectedCategoryId, String? selectedLocationId, FilterType filterType, RequestState getDevicesStatus, RequestState getDeviceStatus, RequestState createDeviceStatus, RequestState deleteDeviceStatus, RequestState updateDeviceStatus, RequestState getDeviceRecommendationStatus, RequestState getDeviceHealthStatus, Map<String, RequestState> devicePowerStatusById, String? loadingDeviceId, String? errorMessage
 });
 
 
@@ -67,15 +67,17 @@ class _$DeviceStateCopyWithImpl<$Res>
 
 /// Create a copy of DeviceState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? allDevices = null,Object? filteredDevices = null,Object? activeCategories = null,Object? activeLocations = null,Object? device = freezed,Object? recommendation = freezed,Object? selectedCategoryId = freezed,Object? selectedLocationId = freezed,Object? filterType = null,Object? getDevicesStatus = null,Object? getDeviceStatus = null,Object? createDeviceStatus = null,Object? deleteDeviceStatus = null,Object? updateDeviceStatus = null,Object? getDeviceRecommendationStatus = null,Object? devicePowerStatusById = null,Object? loadingDeviceId = freezed,Object? errorMessage = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? allDevices = null,Object? filteredDevices = null,Object? activeCategories = null,Object? activeLocations = null,Object? analyzeReadings = null,Object? device = freezed,Object? health = freezed,Object? recommendation = freezed,Object? selectedCategoryId = freezed,Object? selectedLocationId = freezed,Object? filterType = null,Object? getDevicesStatus = null,Object? getDeviceStatus = null,Object? createDeviceStatus = null,Object? deleteDeviceStatus = null,Object? updateDeviceStatus = null,Object? getDeviceRecommendationStatus = null,Object? getDeviceHealthStatus = null,Object? devicePowerStatusById = null,Object? loadingDeviceId = freezed,Object? errorMessage = freezed,}) {
   return _then(_self.copyWith(
 allDevices: null == allDevices ? _self.allDevices : allDevices // ignore: cast_nullable_to_non_nullable
 as List<DeviceModel>,filteredDevices: null == filteredDevices ? _self.filteredDevices : filteredDevices // ignore: cast_nullable_to_non_nullable
 as List<DeviceModel>,activeCategories: null == activeCategories ? _self.activeCategories : activeCategories // ignore: cast_nullable_to_non_nullable
 as List<CategoryData>,activeLocations: null == activeLocations ? _self.activeLocations : activeLocations // ignore: cast_nullable_to_non_nullable
-as List<LocationData>,device: freezed == device ? _self.device : device // ignore: cast_nullable_to_non_nullable
-as DeviceModel?,recommendation: freezed == recommendation ? _self.recommendation : recommendation // ignore: cast_nullable_to_non_nullable
-as DeviceRecommendationModel?,selectedCategoryId: freezed == selectedCategoryId ? _self.selectedCategoryId : selectedCategoryId // ignore: cast_nullable_to_non_nullable
+as List<LocationData>,analyzeReadings: null == analyzeReadings ? _self.analyzeReadings : analyzeReadings // ignore: cast_nullable_to_non_nullable
+as List<AnalyzeReadingModel?>,device: freezed == device ? _self.device : device // ignore: cast_nullable_to_non_nullable
+as DeviceModel?,health: freezed == health ? _self.health : health // ignore: cast_nullable_to_non_nullable
+as HealthModel?,recommendation: freezed == recommendation ? _self.recommendation : recommendation // ignore: cast_nullable_to_non_nullable
+as String?,selectedCategoryId: freezed == selectedCategoryId ? _self.selectedCategoryId : selectedCategoryId // ignore: cast_nullable_to_non_nullable
 as String?,selectedLocationId: freezed == selectedLocationId ? _self.selectedLocationId : selectedLocationId // ignore: cast_nullable_to_non_nullable
 as String?,filterType: null == filterType ? _self.filterType : filterType // ignore: cast_nullable_to_non_nullable
 as FilterType,getDevicesStatus: null == getDevicesStatus ? _self.getDevicesStatus : getDevicesStatus // ignore: cast_nullable_to_non_nullable
@@ -84,6 +86,7 @@ as RequestState,createDeviceStatus: null == createDeviceStatus ? _self.createDev
 as RequestState,deleteDeviceStatus: null == deleteDeviceStatus ? _self.deleteDeviceStatus : deleteDeviceStatus // ignore: cast_nullable_to_non_nullable
 as RequestState,updateDeviceStatus: null == updateDeviceStatus ? _self.updateDeviceStatus : updateDeviceStatus // ignore: cast_nullable_to_non_nullable
 as RequestState,getDeviceRecommendationStatus: null == getDeviceRecommendationStatus ? _self.getDeviceRecommendationStatus : getDeviceRecommendationStatus // ignore: cast_nullable_to_non_nullable
+as RequestState,getDeviceHealthStatus: null == getDeviceHealthStatus ? _self.getDeviceHealthStatus : getDeviceHealthStatus // ignore: cast_nullable_to_non_nullable
 as RequestState,devicePowerStatusById: null == devicePowerStatusById ? _self.devicePowerStatusById : devicePowerStatusById // ignore: cast_nullable_to_non_nullable
 as Map<String, RequestState>,loadingDeviceId: freezed == loadingDeviceId ? _self.loadingDeviceId : loadingDeviceId // ignore: cast_nullable_to_non_nullable
 as String?,errorMessage: freezed == errorMessage ? _self.errorMessage : errorMessage // ignore: cast_nullable_to_non_nullable
@@ -169,10 +172,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( List<DeviceModel> allDevices,  List<DeviceModel> filteredDevices,  List<CategoryData> activeCategories,  List<LocationData> activeLocations,  DeviceModel? device,  DeviceRecommendationModel? recommendation,  String? selectedCategoryId,  String? selectedLocationId,  FilterType filterType,  RequestState getDevicesStatus,  RequestState getDeviceStatus,  RequestState createDeviceStatus,  RequestState deleteDeviceStatus,  RequestState updateDeviceStatus,  RequestState getDeviceRecommendationStatus,  Map<String, RequestState> devicePowerStatusById,  String? loadingDeviceId,  String? errorMessage)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( List<DeviceModel> allDevices,  List<DeviceModel> filteredDevices,  List<CategoryData> activeCategories,  List<LocationData> activeLocations,  List<AnalyzeReadingModel?> analyzeReadings,  DeviceModel? device,  HealthModel? health,  String? recommendation,  String? selectedCategoryId,  String? selectedLocationId,  FilterType filterType,  RequestState getDevicesStatus,  RequestState getDeviceStatus,  RequestState createDeviceStatus,  RequestState deleteDeviceStatus,  RequestState updateDeviceStatus,  RequestState getDeviceRecommendationStatus,  RequestState getDeviceHealthStatus,  Map<String, RequestState> devicePowerStatusById,  String? loadingDeviceId,  String? errorMessage)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _DeviceState() when $default != null:
-return $default(_that.allDevices,_that.filteredDevices,_that.activeCategories,_that.activeLocations,_that.device,_that.recommendation,_that.selectedCategoryId,_that.selectedLocationId,_that.filterType,_that.getDevicesStatus,_that.getDeviceStatus,_that.createDeviceStatus,_that.deleteDeviceStatus,_that.updateDeviceStatus,_that.getDeviceRecommendationStatus,_that.devicePowerStatusById,_that.loadingDeviceId,_that.errorMessage);case _:
+return $default(_that.allDevices,_that.filteredDevices,_that.activeCategories,_that.activeLocations,_that.analyzeReadings,_that.device,_that.health,_that.recommendation,_that.selectedCategoryId,_that.selectedLocationId,_that.filterType,_that.getDevicesStatus,_that.getDeviceStatus,_that.createDeviceStatus,_that.deleteDeviceStatus,_that.updateDeviceStatus,_that.getDeviceRecommendationStatus,_that.getDeviceHealthStatus,_that.devicePowerStatusById,_that.loadingDeviceId,_that.errorMessage);case _:
   return orElse();
 
 }
@@ -190,10 +193,10 @@ return $default(_that.allDevices,_that.filteredDevices,_that.activeCategories,_t
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( List<DeviceModel> allDevices,  List<DeviceModel> filteredDevices,  List<CategoryData> activeCategories,  List<LocationData> activeLocations,  DeviceModel? device,  DeviceRecommendationModel? recommendation,  String? selectedCategoryId,  String? selectedLocationId,  FilterType filterType,  RequestState getDevicesStatus,  RequestState getDeviceStatus,  RequestState createDeviceStatus,  RequestState deleteDeviceStatus,  RequestState updateDeviceStatus,  RequestState getDeviceRecommendationStatus,  Map<String, RequestState> devicePowerStatusById,  String? loadingDeviceId,  String? errorMessage)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( List<DeviceModel> allDevices,  List<DeviceModel> filteredDevices,  List<CategoryData> activeCategories,  List<LocationData> activeLocations,  List<AnalyzeReadingModel?> analyzeReadings,  DeviceModel? device,  HealthModel? health,  String? recommendation,  String? selectedCategoryId,  String? selectedLocationId,  FilterType filterType,  RequestState getDevicesStatus,  RequestState getDeviceStatus,  RequestState createDeviceStatus,  RequestState deleteDeviceStatus,  RequestState updateDeviceStatus,  RequestState getDeviceRecommendationStatus,  RequestState getDeviceHealthStatus,  Map<String, RequestState> devicePowerStatusById,  String? loadingDeviceId,  String? errorMessage)  $default,) {final _that = this;
 switch (_that) {
 case _DeviceState():
-return $default(_that.allDevices,_that.filteredDevices,_that.activeCategories,_that.activeLocations,_that.device,_that.recommendation,_that.selectedCategoryId,_that.selectedLocationId,_that.filterType,_that.getDevicesStatus,_that.getDeviceStatus,_that.createDeviceStatus,_that.deleteDeviceStatus,_that.updateDeviceStatus,_that.getDeviceRecommendationStatus,_that.devicePowerStatusById,_that.loadingDeviceId,_that.errorMessage);}
+return $default(_that.allDevices,_that.filteredDevices,_that.activeCategories,_that.activeLocations,_that.analyzeReadings,_that.device,_that.health,_that.recommendation,_that.selectedCategoryId,_that.selectedLocationId,_that.filterType,_that.getDevicesStatus,_that.getDeviceStatus,_that.createDeviceStatus,_that.deleteDeviceStatus,_that.updateDeviceStatus,_that.getDeviceRecommendationStatus,_that.getDeviceHealthStatus,_that.devicePowerStatusById,_that.loadingDeviceId,_that.errorMessage);}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -207,10 +210,10 @@ return $default(_that.allDevices,_that.filteredDevices,_that.activeCategories,_t
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( List<DeviceModel> allDevices,  List<DeviceModel> filteredDevices,  List<CategoryData> activeCategories,  List<LocationData> activeLocations,  DeviceModel? device,  DeviceRecommendationModel? recommendation,  String? selectedCategoryId,  String? selectedLocationId,  FilterType filterType,  RequestState getDevicesStatus,  RequestState getDeviceStatus,  RequestState createDeviceStatus,  RequestState deleteDeviceStatus,  RequestState updateDeviceStatus,  RequestState getDeviceRecommendationStatus,  Map<String, RequestState> devicePowerStatusById,  String? loadingDeviceId,  String? errorMessage)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( List<DeviceModel> allDevices,  List<DeviceModel> filteredDevices,  List<CategoryData> activeCategories,  List<LocationData> activeLocations,  List<AnalyzeReadingModel?> analyzeReadings,  DeviceModel? device,  HealthModel? health,  String? recommendation,  String? selectedCategoryId,  String? selectedLocationId,  FilterType filterType,  RequestState getDevicesStatus,  RequestState getDeviceStatus,  RequestState createDeviceStatus,  RequestState deleteDeviceStatus,  RequestState updateDeviceStatus,  RequestState getDeviceRecommendationStatus,  RequestState getDeviceHealthStatus,  Map<String, RequestState> devicePowerStatusById,  String? loadingDeviceId,  String? errorMessage)?  $default,) {final _that = this;
 switch (_that) {
 case _DeviceState() when $default != null:
-return $default(_that.allDevices,_that.filteredDevices,_that.activeCategories,_that.activeLocations,_that.device,_that.recommendation,_that.selectedCategoryId,_that.selectedLocationId,_that.filterType,_that.getDevicesStatus,_that.getDeviceStatus,_that.createDeviceStatus,_that.deleteDeviceStatus,_that.updateDeviceStatus,_that.getDeviceRecommendationStatus,_that.devicePowerStatusById,_that.loadingDeviceId,_that.errorMessage);case _:
+return $default(_that.allDevices,_that.filteredDevices,_that.activeCategories,_that.activeLocations,_that.analyzeReadings,_that.device,_that.health,_that.recommendation,_that.selectedCategoryId,_that.selectedLocationId,_that.filterType,_that.getDevicesStatus,_that.getDeviceStatus,_that.createDeviceStatus,_that.deleteDeviceStatus,_that.updateDeviceStatus,_that.getDeviceRecommendationStatus,_that.getDeviceHealthStatus,_that.devicePowerStatusById,_that.loadingDeviceId,_that.errorMessage);case _:
   return null;
 
 }
@@ -222,7 +225,7 @@ return $default(_that.allDevices,_that.filteredDevices,_that.activeCategories,_t
 
 
 class _DeviceState implements DeviceState {
-  const _DeviceState({final  List<DeviceModel> allDevices = const [], final  List<DeviceModel> filteredDevices = const [], final  List<CategoryData> activeCategories = const [], final  List<LocationData> activeLocations = const [], this.device, this.recommendation, this.selectedCategoryId, this.selectedLocationId, this.filterType = FilterType.location, this.getDevicesStatus = RequestState.initial, this.getDeviceStatus = RequestState.initial, this.createDeviceStatus = RequestState.initial, this.deleteDeviceStatus = RequestState.initial, this.updateDeviceStatus = RequestState.initial, this.getDeviceRecommendationStatus = RequestState.initial, final  Map<String, RequestState> devicePowerStatusById = const {}, this.loadingDeviceId, this.errorMessage}): _allDevices = allDevices,_filteredDevices = filteredDevices,_activeCategories = activeCategories,_activeLocations = activeLocations,_devicePowerStatusById = devicePowerStatusById;
+  const _DeviceState({final  List<DeviceModel> allDevices = const [], final  List<DeviceModel> filteredDevices = const [], final  List<CategoryData> activeCategories = const [], final  List<LocationData> activeLocations = const [], final  List<AnalyzeReadingModel?> analyzeReadings = const [], this.device, this.health, this.recommendation, this.selectedCategoryId, this.selectedLocationId, this.filterType = FilterType.location, this.getDevicesStatus = RequestState.initial, this.getDeviceStatus = RequestState.initial, this.createDeviceStatus = RequestState.initial, this.deleteDeviceStatus = RequestState.initial, this.updateDeviceStatus = RequestState.initial, this.getDeviceRecommendationStatus = RequestState.initial, this.getDeviceHealthStatus = RequestState.initial, final  Map<String, RequestState> devicePowerStatusById = const {}, this.loadingDeviceId, this.errorMessage}): _allDevices = allDevices,_filteredDevices = filteredDevices,_activeCategories = activeCategories,_activeLocations = activeLocations,_analyzeReadings = analyzeReadings,_devicePowerStatusById = devicePowerStatusById;
   
 
 // Lists
@@ -255,9 +258,17 @@ class _DeviceState implements DeviceState {
   return EqualUnmodifiableListView(_activeLocations);
 }
 
-// Single Object
+ final  List<AnalyzeReadingModel?> _analyzeReadings;
+@override@JsonKey() List<AnalyzeReadingModel?> get analyzeReadings {
+  if (_analyzeReadings is EqualUnmodifiableListView) return _analyzeReadings;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_analyzeReadings);
+}
+
+// Single Objects
 @override final  DeviceModel? device;
-@override final  DeviceRecommendationModel? recommendation;
+@override final  HealthModel? health;
+@override final  String? recommendation;
 // Filter Status
 @override final  String? selectedCategoryId;
 @override final  String? selectedLocationId;
@@ -269,6 +280,7 @@ class _DeviceState implements DeviceState {
 @override@JsonKey() final  RequestState deleteDeviceStatus;
 @override@JsonKey() final  RequestState updateDeviceStatus;
 @override@JsonKey() final  RequestState getDeviceRecommendationStatus;
+@override@JsonKey() final  RequestState getDeviceHealthStatus;
  final  Map<String, RequestState> _devicePowerStatusById;
 @override@JsonKey() Map<String, RequestState> get devicePowerStatusById {
   if (_devicePowerStatusById is EqualUnmodifiableMapView) return _devicePowerStatusById;
@@ -290,16 +302,16 @@ _$DeviceStateCopyWith<_DeviceState> get copyWith => __$DeviceStateCopyWithImpl<_
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _DeviceState&&const DeepCollectionEquality().equals(other._allDevices, _allDevices)&&const DeepCollectionEquality().equals(other._filteredDevices, _filteredDevices)&&const DeepCollectionEquality().equals(other._activeCategories, _activeCategories)&&const DeepCollectionEquality().equals(other._activeLocations, _activeLocations)&&(identical(other.device, device) || other.device == device)&&(identical(other.recommendation, recommendation) || other.recommendation == recommendation)&&(identical(other.selectedCategoryId, selectedCategoryId) || other.selectedCategoryId == selectedCategoryId)&&(identical(other.selectedLocationId, selectedLocationId) || other.selectedLocationId == selectedLocationId)&&(identical(other.filterType, filterType) || other.filterType == filterType)&&(identical(other.getDevicesStatus, getDevicesStatus) || other.getDevicesStatus == getDevicesStatus)&&(identical(other.getDeviceStatus, getDeviceStatus) || other.getDeviceStatus == getDeviceStatus)&&(identical(other.createDeviceStatus, createDeviceStatus) || other.createDeviceStatus == createDeviceStatus)&&(identical(other.deleteDeviceStatus, deleteDeviceStatus) || other.deleteDeviceStatus == deleteDeviceStatus)&&(identical(other.updateDeviceStatus, updateDeviceStatus) || other.updateDeviceStatus == updateDeviceStatus)&&(identical(other.getDeviceRecommendationStatus, getDeviceRecommendationStatus) || other.getDeviceRecommendationStatus == getDeviceRecommendationStatus)&&const DeepCollectionEquality().equals(other._devicePowerStatusById, _devicePowerStatusById)&&(identical(other.loadingDeviceId, loadingDeviceId) || other.loadingDeviceId == loadingDeviceId)&&(identical(other.errorMessage, errorMessage) || other.errorMessage == errorMessage));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _DeviceState&&const DeepCollectionEquality().equals(other._allDevices, _allDevices)&&const DeepCollectionEquality().equals(other._filteredDevices, _filteredDevices)&&const DeepCollectionEquality().equals(other._activeCategories, _activeCategories)&&const DeepCollectionEquality().equals(other._activeLocations, _activeLocations)&&const DeepCollectionEquality().equals(other._analyzeReadings, _analyzeReadings)&&(identical(other.device, device) || other.device == device)&&(identical(other.health, health) || other.health == health)&&(identical(other.recommendation, recommendation) || other.recommendation == recommendation)&&(identical(other.selectedCategoryId, selectedCategoryId) || other.selectedCategoryId == selectedCategoryId)&&(identical(other.selectedLocationId, selectedLocationId) || other.selectedLocationId == selectedLocationId)&&(identical(other.filterType, filterType) || other.filterType == filterType)&&(identical(other.getDevicesStatus, getDevicesStatus) || other.getDevicesStatus == getDevicesStatus)&&(identical(other.getDeviceStatus, getDeviceStatus) || other.getDeviceStatus == getDeviceStatus)&&(identical(other.createDeviceStatus, createDeviceStatus) || other.createDeviceStatus == createDeviceStatus)&&(identical(other.deleteDeviceStatus, deleteDeviceStatus) || other.deleteDeviceStatus == deleteDeviceStatus)&&(identical(other.updateDeviceStatus, updateDeviceStatus) || other.updateDeviceStatus == updateDeviceStatus)&&(identical(other.getDeviceRecommendationStatus, getDeviceRecommendationStatus) || other.getDeviceRecommendationStatus == getDeviceRecommendationStatus)&&(identical(other.getDeviceHealthStatus, getDeviceHealthStatus) || other.getDeviceHealthStatus == getDeviceHealthStatus)&&const DeepCollectionEquality().equals(other._devicePowerStatusById, _devicePowerStatusById)&&(identical(other.loadingDeviceId, loadingDeviceId) || other.loadingDeviceId == loadingDeviceId)&&(identical(other.errorMessage, errorMessage) || other.errorMessage == errorMessage));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_allDevices),const DeepCollectionEquality().hash(_filteredDevices),const DeepCollectionEquality().hash(_activeCategories),const DeepCollectionEquality().hash(_activeLocations),device,recommendation,selectedCategoryId,selectedLocationId,filterType,getDevicesStatus,getDeviceStatus,createDeviceStatus,deleteDeviceStatus,updateDeviceStatus,getDeviceRecommendationStatus,const DeepCollectionEquality().hash(_devicePowerStatusById),loadingDeviceId,errorMessage);
+int get hashCode => Object.hashAll([runtimeType,const DeepCollectionEquality().hash(_allDevices),const DeepCollectionEquality().hash(_filteredDevices),const DeepCollectionEquality().hash(_activeCategories),const DeepCollectionEquality().hash(_activeLocations),const DeepCollectionEquality().hash(_analyzeReadings),device,health,recommendation,selectedCategoryId,selectedLocationId,filterType,getDevicesStatus,getDeviceStatus,createDeviceStatus,deleteDeviceStatus,updateDeviceStatus,getDeviceRecommendationStatus,getDeviceHealthStatus,const DeepCollectionEquality().hash(_devicePowerStatusById),loadingDeviceId,errorMessage]);
 
 @override
 String toString() {
-  return 'DeviceState(allDevices: $allDevices, filteredDevices: $filteredDevices, activeCategories: $activeCategories, activeLocations: $activeLocations, device: $device, recommendation: $recommendation, selectedCategoryId: $selectedCategoryId, selectedLocationId: $selectedLocationId, filterType: $filterType, getDevicesStatus: $getDevicesStatus, getDeviceStatus: $getDeviceStatus, createDeviceStatus: $createDeviceStatus, deleteDeviceStatus: $deleteDeviceStatus, updateDeviceStatus: $updateDeviceStatus, getDeviceRecommendationStatus: $getDeviceRecommendationStatus, devicePowerStatusById: $devicePowerStatusById, loadingDeviceId: $loadingDeviceId, errorMessage: $errorMessage)';
+  return 'DeviceState(allDevices: $allDevices, filteredDevices: $filteredDevices, activeCategories: $activeCategories, activeLocations: $activeLocations, analyzeReadings: $analyzeReadings, device: $device, health: $health, recommendation: $recommendation, selectedCategoryId: $selectedCategoryId, selectedLocationId: $selectedLocationId, filterType: $filterType, getDevicesStatus: $getDevicesStatus, getDeviceStatus: $getDeviceStatus, createDeviceStatus: $createDeviceStatus, deleteDeviceStatus: $deleteDeviceStatus, updateDeviceStatus: $updateDeviceStatus, getDeviceRecommendationStatus: $getDeviceRecommendationStatus, getDeviceHealthStatus: $getDeviceHealthStatus, devicePowerStatusById: $devicePowerStatusById, loadingDeviceId: $loadingDeviceId, errorMessage: $errorMessage)';
 }
 
 
@@ -310,7 +322,7 @@ abstract mixin class _$DeviceStateCopyWith<$Res> implements $DeviceStateCopyWith
   factory _$DeviceStateCopyWith(_DeviceState value, $Res Function(_DeviceState) _then) = __$DeviceStateCopyWithImpl;
 @override @useResult
 $Res call({
- List<DeviceModel> allDevices, List<DeviceModel> filteredDevices, List<CategoryData> activeCategories, List<LocationData> activeLocations, DeviceModel? device, DeviceRecommendationModel? recommendation, String? selectedCategoryId, String? selectedLocationId, FilterType filterType, RequestState getDevicesStatus, RequestState getDeviceStatus, RequestState createDeviceStatus, RequestState deleteDeviceStatus, RequestState updateDeviceStatus, RequestState getDeviceRecommendationStatus, Map<String, RequestState> devicePowerStatusById, String? loadingDeviceId, String? errorMessage
+ List<DeviceModel> allDevices, List<DeviceModel> filteredDevices, List<CategoryData> activeCategories, List<LocationData> activeLocations, List<AnalyzeReadingModel?> analyzeReadings, DeviceModel? device, HealthModel? health, String? recommendation, String? selectedCategoryId, String? selectedLocationId, FilterType filterType, RequestState getDevicesStatus, RequestState getDeviceStatus, RequestState createDeviceStatus, RequestState deleteDeviceStatus, RequestState updateDeviceStatus, RequestState getDeviceRecommendationStatus, RequestState getDeviceHealthStatus, Map<String, RequestState> devicePowerStatusById, String? loadingDeviceId, String? errorMessage
 });
 
 
@@ -327,15 +339,17 @@ class __$DeviceStateCopyWithImpl<$Res>
 
 /// Create a copy of DeviceState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? allDevices = null,Object? filteredDevices = null,Object? activeCategories = null,Object? activeLocations = null,Object? device = freezed,Object? recommendation = freezed,Object? selectedCategoryId = freezed,Object? selectedLocationId = freezed,Object? filterType = null,Object? getDevicesStatus = null,Object? getDeviceStatus = null,Object? createDeviceStatus = null,Object? deleteDeviceStatus = null,Object? updateDeviceStatus = null,Object? getDeviceRecommendationStatus = null,Object? devicePowerStatusById = null,Object? loadingDeviceId = freezed,Object? errorMessage = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? allDevices = null,Object? filteredDevices = null,Object? activeCategories = null,Object? activeLocations = null,Object? analyzeReadings = null,Object? device = freezed,Object? health = freezed,Object? recommendation = freezed,Object? selectedCategoryId = freezed,Object? selectedLocationId = freezed,Object? filterType = null,Object? getDevicesStatus = null,Object? getDeviceStatus = null,Object? createDeviceStatus = null,Object? deleteDeviceStatus = null,Object? updateDeviceStatus = null,Object? getDeviceRecommendationStatus = null,Object? getDeviceHealthStatus = null,Object? devicePowerStatusById = null,Object? loadingDeviceId = freezed,Object? errorMessage = freezed,}) {
   return _then(_DeviceState(
 allDevices: null == allDevices ? _self._allDevices : allDevices // ignore: cast_nullable_to_non_nullable
 as List<DeviceModel>,filteredDevices: null == filteredDevices ? _self._filteredDevices : filteredDevices // ignore: cast_nullable_to_non_nullable
 as List<DeviceModel>,activeCategories: null == activeCategories ? _self._activeCategories : activeCategories // ignore: cast_nullable_to_non_nullable
 as List<CategoryData>,activeLocations: null == activeLocations ? _self._activeLocations : activeLocations // ignore: cast_nullable_to_non_nullable
-as List<LocationData>,device: freezed == device ? _self.device : device // ignore: cast_nullable_to_non_nullable
-as DeviceModel?,recommendation: freezed == recommendation ? _self.recommendation : recommendation // ignore: cast_nullable_to_non_nullable
-as DeviceRecommendationModel?,selectedCategoryId: freezed == selectedCategoryId ? _self.selectedCategoryId : selectedCategoryId // ignore: cast_nullable_to_non_nullable
+as List<LocationData>,analyzeReadings: null == analyzeReadings ? _self._analyzeReadings : analyzeReadings // ignore: cast_nullable_to_non_nullable
+as List<AnalyzeReadingModel?>,device: freezed == device ? _self.device : device // ignore: cast_nullable_to_non_nullable
+as DeviceModel?,health: freezed == health ? _self.health : health // ignore: cast_nullable_to_non_nullable
+as HealthModel?,recommendation: freezed == recommendation ? _self.recommendation : recommendation // ignore: cast_nullable_to_non_nullable
+as String?,selectedCategoryId: freezed == selectedCategoryId ? _self.selectedCategoryId : selectedCategoryId // ignore: cast_nullable_to_non_nullable
 as String?,selectedLocationId: freezed == selectedLocationId ? _self.selectedLocationId : selectedLocationId // ignore: cast_nullable_to_non_nullable
 as String?,filterType: null == filterType ? _self.filterType : filterType // ignore: cast_nullable_to_non_nullable
 as FilterType,getDevicesStatus: null == getDevicesStatus ? _self.getDevicesStatus : getDevicesStatus // ignore: cast_nullable_to_non_nullable
@@ -344,6 +358,7 @@ as RequestState,createDeviceStatus: null == createDeviceStatus ? _self.createDev
 as RequestState,deleteDeviceStatus: null == deleteDeviceStatus ? _self.deleteDeviceStatus : deleteDeviceStatus // ignore: cast_nullable_to_non_nullable
 as RequestState,updateDeviceStatus: null == updateDeviceStatus ? _self.updateDeviceStatus : updateDeviceStatus // ignore: cast_nullable_to_non_nullable
 as RequestState,getDeviceRecommendationStatus: null == getDeviceRecommendationStatus ? _self.getDeviceRecommendationStatus : getDeviceRecommendationStatus // ignore: cast_nullable_to_non_nullable
+as RequestState,getDeviceHealthStatus: null == getDeviceHealthStatus ? _self.getDeviceHealthStatus : getDeviceHealthStatus // ignore: cast_nullable_to_non_nullable
 as RequestState,devicePowerStatusById: null == devicePowerStatusById ? _self._devicePowerStatusById : devicePowerStatusById // ignore: cast_nullable_to_non_nullable
 as Map<String, RequestState>,loadingDeviceId: freezed == loadingDeviceId ? _self.loadingDeviceId : loadingDeviceId // ignore: cast_nullable_to_non_nullable
 as String?,errorMessage: freezed == errorMessage ? _self.errorMessage : errorMessage // ignore: cast_nullable_to_non_nullable

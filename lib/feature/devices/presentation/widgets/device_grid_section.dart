@@ -49,13 +49,15 @@ class DeviceGridSection extends StatelessWidget {
             return DeviceCard(
               id: device.id,
               title: device.name.capitalizeFirst(),
-              consumption: '17.4 Kwh',
+              consumption: '${
+                device.lastReading?.todayConsumption.toStringAsFixed(4)?? '0.0'
+              } kwh',
               leftIcon: device.category.categoryIcon,
               rightIcon: AppIcons.bluetooth,
               location: device.location.name,
               status: device.status,
               onTap: () {
-                context.read<DeviceCubit>().getDeviceById(device.id);
+                context.read<DeviceCubit>().getDeviceHealth(device.id);
                 context.push(
                   "${AppRouter.kMainLayout}${AppRouter.kDeviceDetails}/${device.id}",
                 );

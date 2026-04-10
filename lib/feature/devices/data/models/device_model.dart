@@ -3,29 +3,28 @@ import 'package:ecoshid/feature/admin/data/models/location_data.dart';
 import 'package:ecoshid/feature/devices/data/models/threshold_model.dart';
 import 'package:json_annotation/json_annotation.dart';
 
+import 'last_reading_model.dart';
+
 part 'device_model.g.dart';
 
 @JsonSerializable()
 class DeviceModel {
   @JsonKey(name: '_id')
   final String id;
-
   final String deviceId;
   final String name;
   final String description;
-
   @JsonKey(name: 'categoryId', fromJson: _categoryFromJson)
   final CategoryData category;
-
   final String userId;
   final String status;
-
   @JsonKey(name: 'location', fromJson: _locationFromJson)
   final LocationData location;
-
+  @JsonKey(name: 'lastReading')
+  final LastReadingModel? lastReading;
   final bool isOnline;
-  final String createdAt;
-  final String updatedAt;
+  final String? createdAt;
+  final String? updatedAt;
   final ThresholdsModel thresholds;
 
   DeviceModel({
@@ -38,9 +37,9 @@ class DeviceModel {
     required this.status,
     required this.location,
     required this.isOnline,
-    required this.createdAt,
-    required this.updatedAt,
-    required this.thresholds,
+     this.createdAt,
+     this.updatedAt,
+    required this.thresholds, this.lastReading,
   });
 
   static CategoryData _categoryFromJson(dynamic json) {

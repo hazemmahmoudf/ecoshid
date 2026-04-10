@@ -37,15 +37,15 @@ class DeviceDetailsBody extends StatelessWidget {
               const UsageSummary(),
               Skeletonizer(
                 enabled:
-                state.getDeviceRecommendationStatus == RequestState.loading,
+                state.getDeviceHealthStatus == RequestState.loading,
                 child: TipsWidget(
-                  messageRecommendation: state.recommendation?.recommendation,
+                  messageRecommendation: state.recommendation,
                 ),
               ),
 
               SizedBox(height: 24.h),
               CustomButton(
-                isActive: state.device?.status == "ON",
+                isActive: state.device?.status=="ON",
                 onPressed: () {
                   if(state.devicePowerStatusById[id] != RequestState.loading) {
                     context.read<DeviceCubit>().updateDeviceStatus(
@@ -78,7 +78,7 @@ class DeviceDetailsBody extends StatelessWidget {
                         if (!context.mounted) return;
                         context.push(
                           "${AppRouter.kMainLayout}${AppRouter.kAddNewDevice}",
-                          extra: {"deviceId": id},
+                          extra: {"deviceId": id,'device': state.device},
                         );
                       },
                     ),

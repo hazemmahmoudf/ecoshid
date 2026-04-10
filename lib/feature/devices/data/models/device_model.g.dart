@@ -16,11 +16,14 @@ DeviceModel _$DeviceModelFromJson(Map<String, dynamic> json) => DeviceModel(
   status: json['status'] as String,
   location: DeviceModel._locationFromJson(json['location']),
   isOnline: json['isOnline'] as bool,
-  createdAt: json['createdAt'] as String,
-  updatedAt: json['updatedAt'] as String,
+  createdAt: json['createdAt'] as String?,
+  updatedAt: json['updatedAt'] as String?,
   thresholds: ThresholdsModel.fromJson(
     json['thresholds'] as Map<String, dynamic>,
   ),
+  lastReading: json['lastReading'] == null
+      ? null
+      : LastReadingModel.fromJson(json['lastReading'] as Map<String, dynamic>),
 );
 
 Map<String, dynamic> _$DeviceModelToJson(DeviceModel instance) =>
@@ -33,6 +36,7 @@ Map<String, dynamic> _$DeviceModelToJson(DeviceModel instance) =>
       'userId': instance.userId,
       'status': instance.status,
       'location': instance.location,
+      'lastReading': instance.lastReading,
       'isOnline': instance.isOnline,
       'createdAt': instance.createdAt,
       'updatedAt': instance.updatedAt,

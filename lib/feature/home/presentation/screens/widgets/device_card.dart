@@ -21,6 +21,7 @@ class DeviceCard extends StatelessWidget {
     required this.status,
     this.onTap,
     this.isLoading=false,
+    this.forHome=false,
   });
 
   final String id;
@@ -32,7 +33,7 @@ class DeviceCard extends StatelessWidget {
   final String status;
   final VoidCallback? onTap;
   final bool isLoading;
-
+  final bool forHome;
 
   @override
   Widget build(BuildContext context) {
@@ -67,9 +68,9 @@ class DeviceCard extends StatelessWidget {
                   consumption: consumption,
                   location: location,
                   isOn: status == "ON",
+                  forHome: forHome,
                 ),
               ),
-
               Padding(
                 padding: EdgeInsets.symmetric(vertical: 8.h),
                 child: Divider(

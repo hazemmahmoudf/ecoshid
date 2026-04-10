@@ -1,5 +1,5 @@
 import 'package:dio/dio.dart';
-import 'package:ecoshid/feature/devices/data/models/device_details_response.dart';
+import 'package:ecoshid/feature/devices/data/models/device_status_response.dart';
 import 'package:ecoshid/feature/devices/data/models/devices_response.dart';
 import 'package:ecoshid/feature/devices/data/models/update_device_request.dart';
 import 'package:ecoshid/feature/devices/data/models/update_device_response.dart';
@@ -32,8 +32,8 @@ import '../../feature/devices/data/models/add_device_request.dart';
 import '../../feature/devices/data/models/add_device_response.dart';
 import '../../feature/devices/data/models/delete_device_response.dart';
 
-import '../../feature/devices/data/models/recommendation_response.dart';
 import '../../feature/home/data/models/dashboard_response.dart';
+import '../../feature/devices/data/models/device_health_response.dart';
 import '../../feature/profile/data/model/change_password_request.dart';
 import '../../feature/profile/data/model/change_password_response.dart';
 import '../../feature/profile/data/model/profile_response.dart';
@@ -92,9 +92,6 @@ abstract class ApiService {
   @GET(ApiConstants.getDevices)
   Future<DevicesResponse> getDevices();
 
-  @GET(ApiConstants.getDeviceById)
-  Future<DeviceDetailsResponse> getDeviceDetails(@Path() String deviceId);
-
   @DELETE(ApiConstants.deleteDevice)
   Future<DeleteDeviceResponse> deleteDevice(@Path() String deviceId);
 
@@ -107,14 +104,12 @@ abstract class ApiService {
   @POST(ApiConstants.addDevice)
   Future<AddDeviceResponse> addDevice(@Body() AddDeviceRequest newDevice);
 
-
-  @GET(ApiConstants.getDeviceRecommendation)
-  Future<RecommendationResponse> getDeviceRecommendation(
+  @GET(ApiConstants.getDeviceHealth)
+  Future<DeviceHealthResponse> getDeviceHealth(
     @Path() String deviceId,
   );
-  
   @PUT(ApiConstants.updateDeviceStatus)
-  Future<DeviceDetailsResponse> updateDeviceStatus(
+  Future<DeviceStatusResponse> updateDeviceStatus(
     @Path() String deviceId,  @Body() Map<String, dynamic> body,
       );
 

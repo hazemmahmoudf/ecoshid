@@ -1,23 +1,21 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 
-part of 'device_details_response.dart';
+part of 'device_health_response.dart';
 
 // **************************************************************************
 // JsonSerializableGenerator
 // **************************************************************************
 
-DeviceDetailsResponse _$DeviceDetailsResponseFromJson(
+DeviceHealthResponse _$DeviceHealthResponseFromJson(
   Map<String, dynamic> json,
-) => DeviceDetailsResponse(
+) => DeviceHealthResponse(
   status: json['status'] as String,
   message: json['message'] as String,
-  data: json['data'] == null
-      ? null
-      : DeviceModel.fromJson(json['data'] as Map<String, dynamic>),
+  data: DeviceHealthData.fromJson(json['data'] as Map<String, dynamic>),
 );
 
-Map<String, dynamic> _$DeviceDetailsResponseToJson(
-  DeviceDetailsResponse instance,
+Map<String, dynamic> _$DeviceHealthResponseToJson(
+  DeviceHealthResponse instance,
 ) => <String, dynamic>{
   'status': instance.status,
   'message': instance.message,

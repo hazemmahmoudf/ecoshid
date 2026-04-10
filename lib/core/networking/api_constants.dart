@@ -16,9 +16,10 @@ class ApiConstants {
   static const String deleteDevice = "devices/{deviceId}";
   static const String updateDevice = "devices/{deviceId}";
   static const String getDeviceById = "devices/{deviceId}";
-
   static const String getDeviceRecommendation='devices/{deviceId}/recommendation';
   static const String updateDeviceStatus = "devices/{deviceId}/status";
+  static const String getDeviceHealth = "devices/{deviceId}/health";
+
 
 
 

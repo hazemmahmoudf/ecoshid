@@ -8,10 +8,11 @@ class InfoTile extends StatelessWidget {
     required this.label,
     required this.value,
     required this.icon,
-    this.isPower = false,
+    this.isPower = false, required this.type,
   });
   final String label;
   final String value;
+  final String type;
   final String icon;
   final bool isPower;
 
@@ -40,7 +41,7 @@ class InfoTile extends StatelessWidget {
             ? Padding(
                 padding: const EdgeInsets.symmetric(vertical: 2.0),
                 child: Text(
-                  'High consumption',
+                  type,
                   style: Theme.of(context).textTheme.bodySmall!.copyWith(
                     color: Colors.red,
                     fontSize: 11,

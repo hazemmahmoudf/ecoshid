@@ -46,17 +46,18 @@ class DeviceCardListView extends StatelessWidget {
           itemBuilder: (context, index) {
             final device = devices[index];
             return DeviceCard(
+              forHome: true,
               id: device.id,
               title: device.name.capitalizeFirst(),
-              consumption: '17.4 Kwh',
+              consumption: '${device.lastReading?.todayConsumption.toStringAsFixed(4)?? '0.0'} Kwh',
               leftIcon: device.category.categoryIcon,
               rightIcon: AppIcons.bluetooth,
               location: device.location.name,
               status: device.status,
               onTap: () {
-                context.read<DeviceCubit>().getDeviceById(device.id);
+                context.read<DeviceCubit>().getDeviceHealth(device.id);
                 context.push(
-                  "${AppRouter.kMainLayout}/device-details/${device.id}",
+                  "${AppRouter.kMainLayout}${AppRouter.kDeviceDetails}/${device.id}",
                 );
               },
             )
