@@ -9,7 +9,11 @@ part 'dashboard_data.g.dart';
 class DashboardData {
   final Summary summary;
   final Consumption consumption;
+  
+  @JsonKey(defaultValue: [])
   final List<Device> devices;
+  
+  @JsonKey(defaultValue: '')
   final String timestamp;
 
   DashboardData({

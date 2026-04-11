@@ -9,23 +9,44 @@ part 'device_model.g.dart';
 
 @JsonSerializable()
 class DeviceModel {
-  @JsonKey(name: '_id')
+  @JsonKey(name: '_id', defaultValue: '')
   final String id;
+
+  @JsonKey(defaultValue: '')
   final String deviceId;
+
+  @JsonKey(defaultValue: 'Unnamed Device')
   final String name;
+
+  @JsonKey(defaultValue: '')
   final String description;
+
   @JsonKey(name: 'categoryId', fromJson: _categoryFromJson)
   final CategoryData category;
+
+  @JsonKey(defaultValue: '')
   final String userId;
+
+  @JsonKey(defaultValue: 'OFF')
   final String status;
+
   @JsonKey(name: 'location', fromJson: _locationFromJson)
   final LocationData location;
+
   @JsonKey(name: 'lastReading')
   final LastReadingModel? lastReading;
+
+  @JsonKey(defaultValue: false)
   final bool isOnline;
-  final String? createdAt;
-  final String? updatedAt;
-  final ThresholdsModel thresholds;
+
+  @JsonKey(defaultValue: '')
+  final String createdAt;
+
+  @JsonKey(defaultValue: '')
+  final String updatedAt;
+
+  @JsonKey(name: 'thresholds')
+  final ThresholdsModel? thresholds;
 
   DeviceModel({
     required this.id,
@@ -37,22 +58,15 @@ class DeviceModel {
     required this.status,
     required this.location,
     required this.isOnline,
-     this.createdAt,
-     this.updatedAt,
-    required this.thresholds, this.lastReading,
+    required this.createdAt,
+    required this.updatedAt,
+    this.thresholds,
+    this.lastReading,
   });
 
   static CategoryData _categoryFromJson(dynamic json) {
-    if (json == null) {
-      return CategoryData(id: '', name: 'Deleted Category', categoryIcon: '',
-          createdAt: '', updatedAt: '', version: 0);
-    }
-
-    if (json is String) {
-      return CategoryData(id: json, name: '', categoryIcon: '',
-          createdAt: '', updatedAt: '', version: 0);
-    }
-
+    if (json == null) return CategoryData(id: '', name: 'Deleted Category', categoryIcon: '', createdAt: '', updatedAt: '', version: 0);
+    if (json is String) return CategoryData(id: json, name: 'Loading...', categoryIcon: '', createdAt: '', updatedAt: '', version: 0);
     if (json is Map<String, dynamic>) {
       return CategoryData(
         id: (json['_id'] ?? json['id'] ?? '').toString(),
@@ -63,31 +77,22 @@ class DeviceModel {
         version: (json['__v'] ?? 0) as int,
       );
     }
-
-    return CategoryData(id: '', name: 'Unknown',
-    categoryIcon: '', createdAt: '', updatedAt: '', version: 0);
+    return CategoryData(id: '', name: 'Unknown', categoryIcon: '', createdAt: '', updatedAt: '', version: 0);
   }
 
   static LocationData _locationFromJson(dynamic json) {
-    if (json == null) {
-      return LocationData(id: '', name: 'No Location',
-      createdAt: '', updatedAt: '', version: 0);
-    }
-    if (json is String) {
-      return LocationData(id: json, name: '',
-      createdAt: '', updatedAt: '', version: 0);
-    }
+    if (json == null) return LocationData(id: '', name: 'No Location', createdAt: '', updatedAt: '', version: 0);
+    if (json is String) return LocationData(id: json, name: 'Loading...', createdAt: '', updatedAt: '', version: 0);
     if (json is Map) {
       return LocationData(
         id: (json['_id'] ?? json['id'] ?? '').toString(),
         name: (json['name'] ?? '').toString(),
         createdAt: (json['createdAt'] ?? '').toString(),
         updatedAt: (json['updatedAt'] ?? '').toString(),
-version: 0
+        version: (json['__v'] ?? 0) as int,
       );
     }
-    return LocationData(id: '', name: 'Unknown',
-    createdAt: '', updatedAt: '', version: 0);
+    return LocationData(id: '', name: 'Unknown', createdAt: '', updatedAt: '', version: 0);
   }
 
   factory DeviceModel.fromJson(Map<String, dynamic> json) =>

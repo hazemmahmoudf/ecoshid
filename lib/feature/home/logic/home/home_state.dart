@@ -1,3 +1,4 @@
+import 'package:ecoshid/core/networking/api_error_model.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import '../../data/models/dashboard_response.dart';
 
@@ -14,6 +15,6 @@ class HomeState with _$HomeState {
   }) = _Success;
 
   const factory HomeState.error({
-    required String message,
+    required ApiErrorModel errorModel,
   }) = _Error;
 }

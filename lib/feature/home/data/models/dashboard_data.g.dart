@@ -12,10 +12,12 @@ DashboardData _$DashboardDataFromJson(Map<String, dynamic> json) =>
       consumption: Consumption.fromJson(
         json['consumption'] as Map<String, dynamic>,
       ),
-      devices: (json['devices'] as List<dynamic>)
-          .map((e) => Device.fromJson(e as Map<String, dynamic>))
-          .toList(),
-      timestamp: json['timestamp'] as String,
+      devices:
+          (json['devices'] as List<dynamic>?)
+              ?.map((e) => Device.fromJson(e as Map<String, dynamic>))
+              .toList() ??
+          [],
+      timestamp: json['timestamp'] as String? ?? '',
     );
 
 Map<String, dynamic> _$DashboardDataToJson(DashboardData instance) =>

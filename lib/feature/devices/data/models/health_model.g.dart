@@ -7,9 +7,9 @@ part of 'health_model.dart';
 // **************************************************************************
 
 HealthModel _$HealthModelFromJson(Map<String, dynamic> json) => HealthModel(
-  readingsStatus: json['ReadingsStatus'] as String,
-  message: json['message'] as String,
-  isOnline: json['isOnline'] as bool,
+  readingsStatus: json['ReadingsStatus'] as String? ?? 'unknown',
+  message: json['message'] as String? ?? 'No status message available',
+  isOnline: json['isOnline'] as bool? ?? false,
   lastReading: json['lastReading'] == null
       ? null
       : LastReadingModel.fromJson(json['lastReading'] as Map<String, dynamic>),

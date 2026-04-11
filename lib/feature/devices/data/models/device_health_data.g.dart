@@ -8,12 +8,17 @@ part of 'device_health_data.dart';
 
 DeviceHealthData _$DeviceHealthDataFromJson(Map<String, dynamic> json) =>
     DeviceHealthData(
-      device: DeviceModel.fromJson(json['device'] as Map<String, dynamic>),
-      health: HealthModel.fromJson(json['health'] as Map<String, dynamic>),
-      analyzeReadings: (json['analyzeReadings'] as List<dynamic>)
-          .map((e) => AnalyzeReadingModel.fromJson(e as Map<String, dynamic>))
-          .toList(),
-      recommendation: json['recommendation'] as String,
+      device: DeviceHealthData._deviceFromJson(json['device']),
+      health: DeviceHealthData._healthFromJson(json['health']),
+      analyzeReadings:
+          (json['analyzeReadings'] as List<dynamic>?)
+              ?.map(
+                (e) => AnalyzeReadingModel.fromJson(e as Map<String, dynamic>),
+              )
+              .toList() ??
+          [],
+      recommendation:
+          json['recommendation'] as String? ?? 'No recommendation available.',
     );
 
 Map<String, dynamic> _$DeviceHealthDataToJson(DeviceHealthData instance) =>

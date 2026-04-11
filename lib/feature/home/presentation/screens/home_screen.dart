@@ -12,11 +12,7 @@ class HomeScreen extends StatefulWidget {
   final bool isNewUser;
   final bool fromLogin;
 
-  const HomeScreen({
-    super.key,
-    this.isNewUser = false,
-    this.fromLogin = false,
-  });
+  const HomeScreen({super.key, this.isNewUser = false, this.fromLogin = false});
 
   @override
   State<HomeScreen> createState() => _HomeScreenState();
@@ -62,13 +58,15 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     return BlocListener<DeviceCubit, DeviceState>(
       listener: (context, deviceState) {
         // Refresh dashboard when device is successfully created
-        if (previousDeviceState.createDeviceStatus != deviceState.createDeviceStatus &&
+        if (previousDeviceState.createDeviceStatus !=
+                deviceState.createDeviceStatus &&
             deviceState.createDeviceStatus == RequestState.success) {
           context.read<HomeCubit>().getDashboard();
         }
 
         // Refresh dashboard when device is successfully deleted
-        if (previousDeviceState.deleteDeviceStatus != deviceState.deleteDeviceStatus &&
+        if (previousDeviceState.deleteDeviceStatus !=
+                deviceState.deleteDeviceStatus &&
             deviceState.deleteDeviceStatus == RequestState.success) {
           context.read<HomeCubit>().getDashboard();
         }
@@ -76,9 +74,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
         // Update previous state for next comparison
         previousDeviceState = deviceState;
       },
-      child: HomeBody(
-        isNewUser: widget.isNewUser,
-      ),
+      child: HomeBody(isNewUser: widget.isNewUser),
     );
   }
 }

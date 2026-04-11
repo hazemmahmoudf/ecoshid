@@ -4,10 +4,15 @@ part 'summary.g.dart';
 
 @JsonSerializable()
 class Summary {
+  @JsonKey(defaultValue: 0)
   final int totalDevices;
+  @JsonKey(defaultValue: 0)
   final int onlineDevices;
+  @JsonKey(defaultValue: 0)
   final int offlineDevices;
+  @JsonKey(defaultValue: '')
   final String month;
+  @JsonKey(defaultValue: 0)
   final int today;
 
   Summary({

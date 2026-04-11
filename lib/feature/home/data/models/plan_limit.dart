@@ -1,13 +1,19 @@
 import 'package:json_annotation/json_annotation.dart';
+
 part 'plan_limit.g.dart';
 
 @JsonSerializable()
 class PlanLimit {
-  final double maxKwh;
-  final double maxCost;
-  final double currentUsage;
-  final double remainingKwh;
-  final double remainingCost;
+  @JsonKey(defaultValue: 0)
+  final num maxKwh;
+  @JsonKey(defaultValue: 0)
+  final num maxCost;
+  @JsonKey(defaultValue: 0)
+  final num currentUsage;
+  @JsonKey(defaultValue: 0)
+  final num remainingKwh;
+  @JsonKey(defaultValue: 0)
+  final num remainingCost;
 
   PlanLimit({
     required this.maxKwh,

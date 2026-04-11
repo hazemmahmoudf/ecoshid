@@ -7,8 +7,8 @@ part of 'plan_progress.dart';
 // **************************************************************************
 
 PlanProgress _$PlanProgressFromJson(Map<String, dynamic> json) => PlanProgress(
-  percentage: (json['percentage'] as num).toDouble(),
-  status: json['status'] as String,
+  percentage: json['percentage'] as num? ?? 0,
+  status: json['status'] as String? ?? 'No Plan',
 );
 
 Map<String, dynamic> _$PlanProgressToJson(PlanProgress instance) =>

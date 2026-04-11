@@ -4,19 +4,29 @@ part 'device.g.dart';
 
 @JsonSerializable(explicitToJson: true)
 class Device {
+  @JsonKey(defaultValue: '')
   final String id;
+  
+  @JsonKey(defaultValue: 'Unnamed Device')
   final String name;
-  final Location location;
+  
+  final Location? location;
+  
+  @JsonKey(defaultValue: 'OFF')
   final String status;
-  final Category categoryId;
-  final double todayConsumption;
+  
+  @JsonKey(name: 'categoryId')
+  final Category? category;
+  
+  @JsonKey(defaultValue: 0)
+  final num todayConsumption;
 
   Device({
     required this.id,
     required this.name,
-    required this.location,
+    this.location,
     required this.status,
-    required this.categoryId,
+    this.category,
     required this.todayConsumption,
   });
 
@@ -26,12 +36,13 @@ class Device {
   Map<String, dynamic> toJson() => _$DeviceToJson(this);
 }
 
-
 // 🔵 Location Model
 @JsonSerializable()
 class Location {
-  @JsonKey(name: '_id')
+  @JsonKey(name: '_id', defaultValue: '')
   final String id;
+  
+  @JsonKey(defaultValue: 'Unknown Location')
   final String name;
 
   Location({
@@ -45,13 +56,16 @@ class Location {
   Map<String, dynamic> toJson() => _$LocationToJson(this);
 }
 
-
 // 🟢 Category Model
 @JsonSerializable()
 class Category {
-  @JsonKey(name: '_id')
+  @JsonKey(name: '_id', defaultValue: '')
   final String id;
+  
+  @JsonKey(defaultValue: 'Unknown Category')
   final String name;
+  
+  @JsonKey(defaultValue: '')
   final String categoryIcon;
 
   Category({

@@ -4,12 +4,23 @@ part 'last_reading_model.g.dart';
 
 @JsonSerializable()
 class LastReadingModel {
+  @JsonKey(defaultValue: '')
   final String timestamp;
-  final double voltage;
-  final double current;
-  final double power;
-  final double todayConsumption;
-  final double todayEstimatedCost;
+  
+  @JsonKey(defaultValue: 0)
+  final num voltage;
+  
+  @JsonKey(defaultValue: 0)
+  final num current;
+  
+  @JsonKey(defaultValue: 0)
+  final num power;
+  
+  @JsonKey(defaultValue: 0)
+  final num todayConsumption;
+  
+  @JsonKey(defaultValue: 0)
+  final num todayEstimatedCost;
 
   LastReadingModel({
     required this.timestamp,

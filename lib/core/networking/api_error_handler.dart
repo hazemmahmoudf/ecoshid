@@ -17,6 +17,7 @@ enum DataSource {
   cacheError,
   noInternetConnection,
   defaultError,
+  modelParsingError, // New data source for model parsing issues
 }
 
 class ResponseCode {
@@ -37,6 +38,7 @@ class ResponseCode {
   static const int cacheError = -5;
   static const int noInternetConnection = -6;
   static const int defaultError = -7;
+  static const int modelParsingError = -10;
 }
 
 class ResponseMessage {
@@ -55,6 +57,7 @@ class ResponseMessage {
   static const String cacheError = ApiErrors.cacheError;
   static const String noInternetConnection = ApiErrors.noInternetError;
   static const String defaultError = ApiErrors.defaultError;
+  static const String modelParsingError = "Data mapping error: Check your model and server response.";
 }
 
 extension DataSourceExtension on DataSource {
@@ -125,6 +128,11 @@ extension DataSourceExtension on DataSource {
           code: ResponseCode.defaultError,
           message: ResponseMessage.defaultError,
         );
+      case DataSource.modelParsingError:
+        return ApiErrorModel(
+          code: ResponseCode.modelParsingError,
+          message: ResponseMessage.modelParsingError,
+        );
     }
   }
 }
@@ -135,6 +143,10 @@ class ErrorHandler implements Exception {
   ErrorHandler.handle(dynamic error) {
     if (error is DioException) {
       apiErrorModel = _handleDioError(error);
+    } else if (error is TypeError || error is FormatException) {
+      // Capture model parsing issues
+      apiErrorModel = DataSource.modelParsingError.getFailure();
+      print("PARSE ERROR captured: $error");
     } else {
       apiErrorModel = DataSource.defaultError.getFailure();
     }

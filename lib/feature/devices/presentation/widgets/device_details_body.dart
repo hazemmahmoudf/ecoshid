@@ -14,6 +14,7 @@ import '../../../../core/widgets/custom_app_bar.dart';
 import '../../../../core/widgets/custom_button.dart';
 import '../../../../core/widgets/show_confirm_dialog.dart';
 import '../../../../core/widgets/tips_widget.dart';
+import '../../../../core/widgets/widget_failure.dart';
 import '../../logic/device/device_cubit.dart';
 import '../../logic/device/device_state.dart';
 import 'card_details.dart';
@@ -27,6 +28,20 @@ class DeviceDetailsBody extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocBuilder<DeviceCubit, DeviceState>(
       builder: (context, state) {
+        if(state.getDeviceHealthStatus == RequestState.failure){
+          return Column(
+            children: [
+              const CustomAppBar(label: 'Device Details'),
+              SizedBox(height: 100.h),
+              WidgetFailure(
+                errorModel: state.errorModel,
+                onRetry: () {
+                  context.read<DeviceCubit>().getDeviceHealth(id);
+                },
+              )
+            ],
+          );
+        }
         return SingleChildScrollView(
           child: Column(
             children: [

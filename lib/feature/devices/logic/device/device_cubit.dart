@@ -29,7 +29,7 @@ class DeviceCubit extends Cubit<DeviceState> {
         emit(
           state.copyWith(
             getDevicesStatus: RequestState.failure,
-            errorMessage: error.apiErrorModel.message,
+            errorModel: error.apiErrorModel,
           ),
         );
       },
@@ -54,7 +54,7 @@ class DeviceCubit extends Cubit<DeviceState> {
       failure: (error) {
         emit(state.copyWith(
           getDeviceHealthStatus: RequestState.failure,
-          errorMessage: error.apiErrorModel.message,
+          errorModel: error.apiErrorModel,
         ));
       },
     );
@@ -72,7 +72,7 @@ class DeviceCubit extends Cubit<DeviceState> {
       failure: (error) => emit(
         state.copyWith(
           createDeviceStatus: RequestState.failure,
-          errorMessage: error.apiErrorModel.message,
+          errorModel: error.apiErrorModel,
         ),
       ),
     );
@@ -88,7 +88,7 @@ class DeviceCubit extends Cubit<DeviceState> {
     result.when(
       success: (updatedResponse) {
         final List<DeviceModel> updatedAllDevices = state.allDevices
-            .map((d) => d.id == deviceId ? updatedResponse.data : d)
+            .map((d) => d.id == deviceId ? updatedResponse.data! : d)
             .toList();
 
         emit(
@@ -110,7 +110,7 @@ class DeviceCubit extends Cubit<DeviceState> {
       failure: (error) => emit(
         state.copyWith(
           updateDeviceStatus: RequestState.failure,
-          errorMessage: error.apiErrorModel.message,
+          errorModel: error.apiErrorModel,
         ),
       ),
     );
@@ -144,7 +144,7 @@ class DeviceCubit extends Cubit<DeviceState> {
       failure: (error) => emit(
         state.copyWith(
           deleteDeviceStatus: RequestState.failure,
-          errorMessage: error.apiErrorModel.message,
+          errorModel: error.apiErrorModel,
         ),
       ),
     );
@@ -170,22 +170,23 @@ class DeviceCubit extends Cubit<DeviceState> {
         );
 
         updatedMap[deviceId] = RequestState.success;
+
+        if (device.data == null) return;
         final updatedList = state.allDevices.map((d) {
           if (d.id == deviceId) {
             return DeviceModel(
               id: d.id,
-              name:  d.name,
-              status: device.data.status ,
+              name: device.data?.name ?? d.name,
+              status: device.data?.status ?? d.status,
               category: d.category,
               location: d.location,
-              deviceId:  d.deviceId,
-              description: d.description,
-              userId:d.userId,
-              isOnline:  d.isOnline,
-              createdAt:d.createdAt,
-              updatedAt: d.updatedAt,
-              thresholds: d.thresholds,
-              lastReading:d.lastReading,
+              deviceId: device.data?.deviceId ?? d.deviceId,
+              description: device.data?.description?? d.description,
+              userId: device.data?.userId?? d.userId,
+              isOnline: device.data?.isOnline?? d.isOnline,
+              createdAt: device.data!.createdAt,
+              updatedAt: device.data!.updatedAt,
+              thresholds: device.data!.thresholds,
             );
           }
           return d;
@@ -210,7 +211,7 @@ class DeviceCubit extends Cubit<DeviceState> {
         emit(
           state.copyWith(
             devicePowerStatusById: updatedMap,
-            errorMessage: error.apiErrorModel.message,
+            errorModel: error.apiErrorModel,
           ),
         );
       },
@@ -280,7 +281,7 @@ class DeviceCubit extends Cubit<DeviceState> {
         updateDeviceStatus: RequestState.initial,
         deleteDeviceStatus: RequestState.initial,
         devicePowerStatusById: {},
-        errorMessage: null,
+        errorModel: null,
       ),
     );
   }

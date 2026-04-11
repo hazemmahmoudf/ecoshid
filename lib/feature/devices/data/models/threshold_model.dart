@@ -1,12 +1,19 @@
-import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:json_annotation/json_annotation.dart';
+
 part 'threshold_model.g.dart';
+
 @JsonSerializable()
 class ThresholdsModel {
-  final int maxVoltage;
-  final int minVoltage;
-  final int maxCurrent;
-  final int minCurrent;
-  final int maxPower;
+  @JsonKey(defaultValue: 0)
+  final num maxVoltage;
+  @JsonKey(defaultValue: 0)
+  final num minVoltage;
+  @JsonKey(defaultValue: 0)
+  final num maxCurrent;
+  @JsonKey(defaultValue: 0)
+  final num minCurrent;
+  @JsonKey(defaultValue: 0)
+  final num maxPower;
 
   ThresholdsModel({
     required this.maxVoltage,

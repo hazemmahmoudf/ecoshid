@@ -4,7 +4,9 @@ part 'plan_progress.g.dart';
 
 @JsonSerializable()
 class PlanProgress {
-  final double percentage;
+  @JsonKey(defaultValue: 0)
+  final num percentage;
+  @JsonKey(defaultValue: 'No Plan')
   final String status;
 
   PlanProgress({

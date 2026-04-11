@@ -7,12 +7,10 @@ part of 'consumption.dart';
 // **************************************************************************
 
 Consumption _$ConsumptionFromJson(Map<String, dynamic> json) => Consumption(
-  today: Usage.fromJson(json['today'] as Map<String, dynamic>),
-  month: Usage.fromJson(json['month'] as Map<String, dynamic>),
-  planLimit: PlanLimit.fromJson(json['planLimit'] as Map<String, dynamic>),
-  planProgress: PlanProgress.fromJson(
-    json['planProgress'] as Map<String, dynamic>,
-  ),
+  today: Consumption._usageFromJson(json['today']),
+  month: Consumption._usageFromJson(json['month']),
+  planLimit: Consumption._planLimitFromJson(json['planLimit']),
+  planProgress: Consumption._planProgressFromJson(json['planProgress']),
 );
 
 Map<String, dynamic> _$ConsumptionToJson(Consumption instance) =>

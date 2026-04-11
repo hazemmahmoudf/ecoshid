@@ -27,7 +27,7 @@ class HomeCubit extends Cubit<HomeState> {
         if (isClosed) return;
         emit(
           HomeState.error(
-            message: error.apiErrorModel.message ?? 'Failed to load dashboard',
+            errorModel: error.apiErrorModel,
           ),
         );
       },

@@ -8,12 +8,12 @@ part of 'last_reading_model.dart';
 
 LastReadingModel _$LastReadingModelFromJson(Map<String, dynamic> json) =>
     LastReadingModel(
-      timestamp: json['timestamp'] as String,
-      voltage: (json['voltage'] as num).toDouble(),
-      current: (json['current'] as num).toDouble(),
-      power: (json['power'] as num).toDouble(),
-      todayConsumption: (json['todayConsumption'] as num).toDouble(),
-      todayEstimatedCost: (json['todayEstimatedCost'] as num).toDouble(),
+      timestamp: json['timestamp'] as String? ?? '',
+      voltage: json['voltage'] as num? ?? 0,
+      current: json['current'] as num? ?? 0,
+      power: json['power'] as num? ?? 0,
+      todayConsumption: json['todayConsumption'] as num? ?? 0,
+      todayEstimatedCost: json['todayEstimatedCost'] as num? ?? 0,
     );
 
 Map<String, dynamic> _$LastReadingModelToJson(LastReadingModel instance) =>
