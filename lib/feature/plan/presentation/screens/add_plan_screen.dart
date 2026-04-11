@@ -1,4 +1,4 @@
-import 'package:ecoshid/feature/plan/presentation/screens/widgets/monthly_plan_body.dart';
+import 'package:ecoshid/feature/plan/presentation/screens/widgets/add_plan_body.dart';
 import 'package:flutter/material.dart';
 
 class MonthlyPlanScreen extends StatelessWidget {

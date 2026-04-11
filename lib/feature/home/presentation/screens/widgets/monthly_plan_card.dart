@@ -10,10 +10,12 @@ import 'usage_tips_card.dart';
 
 class MonthlyPlanCard extends StatelessWidget {
   final dynamic planLimit;
+  final dynamic planProgress;
 
   const MonthlyPlanCard({
     super.key,
     this.planLimit,
+    this.planProgress,
   });
 
   @override
@@ -50,9 +52,7 @@ class MonthlyPlanCard extends StatelessWidget {
               currentUsage: planLimit?.currentUsage ?? 0.0,
               remainingKwh: planLimit?.remainingKwh ?? 350.0,
               usedCost: (planLimit?.maxCost ?? 0.0) - (planLimit?.remainingCost ?? 0.0),
-              percentageUsed: (planLimit?.maxKwh ?? 350.0) > 0 
-                ? ((planLimit?.currentUsage ?? 0.0) / (planLimit?.maxKwh ?? 350.0)) 
-                : 0.0,
+              percentageUsed: planProgress?.percentage ?? 0.0,
             ),
             SizedBox(height: 24.h),
             UsageTipsCard(

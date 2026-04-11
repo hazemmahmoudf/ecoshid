@@ -20,9 +20,6 @@ class ApiConstants {
   static const String updateDeviceStatus = "devices/{deviceId}/status";
   static const String getDeviceHealth = "devices/{deviceId}/health";
 
-
-
-
   // CATEGORIES
   static const String addCategory = "categories";
   static const String getCategories = "categories";
@@ -48,6 +45,16 @@ class ApiConstants {
 
   //home
   static const String getDashboard = "dashboard";
+
+  //plan
+  static const String getCurrentPlan = "plans/current";
+  static const String getPlans = "plans";
+  static const String addPlan = "plans";
+  static const String getPlan = "plans/{id}";
+  static const String deletePlan = "plans/{id}";
+  static const String putPlan = "plans/{id}";
+
+
 }
 
 class ApiErrors {

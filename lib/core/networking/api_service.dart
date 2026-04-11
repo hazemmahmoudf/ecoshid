@@ -34,6 +34,7 @@ import '../../feature/devices/data/models/delete_device_response.dart';
 
 import '../../feature/home/data/models/dashboard_response.dart';
 import '../../feature/devices/data/models/device_health_response.dart';
+import '../../feature/plan/data/models/plan_response.dart';
 import '../../feature/profile/data/model/change_password_request.dart';
 import '../../feature/profile/data/model/change_password_response.dart';
 import '../../feature/profile/data/model/profile_response.dart';
@@ -88,6 +89,7 @@ abstract class ApiService {
   @POST(ApiConstants.logout)
   Future<DefaultResponse> logout();
 
+// ================= DEVICES =================
 
   @GET(ApiConstants.getDevices)
   Future<DevicesResponse> getDevices();
@@ -112,6 +114,8 @@ abstract class ApiService {
   Future<DeviceStatusResponse> updateDeviceStatus(
     @Path() String deviceId,  @Body() Map<String, dynamic> body,
       );
+
+  // ================= CATEGORIES =================    
 
   @POST(ApiConstants.addCategory)
   @MultiPart()
@@ -176,6 +180,29 @@ abstract class ApiService {
     @Body() Map<String, dynamic> body,
   );
 
+// ================= DASHBOARD =================
   @GET(ApiConstants.getDashboard)
   Future<DashboardResponse> getDashboard();
+
+ // ================= PLAN =================
+  @GET(ApiConstants.getCurrentPlan)
+  Future<PlanResponse> getCurrentPlan();
+
+  // @GET(ApiConstants.getPlans)
+  // Future<PlansResponse> getPlans();
+
+  // @POST(ApiConstants.addPlan)
+  // Future<AddPlanResponse> addPlan(@Body() Map<String, dynamic> body);
+
+  // @PUT(ApiConstants.putPlan)
+  // Future<UpdatePlanResponse> updatePlan(
+  //   @Path('id') String id,
+  //   @Body() Map<String, dynamic> body,
+  // );
+  // @GET(ApiConstants.getPlan)
+  // Future<PlanDataResponse> getPlan(@Path('id') String id);
+
+  // @DELETE(ApiConstants.deletePlan)
+  // Future<DefaultResponse> deletePlan(@Path('id') String id);
+ 
 }

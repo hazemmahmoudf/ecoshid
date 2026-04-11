@@ -61,7 +61,7 @@ import '../../feature/devices/presentation/screens/add_new_device_screen.dart';
 import '../../feature/devices/presentation/screens/search_for_sensors_screen.dart';
 import '../../feature/devices/presentation/screens/connecting_screen.dart';
 import '../../feature/devices/presentation/screens/added_device_screen.dart';
-import '../../feature/plan/presentation/screens/monthly_plan_screen.dart';
+import '../../feature/plan/presentation/screens/add_plan_screen.dart';
 import '../../feature/notification/presentation/ui/notification_screen.dart';
 import '../widgets/main_layout.dart';
 
@@ -76,7 +76,7 @@ abstract class AppRouter {
   static const kSuccess = '/success';
   static const kMainLayout = '/mainLayout';
   static const kDeviceDetails = '/deviceDetails';
-  static const kMonthlyPlan = '/monthlyPlan';
+  static const kAddPlan = '/addPlan';
   static const kEditProfile = '/edit-profile';
   static const kChangePassword = '/change-password';
   static const kPrivacyPolicy = '/privacy-policy';
@@ -347,7 +347,7 @@ abstract class AppRouter {
             ),
           ),
           GoRoute(
-            path: kMonthlyPlan,
+            path: kAddPlan,
             pageBuilder: (context, state) => CustomTransitionPage(
               key: state.pageKey,
               child: const MonthlyPlanScreen(),

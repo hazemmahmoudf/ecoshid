@@ -7,6 +7,7 @@ import 'package:gap/gap.dart';
 
 import '../../../../../core/constants/app_colors.dart';
 import '../../../../../core/constants/app_icons.dart';
+import '../../../../../core/constants/data_constants.dart';
 import '../../../../../core/helper/functions/box_decoation.dart';
 import '../../../../../core/routing/app_router.dart';
 import '../../../../../core/widgets/custom_button.dart';
@@ -31,7 +32,7 @@ class EnergyPlanOverviewCard extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             Text(
-              'Monthly Plan – October 2025',
+              'Monthly Plan – ${DataConstants.months[DateTime.now().month - 1]} ${DateTime.now().year}',
               style: Theme.of(context).textTheme.titleMedium?.copyWith(
                 color: AppColors.background2Color,
                 fontWeight: FontWeight.bold,
@@ -63,10 +64,11 @@ class EnergyPlanOverviewCard extends StatelessWidget {
                         icon: AppIcons.money,
                       ),
                       Gap(14.h),
-                      const InfoTile(
+                      InfoTile(
                         type: "",
                         label: 'Billing Cycle',
-                        value: '1 Oct – 31 Oct',
+                        value:
+                            '${DateTime.now().day - (DateTime.now().day - 1)} ${DataConstants.months[DateTime.now().month - 1]} – ${DateTime(DateTime.now().year, DateTime.now().month + 1, 0).day} ${DataConstants.months[DateTime.now().month - 1]}',
                         icon: AppIcons.timer2,
                       ),
                     ],
@@ -75,7 +77,6 @@ class EnergyPlanOverviewCard extends StatelessWidget {
 
                 Gap(12.w),
 
-                // ←←← الجزء المعدل (الأهم)
                 SizedBox(
                   width: 155.w,
                   height: 175.h,
@@ -116,15 +117,27 @@ class EnergyPlanOverviewCard extends StatelessWidget {
                 'Current Plan: (350 kWh / month).',
               ],
             ),
-
             Gap(20.h),
-
             CustomButton(
               onPressed: () {
-                context.push(AppRouter.kMonthlyPlan);
+                context.push(AppRouter.kAddPlan);
               },
               child: Text(
                 'Add Plan',
+                style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                  color: Colors.white,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ),
+            SizedBox(height: 12.h),
+            CustomButton(
+              isActive: false,
+              color: AppColors.bgCardColor,
+              borderWidth: 1,
+              onPressed: () {},
+              child: Text(
+                'Edit Plan',
                 style: Theme.of(context).textTheme.labelLarge?.copyWith(
                   color: Colors.white,
                   fontWeight: FontWeight.bold,

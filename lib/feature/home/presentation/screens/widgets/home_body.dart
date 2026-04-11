@@ -82,6 +82,7 @@ class HomeBody extends StatelessWidget {
           SizedBox(height: 32.h),
           MonthlyPlanCard(
             planLimit: dashboardResponse?.data.consumption.planLimit,
+            planProgress: dashboardResponse?.data.consumption.planProgress,
           ),
           SizedBox(height: 22.h),
           const DeviceUsageHeader(),
