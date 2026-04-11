@@ -1,9 +1,9 @@
 import 'package:json_annotation/json_annotation.dart';
 
-part 'add_plan_request.g.dart';
+part 'plan_request_body.g.dart';
 
 @JsonSerializable(includeIfNull: false)
-class AddPlanRequest {
+class PlanRequestBody {
   @JsonKey(name: 'max_cost')
   final String? maxCost;
 
@@ -12,34 +12,34 @@ class AddPlanRequest {
 
   final String date;
 
-  AddPlanRequest({
+  PlanRequestBody({
     this.maxCost,
     this.maxKwh,
     required this.date,
   });
 
-  factory AddPlanRequest.withCost({
+  factory PlanRequestBody.withCost({
     required String maxCost,
     required String date,
   }) {
-    return AddPlanRequest(
+    return  PlanRequestBody(
       maxCost: maxCost,
       date: date,
     );
   }
 
-  factory AddPlanRequest.withKwh({
+  factory PlanRequestBody.withKwh({
     required String maxKwh,
     required String date,
   }) {
-    return AddPlanRequest(
+    return PlanRequestBody(
       maxKwh: maxKwh,
       date: date,
     );
   }
 
-  factory AddPlanRequest.fromJson(Map<String, dynamic> json) =>
-      _$AddPlanRequestFromJson(json);
+  factory PlanRequestBody.fromJson(Map<String, dynamic> json) =>
+      _$PlanRequestBodyFromJson(json);
 
-  Map<String, dynamic> toJson() => _$AddPlanRequestToJson(this);
+  Map<String, dynamic> toJson() => _$PlanRequestBodyToJson(this);
 }

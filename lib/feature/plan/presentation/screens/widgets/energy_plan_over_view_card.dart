@@ -135,7 +135,9 @@ class EnergyPlanOverviewCard extends StatelessWidget {
               isActive: false,
               color: AppColors.bgCardColor,
               borderWidth: 1,
-              onPressed: () {},
+              onPressed: () {
+                context.push(AppRouter.kEditPlan);
+              },
               child: Text(
                 'Edit Plan',
                 style: Theme.of(context).textTheme.labelLarge?.copyWith(

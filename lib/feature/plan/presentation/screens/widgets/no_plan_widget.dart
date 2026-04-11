@@ -32,7 +32,7 @@ class NoPlanWidget extends StatelessWidget {
                   context.push('${AppRouter.kMainLayout}${AppRouter.kAddPlan}');
                 },
                 child: Text(
-                  'Add New Plan',
+                  'Add Plan',
                   style: Theme.of(context).textTheme.labelLarge,
                 ),
               ),

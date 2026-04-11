@@ -19,9 +19,9 @@ class PlanCubit extends Cubit<PlanState> {
     if (isClosed) return;
 
     result.when(
-      success: (planResponse) {
+      success: (currentPlanResponse) {
         if (isClosed) return;
-        emit(PlanState.success(plan: planResponse));
+        emit(PlanState.success(plan: currentPlanResponse));
       },
       failure: (error) {
         if (isClosed) return;

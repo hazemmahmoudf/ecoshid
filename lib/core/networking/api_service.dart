@@ -3,6 +3,7 @@ import 'package:ecoshid/feature/devices/data/models/device_status_response.dart'
 import 'package:ecoshid/feature/devices/data/models/devices_response.dart';
 import 'package:ecoshid/feature/devices/data/models/update_device_request.dart';
 import 'package:ecoshid/feature/devices/data/models/update_device_response.dart';
+import 'package:ecoshid/feature/plan/data/models/plan_request_body.dart';
 import 'package:retrofit/error_logger.dart';
 import 'package:retrofit/http.dart';
 
@@ -34,6 +35,8 @@ import '../../feature/devices/data/models/delete_device_response.dart';
 
 import '../../feature/home/data/models/dashboard_response.dart';
 import '../../feature/devices/data/models/device_health_response.dart';
+import '../../feature/plan/data/models/all_plans_response.dart';
+import '../../feature/plan/data/models/current_plan_response.dart';
 import '../../feature/plan/data/models/plan_response.dart';
 import '../../feature/profile/data/model/change_password_request.dart';
 import '../../feature/profile/data/model/change_password_response.dart';
@@ -186,23 +189,23 @@ abstract class ApiService {
 
  // ================= PLAN =================
   @GET(ApiConstants.getCurrentPlan)
-  Future<PlanResponse> getCurrentPlan();
+  Future<CurrentPlanResponse> getCurrentPlan();
 
-  // @GET(ApiConstants.getPlans)
-  // Future<PlansResponse> getPlans();
+  @GET(ApiConstants.getPlans)
+  Future<AllPlansResponse> getPlans();
 
-  // @POST(ApiConstants.addPlan)
-  // Future<AddPlanResponse> addPlan(@Body() Map<String, dynamic> body);
+  @POST(ApiConstants.addPlan)
+  Future<PlanResponse> addPlan(@Body() PlanRequestBody body);
 
-  // @PUT(ApiConstants.putPlan)
-  // Future<UpdatePlanResponse> updatePlan(
-  //   @Path('id') String id,
-  //   @Body() Map<String, dynamic> body,
-  // );
-  // @GET(ApiConstants.getPlan)
-  // Future<PlanDataResponse> getPlan(@Path('id') String id);
+  @PUT(ApiConstants.putPlan)
+  Future<PlanResponse> updatePlan(
+    @Path('id') String id,
+    @Body() PlanRequestBody body,
+  );
+  @GET(ApiConstants.getPlan)
+  Future<PlanResponse> getPlan(@Path('id') String id);
 
-  // @DELETE(ApiConstants.deletePlan)
-  // Future<DefaultResponse> deletePlan(@Path('id') String id);
+  @DELETE(ApiConstants.deletePlan)
+  Future<DefaultResponse> deletePlan(@Path('id') String id);
  
 }

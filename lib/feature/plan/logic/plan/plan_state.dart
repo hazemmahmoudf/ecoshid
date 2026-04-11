@@ -1,5 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import '../../data/models/plan_response.dart';
+import '../../data/models/current_plan_response.dart';
 
 part 'plan_state.freezed.dart';
 
@@ -10,7 +10,7 @@ class PlanState with _$PlanState {
   const factory PlanState.loading() = _Loading;
 
   const factory PlanState.success({
-    required PlanResponse plan,
+    required CurrentPlanResponse plan,
   }) = _Success;
 
   const factory PlanState.error({

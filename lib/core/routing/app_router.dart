@@ -50,6 +50,7 @@ import '../../feature/devices/presentation/screens/device_details_screen.dart';
 import '../../feature/onboarding/presentation/cubit/onboard_cubit.dart';
 import '../../feature/onboarding/presentation/ui/onboarding_screen.dart';
 
+import '../../feature/plan/presentation/screens/edit_plan_screen.dart';
 import '../../feature/profile/data/repos/profile_repo.dart';
 import '../../feature/profile/logic/change_password_cubit/change_password_cubit.dart';
 import '../../feature/profile/logic/profile_cubit/profile_cubit.dart';
@@ -77,6 +78,7 @@ abstract class AppRouter {
   static const kMainLayout = '/mainLayout';
   static const kDeviceDetails = '/deviceDetails';
   static const kAddPlan = '/addPlan';
+  static const kEditPlan = '/editPlan';
   static const kEditProfile = '/edit-profile';
   static const kChangePassword = '/change-password';
   static const kPrivacyPolicy = '/privacy-policy';
@@ -350,7 +352,15 @@ abstract class AppRouter {
             path: kAddPlan,
             pageBuilder: (context, state) => CustomTransitionPage(
               key: state.pageKey,
-              child: const MonthlyPlanScreen(),
+              child: const AddPlanScreen(),
+              transitionsBuilder: customNavigateAnimation,
+            ),
+          ),
+            GoRoute(
+            path: kEditPlan,
+            pageBuilder: (context, state) => CustomTransitionPage(
+              key: state.pageKey,
+              child: const EditPlanScreen(),
               transitionsBuilder: customNavigateAnimation,
             ),
           ),
