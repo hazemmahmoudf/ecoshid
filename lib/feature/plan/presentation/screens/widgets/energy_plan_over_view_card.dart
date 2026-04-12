@@ -17,10 +17,25 @@ import '../../../../home/presentation/screens/widgets/usage_tips_card.dart';
 import 'label_value_coulmn.dart';
 
 class EnergyPlanOverviewCard extends StatelessWidget {
-  const EnergyPlanOverviewCard({super.key});
+  final dynamic planResponse;
+
+  const EnergyPlanOverviewCard({super.key, this.planResponse});
 
   @override
   Widget build(BuildContext context) {
+    // Use default values when plan response is null (for Skeletonizer loading)
+    final planData = planResponse?.data;
+    final projection = planResponse?.projection;
+    final alerts = planResponse?.alerts;
+
+    // Default values with null safety
+    final maxKwh = planData?.maxKwh ?? 350.0;
+    final currentUsage = planData?.currentUsage ?? 0.0;
+    final maxCost = planData?.maxCost ?? 0.0;
+    final progress = planData?.progress ?? 0.0;
+    final dailyAverage = projection?.dailyAverage ?? 0.0;
+    final remainingKwh = (maxKwh - currentUsage).clamp(0.0, double.infinity);
+
     return Container(
       decoration: kBoxDecoration(
         boxShadowColor: AppColors.primaryColor.withOpacity(0.1),
@@ -50,17 +65,17 @@ class EnergyPlanOverviewCard extends StatelessWidget {
                 Expanded(
                   child: Column(
                     children: [
-                      const InfoTile(
+                      InfoTile(
                         type: "",
                         label: 'Average Daily Use',
-                        value: '12.5 kWh',
+                        value: '${dailyAverage.toStringAsFixed(2)} kWh',
                         icon: AppIcons.power,
                       ),
                       Gap(14.h),
-                      const InfoTile(
+                      InfoTile(
                         type: "",
                         label: 'Estimated Cost',
-                        value: '4.75 EGP',
+                        value: '${((currentUsage / maxKwh) * maxCost).toStringAsFixed(2)} EGP',
                         icon: AppIcons.money,
                       ),
                       Gap(14.h),
@@ -86,9 +101,9 @@ class EnergyPlanOverviewCard extends StatelessWidget {
                       width: 155,
                       height: 175,
                       child: PresentIndicator(
-                        percent: 0.7,
+                        percent: (progress / 100).clamp(0.0, 1.0),
                         label: 'Complete',
-                        value: '70 %',
+                        value: '${progress.toStringAsFixed(0)}%',
                         radius: 65.r,
                       ),
                     ),
@@ -99,23 +114,28 @@ class EnergyPlanOverviewCard extends StatelessWidget {
 
             Gap(24.h),
 
-            const Row(
+            Row(
               mainAxisAlignment: MainAxisAlignment.spaceAround,
               children: [
-                LabelValueColumn(label: 'Limit', value: '350 kWh'),
-                LabelValueColumn(label: 'Used', value: '245 kWh'),
-                LabelValueColumn(label: 'Remaining', value: '105 kWh'),
+                LabelValueColumn(
+                  label: 'Limit',
+                  value: '${maxKwh.toStringAsFixed(0)} kWh',
+                ),
+                LabelValueColumn(
+                  label: 'Used',
+                  value: '${currentUsage.toStringAsFixed(2)} kWh',
+                ),
+                LabelValueColumn(
+                  label: 'Remaining',
+                  value: '${remainingKwh.toStringAsFixed(2)} kWh',
+                ),
               ],
             ),
 
             Gap(24.h),
 
-            const UsageTipsCard(
-              tips: [
-                'You’ve used 70% of your monthly limit.',
-                'Keep saving to avoid extra charges.',
-                'Current Plan: (350 kWh / month).',
-              ],
+            UsageTipsCard(
+              tips: _buildDynamicTips(planData, projection, alerts),
             ),
             Gap(20.h),
             CustomButton(
@@ -150,5 +170,40 @@ class EnergyPlanOverviewCard extends StatelessWidget {
         ),
       ),
     );
+  }
+
+  /// Build dynamic tips based on plan data and alerts
+  List<String> _buildDynamicTips(
+    dynamic planData,
+    dynamic projection,
+    dynamic alerts,
+  ) {
+    final List<String> tips = [];
+    final progress = planData?.progress ?? 0.0;
+    final maxKwh = planData?.maxKwh ?? 350.0;
+    final progressPercent = progress.toStringAsFixed(0);
+
+    // Tip 1: Based on current progress
+    tips.add('You\'ve used $progressPercent% of your monthly limit.');
+
+    // Tip 2: Based on alerts
+    if (alerts?.exceedingLimit == true) {
+      tips.add(
+        '⚠️ Warning: You\'re exceeding your monthly limit. Reduce usage to avoid extra charges.',
+      );
+    } else if (alerts?.nearLimit == true) {
+      tips.add(
+        '⚠️ Caution: You\'re approaching your monthly limit. Monitor usages carefully.',
+      );
+    } else if (alerts?.completedEarly == true) {
+      tips.add('✓ Great job! You completed your plan early this month.');
+    } else {
+      tips.add('Keep saving to avoid extra charges.');
+    }
+
+    // Tip 3: Current plan limit
+    tips.add('Current Plan: (${maxKwh.toStringAsFixed(0)} kWh / month).');
+
+    return tips;
   }
 }

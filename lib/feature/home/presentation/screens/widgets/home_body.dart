@@ -12,6 +12,9 @@ import 'package:skeletonizer/skeletonizer.dart';
 
 import '../../../../../core/routing/app_router.dart';
 import '../../../../../core/widgets/no_device_widget.dart';
+import '../../../../plan/logic/plan/plan_cubit.dart';
+import '../../../../plan/logic/plan/plan_state.dart';
+import '../../../../plan/presentation/screens/widgets/no_plan_widget.dart';
 import '../../../logic/home/home_cubit.dart';
 import '../../../logic/home/home_state.dart';
 import '../../../../devices/logic/device/device_cubit.dart';
@@ -23,10 +26,22 @@ import 'device_usage_header.dart';
 import 'monthly_plan_card.dart';
 import 'welcome_card.dart';
 
-class HomeBody extends StatelessWidget {
+class HomeBody extends StatefulWidget {
   final bool isNewUser;
 
   const HomeBody({super.key, this.isNewUser = false});
+
+  @override
+  State<HomeBody> createState() => _HomeBodyState();
+}
+
+class _HomeBodyState extends State<HomeBody> {
+  @override
+  void initState() {
+    super.initState();
+    // Fetch plan data when widget initializes (like PlanBody does)
+    context.read<PlanCubit>().getCurrentPlan();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -94,9 +109,10 @@ class HomeBody extends StatelessWidget {
             consumption: dashboardResponse?.data.consumption,
           ),
           SizedBox(height: 32.h),
-          MonthlyPlanCard(
-            planLimit: dashboardResponse?.data.consumption.planLimit,
-            planProgress: dashboardResponse?.data.consumption.planProgress,
+          // Show plan card or no-plan widget based on plan data
+          _buildPlanSection(
+            dashboardResponse?.data.consumption.planLimit,
+            dashboardResponse?.data.consumption.planProgress,
           ),
           SizedBox(height: 22.h),
           const DeviceUsageHeader(),
@@ -115,6 +131,38 @@ class HomeBody extends StatelessWidget {
           SizedBox(height: 50.h),
         ],
       ),
+    );
+  }
+
+  /// Build plan section: Show MonthlyPlanCard if plan exists, NoPlanWidget if not
+  /// Uses PlanCubit state to determine plan availability (same as Plan screen)
+  Widget _buildPlanSection(dynamic planLimit, dynamic planProgress) {
+    return BlocBuilder<PlanCubit, PlanState>(
+      builder: (context, planState) {
+        return planState.when(
+          initial: () => Skeletonizer(
+            enabled: true,
+            child: const MonthlyPlanCard(),
+          ),
+          loading: () => Skeletonizer(
+            enabled: true,
+            child: const MonthlyPlanCard(),
+          ),
+          success: (planResponse) {
+            // Plan data exists, show MonthlyPlanCard
+            return MonthlyPlanCard(
+              planLimit: planLimit,
+              planProgress: planProgress,
+            );
+          },
+          error: (message) {
+            // No plan found or error, show compact NoPlanWidget
+            return const NoPlanWidget(
+              isCompact: true,
+            );
+          },
+        );
+      },
     );
   }
 }

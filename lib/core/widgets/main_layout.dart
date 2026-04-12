@@ -6,6 +6,7 @@ import '../../feature/auth/logic/login_cubit/auth_cubit.dart';
 import '../../feature/devices/logic/category/category_cubit.dart';
 import '../../feature/devices/logic/device/device_cubit.dart';
 import '../../feature/devices/logic/location/location_cubit.dart';
+import '../../feature/plan/logic/plan/plan_cubit.dart';
 import '../../feature/profile/logic/profile_cubit/profile_cubit.dart';
 import '../../feature/reports/presentation/cubit/reports_cubit.dart';
 import '../di/dependency_injection.dart';
@@ -37,6 +38,7 @@ class _MainLayoutState extends State<MainLayout> {
   late final ReportsCubit _reportsCubit;
   late final AuthCubit _authCubit;
   late final HomeCubit _homeCubit;
+  late final PlanCubit _planCubit;
 
   @override
   void initState() {
@@ -47,6 +49,7 @@ class _MainLayoutState extends State<MainLayout> {
     _locationCubit = getIt<LocationCubit>()..getLocations();
     _profileCubit = getIt<ProfileCubit>();
     _reportsCubit = getIt<ReportsCubit>();
+    _planCubit = getIt<PlanCubit>();
     _homeCubit = getIt<HomeCubit>();
   }
 
@@ -56,6 +59,8 @@ class _MainLayoutState extends State<MainLayout> {
     _profileCubit.close();
     _reportsCubit.close();
     _authCubit.close();
+    _planCubit.close();
+
     super.dispose();
   }
 
@@ -69,7 +74,8 @@ class _MainLayoutState extends State<MainLayout> {
         BlocProvider.value(value: _locationCubit),
         BlocProvider.value(value: _profileCubit),
         BlocProvider.value(value: _reportsCubit),
-        BlocProvider.value(value: _homeCubit)
+        BlocProvider.value(value: _homeCubit),
+        BlocProvider.value(value: _planCubit),
       ],
       child: MainLayoutView(
         initialIndex: widget.initialIndex,
