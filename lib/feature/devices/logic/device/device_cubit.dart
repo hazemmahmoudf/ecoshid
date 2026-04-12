@@ -88,7 +88,7 @@ class DeviceCubit extends Cubit<DeviceState> {
     result.when(
       success: (updatedResponse) {
         final List<DeviceModel> updatedAllDevices = state.allDevices
-            .map((d) => d.id == deviceId ? updatedResponse.data : d)
+            .map((d) => d.id == deviceId ? updatedResponse.data! : d)
             .toList();
 
         emit(
@@ -170,21 +170,23 @@ class DeviceCubit extends Cubit<DeviceState> {
         );
 
         updatedMap[deviceId] = RequestState.success;
+
+        if (device.data == null) return;
         final updatedList = state.allDevices.map((d) {
           if (d.id == deviceId) {
             return DeviceModel(
               id: d.id,
-              name: device.data.name ?? d.name,
-              status: device.data.status ?? d.status,
+              name: device.data?.name ?? d.name,
+              status: device.data?.status ?? d.status,
               category: d.category,
               location: d.location,
-              deviceId: device.data.deviceId ?? d.deviceId,
-              description: device.data.description?? d.description,
-              userId: device.data.userId?? d.userId,
-              isOnline: device.data.isOnline?? d.isOnline,
-              createdAt: device.data.createdAt,
-              updatedAt: device.data.updatedAt,
-              thresholds: device.data.thresholds,
+              deviceId: device.data?.deviceId ?? d.deviceId,
+              description: device.data?.description?? d.description,
+              userId: device.data?.userId?? d.userId,
+              isOnline: device.data?.isOnline?? d.isOnline,
+              createdAt: device.data!.createdAt,
+              updatedAt: device.data!.updatedAt,
+              thresholds: device.data!.thresholds,
             );
           }
           return d;
