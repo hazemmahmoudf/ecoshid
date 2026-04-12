@@ -182,4 +182,56 @@ static String? title(String? value) {
   return null;
 }
 
+// ================= Plan Validators =================
+
+/// Validate positive number (cost and limit)
+static String? positiveNumber(String? value, {String fieldName = 'Value'}) {
+  final v = _noSpaces(value);
+  if (v.isEmpty) return "Enter $fieldName";
+  
+  final number = double.tryParse(v);
+  if (number == null) return "$fieldName must be a number";
+  if (number <= 0) return "$fieldName must be greater than 0";
+  
+  return null;
+}
+
+/// Validate plan month selection
+/// Business rules:
+/// - Day must be 1-5 only (billing period start days)
+/// - Year: current year ✓, future years ✓, past years ✗
+/// - Month: if year=current, month ≥ current month; if year > current, all months allowed
+/// - Validation is separate from date picker constraints
+static String? planMonth(String? value) {
+  final v = _noSpaces(value);
+  if (v.isEmpty) return "Select a plan month";
+
+  final regex = RegExp(r'^\d{4}-\d{2}-\d{2}$');
+  if (!regex.hasMatch(v)) return "Invalid date format";
+
+  try {
+    final selectedDate = DateTime.parse(v);
+    final now = DateTime.now();
+    
+    // Rule 1: Day must be only 1-5 (billing period start days)
+    if (selectedDate.day < 1 || selectedDate.day > 5) {
+      return "Plan day must be between 1 and 5";
+    }
+    
+    // Rule 2: Year cannot be in the past
+    if (selectedDate.year < now.year) {
+      return "Cannot set plan for past year";
+    }
+    
+    // Rule 3: If year is current year, month must be >= current month
+    if (selectedDate.year == now.year && selectedDate.month < now.month) {
+      return "Cannot set plan for past month in current year";
+    }
+    
+    return null;
+  } catch (_) {
+    return "Invalid date";
+  }
+}
+
 }

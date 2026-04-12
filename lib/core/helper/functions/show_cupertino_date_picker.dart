@@ -6,12 +6,12 @@ void showCupertinoDatePickerFlexible({
   required TextEditingController controller,
   required void Function(String) onDateSelected,
   String initialDateIso = '',
+  final bool isBOD = true, // Not used in this implementation but can be utilized for future enhancements
 }) {
   DateTime selectedDate = initialDateIso.isNotEmpty
       ? DateTime.tryParse(initialDateIso) ??
             DateTime.now().subtract(const Duration(days: 365 * 18))
       : DateTime.now().subtract(const Duration(days: 365 * 18));
-
   showModalBottomSheet(
     context: context,
     backgroundColor: const Color.fromARGB(255, 7, 48, 25),
@@ -56,7 +56,10 @@ void showCupertinoDatePickerFlexible({
               child: CupertinoDatePicker(
                 mode: CupertinoDatePickerMode.date,
                 initialDateTime: selectedDate,
-                maximumDate: DateTime.now(),
+                // Allow selecting future dates (up to 10 years from now)
+                // Validation logic in Validators.planMonth() handles business rules
+               maximumDate: isBOD ==false ? DateTime.now().add(const Duration(days: 365 * 10)) : DateTime.now(),
+                // Allow selecting dates from 1900 onwards
                 minimumDate: DateTime(1900),
                 onDateTimeChanged: (date) {
                   selectedDate = date;

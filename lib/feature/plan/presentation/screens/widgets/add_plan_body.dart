@@ -1,43 +1,46 @@
-// ignore_for_file: deprecated_member_use, avoid_print
+// ignore_for_file: deprecated_member_use, avoid_print, use_build_context_synchronously
 
 import 'package:ecoshid/core/widgets/app_Text_field.dart';
 import 'package:ecoshid/core/widgets/app_background.dart';
 import 'package:ecoshid/core/widgets/custom_app_bar.dart';
 import 'package:ecoshid/core/widgets/custom_button.dart';
+import 'package:ecoshid/core/widgets/custom_snackbar.dart';
+import 'package:ecoshid/core/widgets/error_text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 import 'package:skeletonizer/skeletonizer.dart';
+import 'package:gap/gap.dart';
+import '../../../../../core/helper/functions/show_cupertino_date_picker.dart';
+import '../../../../../core/utils/validators.dart';
 import 'this_month_usage.dart';
 import '../../../logic/plan/plan_cubit.dart';
 import '../../../logic/plan/plan_state.dart';
-
-enum LimitType { kwh, cost }
+import '../../../logic/add_plan/add_plan_cubit.dart';
+import '../../../logic/add_plan/add_plan_state.dart';
+export '../../../logic/add_plan/add_plan_cubit.dart' show LimitType;
 
 class AddPlanBody extends StatefulWidget {
-  const AddPlanBody({super.key});
+  final GlobalKey<FormState> formKey;
+
+  const AddPlanBody({
+    super.key,
+    required this.formKey,
+  });
 
   @override
   State<AddPlanBody> createState() => _AddPlanBodyState();
 }
 
 class _AddPlanBodyState extends State<AddPlanBody> {
-  LimitType? selectedType = LimitType.cost; // Default selection: "Set Your Cost"
-  TextEditingController controller = TextEditingController();
-
   @override
   void initState() {
     super.initState();
-    // CRITICAL: Fetch the current plan data when screen loads
+    // Fetch current plan data when screen loads
     WidgetsBinding.instance.addPostFrameCallback((_) {
       context.read<PlanCubit>().getCurrentPlan();
     });
-  }
-
-  @override
-  void dispose() {
-    controller.dispose();
-    super.dispose();
   }
 
   @override
@@ -47,26 +50,26 @@ class _AddPlanBodyState extends State<AddPlanBody> {
         return planState.when(
           initial: () {
             print('🔵 PlanCubit State: INITIAL');
-            return _buildAddPlanUI(context, null, isLoading: true);
+            return _buildUI(context, null, isLoading: true);
           },
           loading: () {
             print('⏳ PlanCubit State: LOADING');
-            return _buildAddPlanUI(context, null, isLoading: true);
+            return _buildUI(context, null, isLoading: true);
           },
           success: (planResponse) {
             print('✅ PlanCubit State: SUCCESS - Data received');
-            return _buildAddPlanUI(context, planResponse, isLoading: false);
+            return _buildUI(context, planResponse, isLoading: false);
           },
           error: (message) {
             print('❌ PlanCubit State: ERROR - $message');
-            return _buildAddPlanUI(context, null, isLoading: false);
+            return _buildUI(context, null, isLoading: false);
           },
         );
       },
     );
   }
 
-  Widget _buildAddPlanUI(BuildContext context, dynamic planResponse,
+  Widget _buildUI(BuildContext context, dynamic planResponse,
       {bool isLoading = false}) {
     return Scaffold(
       resizeToAvoidBottomInset: true,
@@ -90,74 +93,188 @@ class _AddPlanBodyState extends State<AddPlanBody> {
   }
 
   Widget _buildFormContent(BuildContext context, dynamic planResponse) {
-    return Column(
-      children: [
-        // Explicit back button with true visibility
-        CustomAppBar(
-          label: 'Add Plan',
-          showBackIcon: true,
-          isPlanScreen: false, // Don't show add button on this screen
-        ),
-        SizedBox(height: 48.h),
-        ThisMonthUsage(planResponse: planResponse),
-        SizedBox(height: 32.h),
-        Column(
+    final addPlanCubit = context.read<AddPlanCubit>();
+
+    return BlocListener<AddPlanCubit, AddPlanState>(
+      listener: (context, state) {
+        state.when(
+          initial: () {},
+          loading: () {},
+          success: (plan) {
+            // Show success message
+            CustomSnackBar.showSuccess(
+              context,
+              'Plan added successfully!',
+            );
+            // Navigate back after short delay
+            Future.delayed(const Duration(seconds: 1), () {
+              if (mounted) {
+                if (GoRouter.of(context).canPop()) {
+                  GoRouter.of(context).pop();
+                }
+              }
+            });
+          },
+          error: (message) {
+            // Error will be displayed via ErrorText widget in the form
+            // No snackbar needed
+          },
+        );
+      },
+      child: Form(
+        key: widget.formKey,
+        child: Column(
           children: [
-            const AppTextField(
-              label: 'Set your month',
-              hint: 'Set your month',
+            // App Bar
+            CustomAppBar(
+              label: 'Add Plan',
+              showBackIcon: true,
+              isPlanScreen: false,
             ),
-            SizedBox(height: 20.h),
-            // Set Your Cost FIRST (default selected)
-            RadioListTile<LimitType>(
-              title: const Text("Set your cost (EGP)"),
-              value: LimitType.cost,
-              groupValue: selectedType,
-              onChanged: (value) {
-                setState(() {
-                  selectedType = value;
-                  controller.clear();
-                });
-              },
+            Gap(48.h),
+
+            // Month Usage Widget
+            ThisMonthUsage(planResponse: planResponse),
+            Gap(32.h),
+
+            // Form Fields
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                // ===== MONTH FIELD =====
+                AppTextField(
+                  label: 'Plan Month',
+                  hint: 'Select month',
+                  controller: addPlanCubit.monthController,
+                  readOnly: true,
+                  onTap: () {
+                    showCupertinoDatePickerFlexible(
+                      isBOD: false,
+                      context: context,
+                      controller: addPlanCubit.monthController,
+                      initialDateIso: addPlanCubit.monthForApi,
+                      onDateSelected: (isoDate) {
+                        addPlanCubit.monthForApi = isoDate;
+                      },
+                    );
+                  },
+                  validator: (_) => Validators.planMonth(addPlanCubit.monthForApi),
+                ),
+                Gap(20.h),
+
+                // ===== PLAN TYPE SELECTION =====
+                Text(
+                  'Choose your plan type',
+                  style: Theme.of(context).textTheme.headlineSmall,
+                ),
+                Gap(12.h),
+
+                // Cost Option (Default)
+                RadioListTile<LimitType>(
+                  title: const Text("Set your cost (EGP)"),
+                  subtitle: const Text("Fixed monthly budget"),
+                  value: LimitType.cost,
+                  groupValue: addPlanCubit.selectedType,
+                  onChanged: (value) {
+                    setState(() {
+                      addPlanCubit.changePlanType(LimitType.cost);
+                      // Reset form validation state when switching types
+                      widget.formKey.currentState?.reset();
+                    });
+                  },
+                ),
+
+                // Limit Option
+                RadioListTile<LimitType>(
+                  title: const Text("Set your limit (KWh)"),
+                  subtitle: const Text("Maximum energy usage"),
+                  value: LimitType.kwh,
+                  groupValue: addPlanCubit.selectedType,
+                  onChanged: (value) {
+                    setState(() {
+                      addPlanCubit.changePlanType(LimitType.kwh);
+                      // Reset form validation state when switching types
+                      widget.formKey.currentState?.reset();
+                    });
+                  },
+                ),
+                Gap(20.h),
+
+                // ===== INPUT FIELD (Dynamic based on selection) =====
+                if (addPlanCubit.selectedType == LimitType.cost)
+                  AppTextField(
+                    label: 'Monthly Cost (EGP)',
+                    hint: 'e.g. 500',
+                    controller: addPlanCubit.costController,
+                    keyboardType:
+                        const TextInputType.numberWithOptions(decimal: true),
+                    validator: (value) =>
+                        Validators.positiveNumber(value, fieldName: 'Cost'),
+                  )
+                else
+                  AppTextField(
+                    label: 'Monthly Limit (KWh)',
+                    hint: 'e.g. 350',
+                    controller: addPlanCubit.limitController,
+                    keyboardType:
+                        const TextInputType.numberWithOptions(decimal: true),
+                    validator: (value) =>
+                        Validators.positiveNumber(value, fieldName: 'Limit'),
+                  ),
+                Gap(24.h),
+
+                // ===== SUBMIT BUTTON =====
+                BlocBuilder<AddPlanCubit, AddPlanState>(
+                  builder: (context, state) {
+                    final isLoading = state.maybeWhen(
+                      loading: () => true,
+                      orElse: () => false,
+                    );
+                    
+                    final errorMessage = state.maybeWhen(
+                      error: (message) => message,
+                      orElse: () => null,
+                    );
+                    
+                    return Column(
+                      children: [
+                        CustomButton(
+                          isLoading: isLoading,
+                          expand: true,
+                          onPressed: isLoading
+                              ? null
+                              : () {
+                                  // Clear any previous error when attempting new submission
+                                  context.read<AddPlanCubit>().clearError();
+                                  
+                                  if (!widget.formKey.currentState!.validate()) {
+                                    return;
+                                  }
+                                  context.read<AddPlanCubit>().submitPlan();
+                                },
+                          child: Text(
+                            'Save Plan',
+                            style: Theme.of(context).textTheme.headlineMedium,
+                          ),
+                        ),
+                        // Display error message if present
+                        if (errorMessage != null)
+                          Column(
+                            children: [
+                              Gap(12.h),
+                              ErrorText(message: errorMessage),
+                            ],
+                          ),
+                      ],
+                    );
+                  },
+                ),
+                Gap(60.h),
+              ],
             ),
-            // Set Your Limit SECOND
-            RadioListTile<LimitType>(
-              title: const Text("Set your limit (KWh)"),
-              value: LimitType.kwh,
-              groupValue: selectedType,
-              onChanged: (value) {
-                setState(() {
-                  selectedType = value;
-                  controller.clear();
-                });
-              },
-            ),
-            SizedBox(height: 20.h),
-            if (selectedType != null)
-              AppTextField(
-                label: selectedType == LimitType.cost
-                    ? 'Enter Cost (EGP)'
-                    : 'Enter KWh',
-                hint: selectedType == LimitType.cost
-                    ? 'e.g. 500 EGP'
-                    : 'e.g. 150 KWh',
-                controller: controller,
-              ),
-            SizedBox(height: 24.h),
-            CustomButton(
-              onPressed: () {
-                print("Type: $selectedType");
-                print("Value: ${controller.text}");
-              },
-              child: Text(
-                'Save Plan',
-                style: Theme.of(context).textTheme.headlineMedium,
-              ),
-            ),
-            SizedBox(height: 48.h),
           ],
         ),
-      ],
+      ),
     );
   }
 }

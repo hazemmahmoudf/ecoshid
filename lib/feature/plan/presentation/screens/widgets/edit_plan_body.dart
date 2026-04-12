@@ -7,7 +7,7 @@ import '../../../../../core/widgets/app_Text_field.dart';
 import '../../../../../core/widgets/app_background.dart';
 import '../../../../../core/widgets/custom_app_bar.dart';
 import '../../../../../core/widgets/custom_button.dart';
-import 'add_plan_body.dart';
+import '../../../logic/add_plan/add_plan_cubit.dart';
 class EditPlanBody extends StatefulWidget {
   const EditPlanBody({super.key});
 
