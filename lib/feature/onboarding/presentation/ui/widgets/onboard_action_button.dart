@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:shared_preferences/shared_preferences.dart';
  
 import '../../../../../core/routing/app_router.dart';
 import '../../cubit/onboard_cubit.dart';
@@ -18,10 +19,15 @@ class OnboardActionButton extends StatelessWidget {
       builder: (context, state) {
         final cubit = context.read<OnboardCubit>();
         return CustomButton(
-          onPressed: () {
+          onPressed: () async {
             HapticFeedback.heavyImpact();
             if (state.index == 2) {
-              context.go( AppRouter.kLogin);
+              // Mark onboarding as completed
+              final prefs = await SharedPreferences.getInstance();
+              await prefs.setBool('has_seen_onboarding', true);
+              if (context.mounted) {
+                context.go(AppRouter.kLogin);
+              }
               return;
             }
             final newIndex = state.index + 1;
