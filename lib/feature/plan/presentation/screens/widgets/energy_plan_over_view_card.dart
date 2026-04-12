@@ -139,19 +139,6 @@ class EnergyPlanOverviewCard extends StatelessWidget {
             ),
             Gap(20.h),
             CustomButton(
-              onPressed: () {
-                context.push(AppRouter.kAddPlan);
-              },
-              child: Text(
-                'Add Plan',
-                style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                  color: Colors.white,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-            ),
-            SizedBox(height: 12.h),
-            CustomButton(
               isActive: false,
               color: AppColors.bgCardColor,
               borderWidth: 1,

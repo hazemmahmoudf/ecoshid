@@ -4,12 +4,20 @@ import '../../../../../core/constants/app_colors.dart';
 import '../../../../../core/widgets/present_indicator.dart';
 
 class ThisMonthUsage extends StatelessWidget {
+  final dynamic planResponse;
+
   const ThisMonthUsage({
     super.key,
+    this.planResponse,
   });
 
   @override
   Widget build(BuildContext context) {
+    // Use dynamic values from planResponse or defaults
+    final planData = planResponse?.data;
+    final maxKwh = planData?.maxKwh ?? 350.0;
+    final maxCost = planData?.maxCost ?? 750.0;
+    final progress = planData?.progress ?? 0.0;
     return Container(
       decoration: BoxDecoration(
         color: Colors.white.withAlpha(10),
@@ -38,11 +46,11 @@ class ThisMonthUsage extends StatelessWidget {
                 Column(
                   children: [
                     Text(
-                      'Power Used:',
+                      'Power Limit:',
                       style: Theme.of(context).textTheme.bodyMedium,
                     ),
                     Text(
-                      '350 kWh',
+                      '${maxKwh.toStringAsFixed(2)} kWh',
                       style: Theme.of(context).textTheme.headlineMedium,
                     ),
                     SizedBox(height: 16.h),
@@ -51,15 +59,15 @@ class ThisMonthUsage extends StatelessWidget {
                       style: Theme.of(context).textTheme.bodyMedium,
                     ),
                     Text(
-                      '750 EGP',
+                      '${(maxCost).toStringAsFixed(2)} EGP',
                       style: Theme.of(context).textTheme.headlineMedium,
                     ),
                   ],
                 ),
-                const PresentIndicator(
-                  percent: 0.7,
+                PresentIndicator(
+                  percent: (progress / 100).clamp(0.0, 1.0),
                   label: 'Complete',
-                  value: '70 %',
+                  value: '${progress.toStringAsFixed(0)}%',
                   radius: 80,
                 ),
               ],

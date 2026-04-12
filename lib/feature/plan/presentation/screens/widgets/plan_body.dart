@@ -99,7 +99,10 @@ Widget _planBody(
   // Show NoPlanWidget if no plan exists
   if ((planResponse == null && errorMessage != null) || planResponse == null) {
     return NoPlanWidget(
-      appBar: const CustomAppBar(label: 'My Energy Plan', showBackIcon: false),
+      appBar: const CustomAppBar(
+        label: 'My Energy Plan',
+        showBackIcon: false,
+      ),
     );
   }
 
@@ -107,7 +110,11 @@ Widget _planBody(
     physics: const AlwaysScrollableScrollPhysics(),
     child: Column(
       children: [
-        const CustomAppBar(label: 'My Energy Plan', showBackIcon: false),
+        const CustomAppBar(
+          label: 'My Energy Plan',
+          showBackIcon: false,
+          isPlanScreen: true,
+        ),
         SizedBox(height: 24.h),
         EnergyPlanOverviewCard(planResponse: planResponse),
         TipsWidget(messageRecommendation: planResponse.recommendation ?? ''),
@@ -123,7 +130,10 @@ Widget _buildSkeletonContent(BuildContext context) {
     physics: const AlwaysScrollableScrollPhysics(),
     child: Column(
       children: [
-        const CustomAppBar(label: 'My Energy Plan', showBackIcon: false),
+        const CustomAppBar(
+          label: 'My Energy Plan',
+          showBackIcon: false,
+        ),
         SizedBox(height: 24.h),
         const EnergyPlanOverviewCard(planResponse: null),
         const TipsWidget(),

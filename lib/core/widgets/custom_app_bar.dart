@@ -14,12 +14,14 @@ class CustomAppBar extends StatelessWidget {
     super.key,
     this.showBackIcon = true,
     this.isDevices = false, this.onTap,
+    this.isPlanScreen = false,
   });
 
   final String label;
   final bool showBackIcon;
   final bool isDevices;
   final void Function()? onTap;
+  final bool isPlanScreen;
 
   @override
   Widget build(BuildContext context) {
@@ -60,9 +62,10 @@ class CustomAppBar extends StatelessWidget {
           ),
 
           /// Add Button
-          if (isDevices)
+          if (isDevices || isPlanScreen==true)
             GestureDetector(
               onTap: () {
+                isPlanScreen==true? context.push(AppRouter.kAddPlan):
                 context.push('${AppRouter.kMainLayout}${AppRouter.kAddNewDevice}');
               },
               child: Container(
