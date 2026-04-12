@@ -1,5 +1,6 @@
 // ignore_for_file: deprecated_member_use, avoid_print, use_build_context_synchronously
 
+import 'package:ecoshid/core/constants/app_colors.dart';
 import 'package:ecoshid/core/widgets/app_Text_field.dart';
 import 'package:ecoshid/core/widgets/app_background.dart';
 import 'package:ecoshid/core/widgets/custom_app_bar.dart';
@@ -19,7 +20,7 @@ import '../../../logic/plan/plan_cubit.dart';
 import '../../../logic/plan/plan_state.dart';
 import '../../../logic/add_plan/add_plan_cubit.dart';
 import '../../../logic/add_plan/add_plan_state.dart';
-export '../../../logic/add_plan/add_plan_cubit.dart' show LimitType;
+export '../../../logic/add_plan/add_plan_cubit.dart';
 
 class AddPlanBody extends StatefulWidget {
   final GlobalKey<FormState> formKey;
@@ -49,19 +50,15 @@ class _AddPlanBodyState extends State<AddPlanBody> {
       builder: (context, planState) {
         return planState.when(
           initial: () {
-            print('🔵 PlanCubit State: INITIAL');
             return _buildUI(context, null, isLoading: true);
           },
           loading: () {
-            print('⏳ PlanCubit State: LOADING');
             return _buildUI(context, null, isLoading: true);
           },
           success: (planResponse) {
-            print('✅ PlanCubit State: SUCCESS - Data received');
             return _buildUI(context, planResponse, isLoading: false);
           },
           error: (message) {
-            print('❌ PlanCubit State: ERROR - $message');
             return _buildUI(context, null, isLoading: false);
           },
         );
@@ -172,7 +169,7 @@ class _AddPlanBodyState extends State<AddPlanBody> {
                 // Cost Option (Default)
                 RadioListTile<LimitType>(
                   title: const Text("Set your cost (EGP)"),
-                  subtitle: const Text("Fixed monthly budget"),
+                  activeColor: AppColors.primaryColor,
                   value: LimitType.cost,
                   groupValue: addPlanCubit.selectedType,
                   onChanged: (value) {
@@ -183,11 +180,10 @@ class _AddPlanBodyState extends State<AddPlanBody> {
                     });
                   },
                 ),
-
                 // Limit Option
                 RadioListTile<LimitType>(
                   title: const Text("Set your limit (KWh)"),
-                  subtitle: const Text("Maximum energy usage"),
+                  activeColor: AppColors.primaryColor,
                   value: LimitType.kwh,
                   groupValue: addPlanCubit.selectedType,
                   onChanged: (value) {

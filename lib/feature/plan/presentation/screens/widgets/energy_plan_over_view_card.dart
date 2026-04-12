@@ -2,18 +2,17 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:go_router/go_router.dart';
 import 'package:gap/gap.dart';
 
 import '../../../../../core/constants/app_colors.dart';
 import '../../../../../core/constants/app_icons.dart';
 import '../../../../../core/constants/data_constants.dart';
 import '../../../../../core/helper/functions/box_decoation.dart';
-import '../../../../../core/routing/app_router.dart';
 import '../../../../../core/widgets/custom_button.dart';
 import '../../../../../core/widgets/info_tile.dart';
 import '../../../../../core/widgets/present_indicator.dart';
 import '../../../../home/presentation/screens/widgets/usage_tips_card.dart';
+import 'edit_plan_bottom_sheet.dart';
 import 'label_value_coulmn.dart';
 
 class EnergyPlanOverviewCard extends StatelessWidget {
@@ -143,7 +142,13 @@ class EnergyPlanOverviewCard extends StatelessWidget {
               color: AppColors.bgCardColor,
               borderWidth: 1,
               onPressed: () {
-                context.push(AppRouter.kEditPlan);
+                // Show edit plan bottom sheet with current values
+                showEditPlanBottomSheet(
+                  context: context,
+                  planId: planData?.id ?? '',
+                  currentCost: maxCost,
+                  currentLimit: maxKwh,
+                );
               },
               child: Text(
                 'Edit Plan',

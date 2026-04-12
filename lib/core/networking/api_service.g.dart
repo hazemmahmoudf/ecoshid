@@ -1023,7 +1023,7 @@ class _ApiService implements ApiService {
   }
 
   @override
-  Future<PlanResponse> updatePlan(String id, PlanRequestBody body) async {
+  Future<PlanResponse> updatePlan(String id, EditPlanRequestBody body) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};

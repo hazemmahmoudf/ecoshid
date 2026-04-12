@@ -1,3 +1,5 @@
+// ignore_for_file: curly_braces_in_flow_control_structures
+
 class Validators {
   // ================= Helpers =================
 
@@ -24,9 +26,12 @@ class Validators {
     if (v.isEmpty) return "Enter your password";
     if (v.length < 8) return "Password too short";
     if (!RegExp(r'\d').hasMatch(v)) return "Include at least 1 number";
-    if (!RegExp(r'[A-Z]').hasMatch(v)) return "Include at least 1 uppercase letter";
-    if (!RegExp(r'[a-z]').hasMatch(v)) return "Include at least 1 lowercase letter";
-    if (!RegExp(r'[^A-Za-z0-9]').hasMatch(v)) return "Include at least 1 special character";
+    if (!RegExp(r'[A-Z]').hasMatch(v))
+      return "Include at least 1 uppercase letter";
+    if (!RegExp(r'[a-z]').hasMatch(v))
+      return "Include at least 1 lowercase letter";
+    if (!RegExp(r'[^A-Za-z0-9]').hasMatch(v))
+      return "Include at least 1 special character";
     if (v.length > 64) return "Password too long";
     return null;
   }
@@ -39,7 +44,10 @@ class Validators {
   }
 
   // ================= Names =================
-  static final _lettersOnlyRegex = RegExp(r'^[\p{L}\s]+$', unicode: true); // ⚡ يسمح بالمسافات
+  static final _lettersOnlyRegex = RegExp(
+    r'^[\p{L}\s]+$',
+    unicode: true,
+  ); // ⚡ يسمح بالمسافات
 
   static String? name(String? value) {
     final v = _normalizeSpaces(value); // ⚡ يسمح بالمسافات
@@ -61,7 +69,10 @@ class Validators {
     if (!RegExp(r'^[A-Za-z][A-Za-z0-9._]*$').hasMatch(v)) {
       return "Use letters, numbers, dots, underscores";
     }
-    if (v.startsWith('.') || v.startsWith('_') || v.endsWith('.') || v.endsWith('_')) {
+    if (v.startsWith('.') ||
+        v.startsWith('_') ||
+        v.endsWith('.') ||
+        v.endsWith('_')) {
       return "Cannot start or end with '.' or '_'";
     }
     if (v.contains('..') || v.contains('__')) {
@@ -112,7 +123,8 @@ class Validators {
 
       int age = now.year - date.year;
       final hadBirthday =
-          now.month > date.month || (now.month == date.month && now.day >= date.day);
+          now.month > date.month ||
+          (now.month == date.month && now.day >= date.day);
       if (!hadBirthday) age--;
 
       if (age > 120) return "Invalid age";
@@ -151,87 +163,86 @@ class Validators {
     }
     return null;
   }
-  static String? validateSelector(String? value,String fieldName){
-    if(value==null|| value.trim().isEmpty){
+
+  static String? validateSelector(String? value, String fieldName) {
+    if (value == null || value.trim().isEmpty) {
       return "Please select $fieldName";
     }
     return null;
   }
 
-
   // ================= Category / Location / Badge Name =================
-static String? title(String? value) {
-  final v = _normalizeSpaces(value);
+  static String? title(String? value) {
+    final v = _normalizeSpaces(value);
 
-  if (v.isEmpty) return "Enter name";
+    if (v.isEmpty) return "Enter name";
 
-  if (v.length < 2) {
-    return "Name too short";
-  }
-
-  if (v.length > 40) {
-    return "Name too long";
-  }
-
-  final regex = RegExp(r'^[\p{L}\s]+$', unicode: true);
-
-  if (!regex.hasMatch(v)) {
-    return "Name must contain letters only";
-  }
-
-  return null;
-}
-
-// ================= Plan Validators =================
-
-/// Validate positive number (cost and limit)
-static String? positiveNumber(String? value, {String fieldName = 'Value'}) {
-  final v = _noSpaces(value);
-  if (v.isEmpty) return "Enter $fieldName";
-  
-  final number = double.tryParse(v);
-  if (number == null) return "$fieldName must be a number";
-  if (number <= 0) return "$fieldName must be greater than 0";
-  
-  return null;
-}
-
-/// Validate plan month selection
-/// Business rules:
-/// - Day must be 1-5 only (billing period start days)
-/// - Year: current year ✓, future years ✓, past years ✗
-/// - Month: if year=current, month ≥ current month; if year > current, all months allowed
-/// - Validation is separate from date picker constraints
-static String? planMonth(String? value) {
-  final v = _noSpaces(value);
-  if (v.isEmpty) return "Select a plan month";
-
-  final regex = RegExp(r'^\d{4}-\d{2}-\d{2}$');
-  if (!regex.hasMatch(v)) return "Invalid date format";
-
-  try {
-    final selectedDate = DateTime.parse(v);
-    final now = DateTime.now();
-    
-    // Rule 1: Day must be only 1-5 (billing period start days)
-    if (selectedDate.day < 1 || selectedDate.day > 5) {
-      return "Plan day must be between 1 and 5";
+    if (v.length < 2) {
+      return "Name too short";
     }
-    
-    // Rule 2: Year cannot be in the past
-    if (selectedDate.year < now.year) {
-      return "Cannot set plan for past year";
+
+    if (v.length > 40) {
+      return "Name too long";
     }
-    
-    // Rule 3: If year is current year, month must be >= current month
-    if (selectedDate.year == now.year && selectedDate.month < now.month) {
-      return "Cannot set plan for past month in current year";
+
+    final regex = RegExp(r'^[\p{L}\s]+$', unicode: true);
+
+    if (!regex.hasMatch(v)) {
+      return "Name must contain letters only";
     }
-    
+
     return null;
-  } catch (_) {
-    return "Invalid date";
   }
-}
 
+  // ================= Plan Validators =================
+
+  /// Validate positive number (cost and limit)
+  static String? positiveNumber(String? value, {String fieldName = 'Value'}) {
+    final v = _noSpaces(value);
+    if (v.isEmpty) return "Enter $fieldName";
+
+    final number = double.tryParse(v);
+    if (number == null) return "$fieldName must be a number";
+    if (number <= 0) return "$fieldName must be greater than 0";
+
+    return null;
+  }
+
+  /// Validate plan month selection
+  /// Business rules:
+  /// - Day must be 1-5 only (billing period start days)
+  /// - Year: current year ✓, future years ✓, past years ✗
+  /// - Month: if year=current, month ≥ current month; if year > current, all months allowed
+  /// - Validation is separate from date picker constraints
+  static String? planMonth(String? value) {
+    final v = _noSpaces(value);
+    if (v.isEmpty) return "Select a plan month";
+
+    final regex = RegExp(r'^\d{4}-\d{2}-\d{2}$');
+    if (!regex.hasMatch(v)) return "Invalid date format";
+
+    try {
+      final selectedDate = DateTime.parse(v);
+      final now = DateTime.now();
+
+      // Rule 1: Day must be only 1-5 (billing period start days)
+      if (selectedDate.day < 1 || selectedDate.day > 5) {
+        return "Plan day must be between 1 and 5";
+      }
+
+      // Rule 2: Year cannot be in the past
+      if (selectedDate.year < now.year) {
+        return "Cannot set plan for past year";
+      }
+
+      // Rule 3: If year is current year, month must be >= current month
+      if (selectedDate.year == now.year && selectedDate.month < now.month) {
+        return "Cannot set plan for past month in current year";
+      }
+
+      return null;
+    } catch (_) {
+      return "Invalid date";
+    }
+  }
 }

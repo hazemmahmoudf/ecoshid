@@ -64,13 +64,6 @@ class _SplashScreenState extends State<SplashScreen>
     final token = await SecureStorageService.instance.readAccessToken();
     final prefs = await SharedPreferences.getInstance();
     final role = prefs.getString('role');
-    final hasSeenOnboarding = prefs.getBool('has_seen_onboarding') ?? false;
-
-    // Debug logging
-    debugPrint('[Splash] Token: ${token?.isNotEmpty == true ? 'EXISTS' : 'NULL'}');
-    debugPrint('[Splash] HasSeenOnboarding: $hasSeenOnboarding');
-    debugPrint('[Splash] Role: $role');
-
     String nextRoute;
 
     // Check if token exists and is not empty/whitespace

@@ -3,6 +3,7 @@ import 'package:ecoshid/feature/devices/data/models/device_status_response.dart'
 import 'package:ecoshid/feature/devices/data/models/devices_response.dart';
 import 'package:ecoshid/feature/devices/data/models/update_device_request.dart';
 import 'package:ecoshid/feature/devices/data/models/update_device_response.dart';
+import 'package:ecoshid/feature/plan/data/models/edit_plan_request_body.dart';
 import 'package:ecoshid/feature/plan/data/models/plan_request_body.dart';
 import 'package:retrofit/error_logger.dart';
 import 'package:retrofit/http.dart';
@@ -200,7 +201,7 @@ abstract class ApiService {
   @PUT(ApiConstants.putPlan)
   Future<PlanResponse> updatePlan(
     @Path('id') String id,
-    @Body() PlanRequestBody body,
+    @Body() EditPlanRequestBody body,
   );
   @GET(ApiConstants.getPlan)
   Future<PlanResponse> getPlan(@Path('id') String id);
