@@ -17,8 +17,13 @@ import 'label_value_coulmn.dart';
 
 class EnergyPlanOverviewCard extends StatelessWidget {
   final dynamic planResponse;
+  final VoidCallback? onEditComplete;
 
-  const EnergyPlanOverviewCard({super.key, this.planResponse});
+  const EnergyPlanOverviewCard({
+    super.key,
+    this.planResponse,
+    this.onEditComplete,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -148,6 +153,7 @@ class EnergyPlanOverviewCard extends StatelessWidget {
                   planId: planData?.id ?? '',
                   currentCost: maxCost,
                   currentLimit: maxKwh,
+                  onEditComplete: onEditComplete,
                 );
               },
               child: Text(

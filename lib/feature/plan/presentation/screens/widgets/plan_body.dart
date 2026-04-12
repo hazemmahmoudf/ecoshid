@@ -116,7 +116,13 @@ Widget _planBody(
           isPlanScreen: true,
         ),
         SizedBox(height: 24.h),
-        EnergyPlanOverviewCard(planResponse: planResponse),
+        EnergyPlanOverviewCard(
+          planResponse: planResponse,
+          onEditComplete: () {
+            // Refresh plan data when edit is complete
+            context.read<PlanCubit>().getCurrentPlan();
+          },
+        ),
         TipsWidget(messageRecommendation: planResponse.recommendation ?? ''),
       ],
     ),

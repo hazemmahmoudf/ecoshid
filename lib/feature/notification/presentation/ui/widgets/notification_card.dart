@@ -16,7 +16,7 @@ class NotificationCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       padding: EdgeInsets.symmetric(vertical: 12.h),
-      decoration: kBoxDecoration(),
+      decoration: kBoxDecoration(hasBoxShadow: false),
       child: ListTile(
         leading: IconWidget(icon: image, borderRadius: 50.r, width: 24.w, height: 24.h,bgColor: color,),
         title: Row(

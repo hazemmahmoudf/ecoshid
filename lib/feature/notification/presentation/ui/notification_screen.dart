@@ -13,7 +13,7 @@ class NotificationScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    int items=0;
+    int items=4;
     return Scaffold(
       body: AppBackground(
         child: SafeArea(

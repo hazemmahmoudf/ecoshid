@@ -27,6 +27,7 @@ void showEditPlanBottomSheet({
   required String planId,
   required double currentCost,
   required double currentLimit,
+  VoidCallback? onEditComplete,
 }) {
   showModalBottomSheet(
     context: context,
@@ -39,6 +40,7 @@ void showEditPlanBottomSheet({
         planId: planId,
         currentCost: currentCost,
         currentLimit: currentLimit,
+        onEditComplete: onEditComplete,
       ),
     ),
   );
@@ -48,12 +50,14 @@ class EditPlanBottomSheet extends StatefulWidget {
   final String planId;
   final double currentCost;
   final double currentLimit;
+  final VoidCallback? onEditComplete;
 
   const EditPlanBottomSheet({
     super.key,
     required this.planId,
     required this.currentCost,
     required this.currentLimit,
+    this.onEditComplete,
   });
 
   @override
@@ -74,6 +78,7 @@ class _EditPlanBottomSheetState extends State<EditPlanBottomSheet> {
         formKey: _formKey,
         currentCost: widget.currentCost,
         currentLimit: widget.currentLimit,
+        onEditComplete: widget.onEditComplete,
       ),
     );
   }
@@ -83,12 +88,14 @@ class EditPlanBottomSheetContent extends StatefulWidget {
   final GlobalKey<FormState> formKey;
   final double currentCost;
   final double currentLimit;
+  final VoidCallback? onEditComplete;
 
   const EditPlanBottomSheetContent({
     super.key,
     required this.formKey,
     required this.currentCost,
     required this.currentLimit,
+    this.onEditComplete,
   });
 
   @override
@@ -115,6 +122,8 @@ class _EditPlanBottomSheetContentState
             Future.delayed(const Duration(seconds: 1), () {
               if (mounted && Navigator.of(context).canPop()) {
                 Navigator.of(context).pop();
+                // Call callback to refresh parent data
+                widget.onEditComplete?.call();
               }
             });
           },
