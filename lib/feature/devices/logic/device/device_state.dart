@@ -1,3 +1,4 @@
+import 'package:ecoshid/core/networking/api_error_model.dart';
 import 'package:ecoshid/feature/admin/data/models/category_data.dart';
 import 'package:ecoshid/feature/devices/data/models/analyze_reading_model.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
@@ -18,7 +19,7 @@ sealed class DeviceState with _$DeviceState {
     @Default([]) List<DeviceModel> filteredDevices,
     @Default([]) List<CategoryData> activeCategories,
     @Default([]) List<LocationData> activeLocations,
-    @Default([])List<AnalyzeReadingModel?> analyzeReadings,
+    @Default([]) List<AnalyzeReadingModel?> analyzeReadings,
 
     // Single Objects
     DeviceModel? device,
@@ -32,15 +33,18 @@ sealed class DeviceState with _$DeviceState {
 
     // Request Statuses
     @Default(RequestState.initial) RequestState getDevicesStatus,
+    @Default(RequestState.initial) RequestState getDeviceStatus,
     @Default(RequestState.initial) RequestState createDeviceStatus,
     @Default(RequestState.initial) RequestState deleteDeviceStatus,
     @Default(RequestState.initial) RequestState updateDeviceStatus,
+    @Default(RequestState.initial) RequestState getDeviceRecommendationStatus,
     @Default(RequestState.initial) RequestState getDeviceHealthStatus,
+
     @Default({}) Map<String, RequestState> devicePowerStatusById,
 
     String? loadingDeviceId,
 
     // Error Handling
-    String? errorMessage,
+    ApiErrorModel? errorModel,
   }) = _DeviceState;
 }

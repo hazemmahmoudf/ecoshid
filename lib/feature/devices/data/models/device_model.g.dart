@@ -7,20 +7,20 @@ part of 'device_model.dart';
 // **************************************************************************
 
 DeviceModel _$DeviceModelFromJson(Map<String, dynamic> json) => DeviceModel(
-  id: json['_id'] as String,
-  deviceId: json['deviceId'] as String,
-  name: json['name'] as String,
-  description: json['description'] as String,
+  id: json['_id'] as String? ?? '',
+  deviceId: json['deviceId'] as String? ?? '',
+  name: json['name'] as String? ?? 'Unnamed Device',
+  description: json['description'] as String? ?? '',
   category: DeviceModel._categoryFromJson(json['categoryId']),
-  userId: json['userId'] as String,
-  status: json['status'] as String,
+  userId: json['userId'] as String? ?? '',
+  status: json['status'] as String? ?? 'OFF',
   location: DeviceModel._locationFromJson(json['location']),
-  isOnline: json['isOnline'] as bool,
-  createdAt: json['createdAt'] as String?,
-  updatedAt: json['updatedAt'] as String?,
-  thresholds: ThresholdsModel.fromJson(
-    json['thresholds'] as Map<String, dynamic>,
-  ),
+  isOnline: json['isOnline'] as bool? ?? false,
+  createdAt: json['createdAt'] as String? ?? '',
+  updatedAt: json['updatedAt'] as String? ?? '',
+  thresholds: json['thresholds'] == null
+      ? null
+      : ThresholdsModel.fromJson(json['thresholds'] as Map<String, dynamic>),
   lastReading: json['lastReading'] == null
       ? null
       : LastReadingModel.fromJson(json['lastReading'] as Map<String, dynamic>),

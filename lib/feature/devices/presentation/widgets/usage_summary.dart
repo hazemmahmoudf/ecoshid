@@ -20,10 +20,10 @@ class UsageSummary extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocBuilder<DeviceCubit, DeviceState>(
       builder: (context, state) {
-         if (state.device == null) {
-    return const SizedBox(); 
-  }
-  final device = state.device!;
+        if (state.device == null) {
+          return const SizedBox();
+        }
+        final device = state.device!;
         final lastReading = state.health?.lastReading;
         final String voltage = lastReading?.voltage.toString() ?? '0';
         final String ampere = lastReading?.current.toString() ?? '0';
@@ -80,11 +80,11 @@ class UsageSummary extends StatelessWidget {
                       (state.getDeviceHealthStatus == RequestState.loading)
                           ? SizedBox(height: 150)
                           : PerformanceGauge(
-  value: getStateDevice(
-    state.health?.lastReading?.power ?? 0,
-    device.thresholds.maxPower,
-  ),
-),
+                              value: getStateDevice(
+                                state.health?.lastReading?.power ?? 0,
+                                device.thresholds?.maxPower ?? 0,
+                              ),
+                            ),
                       SizedBox(height: 16.h),
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,

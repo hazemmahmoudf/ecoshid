@@ -33,8 +33,17 @@ class ReportsScreen extends StatelessWidget {
           }
           return _reportsBody(context);
         } else {
-          return WidgetFailure(
-            appBar: const CustomAppBar(label: "Reports", showBackIcon: false),
+          return Column(
+            children: [
+              const CustomAppBar(label: "Reports", showBackIcon: false),
+              SizedBox(height: 100.h),
+              WidgetFailure(
+                errorModel: state.errorModel,
+                onRetry: () {
+                    context.read<DeviceCubit>().getDevices();
+                  },
+              ),
+            ],
           );
         }
       },

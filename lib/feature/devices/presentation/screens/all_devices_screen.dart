@@ -9,6 +9,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
 import '../../../../core/utils/request_state.dart';
+import '../../../../core/widgets/widget_failure.dart';
 import '../../logic/device/device_cubit.dart';
 import '../../logic/device/device_state.dart';
 import '../widgets/device_grid_section.dart';
@@ -51,34 +52,13 @@ Widget displayState(DeviceState state, BuildContext context) {
             showBackIcon: false,
             isDevices: true,
           ),
-          SizedBox(height: 24.h),
-          const FilterSection(),
-          SizedBox(height: 50.h),
-          Image.asset("assets/images/error.png", height: 200.h, width: 200.w),
-          SizedBox(height: 24.h),
-          Text(
-            'Failed to load devices. Please try again.',
-            style: Theme.of(context).textTheme.bodyLarge,
-          ),
-          SizedBox(height: 50.h),
-          CustomButton(
-            onPressed: () {
+          SizedBox(height: 100.h),
+         WidgetFailure(
+           errorModel: state.errorModel,
+            onRetry: () {
               context.read<DeviceCubit>().getDevices();
             },
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                const Icon(Icons.refresh, color: AppColors.background2Color),
-                SizedBox(width: 8.w),
-                Text(
-                  'Retry',
-                  style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                    color: AppColors.background2Color,
-                  ),
-                ),
-              ],
-            ),
-          ),
+         )
         ],
       ),
     );
@@ -89,8 +69,7 @@ Widget displayState(DeviceState state, BuildContext context) {
 
 Widget devicesScreen(BuildContext context) {
   return RefreshIndicator(
-    color: AppColors.primaryColor,
-    backgroundColor: Colors.transparent,
+    color: AppColors.kColor,
     onRefresh: () async {
       context.read<DeviceCubit>().getDevices();
     },

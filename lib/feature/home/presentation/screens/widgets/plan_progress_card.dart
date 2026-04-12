@@ -3,11 +3,11 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../../core/widgets/present_indicator.dart';
 
 class PlanProgressCard extends StatelessWidget {
-  final double maxKwh;
-  final double currentUsage;
-  final double remainingKwh;
-  final double usedCost;
-  final double percentageUsed;
+  final num maxKwh;
+  final num currentUsage;
+  final num remainingKwh;
+  final num usedCost;
+  final num percentageUsed;
 
   const PlanProgressCard({
     super.key,
@@ -49,7 +49,7 @@ class PlanProgressCard extends StatelessWidget {
         Padding(
           padding: EdgeInsets.only(right: 8.w),
           child: PresentIndicator(
-            percent: percentageUsed.clamp(0.0, 1.0),
+            percent: percentageUsed.toDouble().clamp(0.0, 1.0),
             label: 'Complete',
             value: '$percentageDisplay%',
             radius: 70,

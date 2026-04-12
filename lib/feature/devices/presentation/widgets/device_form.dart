@@ -79,11 +79,11 @@ class _DeviceFormState extends State<DeviceForm> {
   void _fillForm(DeviceModel device) {
     _deviceNameController.text = device.name;
     _descriptionController.text = device.description;
-    _maxPowerController.text = device.thresholds.maxPower.toString();
-    _maxVoltageController.text = device.thresholds.maxVoltage.toString();
-    _minVoltageController.text = device.thresholds.minVoltage.toString();
-    _maxCurrentController.text = device.thresholds.maxCurrent.toString();
-    _minCurrentController.text = device.thresholds.minCurrent.toString();
+    _maxPowerController.text = (device.thresholds?.maxPower ?? 0).toString();
+    _maxVoltageController.text = (device.thresholds?.maxVoltage ?? 0).toString();
+    _minVoltageController.text = (device.thresholds?.minVoltage ?? 0).toString();
+    _maxCurrentController.text = (device.thresholds?.maxCurrent ?? 0).toString();
+    _minCurrentController.text = (device.thresholds?.minCurrent ?? 0).toString();
     _syncDropdowns(device);
   }
 

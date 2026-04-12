@@ -32,24 +32,22 @@ class HomeBody extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocBuilder<HomeCubit, HomeState>(
       builder: (context, homeState) {
-        // Also listen to DeviceCubit for status updates (toggle switch changes)
         return BlocBuilder<DeviceCubit, DeviceState>(
           builder: (context, deviceState) {
             return homeState.when(
               initial: () => Skeletonizer(
                 enabled: true,
-                child: _buildHomeContent(context, null, ),
+                child: _buildHomeContent(context, null),
               ),
               loading: () => Skeletonizer(
                 enabled: true,
-                child: _buildHomeContent(context, null,),
+                child: _buildHomeContent(context, null),
               ),
               success: (dashboard) {
                 if (dashboard.data.devices.isEmpty) {
                   return NoDeviceWidget(appBar: const WelcomeCard());
                 }
 
-          
                 return RefreshIndicator(
                   color: AppColors.kColor,
                   onRefresh: () async {
@@ -58,7 +56,23 @@ class HomeBody extends StatelessWidget {
                   child: _buildHomeContent(context, dashboard),
                 );
               },
-              error: (message) => WidgetFailure(appBar: const WelcomeCard()),
+              error: (errorModel) => SingleChildScrollView(
+                physics: const AlwaysScrollableScrollPhysics(),
+                child: Column(
+                  children: [
+                    const WelcomeCard(),
+                    SizedBox(
+                      height: MediaQuery.of(context).size.height * 0.6,
+                      child: WidgetFailure(
+                        errorModel: errorModel,
+                        onRetry: () {
+                          context.read<HomeCubit>().getDashboard();
+                        },
+                      ),
+                    ),
+                  ],
+                ),
+              ),
             );
           },
         );
@@ -87,8 +101,7 @@ class HomeBody extends StatelessWidget {
           SizedBox(height: 22.h),
           const DeviceUsageHeader(),
           SizedBox(height: 36.h),
-          DeviceCardListView(
-          ),
+          DeviceCardListView(),
           SizedBox(height: 24.h),
           CustomButton(
             onPressed: () {

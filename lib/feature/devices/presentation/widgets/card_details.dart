@@ -68,27 +68,23 @@ class CardDetails extends StatelessWidget {
                               ),
                               SizedBox(height: 4.h),
                               Text(
-                                "Category: ${state.device?.category.name} ",
-                                style: Theme.of(context).textTheme.bodyMedium!
+                                 state.device?.location.name.capitalizeFirst() ??
+                                    "device location" ,
+                                style: Theme.of(context).textTheme.labelSmall!
                                     .copyWith(
-                                  // fontSize: 13.sp,
-                                  fontWeight: FontWeight.w500,
-                                  // color: Colors.white
-                                  // color: isDeviceOn
-                                  //     ? AppColors.secondaryColor
-                                  //     : AppColors.labelsColor,
+                                  fontWeight: FontWeight.w700,
+                                  color: isDeviceOn
+                                      ? AppColors.secondaryColor
+                                      : AppColors.labelsColor,
                                 ),
                               ),
                               SizedBox(height: 2.w),
                               Text(
-                               "Location: ${state.device?.location.name} ",
+                                state.device?.category.name.capitalizeFirst() ??
+                                    "device category" ,
                                 style: Theme.of(context).textTheme.bodyMedium!
                                     .copyWith(
-                                      // fontSize: 13.sp,
-                                      fontWeight: FontWeight.w500,
-                                      // color: isDeviceOn
-                                      //     ? AppColors.secondaryColor
-                                      //     : AppColors.labelsColor,
+                                      color: AppColors.background2Color
                                     ),
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,

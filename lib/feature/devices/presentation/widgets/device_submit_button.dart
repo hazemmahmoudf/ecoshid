@@ -107,7 +107,7 @@ class DeviceSubmitButton extends StatelessWidget {
         state.updateDeviceStatus == RequestState.failure) {
       CustomSnackBar.showError(
         context,
-        state.errorMessage.toString(),
+        state.errorModel?.message.toString()??"An error occurred",
       );
     }
   }

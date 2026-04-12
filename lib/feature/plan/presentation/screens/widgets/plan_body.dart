@@ -31,11 +31,20 @@ class PlanBody extends StatelessWidget {
           }
           return _planBody(context);
         } else {
-          return WidgetFailure(
-            appBar: const CustomAppBar(
-              label: 'My Energy Plan',
-              showBackIcon: false,
-            ),
+          return Column(
+            children: [
+              const CustomAppBar(
+                label: 'My Energy Plan',
+                showBackIcon: false,
+              ),
+              SizedBox(height: 100.h),
+              WidgetFailure(
+                errorModel: state.errorModel,
+                onRetry: () {
+                  context.read<DeviceCubit>().getDevices();
+                },
+              ),
+            ],
           );
         }
       },
