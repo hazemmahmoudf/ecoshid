@@ -128,7 +128,7 @@ return error(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  initial,TResult Function()?  loading,TResult Function( DashboardResponse dashboard)?  success,TResult Function( ApiErrorModel errorModel)?  error,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  initial,TResult Function()?  loading,TResult Function( DashboardData dashboard)?  success,TResult Function( ApiErrorModel errorModel)?  error,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Initial() when initial != null:
 return initial();case _Loading() when loading != null:
@@ -152,7 +152,7 @@ return error(_that.errorModel);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  initial,required TResult Function()  loading,required TResult Function( DashboardResponse dashboard)  success,required TResult Function( ApiErrorModel errorModel)  error,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  initial,required TResult Function()  loading,required TResult Function( DashboardData dashboard)  success,required TResult Function( ApiErrorModel errorModel)  error,}) {final _that = this;
 switch (_that) {
 case _Initial():
 return initial();case _Loading():
@@ -175,7 +175,7 @@ return error(_that.errorModel);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  initial,TResult? Function()?  loading,TResult? Function( DashboardResponse dashboard)?  success,TResult? Function( ApiErrorModel errorModel)?  error,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  initial,TResult? Function()?  loading,TResult? Function( DashboardData dashboard)?  success,TResult? Function( ApiErrorModel errorModel)?  error,}) {final _that = this;
 switch (_that) {
 case _Initial() when initial != null:
 return initial();case _Loading() when loading != null:
@@ -260,7 +260,7 @@ class _Success implements HomeState {
   const _Success({required this.dashboard});
   
 
- final  DashboardResponse dashboard;
+ final  DashboardData dashboard;
 
 /// Create a copy of HomeState
 /// with the given fields replaced by the non-null parameter values.
@@ -292,11 +292,11 @@ abstract mixin class _$SuccessCopyWith<$Res> implements $HomeStateCopyWith<$Res>
   factory _$SuccessCopyWith(_Success value, $Res Function(_Success) _then) = __$SuccessCopyWithImpl;
 @useResult
 $Res call({
- DashboardResponse dashboard
+ DashboardData dashboard
 });
 
 
-
+$DashboardDataCopyWith<$Res> get dashboard;
 
 }
 /// @nodoc
@@ -312,11 +312,20 @@ class __$SuccessCopyWithImpl<$Res>
 @pragma('vm:prefer-inline') $Res call({Object? dashboard = null,}) {
   return _then(_Success(
 dashboard: null == dashboard ? _self.dashboard : dashboard // ignore: cast_nullable_to_non_nullable
-as DashboardResponse,
+as DashboardData,
   ));
 }
 
-
+/// Create a copy of HomeState
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$DashboardDataCopyWith<$Res> get dashboard {
+  
+  return $DashboardDataCopyWith<$Res>(_self.dashboard, (value) {
+    return _then(_self.copyWith(dashboard: value));
+  });
+}
 }
 
 /// @nodoc

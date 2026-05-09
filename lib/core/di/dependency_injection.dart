@@ -1,12 +1,13 @@
 import 'package:dio/dio.dart';
 import 'package:ecoshid/core/networking/api_service.dart';
 import 'package:ecoshid/core/networking/dio_factory.dart';
+import 'package:ecoshid/feature/add_update_device/data/repos/add_update_device_repo.dart';
+import 'package:ecoshid/feature/add_update_device/logic/device_form/device_form_cubit.dart';
 import 'package:ecoshid/feature/admin/data/repos/badge_repo.dart';
 import 'package:ecoshid/feature/admin/data/repos/category_repo.dart';
 import 'package:ecoshid/feature/admin/data/repos/location_repo.dart';
-import 'package:ecoshid/feature/devices/data/repos/devices_repo.dart';
-import 'package:ecoshid/feature/devices/logic/category/category_cubit.dart';
-import 'package:ecoshid/feature/devices/logic/location/location_cubit.dart';
+import 'package:ecoshid/feature/all_devices/data/repos/all_devices_repo.dart';
+import 'package:ecoshid/feature/device_details/logic/delete_device/delete_device_cubit.dart';
 import 'package:get_it/get_it.dart';
 
 import '../../feature/admin/logic/add_badge_cubit/add_badge_cubit.dart';
@@ -24,6 +25,7 @@ import '../../feature/admin/logic/locations_cubit/locations_cubit.dart';
 import '../../feature/admin/logic/update_badge_cubit/update_badge_cubit.dart';
 import '../../feature/admin/logic/update_category_cubit/update_category_cubit.dart';
 import '../../feature/admin/logic/update_location_cubit/update_location_cubit.dart';
+import '../../feature/all_devices/logic/all_devices/all_devices_cubit.dart';
 import '../../feature/auth/data/repos/auth_repo.dart';
 import '../../feature/auth/data/repos/forget_password_repo.dart';
 import '../../feature/auth/data/repos/register_repo.dart';
@@ -34,11 +36,14 @@ import '../../feature/auth/logic/login_cubit/auth_cubit.dart';
 import '../../feature/auth/logic/register_cubit/register_cubit.dart';
 import '../../feature/auth/logic/reset_code_cubit/reset_code_cubit.dart';
 import '../../feature/auth/logic/reset_password_cubit/reset_password_cubit.dart';
-import '../../feature/devices/logic/device/device_cubit.dart';
+import '../../feature/device_details/data/repos/device_details_repo.dart';
+import '../../feature/device_details/logic/device_details/device_details_cubit.dart';
+import '../../feature/device_details/logic/update_status/update_status_cubit.dart';
 import '../../feature/home/data/repos/home_repo.dart';
 import '../../feature/home/logic/home/home_cubit.dart';
 import '../../feature/plan/data/repos/plan_repo.dart';
 import '../../feature/plan/logic/add_plan/add_plan_cubit.dart';
+import '../../feature/plan/logic/edit_plan/edit_plan_cubit.dart';
 import '../../feature/plan/logic/plan/plan_cubit.dart';
 import '../../feature/profile/data/repos/profile_repo.dart';
 import '../../feature/profile/logic/change_password_cubit/change_password_cubit.dart';
@@ -82,22 +87,16 @@ Future<void> setupGetIt() async {
   getIt.registerLazySingleton<PlanRepo>(() => PlanRepo(getIt()));
   getIt.registerFactory<PlanCubit>(() => PlanCubit(getIt()));
   getIt.registerFactory<AddPlanCubit>(() => AddPlanCubit(getIt()));
+  
+  getIt.registerFactoryParam<EditPlanCubit, String, void>(
+    (planId, _) => EditPlanCubit(getIt(), planId: planId),
+  );
 
   getIt.registerLazySingleton<ProfileRepo>(() => ProfileRepo(getIt()));
   getIt.registerFactory<ProfileCubit>(() => ProfileCubit(getIt()));
   getIt.registerFactory<EditProfileCubit>(() => EditProfileCubit(getIt()));
   getIt.registerFactory<ChangePasswordCubit>(
     () => ChangePasswordCubit(getIt()),
-  );
-
-  // USER DEVICES
-  getIt.registerLazySingleton(() => DevicesRepo(getIt()));
-  getIt.registerLazySingleton<DeviceCubit>(() => DeviceCubit(getIt()));
-  getIt.registerLazySingleton<LocationCubit>(
-    () => LocationCubit(locationRepo: getIt()),
-  );
-  getIt.registerLazySingleton<CategoryCubit>(
-    () => CategoryCubit(categoryRepo: getIt()),
   );
 
   // ADMIN MODULES
@@ -121,4 +120,16 @@ Future<void> setupGetIt() async {
   getIt.registerFactory<GetLocationCubit>(() => GetLocationCubit(getIt()));
   getIt.registerFactory<DeleteLocationCubit>(() => DeleteLocationCubit(getIt()));
   getIt.registerFactory<UpdateLocationCubit>(() => UpdateLocationCubit(getIt()));
+
+  getIt.registerFactory<AllDevicesCubit>(() => AllDevicesCubit(getIt()));
+  getIt.registerFactory<DeleteDeviceCubit>(() => DeleteDeviceCubit(getIt()));
+  getIt.registerFactory<DeviceDetailsCubit>(() => DeviceDetailsCubit(getIt()));
+  getIt.registerFactory<DeviceFormCubit>(() => DeviceFormCubit(getIt()));
+  getIt.registerFactory<UpdateStatusCubit>(() => UpdateStatusCubit(getIt()));
+
+  getIt.registerLazySingleton<AllDevicesRepo>(() => AllDevicesRepo(getIt()));
+  getIt.registerLazySingleton<AddUpdateDeviceRepo>(()=> AddUpdateDeviceRepo(getIt()));
+  getIt.registerLazySingleton<DeviceDetailsRepo>(()=> DeviceDetailsRepo(getIt()));
+
+
 }

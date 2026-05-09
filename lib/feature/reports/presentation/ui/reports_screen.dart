@@ -1,7 +1,9 @@
-
+import 'package:ecoshid/core/constants/app_colors.dart';
 import 'package:ecoshid/core/widgets/custom_app_bar.dart';
+import 'package:ecoshid/core/widgets/no_device_widget.dart';
 import 'package:ecoshid/core/widgets/tips_widget.dart';
-import 'package:ecoshid/core/widgets/widget_failure.dart';
+import 'package:ecoshid/feature/all_devices/logic/all_devices/all_devices_cubit.dart';
+import 'package:ecoshid/feature/all_devices/logic/all_devices/all_devices_state.dart';
 import 'package:ecoshid/feature/reports/presentation/ui/widgets/consumption_section.dart';
 import 'package:ecoshid/feature/reports/presentation/ui/widgets/device_usage_section.dart';
 import 'package:ecoshid/feature/reports/presentation/ui/widgets/report_summary_card.dart';
@@ -9,43 +11,53 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
-import 'package:skeletonizer/skeletonizer.dart';
 
-import '../../../../core/utils/request_state.dart';
-import '../../../../core/widgets/no_device_widget.dart';
-import '../../../devices/logic/device/device_cubit.dart';
-import '../../../devices/logic/device/device_state.dart';
-
-class ReportsScreen extends StatelessWidget {
+class ReportsScreen extends StatefulWidget {
   const ReportsScreen({super.key});
 
   @override
+  State<ReportsScreen> createState() => _ReportsScreenState();
+}
+
+class _ReportsScreenState extends State<ReportsScreen> {
+  @override
+  void initState() {
+    super.initState();
+    // جلب الأجهزة لضمان تحديث الحالة
+    context.read<AllDevicesCubit>().getAllDevices();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return BlocBuilder<DeviceCubit, DeviceState>(
+    return BlocBuilder<AllDevicesCubit, AllDevicesState>(
       builder: (context, state) {
-        if (state.getDevicesStatus == RequestState.loading) {
-          return Skeletonizer(enabled: true, child: _reportsBody(context));
-        } else if (state.getDevicesStatus == RequestState.success) {
-          if (state.allDevices.isEmpty) {
-            return NoDeviceWidget(
-              appBar: const CustomAppBar(label: "Reports", showBackIcon: false),
+        return state.maybeWhen(
+          success: (devices, _, _, _) {
+            if (devices.isEmpty) {
+              return RefreshIndicator(
+                color: AppColors.kColor,
+                onRefresh: () async => context.read<AllDevicesCubit>().getAllDevices(),
+                child: SingleChildScrollView(
+                  physics: const AlwaysScrollableScrollPhysics(),
+                  child: NoDeviceWidget(
+                    appBar: const CustomAppBar(label: "Reports", showBackIcon: false),
+                  ),
+                ),
+              );
+            }
+            return RefreshIndicator(
+              color: AppColors.kColor,
+              onRefresh: () async {
+              },
+              child: _reportsBody(context),
             );
-          }
-          return _reportsBody(context);
-        } else {
-          return Column(
-            children: [
-              const CustomAppBar(label: "Reports", showBackIcon: false),
-              SizedBox(height: 100.h),
-              WidgetFailure(
-                errorModel: state.errorModel,
-                onRetry: () {
-                    context.read<DeviceCubit>().getDevices();
-                  },
-              ),
-            ],
-          );
-        }
+          },
+          orElse: () => RefreshIndicator(
+            color: AppColors.kColor,
+            onRefresh: () async => context.read<AllDevicesCubit>().getAllDevices(),
+            child: _reportsBody(context),
+          ),
+        );
       },
     );
   }
@@ -53,6 +65,7 @@ class ReportsScreen extends StatelessWidget {
 
 Widget _reportsBody(BuildContext context) {
   return SingleChildScrollView(
+    physics: const AlwaysScrollableScrollPhysics(),
     child: Column(
       children: [
         const CustomAppBar(label: "Reports", showBackIcon: false),
@@ -64,7 +77,7 @@ Widget _reportsBody(BuildContext context) {
         const TipsWidget(),
         Gap(20.h),
         const DeviceUsageSection(),
-        Gap(10.h),
+        Gap(50.h),
       ],
     ),
   );

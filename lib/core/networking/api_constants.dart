@@ -1,6 +1,6 @@
 class ApiConstants {
   static const String apiBaseUrl =
-      "https://ecoshid-apis-production-0757.up.railway.app/api/";
+      "https://ecoshid-apis-production-414f.up.railway.app/api/";
   static const String login = "auth/login";
   static const String signup = "auth/signup";
   static const String forgetPassword = "auth/forgot-password";
@@ -58,19 +58,19 @@ class ApiConstants {
 }
 
 class ApiErrors {
-  static const String badRequestError = "badRequestError";
-  static const String noContent = "noContent";
-  static const String forbiddenError = "forbiddenError";
-  static const String unauthorizedError = "unauthorizedError";
-  static const String notFoundError = "notFoundError";
-  static const String conflictError = "conflictError";
-  static const String internalServerError = "internalServerError";
-  static const String unknownError = "unknownError";
-  static const String timeoutError = "timeoutError";
-  static const String defaultError = "Error";
-  static const String cacheError = "cacheError";
-  static const String noInternetError = "noInternetError";
+  static const String badRequestError = "Invalid request. Please try again.";
+  static const String noContent = "Nothing to see here.";
+  static const String forbiddenError = "Action not allowed.";
+  static const String unauthorizedError = "Session expired. Please login again.";
+  static const String notFoundError = "Content unavailable.";
+  static const String conflictError = "Already exists.";
+  static const String internalServerError = "Something went wrong.";
+  static const String unknownError = "Unknown error.";
+  static const String timeoutError = "Request timed out.";
+  static const String defaultError = "An error occurred.";
+  static const String cacheError = "Couldn't load data.";
+  static const String noInternetError = "No internet connection.";
   static const String loadingMessage = "loading_message";
-  static const String retryAgainMessage = "retry_again_message";
+  static const String retryAgainMessage = "Tap to retry";
   static const String ok = "Ok";
 }

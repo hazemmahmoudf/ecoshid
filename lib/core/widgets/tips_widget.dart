@@ -5,7 +5,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import '../constants/app_colors.dart';
 import '../constants/app_icons.dart';
-import '../helper/functions/box_decoation.dart';
 import 'package:flutter_markdown/flutter_markdown.dart';
 
 class TipsWidget extends StatefulWidget {
@@ -17,83 +16,151 @@ class TipsWidget extends StatefulWidget {
 }
 
 class _TipsWidgetState extends State<TipsWidget> {
-  bool isExpanded = false;
+  bool _isExpanded = false;
 
   @override
   Widget build(BuildContext context) {
-    final fullText = (widget.messageRecommendation ??
-        'Ai Tip: Turning off unused devices can help reduce your total energy cost.')
-        .replaceAll(r'\n', '\n');
+    // تجهيز النص وتنظيفه
+    final String fullText = (widget.messageRecommendation ??
+        'AI Insight: No recommendations available. We are currently analyzing your device performance.')
+        .replaceAll(r'\n', '\n')
+        .trim();
 
-    final shortText = fullText.length > 200
-        ? '${fullText.substring(0, 150)}...'
-        : fullText;
+    // التحقق لو النص طويل محتاج More/Less
+    final bool isLongText = fullText.length > 160;
 
     return Container(
-      margin: EdgeInsets.symmetric(vertical: 18.h),
-      padding: EdgeInsets.symmetric(horizontal: 6.w, vertical: 10.h),
-      decoration: kBoxDecoration(
-        hasBoxShadow: false,
-        backgroundColor: AppColors.bgCardColor,
+      margin: EdgeInsets.symmetric(vertical: 12.h),
+      width: double.infinity,
+      decoration: BoxDecoration(
+        color: AppColors.bgCardColor,
+        borderRadius: BorderRadius.circular(16.r),
+        border: Border.all(
+          color: Colors.white.withOpacity(0.05),
+          width: 1,
+        ),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.2),
+            blurRadius: 10,
+            offset: const Offset(0, 4),
+          ),
+        ],
       ),
-      child: Row(
+      child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Container(
-            width: 42.w,
-            height: 42.h,
-            padding: EdgeInsets.all(10.w),
-            decoration: BoxDecoration(
-              color: AppColors.kColor,
-              borderRadius: BorderRadius.circular(100.r),
-            ),
-            child: SvgPicture.asset(
-              AppIcons.lamp,
-// <<<<<<< HEAD
-              width: 35.w,
-              height: 35.h,
-// =======
-// >>>>>>> test
-              color: AppColors.secondaryColorLight,
-            ),
-          ),
-          SizedBox(width: 8.w),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+          // Header: AI Badge
+          Padding(
+            padding: EdgeInsets.fromLTRB(16.w, 16.h, 16.w, 10.h),
+            child: Row(
               children: [
-                MarkdownBody(
-                  data: isExpanded ? fullText : shortText,
-                  shrinkWrap: true,
-                  styleSheet: MarkdownStyleSheet(
-                    p: Theme.of(context).textTheme.bodySmall!,
+                Container(
+                  padding: EdgeInsets.all(8.w),
+                  decoration: BoxDecoration(
+                    color: AppColors.primaryColor.withOpacity(0.1),
+                    borderRadius: BorderRadius.circular(10.r),
+                  ),
+                  child: SvgPicture.asset(
+                    AppIcons.lamp,
+                    width: 20.w,
+                    height: 20.h,
+                    color: AppColors.primaryColor,
                   ),
                 ),
-
-                if (fullText.length > 300)
-                  GestureDetector(
-                    onTap: () {
-                      setState(() {
-                        isExpanded = !isExpanded;
-                      });
-                    },
-                    child: Padding(
-                      padding: EdgeInsets.only(top: 4.h),
-                      child: Text(
-                        isExpanded ? 'Show less' : 'Read more',
-                        style: TextStyle(
-                          color: AppColors.kColor,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                    ),
+                SizedBox(width: 12.w),
+                Text(
+                  'AI Smart Analysis',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontWeight: FontWeight.bold,
+                    fontSize: 15.sp,
+                    letterSpacing: 0.5,
                   ),
+                ),
               ],
             ),
           ),
+
+          // Content Section (Markdown)
+          Padding(
+            padding: EdgeInsets.symmetric(horizontal: 16.w),
+            child: MarkdownBody(
+              data: _isExpanded
+                  ? fullText
+                  : (isLongText ? '${fullText.substring(0, 140).trim()}...' : fullText),
+              styleSheet: MarkdownStyleSheet(
+                p: TextStyle(
+                  color: Colors.white.withOpacity(0.85),
+                  height: 1.6,
+                  fontSize: 13.sp,
+                ),
+                strong: const TextStyle(
+                  color: Colors.white,
+                  fontWeight: FontWeight.w800,
+                ),
+                listBullet: const TextStyle(
+                  color: AppColors.primaryColor,
+                ),
+                // تنسيق الجداول المتاح في هذه النسخة
+                tableBorder: TableBorder.all(
+                  color: Colors.white.withOpacity(0.1),
+                  width: 1,
+                ),
+                tableHead: TextStyle(
+                  color: AppColors.primaryColor,
+                  fontWeight: FontWeight.bold,
+                  fontSize: 12.sp,
+                ),
+                tableCellsPadding: EdgeInsets.all(8.w),
+                tableBody: TextStyle(
+                  color: Colors.white.withOpacity(0.8),
+                  fontSize: 12.sp,
+                ),
+              ),
+            ),
+          ),
+
+          // Action: Read More / Less Button
+          if (isLongText)
+            Padding(
+              padding: EdgeInsets.all(12.w),
+              child: InkWell(
+                onTap: () => setState(() => _isExpanded = !_isExpanded),
+                borderRadius: BorderRadius.circular(10.r),
+                child: Container(
+                  padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 6.h),
+                  decoration: BoxDecoration(
+                    color: AppColors.primaryColor.withOpacity(0.08),
+                    borderRadius: BorderRadius.circular(10.r),
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        _isExpanded ? 'Show less' : 'Read more',
+                        style: TextStyle(
+                          color: AppColors.primaryColor,
+                          fontWeight: FontWeight.bold,
+                          fontSize: 12.sp,
+                        ),
+                      ),
+                      Icon(
+                        _isExpanded
+                            ? Icons.keyboard_arrow_up
+                            : Icons.keyboard_arrow_down,
+                        color: AppColors.primaryColor,
+                        size: 20.sp,
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            )
+          else
+            SizedBox(height: 16.h),
         ],
       ),
     );
   }
 }
-

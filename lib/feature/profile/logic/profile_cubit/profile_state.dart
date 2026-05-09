@@ -1,3 +1,4 @@
+import 'package:ecoshid/core/networking/api_error_model.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 part 'profile_state.freezed.dart';
@@ -7,5 +8,5 @@ class ProfileState<T> with _$ProfileState<T> {
   const factory ProfileState.initial() = _Initial;
   const factory ProfileState.loading() = _Loading;
   const factory ProfileState.success(T data) = _Success<T>;
-  const factory ProfileState.error(String message) = _Error;
+  const factory ProfileState.error(ApiErrorModel error) = _Error;
 }

@@ -12,7 +12,7 @@ class EditProfileScreen extends StatelessWidget {
     return Scaffold(
       body: AppBackground(
         child: Padding(
-          padding: EdgeInsets.only(left: 16.w, right: 16.w, top: 60.h),
+          padding: EdgeInsets.only(top: 60.h),
           child: const EditProfileBody(),
         ),
       ),

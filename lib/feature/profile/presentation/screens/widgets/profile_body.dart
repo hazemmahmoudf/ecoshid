@@ -1,7 +1,9 @@
 // ignore_for_file: deprecated_member_use, use_build_context_synchronously, curly_braces_in_flow_control_structures
 
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import '../../../../../core/constants/app_colors.dart';
@@ -12,8 +14,8 @@ import '../../../../../core/widgets/custom_app_bar.dart';
 import '../../../../../core/widgets/custom_snackbar.dart';
 import '../../../../../core/widgets/show_confirm_dialog.dart';
 import '../../../../auth/logic/login_cubit/auth_cubit.dart';
+import '../../../../auth/logic/login_cubit/auth_state.dart';
 import '../../../data/model/tile_row_model.dart';
-
 import '../../../data/model/user_model.dart';
 import '../../../logic/profile_cubit/profile_cubit.dart';
 import '../../../logic/profile_cubit/profile_state.dart';
@@ -38,199 +40,205 @@ class _ProfileBodyState extends State<ProfileBody> {
 
   @override
   Widget build(BuildContext context) {
-    return SingleChildScrollView(
-      physics: const BouncingScrollPhysics(),
-      child: Padding(
-        padding: EdgeInsets.only(bottom: 40.h),
-        child: Column(
-          children: [
-            const CustomAppBar(
-              label: 'Settings & Profile',
-              showBackIcon: false,
-            ),
-            SizedBox(height: 26.h),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
+    return BlocBuilder<AuthCubit, AuthState>(
+      builder: (context, authState) {
+        return SingleChildScrollView(
+          physics: const BouncingScrollPhysics(),
+          child: Padding(
+            padding: EdgeInsets.only(bottom: 40.h),
+            child: Column(
               children: [
-                Text(
-                  'Hello ',
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: Theme.of(context).textTheme.headlineMedium!.copyWith(
-                    color: AppColors.primaryTextColor.withOpacity(0.8),
-                  ),
+                const CustomAppBar(
+                  label: 'Settings & Profile',
+                  showBackIcon: false,
                 ),
-                BlocSelector<ProfileCubit, ProfileState, String?>(
-                  selector: (state) {
-                    return state.maybeWhen(
-                      success: (data) => data.data?.username,
-                      orElse: () => null,
-                    );
-                  },
-                  builder: (context, username) {
-                    return Text(
-                      username != null ? '@$username' : 'UserName',
-                      style: Theme.of(context).textTheme.headlineMedium!
-                          .copyWith(
+                SizedBox(height: 26.h),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Text(
+                      'Hello ',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: Theme.of(context).textTheme.headlineMedium!.copyWith(
+                        color: AppColors.primaryTextColor.withOpacity(0.8),
+                      ),
+                    ),
+                    BlocSelector<ProfileCubit, ProfileState, String?>(
+                      selector: (state) {
+                        return state.maybeWhen(
+                          success: (data) => data.data?.username,
+                          orElse: () => null,
+                        );
+                      },
+                      builder: (context, username) {
+                        return Text(
+                          username != null ? '@$username' : 'UserName',
+                          style: Theme.of(context).textTheme.headlineMedium!.copyWith(
                             color: Colors.white,
                             fontWeight: FontWeight.bold,
                           ),
+                        );
+                      },
+                    ),
+                  ],
+                ),
+                SizedBox(height: 18.h),
+                BlocBuilder<ProfileCubit, ProfileState>(
+                  builder: (context, state) {
+                    return SettingsSection(
+                      items: [
+                        TileRowModel(
+                          label: 'Edit profile',
+                          iconRight: AppIcons.edit,
+                          actionType: TileActionType.navigation,
+                          onTap: () async {
+                            final result = await context.push<UserModel>(
+                              AppRouter.kEditProfile,
+                            );
+                            if (result != null) {
+                              final profileCubit = context.read<ProfileCubit>();
+                              profileCubit.updateUsername(result.username ?? '');
+                              profileCubit.updateName(result.name ?? '');
+                            }
+                          },
+                        ),
+                        TileRowModel(
+                          label: 'Change password',
+                          iconRight: AppIcons.password2,
+                          actionType: TileActionType.navigation,
+                          onTap: () {
+                            context.push(AppRouter.kChangePassword);
+                          },
+                        ),
+                        TileRowModel(
+                          isLogOut: true,
+                          label: 'Delete account',
+                          iconRight: AppIcons.trash,
+                          actionType: TileActionType.dialog,
+                          onTap: () {
+                            showConfirmDialog(
+                              context: context,
+                              title: 'Are you sure you want to delete your account?',
+                              cancelText: 'Cancel',
+                              confirmText: 'Confirm',
+                              onCancel: () => context.pop(),
+                              onConfirm: () async {
+                                context.pop();
+                                EasyLoading.show(status: 'Deleting Account...');
+
+                                final authCubit = context.read<AuthCubit>();
+                                final result = await authCubit.deleteUser();
+
+                                EasyLoading.dismiss();
+
+                                result.when(
+                                  success: (_) async {
+                                    if (!context.mounted) return;
+                                    context.go(
+                                      AppRouter.kLogin,
+                                      extra: {'resetDone': true},
+                                    );
+                                    CustomSnackBar.showSuccess(
+                                      context,
+                                      "Account deleted successfully",
+                                    );
+                                  },
+                                  failure: (error) {
+                                    CustomSnackBar.showError(
+                                      context,
+                                      error.apiErrorModel.message ?? "Failed to delete account",
+                                    );
+                                  },
+                                );
+                              },
+                              confirmButtonColor: AppColors.errorColor,
+                              titleAlign: TextAlign.center,
+                            );
+                          },
+                        ),
+                        TileRowModel(
+                          label: 'Notifications',
+                          iconRight: AppIcons.notification,
+                          isToggle: true,
+                          actionType: TileActionType.toggle,
+                          onToggle: (value) async {},
+                        ),
+                        TileRowModel(
+                          label: 'Privacy Policy',
+                          iconRight: AppIcons.privacy3,
+                          actionType: TileActionType.navigation,
+                          onTap: () {
+                            GoRouter.of(context).push(AppRouter.kPrivacyPolicy);
+                          },
+                        ),
+                        const TileRowModel(
+                          label: 'Help Center',
+                          iconRight: AppIcons.help,
+                          iconLeft: AppIcons.arrowRigthWhite,
+                          actionType: TileActionType.expand,
+                          expandContent: [
+                            HelpCenterCard(
+                              phone: '+20 120 274 8526',
+                              email: 'ssportify81@gmail.com',
+                            ),
+                          ],
+                        ),
+                        TileRowModel(
+                          isLogOut: true,
+                          label: 'Logout',
+                          iconRight: AppIcons.logout2,
+                          actionType: TileActionType.dialog,
+                          onTap: () {
+                            showConfirmDialog(
+                              context: context,
+                              title: 'Are you sure you want to\n log out?',
+                              cancelText: 'Cancel',
+                              confirmText: 'Confirm',
+                              onCancel: () => context.pop(),
+                              onConfirm: () async {
+                                context.pop();
+                                EasyLoading.show(status: 'Logging out...');
+
+                                final authCubit = context.read<AuthCubit>();
+                                final result = await authCubit.logout();
+
+                                EasyLoading.dismiss();
+
+                                result.when(
+                                  success: (_) async {
+                                    if (!context.mounted) return;
+                                    context.go(
+                                      AppRouter.kLogin,
+                                      extra: {'resetDone': true},
+                                    );
+                                    CustomSnackBar.showSuccess(
+                                      context,
+                                      "Logout successful",
+                                    );
+                                  },
+                                  failure: (error) {
+                                    CustomSnackBar.showError(
+                                      context,
+                                      error.apiErrorModel.message ?? "Failed to log out",
+                                    );
+                                  },
+                                );
+                              },
+                              confirmButtonColor: AppColors.errorColor,
+                              titleAlign: TextAlign.center,
+                            );
+                          },
+                        ),
+                      ],
                     );
                   },
                 ),
               ],
             ),
-            SizedBox(height: 18.h),
-            BlocBuilder<ProfileCubit, ProfileState>(
-              builder: (context, state) {
-                return SettingsSection(
-                  items: [
-                    TileRowModel(
-                      label: 'Edit profile',
-                      iconRight: AppIcons.edit,
-                      actionType: TileActionType.navigation,
-                      onTap: () async {
-                        final result = await context.push<UserModel>(
-                          AppRouter.kEditProfile,
-                        );
-                        if (result != null) {
-                          final profileCubit = context.read<ProfileCubit>();
-
-                          profileCubit.updateUsername(result.username ?? '');
-                          profileCubit.updateName(result.name ?? '');
-                        }
-                      },
-                    ),
-                    TileRowModel(
-                      label: 'Change password',
-                      iconRight: AppIcons.password2,
-                      actionType: TileActionType.navigation,
-                      onTap: () {
-                        context.push(AppRouter.kChangePassword);
-                      }, // Navigate to change password
-                    ),
-                    TileRowModel(
-                      isLogOut: true,
-                      label: 'Delete account',
-                      iconRight: AppIcons.trash,
-                      actionType: TileActionType.dialog,
-                      onTap: () {
-                        showConfirmDialog(
-                          context: context,
-                          title:
-                              'Are you sure you want to delete your account?',
-                          cancelText: 'Cancel',
-                          confirmText: 'Confirm',
-                          onCancel: () => context.pop(),
-                          onConfirm: () async {
-                            context.pop();
-                            final authCubit = context.read<AuthCubit>();
-                            final result = await authCubit.deleteUser();
-                            result.when(
-                              success: (_) async {
-                                if (!context.mounted) return;
-                                context.go(
-                                  AppRouter.kLogin,
-                                  extra: {'resetDone': true},
-                                );
-
-                                CustomSnackBar.showSuccess(
-                                  context,
-                                  "Account deleted successfully",
-                                );
-                              },
-                              failure: (error) {
-                                CustomSnackBar.showError(
-                                  context,
-                                  error.apiErrorModel.message ??
-                                      "Failed to delete account",
-                                );
-                              },
-                            );
-                          },
-                          confirmButtonColor: AppColors.errorColor,
-                          titleAlign: TextAlign.center,
-                        );
-                      },
-                    ),
-                    TileRowModel(
-                      label: 'Notifications',
-                      iconRight: AppIcons.notification,
-                      isToggle: true,
-                      actionType: TileActionType.toggle,
-                      onToggle: (value) async {},
-                    ),
-                    TileRowModel(
-                      label: 'Privacy Policy',
-                      iconRight: AppIcons.privacy3,
-                      actionType: TileActionType.navigation,
-                      onTap: () {
-                        GoRouter.of(context).push(AppRouter.kPrivacyPolicy);
-                      }, // Navigate to privacy policy
-                    ),
-                    const TileRowModel(
-                      label: 'Help Center',
-                      iconRight: AppIcons.help,
-                      iconLeft: AppIcons.arrowRigthWhite,
-                      actionType: TileActionType.expand,
-                      expandContent: [
-                        HelpCenterCard(
-                          phone: '+20 120 274 8526',
-                          email: 'ssportify81@gmail.com',
-                        ),
-                      ],
-                    ),
-                    TileRowModel(
-                      isLogOut: true,
-                      label: 'Logout',
-                      iconRight: AppIcons.logout2,
-                      actionType: TileActionType.dialog,
-                      onTap: () {
-                        showConfirmDialog(
-                          context: context,
-                          title: 'Are you sure you want to\n log out?',
-           cancelText: 'Cancel',
-                          confirmText: 'Confirm',
-                          onCancel: () => context.pop(),
-                          onConfirm: () async {
-                            context.pop();
-                            final authCubit = context.read<AuthCubit>();
-                            final result = await authCubit.logout();
-
-                            result.when(
-                              success: (_) async {
-                                if (!context.mounted) return;
-                                context.go(
-                                  AppRouter.kLogin,
-                                  extra: {'resetDone': true},
-                                );
-
-                                CustomSnackBar.showSuccess(
-                                  context,
-                                  "Logout successful",
-                                );
-                              },
-                              failure: (error) {
-                                CustomSnackBar.showError(
-                                  context,
-                                  error.apiErrorModel.message ??
-                                      "Failed to log out",
-                                );
-                              },
-                            );
-                          },
-                          confirmButtonColor: AppColors.errorColor,
-                          titleAlign: TextAlign.center,
-                        );
-                      },
-                    ),
-                  ],
-                );
-              },
-            ),
-          ],
-        ),
-      ),
+          ),
+        );
+      },
     );
   }
 }

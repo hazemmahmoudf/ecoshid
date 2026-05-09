@@ -16,6 +16,7 @@ class CategoriesCubit extends Cubit<CategoriesState> {
       : super(const CategoriesState.initial());
 
   Future<void> fetchCategories() async {
+
     emit(const CategoriesState.loading());
 
     final result = await _categoryRepo.getCategories();

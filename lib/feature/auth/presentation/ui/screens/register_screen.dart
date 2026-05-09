@@ -1,4 +1,5 @@
 import 'package:ecoshid/core/widgets/app_background.dart';
+import 'package:ecoshid/core/widgets/custom_snackbar.dart';
 import 'package:ecoshid/feature/auth/presentation/ui/widgets/auth_footer.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -88,12 +89,12 @@ class _RegisterScreenState extends State<RegisterScreen> {
             state.whenOrNull(
               success: (_) {
                 HapticFeedback.heavyImpact();
+                CustomSnackBar.showSuccess(context, "Account created successfully 🎉");
                 context.go(
                   AppRouter.kMainLayout,
                   extra: {
                     'initialIndex': 0,
                     'fromLogin': true,
-                    'message': 'Account created successfully 🎉',
                   },
                 );
               },

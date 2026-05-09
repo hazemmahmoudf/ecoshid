@@ -168,21 +168,33 @@ ApiErrorModel _handleDioError(DioException error) {
     case DioExceptionType.badResponse:
     case DioExceptionType.unknown:
       final responseData = error.response?.data;
+      final statusCode = error.response?.statusCode;
+
       if (responseData is Map<String, dynamic>) {
+        // If the server returns custom errors list
         if (responseData.containsKey('errors') &&
-            responseData['errors'] is List) {
+            responseData['errors'] is List &&
+            (responseData['errors'] as List).isNotEmpty) {
           final firstError = responseData['errors'][0];
           return ApiErrorModel(
-            code: error.response?.statusCode,
+            code: statusCode,
             message: firstError['msg'] ?? 'error',
           );
         }
-        return ApiErrorModel.fromJson(responseData);
+
+        // If it's a standard model, ensure code is not null by taking it from response
+        final model = ApiErrorModel.fromJson(responseData);
+        return ApiErrorModel(
+          code: model.code ?? statusCode,
+          message: model.message ?? ResponseMessage.defaultError,
+          status: model.status,
+        );
       }
+      
       if (responseData is String) {
         return ApiErrorModel(
           message: responseData,
-          code: error.response?.statusCode,
+          code: statusCode,
         );
       }
       return DataSource.defaultError.getFailure();

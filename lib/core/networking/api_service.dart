@@ -1,13 +1,13 @@
 import 'package:dio/dio.dart';
-import 'package:ecoshid/feature/devices/data/models/device_status_response.dart';
-import 'package:ecoshid/feature/devices/data/models/devices_response.dart';
-import 'package:ecoshid/feature/devices/data/models/update_device_request.dart';
-import 'package:ecoshid/feature/devices/data/models/update_device_response.dart';
 import 'package:ecoshid/feature/plan/data/models/edit_plan_request_body.dart';
 import 'package:ecoshid/feature/plan/data/models/plan_request_body.dart';
 import 'package:retrofit/error_logger.dart';
 import 'package:retrofit/http.dart';
 
+import '../../feature/add_update_device/data/models/add_device_request.dart';
+import '../../feature/add_update_device/data/models/add_device_response.dart';
+import '../../feature/add_update_device/data/models/update_device_request.dart';
+import '../../feature/add_update_device/data/models/update_device_response.dart';
 import '../../feature/admin/data/models/add_badge_response_body.dart';
 import '../../feature/admin/data/models/add_category_response_body.dart';
 import '../../feature/admin/data/models/add_location_response_body.dart';
@@ -20,6 +20,7 @@ import '../../feature/admin/data/models/locations_response_body.dart';
 import '../../feature/admin/data/models/update_badge_response_body.dart';
 import '../../feature/admin/data/models/update_category_response_body.dart';
 import '../../feature/admin/data/models/update_location_response_body.dart';
+import '../../feature/all_devices/data/models/devices_response.dart';
 import '../../feature/auth/data/model/auth_response.dart';
 import '../../feature/auth/data/model/default_response.dart';
 import '../../feature/auth/data/model/forget_password_request_body.dart';
@@ -30,12 +31,9 @@ import '../../feature/auth/data/model/reset_code_request_body.dart';
 import '../../feature/auth/data/model/reset_code_response.dart';
 import '../../feature/auth/data/model/reset_password_request_body.dart';
 import '../../feature/auth/data/model/reset_password_response.dart';
-import '../../feature/devices/data/models/add_device_request.dart';
-import '../../feature/devices/data/models/add_device_response.dart';
-import '../../feature/devices/data/models/delete_device_response.dart';
-
+import '../../feature/device_details/data/models/delete_device_response.dart';
+import '../../feature/device_details/data/models/device_health_response.dart';
 import '../../feature/home/data/models/dashboard_response.dart';
-import '../../feature/devices/data/models/device_health_response.dart';
 import '../../feature/plan/data/models/all_plans_response.dart';
 import '../../feature/plan/data/models/current_plan_response.dart';
 import '../../feature/plan/data/models/plan_response.dart';
@@ -43,6 +41,7 @@ import '../../feature/profile/data/model/change_password_request.dart';
 import '../../feature/profile/data/model/change_password_response.dart';
 import '../../feature/profile/data/model/profile_response.dart';
 import '../../feature/profile/data/model/update_profile_request.dart';
+import '../shared/models/device_status_response.dart';
 import 'api_constants.dart';
 part 'api_service.g.dart';
 

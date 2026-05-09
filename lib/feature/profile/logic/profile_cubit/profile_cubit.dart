@@ -64,7 +64,7 @@ class ProfileCubit extends Cubit<ProfileState> {
       failure: (error) {
         emit(
           ProfileState.error(
-            error.apiErrorModel.message ?? "Failed to load profile",
+            error.apiErrorModel,
           ),
         );
       },
@@ -129,5 +129,5 @@ class ProfileCubit extends Cubit<ProfileState> {
       emit(ProfileState.success(_cachedProfile!));
     }
    }
-   
+
 }

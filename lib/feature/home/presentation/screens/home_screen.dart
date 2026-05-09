@@ -2,9 +2,8 @@ import 'package:ecoshid/feature/home/presentation/screens/widgets/home_body.dart
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../../../core/utils/request_state.dart';
-import '../../../devices/logic/device/device_cubit.dart';
-import '../../../devices/logic/device/device_state.dart';
+import '../../../all_devices/logic/all_devices/all_devices_cubit.dart';
+import '../../../plan/logic/plan/plan_cubit.dart';
 import '../../../profile/logic/profile_cubit/profile_cubit.dart';
 import '../../logic/home/home_cubit.dart';
 
@@ -19,22 +18,33 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
-  late DeviceState previousDeviceState;
+  late bool _wasRouteCurrent;
 
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    _wasRouteCurrent = false;
 
     final profileCubit = context.read<ProfileCubit>();
+    context.read<AllDevicesCubit>().getAllDevices();
     profileCubit.loadProfileFromCache();
     profileCubit.fetchAndCacheProfile();
+    context.read<PlanCubit>().getCurrentPlan();
 
-    final homeCubit = context.read<HomeCubit>();
-    homeCubit.getDashboard();
+  }
 
-    // Initialize previous state for comparison
-    previousDeviceState = context.read<DeviceCubit>().state;
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final routeIsCurrent = ModalRoute.of(context)?.isCurrent ?? false;
+
+    if (routeIsCurrent && !_wasRouteCurrent) {
+      context.read<HomeCubit>().getDashboard();
+      context.read<AllDevicesCubit>().getAllDevices();
+    }
+
+    _wasRouteCurrent = routeIsCurrent;
   }
 
   @override
@@ -42,10 +52,8 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     WidgetsBinding.instance.removeObserver(this);
     super.dispose();
   }
-
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    // Refresh dashboard when app resumes (user might have added/deleted device in other screens)
     if (state == AppLifecycleState.resumed) {
       if (mounted) {
         context.read<HomeCubit>().getDashboard();
@@ -55,26 +63,6 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
 
   @override
   Widget build(BuildContext context) {
-    return BlocListener<DeviceCubit, DeviceState>(
-      listener: (context, deviceState) {
-        // Refresh dashboard when device is successfully created
-        if (previousDeviceState.createDeviceStatus !=
-                deviceState.createDeviceStatus &&
-            deviceState.createDeviceStatus == RequestState.success) {
-          context.read<HomeCubit>().getDashboard();
-        }
-
-        // Refresh dashboard when device is successfully deleted
-        if (previousDeviceState.deleteDeviceStatus !=
-                deviceState.deleteDeviceStatus &&
-            deviceState.deleteDeviceStatus == RequestState.success) {
-          context.read<HomeCubit>().getDashboard();
-        }
-
-        // Update previous state for next comparison
-        previousDeviceState = deviceState;
-      },
-      child: HomeBody(isNewUser: widget.isNewUser),
-    );
+    return HomeBody(isNewUser: widget.isNewUser);
   }
 }

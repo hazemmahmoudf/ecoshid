@@ -6,8 +6,8 @@ part of 'dashboard_data.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-DashboardData _$DashboardDataFromJson(Map<String, dynamic> json) =>
-    DashboardData(
+_DashboardData _$DashboardDataFromJson(Map<String, dynamic> json) =>
+    _DashboardData(
       summary: Summary.fromJson(json['summary'] as Map<String, dynamic>),
       consumption: Consumption.fromJson(
         json['consumption'] as Map<String, dynamic>,
@@ -16,14 +16,14 @@ DashboardData _$DashboardDataFromJson(Map<String, dynamic> json) =>
           (json['devices'] as List<dynamic>?)
               ?.map((e) => Device.fromJson(e as Map<String, dynamic>))
               .toList() ??
-          [],
+          const [],
       timestamp: json['timestamp'] as String? ?? '',
     );
 
-Map<String, dynamic> _$DashboardDataToJson(DashboardData instance) =>
+Map<String, dynamic> _$DashboardDataToJson(_DashboardData instance) =>
     <String, dynamic>{
-      'summary': instance.summary.toJson(),
-      'consumption': instance.consumption.toJson(),
-      'devices': instance.devices.map((e) => e.toJson()).toList(),
+      'summary': instance.summary,
+      'consumption': instance.consumption,
+      'devices': instance.devices,
       'timestamp': instance.timestamp,
     };

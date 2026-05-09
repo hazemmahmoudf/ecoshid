@@ -15,6 +15,7 @@ class LocationsCubit extends Cubit<LocationsState> {
       : super(const LocationsState.initial());
 
   Future<void> fetchLocations() async {
+
     emit(const LocationsState.loading());
 
     final result = await _locationRepo.getLocations();

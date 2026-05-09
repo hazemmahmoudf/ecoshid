@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../helper/connectivity_service.dart';
+import '../networking/network_state.dart';
 import 'no_internet_screen.dart';
 
 class ConnectivityWrapper extends StatefulWidget {
@@ -19,6 +20,7 @@ class _ConnectivityWrapperState extends State<ConnectivityWrapper> {
   void initState() {
     super.initState();
     _initConnectivity();
+    NetworkState.isConnectionError.addListener(_onConnectionErrorChanged);
   }
 
   void _initConnectivity() {
@@ -26,9 +28,20 @@ class _ConnectivityWrapperState extends State<ConnectivityWrapper> {
       if (mounted) {
         setState(() {
           _hasConnection = hasConnection;
+          if (hasConnection) {
+            NetworkState.isConnectionError.value = false;
+          }
         });
       }
     });
+  }
+
+  void _onConnectionErrorChanged() {
+    if (NetworkState.isConnectionError.value && mounted) {
+      setState(() {
+        _hasConnection = false;
+      });
+    }
   }
 
   Future<void> _retry() async {
@@ -36,12 +49,16 @@ class _ConnectivityWrapperState extends State<ConnectivityWrapper> {
     if (mounted) {
       setState(() {
         _hasConnection = hasConnection;
+        if (hasConnection) {
+          NetworkState.isConnectionError.value = false;
+        }
       });
     }
   }
 
   @override
   void dispose() {
+    NetworkState.isConnectionError.removeListener(_onConnectionErrorChanged);
     _connectivityService.dispose();
     super.dispose();
   }

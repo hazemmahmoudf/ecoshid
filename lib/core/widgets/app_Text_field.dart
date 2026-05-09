@@ -56,6 +56,7 @@ class _AppTextFieldState extends State<AppTextField> {
   late bool hidePassword;
   late FocusNode _focusNode;
   final GlobalKey<FormFieldState> _fieldKey = GlobalKey<FormFieldState>();
+  String? _errorText;
 
   @override
   void initState() {
@@ -76,8 +77,9 @@ class _AppTextFieldState extends State<AppTextField> {
   @override
   Widget build(BuildContext context) {
     final bool isFocused = _focusNode.hasFocus;
-    final bool hasError = _fieldKey.currentState?.hasError ?? false;
-    final bool showGlow = isFocused && !hasError;
+    final bool hasError = _errorText != null;
+    final bool showGlow = isFocused || hasError;
+    final Color glowColor = hasError ? AppColors.errorColor : AppColors.primaryColor;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -90,7 +92,7 @@ class _AppTextFieldState extends State<AppTextField> {
             fontWeight: FontWeight.w600,
           ),
         ),
-        Gap(8.h),
+        Gap(4.h), // Reduced from 8.h
 
         AnimatedContainer(
           duration: const Duration(milliseconds: 200),
@@ -100,9 +102,10 @@ class _AppTextFieldState extends State<AppTextField> {
             boxShadow: showGlow
                 ? [
                     BoxShadow(
-                      color: AppColors.primaryColor.withOpacity(0.3),
-                      blurRadius: 6,
-                      spreadRadius: 1,
+                      color: glowColor.withOpacity(0.3),
+                      blurRadius: 12,
+                      spreadRadius: 2.5,
+                      offset: Offset.zero,
                     ),
                   ]
                 : [],
@@ -113,8 +116,24 @@ class _AppTextFieldState extends State<AppTextField> {
             controller: widget.controller,
             obscureText: hidePassword,
             keyboardType: widget.keyboardType,
-            validator: widget.validator,
-            onChanged: widget.onChanged,
+            scrollPadding: EdgeInsets.only(bottom: 120.h),
+            validator: (value) {
+              final result = widget.validator?.call(value);
+              if (_errorText != result) {
+                WidgetsBinding.instance.addPostFrameCallback((_) {
+                  if (mounted) {
+                    setState(() {
+                      _errorText = result;
+                    });
+                  }
+                });
+              }
+              return result;
+            },
+            onChanged: (value) {
+              _fieldKey.currentState?.validate();
+              if (widget.onChanged != null) widget.onChanged!(value);
+            },
             textInputAction: widget.textInputAction,
             onFieldSubmitted: widget.onFieldSubmitted,
             readOnly: widget.readOnly ?? false,
@@ -139,14 +158,13 @@ class _AppTextFieldState extends State<AppTextField> {
             decoration: InputDecoration(
               filled: true,
               fillColor: widget.fillColor,
-
               enabledBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(12.r),
                 borderSide: const BorderSide(color: AppColors.secondaryTextColor),
               ),
               focusedBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(12.r),
-                borderSide: const BorderSide(color: AppColors.primaryColor),
+                borderSide: const BorderSide(color: AppColors.primaryColor, width: 1.2),
               ),
               errorBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(12.r),
@@ -154,30 +172,17 @@ class _AppTextFieldState extends State<AppTextField> {
               ),
               focusedErrorBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(12.r),
-                borderSide: const BorderSide(color: AppColors.errorColor),
+                borderSide: const BorderSide(color: AppColors.errorColor, width: 1.2),
               ),
 
-              errorStyle: TextStyle(
-                fontSize: 12.sp,
-                color: AppColors.errorColor,
-              ),
-
-              counterText: widget.showCounter && widget.maxLength != null
-                  ? null
-                  : "",
-
-              counterStyle: TextStyle(
-                fontSize: 12.sp,
-                color: AppColors.primaryTextColor.withOpacity(0.6),
-              ),
+              errorStyle: const TextStyle(fontSize: 0, height: 0),
+              counterText: widget.showCounter && widget.maxLength != null ? null : "",
 
               suffixIcon: widget.isPassword
                   ? IconButton(
                       icon: Icon(
                         hidePassword ? Icons.visibility_off : Icons.visibility,
-                        color: (widget.showErrors && hasError)
-                            ? AppColors.errorColor
-                            : AppColors.primaryTextColor,
+                        color: AppColors.primaryTextColor,
                       ),
                       onPressed: () {
                         setState(() {
@@ -189,15 +194,44 @@ class _AppTextFieldState extends State<AppTextField> {
 
               hintText: widget.hint,
               hintStyle: Theme.of(context).textTheme.bodySmall?.copyWith(
-                color: AppColors.primaryTextColor.withOpacity(0.7),
+                color: AppColors.primaryTextColor.withOpacity(0.5),
                 fontSize: 14.sp,
               ),
 
               contentPadding: EdgeInsets.symmetric(
-                horizontal: 12.w,
+                horizontal: 16.w,
                 vertical: 14.h,
               ),
             ),
+          ),
+        ),
+
+        AnimatedSize(
+          duration: const Duration(milliseconds: 200),
+          curve: Curves.easeInOut,
+          child: SizedBox(
+            width: double.infinity,
+            child: (hasError && _errorText != null)
+                ? Padding(
+                    padding: EdgeInsets.only(top: 4.h, left: 8.w),
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Expanded(
+                          child: Text(
+                            _errorText!,
+                            style: TextStyle(
+                              fontSize: 12.sp,
+                              color: AppColors.errorColor,
+                              fontWeight: FontWeight.w500,
+                              height: 1.2,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  )
+                : const SizedBox.shrink(),
           ),
         ),
       ],

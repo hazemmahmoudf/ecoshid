@@ -1,3 +1,4 @@
+import 'package:ecoshid/core/constants/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:lottie/lottie.dart';
 import '../constants/app_images.dart';
@@ -13,8 +14,10 @@ class LoadingOverlay extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
         ColorFiltered(
-          colorFilter: const ColorFilter.mode(Colors.white, BlendMode.srcIn),
-          child: Lottie.asset(AppImages.circleLoading),
+          colorFilter:  ColorFilter.mode(AppColors.primaryColor, BlendMode.srcATop),
+          child: Lottie.asset(
+            AppImages.circleLoading,
+          ),
         ),
         const SizedBox(height: 16),
         Text(

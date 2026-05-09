@@ -27,7 +27,7 @@ class PlanCubit extends Cubit<PlanState> {
         if (isClosed) return;
         emit(
           PlanState.error(
-            message: error.apiErrorModel.message ?? 'Failed to load plan',
+            message: error.apiErrorModel,
           ),
         );
       },

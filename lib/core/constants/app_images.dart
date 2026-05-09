@@ -15,4 +15,5 @@ class AppImages {
   static const String circleLoading = "assets/lottie/progress_circle_loading.json";
   static const String searchSensor = "assets/lottie/search_sensor.json";
   static const String plan = "assets/images/plan.png";
+
 }

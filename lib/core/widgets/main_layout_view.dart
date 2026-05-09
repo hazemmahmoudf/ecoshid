@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import '../../feature/all_devices/presentation/screens/all_devices_screen.dart';
 import '../../feature/home/presentation/screens/home_screen.dart';
 import '../../feature/reports/presentation/ui/reports_screen.dart';
 import '../../feature/plan/presentation/screens/plan_screen.dart';
-import '../../feature/devices/presentation/screens/all_devices_screen.dart';
 import '../../feature/profile/presentation/screens/profile_screen.dart';
 
 import 'app_background.dart';
@@ -14,14 +14,10 @@ class MainLayoutView extends StatefulWidget {
   const MainLayoutView({
     super.key,
     required this.initialIndex,
-    required this.fromLogin,
-    required this.isNewUser,
     this.successMessage,
   });
 
   final int initialIndex;
-  final bool fromLogin;
-  final bool isNewUser;
   final String? successMessage;
 
   @override
@@ -48,8 +44,6 @@ class _MainLayoutViewState extends State<MainLayoutView> {
   List<Widget> _buildScreens() {
     return [
       HomeScreen(
-        isNewUser: widget.isNewUser,
-        fromLogin: widget.fromLogin,
       ),
       const ReportsScreen(),
       const PlanScreen(),

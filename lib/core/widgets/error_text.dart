@@ -1,3 +1,4 @@
+import 'package:ecoshid/core/constants/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -14,7 +15,7 @@ class ErrorText extends StatelessWidget {
       message,
       textAlign: TextAlign.center,
       style: TextStyle(
-        color: Colors.red,
+        color: AppColors.errorColor,
         fontSize: 14.sp,
         fontWeight: FontWeight.w500,
       ),

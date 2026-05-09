@@ -1,5 +1,3 @@
-// ignore_for_file: unused_local_variable
-
 import 'package:ecoshid/core/di/dependency_injection.dart';
 import 'package:ecoshid/feature/admin/presentation/badges_screen.dart';
 import 'package:ecoshid/feature/admin/presentation/categories_screen.dart';
@@ -13,6 +11,7 @@ import 'package:ecoshid/feature/profile/presentation/screens/privacy_policy_scre
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import '../../core/shared/models/device_model.dart';
 import '../../feature/admin/logic/add_badge_cubit/add_badge_cubit.dart';
 import '../../feature/admin/logic/add_category_cubit/add_category_cubit.dart';
 import '../../feature/admin/logic/badges_cubit/badges_cubit.dart';
@@ -41,12 +40,7 @@ import '../../feature/auth/presentation/ui/screens/otp_verification_screen.dart'
 import '../../feature/auth/presentation/ui/screens/success_screen.dart';
 import '../../feature/auth/presentation/ui/screens/create_new_password_screen.dart';
 
-
-import '../../feature/devices/data/models/device_model.dart';
-import '../../feature/devices/logic/category/category_cubit.dart';
-import '../../feature/devices/logic/device/device_cubit.dart';
-import '../../feature/devices/logic/location/location_cubit.dart';
-import '../../feature/devices/presentation/screens/device_details_screen.dart';
+import '../../feature/device_details/presentation/screens/device_details_screen.dart';
 import '../../feature/onboarding/presentation/cubit/onboard_cubit.dart';
 import '../../feature/onboarding/presentation/ui/onboarding_screen.dart';
 
@@ -58,10 +52,10 @@ import '../../feature/profile/logic/update_profile_cubit/edit_profile_cubit.dart
 import '../../feature/profile/presentation/screens/change_password_screen.dart';
 import '../../feature/profile/presentation/screens/edit_profile_screen.dart';
 import '../../feature/splash/presentation/ui/splash_screen.dart';
-import '../../feature/devices/presentation/screens/add_new_device_screen.dart';
-import '../../feature/devices/presentation/screens/search_for_sensors_screen.dart';
-import '../../feature/devices/presentation/screens/connecting_screen.dart';
-import '../../feature/devices/presentation/screens/added_device_screen.dart';
+import '../../feature/add_update_device/presentation/screens/add_new_device_screen.dart';
+import '../../feature/add_update_device/presentation/screens/search_for_sensors_screen.dart';
+import '../../feature/add_update_device/presentation/screens/connecting_screen.dart';
+import '../../feature/add_update_device/presentation/screens/added_device_screen.dart';
 import '../../feature/plan/presentation/screens/add_plan_screen.dart';
 import '../../feature/notification/presentation/ui/notification_screen.dart';
 import '../widgets/main_layout.dart';
@@ -99,7 +93,10 @@ abstract class AppRouter {
   static const kAddLocations = '/addLocations';
   static const kEditLocations = '/editLocations';
 
+  static final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
+
   static final router = GoRouter(
+    navigatorKey: navigatorKey,
     initialLocation: kSplash,
     routes: [
       GoRoute(
@@ -229,33 +226,30 @@ abstract class AppRouter {
               GoRoute(
                 path: '$kDeviceDetails/:id',
                 builder: (context, state) {
-                  return BlocProvider.value(
-                    value: getIt<DeviceCubit>(),
-                    child: DeviceDetailsScreen(
+                  return DeviceDetailsScreen(
                       deviceId: state.pathParameters['id']!,
-                    ),
                   );
                 },
               ),
               GoRoute(
                 path: kAddNewDevice,
                 pageBuilder: (context, state) {
-                  final data = state.extra as Map<String, dynamic>?;
-                  final String? deviceId = data?["deviceId"];
-                  final DeviceModel? device = data?["device"] ;
+                  String? deviceId;
+                  DeviceModel? device;
+
+                  if (state.extra is DeviceModel) {
+                    device = state.extra as DeviceModel;
+                    deviceId = device.id;
+                  } else if (state.extra is Map<String, dynamic>) {
+                    final data = state.extra as Map<String, dynamic>;
+                    deviceId = data["deviceId"];
+                  }
 
                   return CustomTransitionPage(
                     key: state.pageKey,
                     transitionDuration: const Duration(milliseconds: 450),
-                    reverseTransitionDuration: Duration(milliseconds: 450),
-                    child: MultiBlocProvider(
-                      providers: [
-                        BlocProvider.value(value: getIt<DeviceCubit>()),
-                        BlocProvider.value(value: getIt<CategoryCubit>()),
-                        BlocProvider.value(value: getIt<LocationCubit>()),
-                      ],
+                    reverseTransitionDuration: const Duration(milliseconds: 450),
                       child: AddNewDeviceScreen(id: deviceId, device: device),
-                    ),
 
                     transitionsBuilder:
                         (context, animation, secondaryAnimation, child) {
@@ -290,25 +284,22 @@ abstract class AppRouter {
               GoRoute(
                 path: kConnecting,
                 builder: (context, state) {
-                  return const ConnectingScreen();
+                  return  const ConnectingScreen();
                 },
               ),
               GoRoute(
                 path: kSearchForSensors,
                 builder: (context, state) {
-                  return const SearchForSensorsScreen();
+                  return  const SearchForSensorsScreen();
                 },
               ),
 
               GoRoute(
                 path: kAddedDevice,
                 pageBuilder: (context, state) {
-                  final data = state.extra as Map<String, dynamic>?;
-                  // final cubit = data?["cubit"] ?? getIt<DeviceCubit>();
-
                   return CustomTransitionPage(
                     key: state.pageKey,
-                    child: AddedDeviceScreen(),
+                      child: const AddedDeviceScreen(),
                     transitionsBuilder: customNavigateAnimation,
                   );
                 },

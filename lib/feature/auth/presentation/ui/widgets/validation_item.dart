@@ -1,3 +1,4 @@
+import 'package:ecoshid/core/constants/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
@@ -15,7 +16,7 @@ class ValidationItem extends StatelessWidget {
 
   Color _getColor(BuildContext context) {
     if (isValid) return Colors.green;
-    if (showError) return Colors.red;
+    if (showError) return AppColors.errorColor;
     return Colors.grey;
   }
   @override

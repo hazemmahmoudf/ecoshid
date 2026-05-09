@@ -1,6 +1,6 @@
 import 'package:ecoshid/core/networking/api_error_model.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
-import '../../data/models/dashboard_response.dart';
+import '../../data/models/dashboard_data.dart';
 
 part 'home_state.freezed.dart';
 
@@ -11,7 +11,7 @@ class HomeState with _$HomeState {
   const factory HomeState.loading() = _Loading;
 
   const factory HomeState.success({
-    required DashboardResponse dashboard,
+    required DashboardData dashboard,
   }) = _Success;
 
   const factory HomeState.error({

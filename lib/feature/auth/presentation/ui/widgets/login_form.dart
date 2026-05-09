@@ -1,6 +1,7 @@
 import 'package:ecoshid/core/constants/app_colors.dart';
 import 'package:ecoshid/core/utils/validators.dart';
 import 'package:ecoshid/core/widgets/custom_button.dart';
+import 'package:ecoshid/core/widgets/custom_snackbar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -43,13 +44,14 @@ class LoginForm extends StatelessWidget {
       listener: (context, state) {
         state.maybeWhen(
           success: (role) {
+            CustomSnackBar.showSuccess(context, "Welcome back! Login successful 🎉");
             // Redirect to MainLayout
             if (role != 'admin') {
               context.pushReplacement(
                 AppRouter.kMainLayout,
-                extra: {'initialIndex': 0,'fromLogin': true},
+                extra: {'initialIndex': 0, 'fromLogin': true},
               );
-            }else if (role == 'admin') {
+            } else if (role == 'admin') {
               context.go(AppRouter.kAdminHome);
             }
           },
@@ -110,7 +112,6 @@ class LoginForm extends StatelessWidget {
                     cubit.resetState();
                     if (cubit.formKey.currentState!.validate()) {
                       HapticFeedback.lightImpact();
-
                       cubit.login(
                         LoginRequestBody(
                           email: cubit.emailController.text.trim(),
@@ -148,4 +149,3 @@ class LoginForm extends StatelessWidget {
     );
   }
 }
-

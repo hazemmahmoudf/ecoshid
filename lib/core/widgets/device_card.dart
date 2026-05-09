@@ -1,0 +1,98 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+
+import '../../../../../core/constants/app_colors.dart';
+import '../../../../../core/widgets/toggle_switch.dart';
+import 'device_card_icons.dart';
+import 'device_card_text.dart';
+
+class DeviceCard extends StatelessWidget {
+  const DeviceCard({
+    super.key,
+    required this.id,
+    required this.title,
+    required this.consumption,
+    required this.location,
+    required this.leftIcon,
+    required this.rightIcon,
+    required this.status,
+    this.onTap,
+    this.onStatusChanged,
+    this.isLoading = false,
+    this.forHome = false,
+  });
+
+  final String id;
+  final String title;
+  final String consumption;
+  final String location;
+  final String leftIcon;
+  final String rightIcon;
+  final String status;
+  final VoidCallback? onTap;
+  final Function(bool)? onStatusChanged;
+  final bool isLoading;
+  final bool forHome;
+
+  @override
+  Widget build(BuildContext context) {
+    final bool isOn = status == "ON";
+
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(16.r),
+      child: Container(
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(16.r),
+          gradient: const LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [
+              AppColors.kColor,
+              AppColors.backGroundColor,
+            ],
+          ),
+        ),
+        child: Padding(
+          padding: EdgeInsets.all(12.w),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              DeviceCardIcons(
+                isLoading: isLoading,
+                leftIcon: leftIcon,
+                rightIcon: rightIcon,
+                isOn: isOn,
+              ),
+
+              SizedBox(height: 12.h),
+
+              Expanded(
+                child: DeviceCardText(
+                  title: title,
+                  consumption: consumption,
+                  location: location,
+                  isOn: isOn,
+                  forHome: forHome,
+                ),
+              ),
+
+              Padding(
+                padding: EdgeInsets.symmetric(vertical: 8.h),
+                child: Divider(
+                  color: Colors.white.withValues(alpha: 0.15),
+                  thickness: 1.2,
+                ),
+              ),
+
+              ToggleSwitch(
+                isOn: isOn,
+                onChanged: onStatusChanged,
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

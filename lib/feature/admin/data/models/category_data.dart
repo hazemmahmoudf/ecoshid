@@ -1,9 +1,10 @@
+import 'package:equatable/equatable.dart';
 import 'package:json_annotation/json_annotation.dart';
 
 part 'category_data.g.dart';
 
 @JsonSerializable()
-class CategoryData {
+class CategoryData extends Equatable {
   @JsonKey(name: '_id')
   final String id;
   final String name;
@@ -27,4 +28,7 @@ class CategoryData {
       _$CategoryDataFromJson(json);
 
   Map<String, dynamic> toJson() => _$CategoryDataToJson(this);
+
+  @override
+  List<Object?> get props => [id];
 }

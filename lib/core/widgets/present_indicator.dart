@@ -22,7 +22,7 @@ class PresentIndicator extends StatelessWidget {
     return CircularPercentIndicator(
       radius: radius.r,
       lineWidth: 15.0.w,
-      percent: percent.clamp(0.0, 1.0),
+      percent: percent,
       animation: true,
       animationDuration: 1500,
       animateFromLastPercent: true,

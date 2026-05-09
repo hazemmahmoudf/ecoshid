@@ -1,9 +1,10 @@
+import 'package:equatable/equatable.dart';
 import 'package:json_annotation/json_annotation.dart';
 
 part 'location_data.g.dart';
 
 @JsonSerializable()
-class LocationData {
+class LocationData extends Equatable {
   @JsonKey(name: '_id')
   final String id;
   final String name;
@@ -25,4 +26,7 @@ class LocationData {
       _$LocationDataFromJson(json);
 
   Map<String, dynamic> toJson() => _$LocationDataToJson(this);
+
+  @override
+  List<Object?> get props => [id]; // المقارنة بالـ id فقط
 }

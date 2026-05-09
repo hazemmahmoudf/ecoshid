@@ -21,128 +21,131 @@ class EditProfileBody extends StatelessWidget {
 
     return SingleChildScrollView(
       physics: const BouncingScrollPhysics(),
-      child: Column(
-        children: [
-          const CustomAppBar(label: 'Edit Profile'),
-          SizedBox(height: 8.h),
-          Form(
-            key: cubit.formKey,
-            child: Column(
-              children: [
-                Gap(32.h),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 16),
+        child: Column(
+          children: [
+            const CustomAppBar(label: 'Edit Profile'),
+            SizedBox(height: 8.h),
+            Form(
+              key: cubit.formKey,
+              child: Column(
+                children: [
+                  Gap(32.h),
 
-                /// First & Last Name
-                Row(
-                  children: [
-                    Expanded(
-                      child: AppTextField(
-                        label: "Full Name",
-                        controller: cubit.nameController,
-                        validator: (value) => Validators.name(value),
-                      ),
-                    ),
-                  ],
-                ),
-                Gap(16.h),
-
-                /// Username
-                AppTextField(
-                  label: "User Name",
-                  controller: cubit.usernameController,
-                  validator: (value) => Validators.userName(value),
-                ),
-                Gap(16.h),
-
-                /// Phone
-                AppTextField(
-                  label: "Phone Number",
-                  controller: cubit.phoneController,
-                  validator: (value) => Validators.phone(value),
-                  keyboardType: TextInputType.phone,
-                ),
-                Gap(16.h),
-
-                /// Email
-                AppTextField(
-                  label: "Email",
-                  controller: cubit.emailController,
-                  validator: (value) => Validators.email(value),
-                ),
-                Gap(16.h),
-                AppTextField(
-                  label: "Address",
-                  controller: cubit.addressController,
-                  validator: (value) => Validators.address(value),
-                ),
-                Gap(16.h),
-
-                /// Date of Birth
-                AppTextField(
-                  label: "Date of Birth",
-                  controller: cubit.dobController,
-                  readOnly: true,
-                  onTap: () {
-                    showCupertinoDatePickerFlexible(
-                      context: context,
-                      controller: cubit.dobController,
-                      initialDateIso: cubit.dobForApi,
-                      onDateSelected: (isoDate) {
-                        cubit.dobForApi = isoDate;
-                      },
-                    );
-                  },
-                  validator: (_) => Validators.dateOfBirth(cubit.dobForApi),
-                ),
-                Gap(24.h),
-                BlocConsumer<EditProfileCubit, EditProfileState>(
-                  listener: (context, state) {
-                    state.maybeWhen(
-                     success: (user, message) => context.pop(user),
-                      orElse: () {},
-                    );
-                  },
-                  builder: (context, state) {
-                    final isLoading = state.maybeWhen(
-                      loading: () => true,
-                      orElse: () => false,
-                    );
-
-                    final errorMessage = state.maybeWhen(
-                      error: (message, user) => message,
-                      orElse: () => null,
-                    );
-
-                    return Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        CustomButton(
-                          isLoading: isLoading,
-                          expand: true,
-                          onPressed: isLoading
-                              ? null
-                              : () {
-                                  cubit.resetState();
-                                  cubit.updateProfile();
-                                },
-                          child: Text(
-                            "Update Profile",
-                            style: Theme.of(context).textTheme.labelLarge,
-                          ),
+                  /// First & Last Name
+                  Row(
+                    children: [
+                      Expanded(
+                        child: AppTextField(
+                          label: "Full Name",
+                          controller: cubit.nameController,
+                          validator: (value) => Validators.name(value),
                         ),
+                      ),
+                    ],
+                  ),
+                  Gap(16.h),
 
-                        if (errorMessage != null) ...[
-                          Gap(12.h),
-                          ErrorText(message: errorMessage),
+                  /// Username
+                  AppTextField(
+                    label: "User Name",
+                    controller: cubit.usernameController,
+                    validator: (value) => Validators.userName(value),
+                  ),
+                  Gap(16.h),
+
+                  /// Phone
+                  AppTextField(
+                    label: "Phone Number",
+                    controller: cubit.phoneController,
+                    validator: (value) => Validators.phone(value),
+                    keyboardType: TextInputType.phone,
+                  ),
+                  Gap(16.h),
+
+                  /// Email
+                  AppTextField(
+                    label: "Email",
+                    controller: cubit.emailController,
+                    validator: (value) => Validators.email(value),
+                  ),
+                  Gap(16.h),
+                  AppTextField(
+                    label: "Address",
+                    controller: cubit.addressController,
+                    validator: (value) => Validators.address(value),
+                  ),
+                  Gap(16.h),
+
+                  /// Date of Birth
+                  AppTextField(
+                    label: "Date of Birth",
+                    controller: cubit.dobController,
+                    readOnly: true,
+                    onTap: () {
+                      showCupertinoDatePickerFlexible(
+                        context: context,
+                        controller: cubit.dobController,
+                        initialDateIso: cubit.dobForApi,
+                        onDateSelected: (isoDate) {
+                          cubit.dobForApi = isoDate;
+                        },
+                      );
+                    },
+                    validator: (_) => Validators.dateOfBirth(cubit.dobForApi),
+                  ),
+                  Gap(24.h),
+                  BlocConsumer<EditProfileCubit, EditProfileState>(
+                    listener: (context, state) {
+                      state.maybeWhen(
+                       success: (user, message) => context.pop(user),
+                        orElse: () {},
+                      );
+                    },
+                    builder: (context, state) {
+                      final isLoading = state.maybeWhen(
+                        loading: () => true,
+                        orElse: () => false,
+                      );
+
+                      final errorMessage = state.maybeWhen(
+                        error: (message, user) => message,
+                        orElse: () => null,
+                      );
+
+                      return Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          CustomButton(
+                            isLoading: isLoading,
+                            expand: true,
+                            onPressed: isLoading
+                                ? null
+                                : () {
+                                    cubit.resetState();
+                                    cubit.updateProfile();
+                                  },
+                            child: Text(
+                              "Update Profile",
+                              style: Theme.of(context).textTheme.labelLarge,
+                            ),
+                          ),
+
+                          if (errorMessage != null) ...[
+                            Gap(12.h),
+                            ErrorText(message: errorMessage),
+                          ],
                         ],
-                      ],
-                    );
-                  },
-                ),
-                SizedBox(height: 100.h),
-              ],
+                      );
+                    },
+                  ),
+                  SizedBox(height: 100.h),
+                ],
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

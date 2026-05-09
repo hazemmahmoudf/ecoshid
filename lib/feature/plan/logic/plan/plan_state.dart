@@ -1,3 +1,4 @@
+import 'package:ecoshid/core/networking/api_error_model.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import '../../data/models/current_plan_response.dart';
 
@@ -14,6 +15,6 @@ class PlanState with _$PlanState {
   }) = _Success;
 
   const factory PlanState.error({
-    required String message,
+    required ApiErrorModel message,
   }) = _Error;
 }
