@@ -12,6 +12,9 @@ import '../models/update_category_response_body.dart';
 class CategoryRepo {
   final ApiService _apiService;
 
+  // 🟢 Cache storage
+  CategoriesResponseBody? _cachedCategories;
+
   CategoryRepo(this._apiService);
 
   Future<ApiResult<AddCategoryResponseBody>> addCategory({
@@ -28,7 +31,7 @@ class CategoryRepo {
       });
 
       final response = await _apiService.addCategory(formData);
-
+      _cachedCategories = null; // 🔴 Clear cache to force refresh on next get
       return ApiResult.success(response);
     } catch (error) {
       return ApiResult.failure(ErrorHandler.handle(error));
@@ -36,8 +39,14 @@ class CategoryRepo {
   }
 
   Future<ApiResult<CategoriesResponseBody>> getCategories() async {
+    // 🟡 If we have cached data, return it immediately
+    if (_cachedCategories != null) {
+      return ApiResult.success(_cachedCategories!);
+    }
+    
     try {
       final response = await _apiService.getCategories();
+      _cachedCategories = response; // 🔵 Save to cache
       return ApiResult.success(response);
     } catch (error) {
       return ApiResult.failure(ErrorHandler.handle(error));
@@ -56,6 +65,7 @@ class CategoryRepo {
   Future<ApiResult<DefaultResponse>> deleteCategory(String id) async {
     try {
       final response = await _apiService.deleteCategory(id);
+      _cachedCategories = null; // 🔴 Clear cache
       return ApiResult.success(response);
     } catch (error) {
       return ApiResult.failure(ErrorHandler.handle(error));
@@ -79,7 +89,7 @@ class CategoryRepo {
 
       final formData = FormData.fromMap(data);
       final response = await _apiService.updateCategory(id, formData);
-
+      _cachedCategories = null; // 🔴 Clear cache
       return ApiResult.success(response);
     } catch (error) {
       return ApiResult.failure(ErrorHandler.handle(error));

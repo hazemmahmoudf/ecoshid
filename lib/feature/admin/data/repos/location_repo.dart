@@ -10,6 +10,9 @@ import '../models/update_location_response_body.dart';
 class LocationRepo {
   final ApiService _apiService;
 
+  // 🟢 Cache storage
+  LocationsResponseBody? _cachedLocations;
+
   LocationRepo(this._apiService);
 
   Future<ApiResult<AddLocationResponseBody>> addLocation({
@@ -18,6 +21,7 @@ class LocationRepo {
     try {
       final requestBody = {"name": name};
       final response = await _apiService.addLocation(requestBody);
+      _cachedLocations = null; // 🔴 Clear cache
       return ApiResult.success(response);
     } catch (error) {
       return ApiResult.failure(ErrorHandler.handle(error));
@@ -25,8 +29,14 @@ class LocationRepo {
   }
 
   Future<ApiResult<LocationsResponseBody>> getLocations() async {
+    // 🟡 Return cached data if available
+    if (_cachedLocations != null) {
+      return ApiResult.success(_cachedLocations!);
+    }
+
     try {
       final response = await _apiService.getLocations();
+      _cachedLocations = response; // 🔵 Save to cache
       return ApiResult.success(response);
     } catch (error) {
       return ApiResult.failure(ErrorHandler.handle(error));
@@ -45,6 +55,7 @@ class LocationRepo {
   Future<ApiResult<DefaultResponse>> deleteLocation(String id) async {
     try {
       final response = await _apiService.deleteLocation(id);
+      _cachedLocations = null; // 🔴 Clear cache
       return ApiResult.success(response);
     } catch (error) {
       return ApiResult.failure(ErrorHandler.handle(error));
@@ -58,6 +69,7 @@ class LocationRepo {
     try {
       final requestBody = {"name": name};
       final response = await _apiService.updateLocation(id, requestBody);
+      _cachedLocations = null; // 🔴 Clear cache
       return ApiResult.success(response);
     } catch (error) {
       return ApiResult.failure(ErrorHandler.handle(error));

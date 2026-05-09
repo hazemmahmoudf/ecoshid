@@ -18,17 +18,21 @@ class LocationFilter extends StatelessWidget {
       builder: (context, allDevicesState) {
         final allDevicesCubit = context.read<AllDevicesCubit>();
 
+        final bool isDevicesLoading = allDevicesState.maybeWhen(loading: () => true, orElse: () => false);
+
         return BlocBuilder<LocationsCubit, LocationsState>(
           builder: (context, state) {
             return state.maybeWhen(
               success: (locations) {
+                if (isDevicesLoading) {
+                  return _buildList(_dummyLocations, true, allDevicesCubit);
+                }
+
                 final filtered = locations.where((l) => allDevicesCubit.hasDevicesInLocation(l.id)).toList();
+
                 return _buildList(filtered, false, allDevicesCubit);
               },
-              loading: () {
-                return _buildList(_dummyLocations, true, allDevicesCubit);
-              },
-              orElse: () => const SizedBox.shrink(),
+              orElse: () => _buildList(_dummyLocations, true, allDevicesCubit),
             );
           },
         );

@@ -23,7 +23,6 @@ class LocationDropDownField extends StatelessWidget {
           (cubit) => cubit.state.selectedLocation,
         );
 
-        // نضمن إن القيمة المختارة موجودة في اللستة حتى لو الـ API لسه بيحمل
         List<LocationData> items = List.from(apiLocations);
         if (selectedLocation != null && !items.any((loc) => loc.id == selectedLocation.id)) {
           items.add(selectedLocation);

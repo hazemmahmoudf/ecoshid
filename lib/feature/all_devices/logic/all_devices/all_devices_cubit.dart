@@ -16,7 +16,7 @@ class AllDevicesCubit extends Cubit<AllDevicesState> {
   String? selectedCategory;
   String? selectedLocation;
 
-  bool isCategoryFilter = true;
+  bool isCategoryFilter = false;
 
   Future<void> getAllDevices() async {
     if (isClosed) return;
@@ -132,6 +132,13 @@ class AllDevicesCubit extends Cubit<AllDevicesState> {
               selectedCategory,
         )
             .toList();
+
+        // 🟢 FIX: If after editing, the current filter returns NO devices 
+        // but there ARE devices in total, revert to showing 'All'
+        if (filtered.isEmpty && allDevices.isNotEmpty) {
+          selectedCategory = null;
+          filtered = allDevices;
+        }
       }
     } else {
       if (selectedLocation != null) {
@@ -142,6 +149,13 @@ class AllDevicesCubit extends Cubit<AllDevicesState> {
               selectedLocation,
         )
             .toList();
+
+        // 🟢 FIX: If after editing, the current filter returns NO devices
+        // but there ARE devices in total, revert to showing 'All'
+        if (filtered.isEmpty && allDevices.isNotEmpty) {
+          selectedLocation = null;
+          filtered = allDevices;
+        }
       }
     }
 
