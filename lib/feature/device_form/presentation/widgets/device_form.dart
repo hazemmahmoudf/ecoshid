@@ -8,11 +8,7 @@ import 'device_submit_button.dart';
 import 'device_thresholds_section.dart';
 
 class DeviceForm extends StatefulWidget {
-  const DeviceForm({
-    super.key,
-    required this.deviceId,
-    this.device,
-  });
+  const DeviceForm({super.key, required this.deviceId, this.device});
 
   final String? deviceId;
   final DeviceModel? device;
@@ -46,28 +42,20 @@ class _DeviceFormState extends State<DeviceForm> {
 
     final device = widget.device;
 
-    _deviceNameController =
-        TextEditingController(text: device?.name ?? '');
+    _deviceNameController = TextEditingController(text: device?.name ?? '');
 
-    _descriptionController =
-        TextEditingController(text: device?.description ?? '');
+    _descriptionController = TextEditingController(text: device?.description ?? '');
 
-    _maxPowerController =
-        TextEditingController(text: device?.thresholds?.maxPower.toString() ?? '');
+    _maxPowerController = TextEditingController(text: device?.thresholds?.maxPower.toString() ?? '');
 
-    _maxVoltageController =
-        TextEditingController(text: device?.thresholds?.maxVoltage.toString() ?? '');
+    _maxVoltageController = TextEditingController(text: device?.thresholds?.maxVoltage.toString() ?? '');
 
-    _minVoltageController =
-        TextEditingController(text: device?.thresholds?.minVoltage.toString() ?? '');
+    _minVoltageController = TextEditingController(text: device?.thresholds?.minVoltage.toString() ?? '');
 
-    _maxCurrentController =
-        TextEditingController(text: device?.thresholds?.maxCurrent.toString() ?? '');
+    _maxCurrentController = TextEditingController(text: device?.thresholds?.maxCurrent.toString() ?? '');
 
-    _minCurrentController =
-        TextEditingController(text: device?.thresholds?.minCurrent.toString() ?? '');
+    _minCurrentController = TextEditingController(text: device?.thresholds?.minCurrent.toString() ?? '');
 
-    // ✅ IMPORTANT: initialize cubit state for update
     if (device != null) {
       final cubit = context.read<DeviceFormCubit>();
       cubit.selectCategory(device.category);
@@ -84,7 +72,6 @@ class _DeviceFormState extends State<DeviceForm> {
     _minVoltageController.dispose();
     _maxCurrentController.dispose();
     _minCurrentController.dispose();
-
     _nameFocusNode.dispose();
     _descriptionFocusNode.dispose();
     _maxPowerFocusNode.dispose();
@@ -127,7 +114,6 @@ class _DeviceFormState extends State<DeviceForm> {
                     minCurrentFocusNode: _minCurrentFocusNode,
                   ),
 
-
                   const SizedBox(height: 40),
 
                   DeviceSubmitButton(
@@ -141,7 +127,6 @@ class _DeviceFormState extends State<DeviceForm> {
                     maxCurrentController: _maxCurrentController,
                     minCurrentController: _minCurrentController,
                   ),
-
                   const SizedBox(height: 100),
                 ],
               ),

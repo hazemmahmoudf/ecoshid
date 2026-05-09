@@ -1,4 +1,3 @@
-import 'package:ecoshid/core/shared/models/device_model.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 part 'update_status_state.freezed.dart';
 

@@ -11,7 +11,7 @@ import '../../../../../core/helper/functions/box_decoation.dart';
 import '../../../../../core/widgets/custom_button.dart';
 import '../../../../../core/widgets/info_tile.dart';
 import '../../../../../core/widgets/present_indicator.dart';
-import '../../../../home/presentation/screens/widgets/usage_tips_card.dart';
+import '../../../../../core/widgets/usage_tips_card.dart';
 import 'edit_plan_bottom_sheet.dart';
 import 'label_value_coulmn.dart';
 

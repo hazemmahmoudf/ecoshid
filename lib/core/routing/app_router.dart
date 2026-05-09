@@ -41,6 +41,10 @@ import '../../feature/auth/presentation/ui/screens/success_screen.dart';
 import '../../feature/auth/presentation/ui/screens/create_new_password_screen.dart';
 
 import '../../feature/device_details/presentation/screens/device_details_screen.dart';
+import '../../feature/device_form/presentation/screens/added_device_screen.dart';
+import '../../feature/device_form/presentation/screens/connecting_screen.dart';
+import '../../feature/device_form/presentation/screens/device_form_screen.dart';
+import '../../feature/device_form/presentation/screens/search_for_sensors_screen.dart';
 import '../../feature/onboarding/presentation/cubit/onboard_cubit.dart';
 import '../../feature/onboarding/presentation/ui/onboarding_screen.dart';
 
@@ -52,10 +56,6 @@ import '../../feature/profile/logic/update_profile_cubit/edit_profile_cubit.dart
 import '../../feature/profile/presentation/screens/change_password_screen.dart';
 import '../../feature/profile/presentation/screens/edit_profile_screen.dart';
 import '../../feature/splash/presentation/ui/splash_screen.dart';
-import '../../feature/add_update_device/presentation/screens/add_new_device_screen.dart';
-import '../../feature/add_update_device/presentation/screens/search_for_sensors_screen.dart';
-import '../../feature/add_update_device/presentation/screens/connecting_screen.dart';
-import '../../feature/add_update_device/presentation/screens/added_device_screen.dart';
 import '../../feature/plan/presentation/screens/add_plan_screen.dart';
 import '../../feature/notification/presentation/ui/notification_screen.dart';
 import '../widgets/main_layout.dart';
@@ -249,7 +249,7 @@ abstract class AppRouter {
                     key: state.pageKey,
                     transitionDuration: const Duration(milliseconds: 450),
                     reverseTransitionDuration: const Duration(milliseconds: 450),
-                      child: AddNewDeviceScreen(id: deviceId, device: device),
+                      child: DeviceFormScreen(id: deviceId, device: device),
 
                     transitionsBuilder:
                         (context, animation, secondaryAnimation, child) {

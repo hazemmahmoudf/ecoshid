@@ -1,10 +1,8 @@
 import 'package:ecoshid/feature/device_details/data/repos/device_details_repo.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-
 import '../../../../core/networking/api_result.dart';
 import 'delete_device_state.dart';
-
 
 class DeleteDeviceCubit extends Cubit<DeleteDeviceState> {
   final DeviceDetailsRepo _deviceDetailsRepo;
@@ -21,11 +19,8 @@ class DeleteDeviceCubit extends Cubit<DeleteDeviceState> {
       },
       failure: (error) {
         if (isClosed) return;
-        emit(
-          DeleteDeviceState.error(
-            message: error.apiErrorModel.message ?? 'Failed to delete device',
-          ),
-        );
-      });
+        emit(DeleteDeviceState.error(message: error.apiErrorModel.message ?? 'Failed to delete device'));
+      },
+    );
   }
 }

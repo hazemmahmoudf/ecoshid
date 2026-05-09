@@ -34,7 +34,7 @@ class PerformanceGauge extends StatelessWidget {
               GaugeRange(
                 startValue: 0,
                 endValue: 30,
-                color: const  Color(0xFF43A047) ,
+                color: const Color(0xFF43A047),
                 startWidth: 0.22,
                 endWidth: 0.22,
                 sizeUnit: GaugeSizeUnit.factor,
@@ -65,17 +65,16 @@ class PerformanceGauge extends StatelessWidget {
                 needleStartWidth: 0,
                 needleEndWidth: 10,
                 needleLength: 0.89,
-                knobStyle:const KnobStyle(
+                knobStyle: const KnobStyle(
                   knobRadius: 0.055,
                   sizeUnit: GaugeSizeUnit.factor,
                   color: AppColors.background2Color,
                   borderColor: AppColors.background2Color,
                   borderWidth: 0,
                 ),
-
               ),
-            ], ),
-
+            ],
+          ),
         ],
       ),
     );

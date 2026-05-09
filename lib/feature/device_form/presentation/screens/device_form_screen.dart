@@ -13,12 +13,8 @@ import '../../../all_devices/logic/all_devices/all_devices_cubit.dart';
 import '../../logic/device_form/device_form_cubit.dart';
 import '../widgets/device_form.dart';
 
-class AddNewDeviceScreen extends StatelessWidget {
-  const AddNewDeviceScreen({
-    super.key,
-    this.id,
-    this.device,
-  });
+class DeviceFormScreen extends StatelessWidget {
+  const DeviceFormScreen({super.key, this.id, this.device});
 
   final String? id;
   final DeviceModel? device;
@@ -39,16 +35,11 @@ class AddNewDeviceScreen extends StatelessWidget {
               children: [
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 16),
-                  child: CustomAppBar(
-                    label: id != null ? "Update Device" : "Add New Device",
-                  ),
+                  child: CustomAppBar(label: id != null ? "Update Device" : "Add New Device"),
                 ),
-                SizedBox(height: 46.h),
+                SizedBox(height: 30.h),
                 Expanded(
-                  child: DeviceForm(
-                    deviceId: id,
-                    device: device,
-                  ),
+                  child: DeviceForm(deviceId: id, device: device),
                 ),
               ],
             ),

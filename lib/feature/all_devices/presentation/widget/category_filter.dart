@@ -22,9 +22,7 @@ class CategoryFilter extends StatelessWidget {
           builder: (context, state) {
             return state.maybeWhen(
               success: (categories) {
-                final filtered = categories
-                    .where((c) => allDevicesCubit.hasDevicesInCategory(c.id))
-                    .toList();
+                final filtered = categories.where((c) => allDevicesCubit.hasDevicesInCategory(c.id)).toList();
                 return _buildList(filtered, false, allDevicesCubit);
               },
               loading: () {
@@ -69,13 +67,7 @@ class CategoryFilter extends StatelessWidget {
 
   static final List<CategoryData> _dummyCategories = List.generate(
     5,
-    (index) => CategoryData(
-      id: "$index",
-      name: "Category $index",
-      categoryIcon: "",
-      createdAt: "",
-      updatedAt: "",
-      version: 0,
-    ),
+    (index) =>
+        CategoryData(id: "$index", name: "Category $index", categoryIcon: "", createdAt: "", updatedAt: "", version: 0),
   );
 }

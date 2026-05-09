@@ -15,7 +15,7 @@ class CategoryData extends Equatable {
   @JsonKey(name: '__v')
   final int version;
 
-  CategoryData({
+  const CategoryData({
     required this.id,
     required this.name,
     required this.categoryIcon,

@@ -6,21 +6,16 @@ import 'device_details_state.dart';
 class DeviceDetailsCubit extends Cubit<DeviceDetailsState> {
   final DeviceDetailsRepo _deviceDetailsRepo;
 
-  DeviceDetailsCubit(this._deviceDetailsRepo)
-      : super(const DeviceDetailsState.initial());
+  DeviceDetailsCubit(this._deviceDetailsRepo) : super(const DeviceDetailsState.initial());
 
-  Future<void> getDeviceDetails(
-      String deviceId, {
-        bool isLoading = true,
-      }) async {
+  Future<void> getDeviceDetails(String deviceId, {bool isLoading = true}) async {
     if (isClosed) return;
 
     if (isLoading) {
       emit(const DeviceDetailsState.loading());
     }
 
-    final result =
-    await _deviceDetailsRepo.getDeviceHealth(deviceId);
+    final result = await _deviceDetailsRepo.getDeviceHealth(deviceId);
 
     if (isClosed) return;
 
@@ -30,28 +25,25 @@ class DeviceDetailsCubit extends Cubit<DeviceDetailsState> {
           DeviceDetailsState.success(
             device: deviceDetailsResponse.data.device,
             health: deviceDetailsResponse.data.health,
-            recommendation:
-            deviceDetailsResponse.data.recommendation,
+            analyzeReading: deviceDetailsResponse.data.analyzeReadings,
+            recommendation: deviceDetailsResponse.data.recommendation,
           ),
         );
       },
       failure: (error) {
-        emit(
-          DeviceDetailsState.error(
-            errorModel: error.apiErrorModel,
-          ),
-        );
+        emit(DeviceDetailsState.error(errorModel: error.apiErrorModel));
       },
     );
   }
 
   void updateStatusLocally(String newStatus) {
     state.whenOrNull(
-      success: (device, health, recommendation) {
+      success: (device, health, analyzeReading, recommendation) {
         emit(
           DeviceDetailsState.success(
             device: device?.copyWith(status: newStatus),
             health: health,
+            analyzeReading: analyzeReading,
             recommendation: recommendation,
           ),
         );

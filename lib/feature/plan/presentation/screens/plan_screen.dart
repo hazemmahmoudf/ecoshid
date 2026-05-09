@@ -1,5 +1,5 @@
-import 'package:ecoshid/feature/plan/presentation/screens/widgets/plan_body.dart';
 import 'package:flutter/material.dart';
+import '../widgets/plan_body.dart';
 
 class PlanScreen extends StatelessWidget {
   const PlanScreen({super.key});

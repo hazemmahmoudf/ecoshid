@@ -14,7 +14,7 @@ class LocationData extends Equatable {
   @JsonKey(name: '__v')
   final int version;
 
-  LocationData({
+  const LocationData({
     required this.id,
     required this.name,
     required this.createdAt,

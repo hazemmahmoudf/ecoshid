@@ -1,8 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:ecoshid/core/networking/api_service.dart';
 import 'package:ecoshid/core/networking/dio_factory.dart';
-import 'package:ecoshid/feature/add_update_device/data/repos/add_update_device_repo.dart';
-import 'package:ecoshid/feature/add_update_device/logic/device_form/device_form_cubit.dart';
 import 'package:ecoshid/feature/admin/data/repos/badge_repo.dart';
 import 'package:ecoshid/feature/admin/data/repos/category_repo.dart';
 import 'package:ecoshid/feature/admin/data/repos/location_repo.dart';
@@ -39,6 +37,8 @@ import '../../feature/auth/logic/reset_password_cubit/reset_password_cubit.dart'
 import '../../feature/device_details/data/repos/device_details_repo.dart';
 import '../../feature/device_details/logic/device_details/device_details_cubit.dart';
 import '../../feature/device_details/logic/update_status/update_status_cubit.dart';
+import '../../feature/device_form/data/repos/device_form_repo.dart';
+import '../../feature/device_form/logic/device_form/device_form_cubit.dart';
 import '../../feature/home/data/repos/home_repo.dart';
 import '../../feature/home/logic/home/home_cubit.dart';
 import '../../feature/plan/data/repos/plan_repo.dart';
@@ -128,7 +128,7 @@ Future<void> setupGetIt() async {
   getIt.registerFactory<UpdateStatusCubit>(() => UpdateStatusCubit(getIt()));
 
   getIt.registerLazySingleton<AllDevicesRepo>(() => AllDevicesRepo(getIt()));
-  getIt.registerLazySingleton<AddUpdateDeviceRepo>(()=> AddUpdateDeviceRepo(getIt()));
+  getIt.registerLazySingleton<DeviceFormRepo>(()=> DeviceFormRepo(getIt()));
   getIt.registerLazySingleton<DeviceDetailsRepo>(()=> DeviceDetailsRepo(getIt()));
 
 

@@ -22,9 +22,7 @@ class LocationFilter extends StatelessWidget {
           builder: (context, state) {
             return state.maybeWhen(
               success: (locations) {
-                final filtered = locations
-                    .where((l) => allDevicesCubit.hasDevicesInLocation(l.id))
-                    .toList();
+                final filtered = locations.where((l) => allDevicesCubit.hasDevicesInLocation(l.id)).toList();
                 return _buildList(filtered, false, allDevicesCubit);
               },
               loading: () {
@@ -69,12 +67,6 @@ class LocationFilter extends StatelessWidget {
 
   static final List<LocationData> _dummyLocations = List.generate(
     5,
-    (index) => LocationData(
-      id: "$index",
-      name: "Location $index",
-      createdAt: "",
-      updatedAt: "",
-      version: 0,
-    ),
+    (index) => LocationData(id: "$index", name: "Location $index", createdAt: "", updatedAt: "", version: 0),
   );
 }

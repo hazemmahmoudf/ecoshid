@@ -12,13 +12,10 @@ import 'package:ecoshid/core/widgets/app_text_field.dart';
 import 'package:ecoshid/core/widgets/custom_button.dart';
 import 'package:ecoshid/core/widgets/custom_snackbar.dart';
 import 'package:ecoshid/core/widgets/error_text.dart';
-
 import '../../../../../core/constants/app_colors.dart';
-import '../../../data/repos/plan_repo.dart';
-import '../../../logic/edit_plan/edit_plan_cubit.dart';
-import '../../../logic/edit_plan/edit_plan_state.dart';
-
-export '../../../logic/edit_plan/edit_plan_cubit.dart' show LimitType;
+import '../../data/repos/plan_repo.dart';
+import '../../logic/edit_plan/edit_plan_cubit.dart';
+import '../../logic/edit_plan/edit_plan_state.dart';
 
 /// Bottom sheet for editing an existing plan
 /// Shows only Cost and Limit fields with current values as hints

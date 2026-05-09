@@ -11,8 +11,8 @@ import 'package:skeletonizer/skeletonizer.dart';
 import '../../../../../core/networking/api_error_model.dart';
 import '../../../../../core/widgets/tips_widget.dart';
 import '../../../../../core/widgets/widget_failure.dart';
-import '../../../logic/plan/plan_cubit.dart';
-import '../../../logic/plan/plan_state.dart';
+import '../../logic/plan/plan_cubit.dart';
+import '../../logic/plan/plan_state.dart';
 import 'no_plan_widget.dart';
 import 'energy_plan_over_view_card.dart';
 

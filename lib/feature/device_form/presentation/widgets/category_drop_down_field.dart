@@ -1,10 +1,10 @@
 import 'package:ecoshid/core/utils/validators.dart';
-import 'package:ecoshid/feature/add_update_device/logic/device_form/device_form_cubit.dart';
 import 'package:ecoshid/feature/admin/data/models/category_data.dart';
 import 'package:ecoshid/feature/admin/logic/categories_cubit/categories_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../logic/device_form/device_form_cubit.dart';
 import 'custom_drop_down_field.dart';
 
 class CategoryDropDownField extends StatelessWidget {

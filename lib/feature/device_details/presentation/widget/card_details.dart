@@ -8,10 +8,7 @@ import '../../../../core/shared/models/device_model.dart';
 import '../../../../core/widgets/icon_widget.dart';
 
 class CardDetails extends StatelessWidget {
-  const CardDetails({
-    super.key,
-    required this.device,
-  });
+  const CardDetails({super.key, required this.device});
 
   final DeviceModel? device;
 
@@ -20,15 +17,9 @@ class CardDetails extends StatelessWidget {
     final bool isDeviceOn = device?.status.toUpperCase() == 'ON';
 
     return Container(
-      decoration: kBoxDecoration(
-        boxShadowColor: AppColors.primaryTextColor.withOpacity(0.1),
-        hasBoxShadow: true,
-      ),
+      decoration: kBoxDecoration(boxShadowColor: AppColors.primaryTextColor.withValues(alpha: 0.1), hasBoxShadow: true),
       child: Padding(
-        padding: EdgeInsets.symmetric(
-          horizontal: 12.w,
-          vertical: 12.h,
-        ),
+        padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
@@ -52,10 +43,7 @@ class CardDetails extends StatelessWidget {
                       children: [
                         Text(
                           device?.name ?? "Device Name",
-                          style: Theme.of(context)
-                              .textTheme
-                              .bodyMedium!
-                              .copyWith(
+                          style: Theme.of(context).textTheme.bodyMedium!.copyWith(
                             fontSize: 14.sp,
                             fontWeight: FontWeight.w500,
                             color: Colors.white,
@@ -68,14 +56,9 @@ class CardDetails extends StatelessWidget {
 
                         Text(
                           device?.location.name ?? "Location",
-                          style: Theme.of(context)
-                              .textTheme
-                              .labelSmall!
-                              .copyWith(
+                          style: Theme.of(context).textTheme.labelSmall!.copyWith(
                             fontWeight: FontWeight.w700,
-                            color: isDeviceOn
-                                ? AppColors.secondaryColor
-                                : AppColors.labelsColor,
+                            color: isDeviceOn ? AppColors.secondaryColor : AppColors.labelsColor,
                           ),
                         ),
 
@@ -83,12 +66,7 @@ class CardDetails extends StatelessWidget {
 
                         Text(
                           device?.category.name ?? "Category",
-                          style: Theme.of(context)
-                              .textTheme
-                              .bodyMedium!
-                              .copyWith(
-                            color: AppColors.background2Color,
-                          ),
+                          style: Theme.of(context).textTheme.bodyMedium!.copyWith(color: AppColors.background2Color),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                         ),
@@ -101,13 +79,7 @@ class CardDetails extends StatelessWidget {
 
             SizedBox(width: 8.w),
 
-            IconWidget(
-              isActive: isDeviceOn,
-              icon: AppIcons.bluetooth,
-              borderRadius: 50.r,
-              width: 38.w,
-              height: 38.h,
-            ),
+            IconWidget(isActive: isDeviceOn, icon: AppIcons.bluetooth, borderRadius: 50.r, width: 38.w, height: 38.h),
           ],
         ),
       ),

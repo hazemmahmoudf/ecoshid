@@ -16,21 +16,17 @@ import 'package:gap/gap.dart';
 import '../../../../../core/di/dependency_injection.dart';
 import '../../../../../core/helper/functions/show_cupertino_date_picker.dart';
 import '../../../../../core/utils/validators.dart';
-import '../../../../home/logic/home/home_cubit.dart';
+import '../../../home/logic/home/home_cubit.dart';
+import '../../logic/add_plan/add_plan_cubit.dart';
+import '../../logic/add_plan/add_plan_state.dart';
+import '../../logic/plan/plan_cubit.dart';
+import '../../logic/plan/plan_state.dart';
 import 'this_month_usage.dart';
-import '../../../logic/plan/plan_cubit.dart';
-import '../../../logic/plan/plan_state.dart';
-import '../../../logic/add_plan/add_plan_cubit.dart';
-import '../../../logic/add_plan/add_plan_state.dart';
-export '../../../logic/add_plan/add_plan_cubit.dart';
 
 class AddPlanBody extends StatefulWidget {
   final GlobalKey<FormState> formKey;
 
-  const AddPlanBody({
-    super.key,
-    required this.formKey,
-  });
+  const AddPlanBody({super.key, required this.formKey});
 
   @override
   State<AddPlanBody> createState() => _AddPlanBodyState();
@@ -50,26 +46,16 @@ class _AddPlanBodyState extends State<AddPlanBody> {
   Widget build(BuildContext context) {
     return BlocBuilder<PlanCubit, PlanState>(
       builder: (context, planState) {
-        return planState.when(
-          initial: () {
-            return _buildUI(context, null, isLoading: true);
-          },
-          loading: () {
-            return _buildUI(context, null, isLoading: true);
-          },
-          success: (planResponse) {
-            return _buildUI(context, planResponse, isLoading: false);
-          },
-          error: (message) {
-            return _buildUI(context, null, isLoading: false);
-          },
+        return planState.maybeWhen(
+          success: (planResponse) => _buildUI(context, planResponse, isLoading: false),
+          loading: () => _buildUI(context, null, isLoading: true),
+          orElse: () => _buildUI(context, null, isLoading: false),
         );
       },
     );
   }
 
-  Widget _buildUI(BuildContext context, dynamic planResponse,
-      {bool isLoading = false}) {
+  Widget _buildUI(BuildContext context, dynamic planResponse, {bool isLoading = false}) {
     return Scaffold(
       resizeToAvoidBottomInset: true,
       body: AppBackground(
@@ -78,12 +64,7 @@ class _AddPlanBodyState extends State<AddPlanBody> {
             keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
             child: Padding(
               padding: const EdgeInsets.only(top: 24, right: 16, left: 16),
-              child: isLoading
-                  ? Skeletonizer(
-                      enabled: true,
-                      child: _buildFormContent(context, planResponse),
-                    )
-                  : _buildFormContent(context, planResponse),
+              child: _buildFormContent(context, planResponse, isLoading: isLoading),
             ),
           ),
         ),
@@ -91,8 +72,9 @@ class _AddPlanBodyState extends State<AddPlanBody> {
     );
   }
 
-  Widget _buildFormContent(BuildContext context, dynamic planResponse) {
+  Widget _buildFormContent(BuildContext context, dynamic planResponse, {bool isLoading = false}) {
     final addPlanCubit = context.read<AddPlanCubit>();
+    final bool showUsageCard = planResponse != null && planResponse.status != "No Plan";
 
     return BlocListener<AddPlanCubit, AddPlanState>(
       listener: (context, state) {
@@ -100,15 +82,9 @@ class _AddPlanBodyState extends State<AddPlanBody> {
           initial: () {},
           loading: () {},
           success: (plan) {
-            // Show success message
-            CustomSnackBar.showSuccess(
-              context,
-              'Plan added successfully!',
-            );
+            CustomSnackBar.showSuccess(context, 'Plan added successfully!');
             getIt<HomeCubit>().getDashboard();
-            // Refresh plan data when added
             context.read<PlanCubit>().getCurrentPlan();
-            // Navigate back after short delay
             Future.delayed(const Duration(seconds: 1), () {
               if (mounted) {
                 if (GoRouter.of(context).canPop()) {
@@ -117,33 +93,27 @@ class _AddPlanBodyState extends State<AddPlanBody> {
               }
             });
           },
-          error: (message) {
-            // Error will be displayed via ErrorText widget in the form
-            // No snackbar needed
-          },
+          error: (message) {},
         );
       },
       child: Form(
         key: widget.formKey,
         child: Column(
           children: [
-            // App Bar
-            CustomAppBar(
-              label: 'Add Plan',
-              showBackIcon: true,
-              isPlanScreen: false,
-            ),
+            const CustomAppBar(label: 'Add Plan', showBackIcon: true, isPlanScreen: false),
             Gap(48.h),
 
-            // Month Usage Widget
-            ThisMonthUsage(planResponse: planResponse),
+            // Only usage card part is skeletonized
+            Skeletonizer(
+              enabled: isLoading,
+              child: ThisMonthUsage(planResponse: planResponse),
+            ),
             Gap(32.h),
 
-            // Form Fields
+            // Form Fields are not skeletonized and load instantly
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                // ===== MONTH FIELD =====
                 AppTextField(
                   label: 'Plan Month',
                   hint: 'Select month',
@@ -164,14 +134,9 @@ class _AddPlanBodyState extends State<AddPlanBody> {
                 ),
                 Gap(20.h),
 
-                // ===== PLAN TYPE SELECTION =====
-                Text(
-                  'Choose your plan type',
-                  style: Theme.of(context).textTheme.headlineSmall,
-                ),
+                Text('Choose your plan type', style: Theme.of(context).textTheme.headlineSmall),
                 Gap(12.h),
 
-                // Cost Option (Default)
                 RadioListTile<LimitType>(
                   title: const Text("Set your cost (EGP)"),
                   activeColor: AppColors.primaryColor,
@@ -180,12 +145,10 @@ class _AddPlanBodyState extends State<AddPlanBody> {
                   onChanged: (value) {
                     setState(() {
                       addPlanCubit.changePlanType(LimitType.cost);
-                      // Reset form validation state when switching types
                       widget.formKey.currentState?.reset();
                     });
                   },
                 ),
-                // Limit Option
                 RadioListTile<LimitType>(
                   title: const Text("Set your limit (KWh)"),
                   activeColor: AppColors.primaryColor,
@@ -194,71 +157,52 @@ class _AddPlanBodyState extends State<AddPlanBody> {
                   onChanged: (value) {
                     setState(() {
                       addPlanCubit.changePlanType(LimitType.kwh);
-                      // Reset form validation state when switching types
                       widget.formKey.currentState?.reset();
                     });
                   },
                 ),
                 Gap(20.h),
 
-                // ===== INPUT FIELD (Dynamic based on selection) =====
                 if (addPlanCubit.selectedType == LimitType.cost)
                   AppTextField(
                     label: 'Monthly Cost (EGP)',
                     hint: 'e.g. 500',
                     controller: addPlanCubit.costController,
-                    keyboardType:
-                        const TextInputType.numberWithOptions(decimal: true),
-                    validator: (value) =>
-                        Validators.positiveNumber(value, fieldName: 'Cost'),
+                    keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                    validator: (value) => Validators.positiveNumber(value, fieldName: 'Cost'),
                   )
                 else
                   AppTextField(
                     label: 'Monthly Limit (KWh)',
                     hint: 'e.g. 350',
                     controller: addPlanCubit.limitController,
-                    keyboardType:
-                        const TextInputType.numberWithOptions(decimal: true),
-                    validator: (value) =>
-                        Validators.positiveNumber(value, fieldName: 'Limit'),
+                    keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                    validator: (value) => Validators.positiveNumber(value, fieldName: 'Limit'),
                   ),
                 Gap(24.h),
 
-                // ===== SUBMIT BUTTON =====
                 BlocBuilder<AddPlanCubit, AddPlanState>(
                   builder: (context, state) {
-                    final isLoading = state.maybeWhen(
-                      loading: () => true,
-                      orElse: () => false,
-                    );
-                    
-                    final errorMessage = state.maybeWhen(
-                      error: (message) => message,
-                      orElse: () => null,
-                    );
-                    
+                    final isSubmitting = state.maybeWhen(loading: () => true, orElse: () => false);
+
+                    final errorMessage = state.maybeWhen(error: (message) => message, orElse: () => null);
+
                     return Column(
                       children: [
                         CustomButton(
-                          isLoading: isLoading,
+                          isLoading: isSubmitting,
                           expand: true,
-                          onPressed: isLoading
+                          onPressed: isSubmitting
                               ? null
                               : () {
-                                  // Clear any previous error when attempting new submission
                                   context.read<AddPlanCubit>().clearError();
-                                  
                                   if (!widget.formKey.currentState!.validate()) {
                                     return;
                                   }
                                   context.read<AddPlanCubit>().submitPlan();
                                 },
-                          child: Text(
-                            'Save Plan',
-                            style: Theme.of(context).textTheme.headlineMedium,
-                          ),
+                          child: Text('Save Plan', style: Theme.of(context).textTheme.headlineMedium),
                         ),
-                        // Display error message if present
                         if (errorMessage != null)
                           Column(
                             children: [

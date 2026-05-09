@@ -7,34 +7,19 @@ import 'update_status_state.dart';
 class UpdateStatusCubit extends Cubit<UpdateStatusState> {
   final DeviceDetailsRepo _deviceDetailsRepo;
 
-  UpdateStatusCubit(this._deviceDetailsRepo)
-      : super(const UpdateStatusState.initial());
+  UpdateStatusCubit(this._deviceDetailsRepo) : super(const UpdateStatusState.initial());
 
-  Future<void> emitUpdateDeviceStatus(
-      String deviceId,
-      String status,
-      ) async {
+  Future<void> emitUpdateDeviceStatus(String deviceId, String status) async {
     emit(const UpdateStatusState.loading());
 
-    final result =
-    await _deviceDetailsRepo.updateDeviceStatus(
-      deviceId,
-      {
-        'status': status,
-      },
-    );
+    final result = await _deviceDetailsRepo.updateDeviceStatus(deviceId, {'status': status});
 
     result.when(
       success: (response) {
         emit(const UpdateStatusState.success());
       },
       failure: (error) {
-        emit(
-          UpdateStatusState.failure(
-            error.apiErrorModel.message ??
-                "Failed to update status",
-          ),
-        );
+        emit(UpdateStatusState.failure(error.apiErrorModel.message ?? "Failed to update status"));
       },
     );
   }

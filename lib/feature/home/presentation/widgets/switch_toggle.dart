@@ -3,12 +3,7 @@ import 'package:ecoshid/core/constants/app_colors.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class ToggleSwitch extends StatefulWidget {
-  const ToggleSwitch({
-    super.key,
-    this.isOn = false,
-    this.onChanged,
-    this.hasText = true,
-  });
+  const ToggleSwitch({super.key, this.isOn = false, this.onChanged, this.hasText = true});
 
   final bool isOn;
   final ValueChanged<bool>? onChanged;
@@ -55,23 +50,17 @@ class _ToggleSwitchState extends State<ToggleSwitch> {
               child: Container(
                 width: 35.w,
                 height: 26.h,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(30.r),
-                  color: Colors.white,
-                ),
+                decoration: BoxDecoration(borderRadius: BorderRadius.circular(30.r), color: Colors.white),
               ),
             ),
           ),
         ),
         if (widget.hasText) ...[
-        Text(
-          _isOn ? 'ON' : 'OFF',
-          style: TextStyle(
-            color: _isOn ? AppColors.orangeColor : AppColors.labelsColor,
-            fontWeight: FontWeight.w800,
+          Text(
+            _isOn ? 'ON' : 'OFF',
+            style: TextStyle(color: _isOn ? AppColors.orangeColor : AppColors.labelsColor, fontWeight: FontWeight.w800),
           ),
-        ),
-      ],
+        ],
       ],
     );
   }

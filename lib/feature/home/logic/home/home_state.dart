@@ -10,11 +10,7 @@ class HomeState with _$HomeState {
 
   const factory HomeState.loading() = _Loading;
 
-  const factory HomeState.success({
-    required DashboardData dashboard,
-  }) = _Success;
+  const factory HomeState.success({required DashboardData dashboard}) = _Success;
 
-  const factory HomeState.error({
-    required ApiErrorModel errorModel,
-  }) = _Error;
+  const factory HomeState.error({required ApiErrorModel errorModel}) = _Error;
 }

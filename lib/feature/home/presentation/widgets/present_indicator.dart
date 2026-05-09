@@ -24,8 +24,7 @@ class PresentIndicator extends StatefulWidget {
   State<PresentIndicator> createState() => _PresentIndicatorState();
 }
 
-class _PresentIndicatorState extends State<PresentIndicator>
-    with SingleTickerProviderStateMixin {
+class _PresentIndicatorState extends State<PresentIndicator> with SingleTickerProviderStateMixin {
   late AnimationController _controller;
   late Animation<double> _animation;
 
@@ -33,14 +32,12 @@ class _PresentIndicatorState extends State<PresentIndicator>
   void initState() {
     super.initState();
 
-    _controller = AnimationController(
-      vsync: this,
-      duration: widget.animationDuration,
-    );
+    _controller = AnimationController(vsync: this, duration: widget.animationDuration);
 
-    _animation = Tween<double>(begin: 0.0, end: widget.percent).animate(
-      CurvedAnimation(parent: _controller, curve: Curves.easeOutCubic),
-    );
+    _animation = Tween<double>(
+      begin: 0.0,
+      end: widget.percent,
+    ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeOutCubic));
 
     _controller.forward();
   }
@@ -49,9 +46,10 @@ class _PresentIndicatorState extends State<PresentIndicator>
   void didUpdateWidget(covariant PresentIndicator oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.percent != widget.percent) {
-      _animation = Tween<double>(begin: 0.0, end: widget.percent).animate(
-        CurvedAnimation(parent: _controller, curve: Curves.easeOutCubic),
-      );
+      _animation = Tween<double>(
+        begin: 0.0,
+        end: widget.percent,
+      ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeOutCubic));
       _controller.forward(from: 0.0);
     }
   }
@@ -75,9 +73,7 @@ class _PresentIndicatorState extends State<PresentIndicator>
           animateFromLastPercent: true,
           circularStrokeCap: CircularStrokeCap.round,
           backgroundColor: Colors.white,
-          linearGradient: const LinearGradient(
-            colors: [AppColors.kColor, AppColors.primaryColor],
-          ),
+          linearGradient: const LinearGradient(colors: [AppColors.kColor, AppColors.primaryColor]),
           center: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
@@ -86,11 +82,7 @@ class _PresentIndicatorState extends State<PresentIndicator>
                 style: Theme.of(context).textTheme.bodySmall!.copyWith(
                   color: Colors.white,
                   shadows: [
-                    Shadow(
-                      color: Colors.greenAccent.withOpacity(0.7),
-                      blurRadius: 8.r,
-                      offset: const Offset(0, 0),
-                    ),
+                    Shadow(color: Colors.greenAccent.withOpacity(0.7), blurRadius: 8.r, offset: const Offset(0, 0)),
                   ],
                 ),
               ),
@@ -100,11 +92,7 @@ class _PresentIndicatorState extends State<PresentIndicator>
                 style: Theme.of(context).textTheme.headlineMedium!.copyWith(
                   color: Colors.white,
                   shadows: [
-                    Shadow(
-                      color: Colors.greenAccent.withOpacity(0.7),
-                      blurRadius: 8.r,
-                      offset: const Offset(0, 0),
-                    ),
+                    Shadow(color: Colors.greenAccent.withOpacity(0.7), blurRadius: 8.r, offset: const Offset(0, 0)),
                   ],
                 ),
               ),

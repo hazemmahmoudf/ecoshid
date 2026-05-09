@@ -35,12 +35,12 @@ class CustomSnackBar {
   }
 
   static void _show(
-      BuildContext? context, {
-        required String message,
-        required ToastificationType type,
-        required Color color,
-        required IconData icon,
-      }) {
+    BuildContext? context, {
+    required String message,
+    required ToastificationType type,
+    required Color color,
+    required IconData icon,
+  }) {
     final ctx = context ?? AppRouter.navigatorKey.currentContext;
     if (ctx == null) return;
 
@@ -55,14 +55,9 @@ class CustomSnackBar {
       dragToClose: true,
       pauseOnHover: true,
 
-
-
       icon: Container(
         padding: EdgeInsets.all(6.w),
-        decoration: BoxDecoration(
-          color: color.withOpacity(0.15),
-          shape: BoxShape.circle,
-        ),
+        decoration: BoxDecoration(color: color.withValues(alpha: 0.15), shape: BoxShape.circle),
         child: Icon(icon, color: color, size: 20.sp),
       ),
 
@@ -73,15 +68,10 @@ class CustomSnackBar {
         softWrap: true,
         maxLines: 5,
         overflow: TextOverflow.ellipsis,
-        style: TextStyle(
-          color: Colors.white,
-          fontSize: 13.sp,
-          fontWeight: FontWeight.w600,
-          height: 1.3,
-        ),
+        style: TextStyle(color: Colors.white, fontSize: 13.sp, fontWeight: FontWeight.w600, height: 1.3),
       ),
 
-      backgroundColor: const Color(0xFF1E1E1E).withOpacity(0.98),
+      backgroundColor: const Color(0xFF1E1E1E).withValues(alpha: 0.98),
       primaryColor: color,
 
       padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 12.h),

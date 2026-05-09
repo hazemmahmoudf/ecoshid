@@ -20,13 +20,11 @@ class _TipsWidgetState extends State<TipsWidget> {
 
   @override
   Widget build(BuildContext context) {
-    // تجهيز النص وتنظيفه
     final String fullText = (widget.messageRecommendation ??
         'AI Insight: No recommendations available. We are currently analyzing your device performance.')
         .replaceAll(r'\n', '\n')
         .trim();
 
-    // التحقق لو النص طويل محتاج More/Less
     final bool isLongText = fullText.length > 160;
 
     return Container(
@@ -102,7 +100,6 @@ class _TipsWidgetState extends State<TipsWidget> {
                 listBullet: const TextStyle(
                   color: AppColors.primaryColor,
                 ),
-                // تنسيق الجداول المتاح في هذه النسخة
                 tableBorder: TableBorder.all(
                   color: Colors.white.withOpacity(0.1),
                   width: 1,

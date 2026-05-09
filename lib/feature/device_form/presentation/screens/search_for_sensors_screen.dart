@@ -8,8 +8,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lottie/lottie.dart';
 
-
-
 class SearchForSensorsScreen extends StatelessWidget {
   const SearchForSensorsScreen({super.key});
 
@@ -24,31 +22,20 @@ class SearchForSensorsScreen extends StatelessWidget {
               children: [
                 const CustomAppBar(label: 'Searching for Sensors'),
                 SizedBox(height: 50.h),
-                // Image.asset(AppImages.searchingForSensors),
-                // Icon(Icons.circle, size: 160.w, color: Colors.white),
-                Lottie.asset(
-                  AppImages.searchSensor,
-                  width: 300.w,
-                  height: 300.h,),
+                Lottie.asset(AppImages.searchSensor, width: 300.w, height: 300.h),
 
                 SizedBox(height: 30.h),
                 Text(
                   'Make sure bluetooth and wi-fi are enabled',
-                  style: Theme.of(
-                    context,
-                  ).textTheme.bodySmall!.copyWith(color: Colors.white),
+                  style: Theme.of(context).textTheme.bodySmall!.copyWith(color: Colors.white),
                 ),
                 SizedBox(height: 69.h),
                 CustomButton(
                   isActive: false,
                   onPressed: () {
-                    context.push('${AppRouter.kMainLayout}${AppRouter.kConnecting}',
-                    );
+                    context.push('${AppRouter.kMainLayout}${AppRouter.kConnecting}');
                   },
-                  child: Text(
-                    'Connect',
-                    style: Theme.of(context).textTheme.labelLarge,
-                  ),
+                  child: Text('Connect', style: Theme.of(context).textTheme.labelLarge),
                 ),
               ],
             ),

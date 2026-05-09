@@ -19,7 +19,7 @@ class _ConnectingScreenState extends State<ConnectingScreen> {
   @override
   void initState() {
     super.initState();
-    Future.delayed(const Duration(seconds: 5), () {
+    Future.delayed(const Duration(seconds: 2), () {
       if (!mounted) return;
       context.pushReplacement('${AppRouter.kMainLayout}${AppRouter.kAddedDevice}');
     });
@@ -40,9 +40,7 @@ class _ConnectingScreenState extends State<ConnectingScreen> {
                 SizedBox(height: 16.h),
                 Text(
                   'Please wait while we connect your device',
-                  style: Theme.of(
-                    context,
-                  ).textTheme.labelMedium!.copyWith(fontSize: 16),
+                  style: Theme.of(context).textTheme.labelMedium!.copyWith(fontSize: 16),
                 ),
               ],
             ),

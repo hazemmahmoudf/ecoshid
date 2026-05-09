@@ -1,8 +1,9 @@
 import 'package:ecoshid/feature/plan/logic/plan/plan_cubit.dart';
-import 'package:ecoshid/feature/plan/presentation/screens/widgets/add_plan_body.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../core/di/dependency_injection.dart';
+import '../../logic/add_plan/add_plan_cubit.dart';
+import '../widgets/add_plan_body.dart';
 
 class AddPlanScreen extends StatefulWidget {
   const AddPlanScreen({super.key});

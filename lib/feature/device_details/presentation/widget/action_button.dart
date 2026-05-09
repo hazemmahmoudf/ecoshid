@@ -8,11 +8,7 @@ class ActionButton extends StatelessWidget {
   final Color backgroundColor;
   final VoidCallback onPressed;
 
-  const ActionButton({super.key,
-    required this.label,
-    required this.backgroundColor,
-    required this.onPressed,
-  });
+  const ActionButton({super.key, required this.label, required this.backgroundColor, required this.onPressed});
 
   @override
   Widget build(BuildContext context) {
@@ -22,20 +18,14 @@ class ActionButton extends StatelessWidget {
         backgroundColor: backgroundColor,
         padding: EdgeInsets.symmetric(vertical: 14.h),
         shape: RoundedRectangleBorder(
-          side: const BorderSide(
-            color: AppColors.borderLineColor,
-            width: 0.5,
-          ),
+          side: const BorderSide(color: AppColors.borderLineColor, width: 0.5),
           borderRadius: BorderRadius.circular(16.r),
         ),
       ),
       onPressed: onPressed,
       child: Text(
         label,
-        style: Theme.of(context).textTheme.labelMedium?.copyWith(
-          color: Colors.white,
-          fontWeight: FontWeight.bold,
-        ),
+        style: Theme.of(context).textTheme.labelMedium?.copyWith(color: Colors.white, fontWeight: FontWeight.bold),
       ),
     );
   }

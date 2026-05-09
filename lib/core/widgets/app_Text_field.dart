@@ -92,7 +92,7 @@ class _AppTextFieldState extends State<AppTextField> {
             fontWeight: FontWeight.w600,
           ),
         ),
-        Gap(4.h), // Reduced from 8.h
+        Gap(4.h),
 
         AnimatedContainer(
           duration: const Duration(milliseconds: 200),
@@ -100,14 +100,7 @@ class _AppTextFieldState extends State<AppTextField> {
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(12.r),
             boxShadow: showGlow
-                ? [
-                    BoxShadow(
-                      color: glowColor.withOpacity(0.3),
-                      blurRadius: 12,
-                      spreadRadius: 2.5,
-                      offset: Offset.zero,
-                    ),
-                  ]
+                ? [BoxShadow(color: glowColor.withOpacity(0.3), blurRadius: 12, spreadRadius: 2.5, offset: Offset.zero)]
                 : [],
           ),
           child: TextFormField(
@@ -142,8 +135,15 @@ class _AppTextFieldState extends State<AppTextField> {
             autovalidateMode: AutovalidateMode.onUserInteraction,
             inputFormatters:
                 widget.inputFormatters ??
-                    ((widget.label == "Full Name" || widget.label == "Device Name" ||widget.label == "Description" || widget.label == "Address" || widget.label == "Location Name" || widget.label == "Category Name" || widget.label == "Badge Name" || widget.label == "Badge Description")
-                        ? []
+                ((widget.label == "Full Name" ||
+                        widget.label == "Device Name" ||
+                        widget.label == "Description" ||
+                        widget.label == "Address" ||
+                        widget.label == "Location Name" ||
+                        widget.label == "Category Name" ||
+                        widget.label == "Badge Name" ||
+                        widget.label == "Badge Description")
+                    ? []
                     : [FilteringTextInputFormatter.deny(RegExp(r'\s'))]),
             onTap: () {
               if (widget.onTap != null) {
@@ -152,9 +152,7 @@ class _AppTextFieldState extends State<AppTextField> {
               }
             },
             onTapOutside: (_) => FocusScope.of(context).unfocus(),
-            style: Theme.of(
-              context,
-            ).textTheme.bodySmall?.copyWith(color: AppColors.primaryTextColor),
+            style: Theme.of(context).textTheme.bodySmall?.copyWith(color: AppColors.primaryTextColor),
             decoration: InputDecoration(
               filled: true,
               fillColor: widget.fillColor,
@@ -193,15 +191,11 @@ class _AppTextFieldState extends State<AppTextField> {
                   : null,
 
               hintText: widget.hint,
-              hintStyle: Theme.of(context).textTheme.bodySmall?.copyWith(
-                color: AppColors.primaryTextColor.withOpacity(0.5),
-                fontSize: 14.sp,
-              ),
+              hintStyle: Theme.of(
+                context,
+              ).textTheme.bodySmall?.copyWith(color: AppColors.primaryTextColor.withOpacity(0.5), fontSize: 14.sp),
 
-              contentPadding: EdgeInsets.symmetric(
-                horizontal: 16.w,
-                vertical: 14.h,
-              ),
+              contentPadding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 14.h),
             ),
           ),
         ),

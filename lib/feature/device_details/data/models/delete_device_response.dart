@@ -7,13 +7,9 @@ class DeleteDeviceResponse {
   final String status;
   final String message;
 
-  DeleteDeviceResponse({
-    required this.status,
-    required this.message,
-  });
+  DeleteDeviceResponse({required this.status, required this.message});
 
-  factory DeleteDeviceResponse.fromJson(Map<String, dynamic> json) =>
-      _$DeleteDeviceResponseFromJson(json);
+  factory DeleteDeviceResponse.fromJson(Map<String, dynamic> json) => _$DeleteDeviceResponseFromJson(json);
 
   Map<String, dynamic> toJson() => _$DeleteDeviceResponseToJson(this);
 }

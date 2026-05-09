@@ -11,17 +11,9 @@ class AnalyzeReadingModel {
   final num? value;
   final num? threshold;
 
-  AnalyzeReadingModel({
-    this.id,
-    this.type,
-    this.severity,
-    this.message,
-    this.value,
-    this.threshold,
-  });
+  AnalyzeReadingModel({this.id, this.type, this.severity, this.message, this.value, this.threshold});
 
-  factory AnalyzeReadingModel.fromJson(Map<String, dynamic> json) =>
-      _$AnalyzeReadingModelFromJson(json);
+  factory AnalyzeReadingModel.fromJson(Map<String, dynamic> json) => _$AnalyzeReadingModelFromJson(json);
 
   Map<String, dynamic> toJson() => _$AnalyzeReadingModelToJson(this);
 }

@@ -9,14 +9,21 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../core/shared/models/device_model.dart';
+import '../../data/models/analyze_reading_model.dart';
 import '../../data/models/health_model.dart';
 
-
 class UsageSummary extends StatelessWidget {
-  const UsageSummary({super.key, required this.health, this.device, required this.isLoading});
+  const UsageSummary({
+    super.key,
+    required this.health,
+    this.device,
+    required this.isLoading,
+    required this.analyzeReadings,
+  });
 
   final HealthModel? health;
   final DeviceModel? device;
+  final List<AnalyzeReadingModel> analyzeReadings;
   final bool isLoading;
 
   @override
@@ -25,7 +32,12 @@ class UsageSummary extends StatelessWidget {
     final String ampere = health?.lastReading?.current.toString() ?? '0';
     final String lastUpdateText = health?.lastReading?.timestamp ?? 'Never';
     final String cost = health?.lastReading?.todayEstimatedCost.toString() ?? '0';
-
+    String typeAmpere = "";
+    String typeVoltage = "";
+    if (analyzeReadings.isNotEmpty) {
+      typeAmpere = analyzeReadings[0].type!;
+      typeVoltage = analyzeReadings[1].type!;
+    }
 
     double getStateDevice(num currentPower, num maxPower) {
       if (maxPower == 0) return 0;
@@ -33,15 +45,9 @@ class UsageSummary extends StatelessWidget {
     }
 
     return Container(
-      decoration: kBoxDecoration(
-        boxShadowColor: AppColors.primaryColor.withOpacity(0.1),
-        hasBoxShadow: true,
-      ),
+      decoration: kBoxDecoration(boxShadowColor: AppColors.primaryColor.withOpacity(0.1), hasBoxShadow: true),
       child: Padding(
-        padding: EdgeInsets.symmetric(
-          vertical: 16.0.h,
-          horizontal: 8.w,
-        ),
+        padding: EdgeInsets.symmetric(vertical: 16.0.h, horizontal: 8.w),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.start,
           mainAxisSize: MainAxisSize.min,
@@ -49,17 +55,11 @@ class UsageSummary extends StatelessWidget {
             Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Text(
-                  'Usage Summary',
-                  style: Theme.of(context).textTheme.headlineMedium,
-                ),
+                Text('Usage Summary', style: Theme.of(context).textTheme.headlineMedium),
 
                 SizedBox(height: 8.h),
 
-                Text(
-                  'Track your device’s daily performance.',
-                  style: Theme.of(context).textTheme.bodySmall,
-                ),
+                Text('Track your device’s daily performance.', style: Theme.of(context).textTheme.bodySmall),
               ],
             ),
 
@@ -68,12 +68,11 @@ class UsageSummary extends StatelessWidget {
             Column(
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-               isLoading? const SizedBox(height: 100,): PerformanceGauge(
-                  value: getStateDevice(
-            health?.lastReading?.power ?? 0,
-              device?.thresholds?.maxPower ?? 0,
-            ),
-                ),
+                isLoading
+                    ? const SizedBox(height: 100)
+                    : PerformanceGauge(
+                        value: getStateDevice(health?.lastReading?.power ?? 0, device?.thresholds?.maxPower ?? 0),
+                      ),
 
                 SizedBox(height: 16.h),
 
@@ -86,7 +85,7 @@ class UsageSummary extends StatelessWidget {
                         value: '$ampere A',
                         isPower: true,
                         icon: AppIcons.power_2,
-                        type: 'good',
+                        type: typeAmpere ,
                       ),
                     ),
 
@@ -96,7 +95,7 @@ class UsageSummary extends StatelessWidget {
                         value: '$voltage V',
                         isPower: true,
                         icon: AppIcons.power,
-                        type: 'good',
+                        type: typeVoltage,
                       ),
                     ),
                   ],
@@ -108,21 +107,11 @@ class UsageSummary extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Expanded(
-                      child: InfoTile(
-                        label: 'Last Update',
-                        value: lastUpdateText,
-                        icon: AppIcons.timer2,
-                        type: '',
-                      ),
+                      child: InfoTile(label: 'Last Update', value: lastUpdateText, icon: AppIcons.timer2, type: ''),
                     ),
 
                     Expanded(
-                      child: InfoTile(
-                        label: 'Estimated Cost',
-                        value: '$cost EGP',
-                        icon: AppIcons.money,
-                        type: '',
-                      ),
+                      child: InfoTile(label: 'Estimated Cost', value: '$cost EGP', icon: AppIcons.money, type: ''),
                     ),
                   ],
                 ),

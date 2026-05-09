@@ -128,12 +128,12 @@ return error(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  initial,TResult Function()?  loading,TResult Function( DeviceModel? device,  HealthModel? health,  String? recommendation)?  success,TResult Function( ApiErrorModel errorModel)?  error,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  initial,TResult Function()?  loading,TResult Function( DeviceModel? device,  HealthModel? health,  List<AnalyzeReadingModel> analyzeReading,  String? recommendation)?  success,TResult Function( ApiErrorModel errorModel)?  error,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Initial() when initial != null:
 return initial();case _Loading() when loading != null:
 return loading();case _Success() when success != null:
-return success(_that.device,_that.health,_that.recommendation);case _Error() when error != null:
+return success(_that.device,_that.health,_that.analyzeReading,_that.recommendation);case _Error() when error != null:
 return error(_that.errorModel);case _:
   return orElse();
 
@@ -152,12 +152,12 @@ return error(_that.errorModel);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  initial,required TResult Function()  loading,required TResult Function( DeviceModel? device,  HealthModel? health,  String? recommendation)  success,required TResult Function( ApiErrorModel errorModel)  error,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  initial,required TResult Function()  loading,required TResult Function( DeviceModel? device,  HealthModel? health,  List<AnalyzeReadingModel> analyzeReading,  String? recommendation)  success,required TResult Function( ApiErrorModel errorModel)  error,}) {final _that = this;
 switch (_that) {
 case _Initial():
 return initial();case _Loading():
 return loading();case _Success():
-return success(_that.device,_that.health,_that.recommendation);case _Error():
+return success(_that.device,_that.health,_that.analyzeReading,_that.recommendation);case _Error():
 return error(_that.errorModel);case _:
   throw StateError('Unexpected subclass');
 
@@ -175,12 +175,12 @@ return error(_that.errorModel);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  initial,TResult? Function()?  loading,TResult? Function( DeviceModel? device,  HealthModel? health,  String? recommendation)?  success,TResult? Function( ApiErrorModel errorModel)?  error,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  initial,TResult? Function()?  loading,TResult? Function( DeviceModel? device,  HealthModel? health,  List<AnalyzeReadingModel> analyzeReading,  String? recommendation)?  success,TResult? Function( ApiErrorModel errorModel)?  error,}) {final _that = this;
 switch (_that) {
 case _Initial() when initial != null:
 return initial();case _Loading() when loading != null:
 return loading();case _Success() when success != null:
-return success(_that.device,_that.health,_that.recommendation);case _Error() when error != null:
+return success(_that.device,_that.health,_that.analyzeReading,_that.recommendation);case _Error() when error != null:
 return error(_that.errorModel);case _:
   return null;
 
@@ -257,11 +257,18 @@ String toString() {
 
 
 class _Success implements DeviceDetailsState {
-  const _Success({this.device, this.health, this.recommendation});
+  const _Success({this.device, this.health, final  List<AnalyzeReadingModel> analyzeReading = const [], this.recommendation}): _analyzeReading = analyzeReading;
   
 
  final  DeviceModel? device;
  final  HealthModel? health;
+ final  List<AnalyzeReadingModel> _analyzeReading;
+@JsonKey() List<AnalyzeReadingModel> get analyzeReading {
+  if (_analyzeReading is EqualUnmodifiableListView) return _analyzeReading;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_analyzeReading);
+}
+
  final  String? recommendation;
 
 /// Create a copy of DeviceDetailsState
@@ -274,16 +281,16 @@ _$SuccessCopyWith<_Success> get copyWith => __$SuccessCopyWithImpl<_Success>(thi
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Success&&(identical(other.device, device) || other.device == device)&&(identical(other.health, health) || other.health == health)&&(identical(other.recommendation, recommendation) || other.recommendation == recommendation));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Success&&(identical(other.device, device) || other.device == device)&&(identical(other.health, health) || other.health == health)&&const DeepCollectionEquality().equals(other._analyzeReading, _analyzeReading)&&(identical(other.recommendation, recommendation) || other.recommendation == recommendation));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,device,health,recommendation);
+int get hashCode => Object.hash(runtimeType,device,health,const DeepCollectionEquality().hash(_analyzeReading),recommendation);
 
 @override
 String toString() {
-  return 'DeviceDetailsState.success(device: $device, health: $health, recommendation: $recommendation)';
+  return 'DeviceDetailsState.success(device: $device, health: $health, analyzeReading: $analyzeReading, recommendation: $recommendation)';
 }
 
 
@@ -294,7 +301,7 @@ abstract mixin class _$SuccessCopyWith<$Res> implements $DeviceDetailsStateCopyW
   factory _$SuccessCopyWith(_Success value, $Res Function(_Success) _then) = __$SuccessCopyWithImpl;
 @useResult
 $Res call({
- DeviceModel? device, HealthModel? health, String? recommendation
+ DeviceModel? device, HealthModel? health, List<AnalyzeReadingModel> analyzeReading, String? recommendation
 });
 
 
@@ -311,11 +318,12 @@ class __$SuccessCopyWithImpl<$Res>
 
 /// Create a copy of DeviceDetailsState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? device = freezed,Object? health = freezed,Object? recommendation = freezed,}) {
+@pragma('vm:prefer-inline') $Res call({Object? device = freezed,Object? health = freezed,Object? analyzeReading = null,Object? recommendation = freezed,}) {
   return _then(_Success(
 device: freezed == device ? _self.device : device // ignore: cast_nullable_to_non_nullable
 as DeviceModel?,health: freezed == health ? _self.health : health // ignore: cast_nullable_to_non_nullable
-as HealthModel?,recommendation: freezed == recommendation ? _self.recommendation : recommendation // ignore: cast_nullable_to_non_nullable
+as HealthModel?,analyzeReading: null == analyzeReading ? _self._analyzeReading : analyzeReading // ignore: cast_nullable_to_non_nullable
+as List<AnalyzeReadingModel>,recommendation: freezed == recommendation ? _self.recommendation : recommendation // ignore: cast_nullable_to_non_nullable
 as String?,
   ));
 }

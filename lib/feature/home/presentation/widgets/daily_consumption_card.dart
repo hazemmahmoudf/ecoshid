@@ -8,10 +8,7 @@ import 'value_display_widget.dart';
 class DailyConsumptionCard extends StatelessWidget {
   final dynamic consumption;
 
-  const DailyConsumptionCard({
-    super.key,
-    this.consumption,
-  });
+  const DailyConsumptionCard({super.key, this.consumption});
 
   @override
   Widget build(BuildContext context) {
@@ -34,22 +31,19 @@ class DailyConsumptionCard extends StatelessWidget {
           children: [
             Row(
               children: [
-                Text(
-                  'Today',
-                  style: Theme.of(context).textTheme.headlineMedium,
-                ),
+                Text('Today', style: Theme.of(context).textTheme.headlineMedium),
                 const Spacer(),
                 Text(
                   "${DateTime.now().day} ${DataConstants.months[DateTime.now().month - 1]} , ${DateTime.now().year}",
-                  style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                      color: AppColors.primaryTextColor, fontSize: 14.sp),
+                  style: Theme.of(
+                    context,
+                  ).textTheme.bodyLarge?.copyWith(color: AppColors.primaryTextColor, fontSize: 14.sp),
                 ),
               ],
             ),
             Padding(
               padding: EdgeInsets.symmetric(vertical: 6.h),
-              child: const Divider(
-                  color: AppColors.borderLineColor, thickness: 1),
+              child: const Divider(color: AppColors.borderLineColor, thickness: 1),
             ),
             Row(
               children: [
@@ -80,7 +74,7 @@ class DailyConsumptionCard extends StatelessWidget {
                   ),
                 ),
               ],
-            )
+            ),
           ],
         ),
       ),

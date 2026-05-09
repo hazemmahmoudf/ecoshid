@@ -32,7 +32,6 @@ class DeviceDetailsRepo {
   ) async {
     try {
       final response = await _apiService.deleteDevice(deviceId);
-      final delete = response.message;
       log("device deleted: ${response.message}");
       log("success");
       log("response.delete");
@@ -48,10 +47,6 @@ class DeviceDetailsRepo {
   ) async {
     try {
       final response = await _apiService.updateDeviceStatus(deviceId, body);
-      final delete = response.message;
-      log("device deleted: ${response.message}");
-      log("success");
-      log("response.delete");
       return ApiResult.success(response);
     } catch (error) {
       return ApiResult.failure(ErrorHandler.handle(error));

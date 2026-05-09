@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/routing/app_router.dart';
@@ -7,13 +9,13 @@ import '../../../../core/shared/models/threshold_model.dart';
 import '../../../../core/widgets/custom_button.dart';
 import '../../../../core/widgets/custom_snackbar.dart';
 
+import '../../../../core/widgets/error_text.dart';
 import '../../../all_devices/logic/all_devices/all_devices_cubit.dart';
 import '../../data/models/add_device_request.dart';
 import '../../data/models/update_device_request.dart';
 
 import '../../logic/device_form/device_form_cubit.dart';
 import '../../logic/device_form/device_form_state.dart';
-
 
 class DeviceSubmitButton extends StatelessWidget {
   const DeviceSubmitButton({
@@ -40,7 +42,6 @@ class DeviceSubmitButton extends StatelessWidget {
   final TextEditingController maxCurrentController;
   final TextEditingController minCurrentController;
 
-
   ThresholdsModel _buildThresholds() {
     return ThresholdsModel(
       maxVoltage: int.tryParse(maxVoltageController.text.trim()) ?? 0,
@@ -50,81 +51,68 @@ class DeviceSubmitButton extends StatelessWidget {
       maxPower: int.tryParse(maxPowerController.text.trim()) ?? 0,
     );
   }
+
   @override
   Widget build(BuildContext context) {
     return BlocConsumer<DeviceFormCubit, DeviceFormState>(
       listener: (context, state) {
         if (state.isSuccess) {
-          context.read<AllDevicesCubit>().getAllDevices();
-
           if (deviceId == null) {
-            context.pushReplacement(
-              "${AppRouter.kMainLayout}${AppRouter.kSearchForSensors}",
-            );
+            context.pushReplacement("${AppRouter.kMainLayout}${AppRouter.kSearchForSensors}");
           } else {
-            context.go(
-              AppRouter.kMainLayout,
-              extra: {'initialIndex': 3},
-            );
-            CustomSnackBar.showSuccess(
-              context,
-              "Device updated successfully",
-            );
+            context.go(AppRouter.kMainLayout, extra: {'initialIndex': 3});
+            CustomSnackBar.showSuccess(context, "Device updated successfully");
           }
         }
 
-        if (state.errorMessage != null) {
-          CustomSnackBar.showError(context, state.errorMessage!);
-        }
       },
 
       builder: (context, state) {
         final isLoading = state.isLoading;
 
-        return CustomButton(
-          isLoading: isLoading,
-          onPressed: () {
-            if (!formKey.currentState!.validate()) return;
+        return Column(
+          children: [
+            CustomButton(
+              isLoading: isLoading,
+              onPressed: () {
+                if (!formKey.currentState!.validate()) return;
+                if (state.selectedCategory == null || state.selectedLocation == null) {
+                  CustomSnackBar.showError(context, "Please select category & location");
+                  return;
+                }
 
-            // استخدام state للوصول للقيم المختارة
-            if (state.selectedCategory == null || state.selectedLocation == null) {
-              CustomSnackBar.showError(
-                context,
-                "Please select category & location",
-              );
-              return;
-            }
+                final cubit = context.read<DeviceFormCubit>();
 
-            final cubit = context.read<DeviceFormCubit>();
+                final request = AddDeviceRequest(
+                  name: deviceNameController.text.trim(),
+                  description: descriptionController.text.trim(),
+                  categoryId: state.selectedCategory!.id,
+                  locationId: state.selectedLocation!.id,
+                  thresholds: _buildThresholds(),
+                );
 
-            final request = AddDeviceRequest(
-              name: deviceNameController.text.trim(),
-              description: descriptionController.text.trim(),
-              categoryId: state.selectedCategory!.id,
-              locationId: state.selectedLocation!.id,
-              thresholds: _buildThresholds(),
-            );
+                final updateRequest = UpdateDeviceRequest(
+                  name: deviceNameController.text.trim(),
+                  description: descriptionController.text.trim(),
+                  categoryId: state.selectedCategory!.id,
+                  locationId: state.selectedLocation!.id,
+                  thresholds: _buildThresholds(),
+                );
 
-            final updateRequest = UpdateDeviceRequest(
-              name: deviceNameController.text.trim(),
-              description: descriptionController.text.trim(),
-              categoryId: state.selectedCategory!.id,
-              locationId: state.selectedLocation!.id,
-              thresholds: _buildThresholds(),
-            );
+                cubit.submit(
+                  isUpdate: deviceId != null,
+                  deviceId: deviceId,
+                  addRequest: request,
+                  updateRequest: updateRequest,
+                );
+              },
 
-            cubit.submit(
-              isUpdate: deviceId != null,
-              deviceId: deviceId,
-              addRequest: request,
-              updateRequest: updateRequest,
-            );
-          },
-
-          child: Text(
-            deviceId == null ? "Continue" : "Save Changes",
-            style: Theme.of(context).textTheme.titleMedium,
-          ),
+              child: Text(deviceId == null ? "Continue" : "Save Changes", style: Theme.of(context).textTheme.titleMedium),
+            ),
+            Gap(12.h),
+            if (state.errorMessage != null)
+              ErrorText(message: state.errorMessage!),
+          ],
         );
       },
     );

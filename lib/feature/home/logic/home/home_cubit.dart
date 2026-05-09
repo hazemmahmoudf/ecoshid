@@ -1,6 +1,4 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_easyloading/flutter_easyloading.dart';
-
 import '../../../../core/networking/api_result.dart';
 import '../../data/repos/home_repo.dart';
 import 'home_state.dart';
@@ -34,7 +32,6 @@ class HomeCubit extends Cubit<HomeState> {
     );
   }
 
-  // ✅ ميثود التحديث المحلي بقت public
   void updateDeviceStatusLocal(String deviceId, String newStatus) {
     _devices = _devices.map((device) {
       if (device.id == deviceId) {
@@ -53,13 +50,7 @@ class HomeCubit extends Cubit<HomeState> {
     final current = state;
     current.whenOrNull(
       success: (dashboard) {
-        emit(
-          HomeState.success(
-            dashboard: dashboard.copyWith(
-              devices: _devices,
-            ),
-          ),
-        );
+        emit(HomeState.success(dashboard: dashboard.copyWith(devices: _devices)));
       },
     );
   }
