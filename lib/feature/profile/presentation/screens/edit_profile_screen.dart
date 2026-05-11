@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../core/widgets/app_background.dart';
-import 'widgets/edit_profile_body.dart';
+import '../widgets/edit_profile_body.dart';
 
 class EditProfileScreen extends StatelessWidget {
   const EditProfileScreen({super.key});

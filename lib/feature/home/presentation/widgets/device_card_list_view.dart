@@ -21,6 +21,12 @@ class DeviceCardListView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final double width = MediaQuery.of(context).size.width;
+    final double height = MediaQuery.of(context).size.height;
+    final double cardWidth = width * 0.4;
+    final double cardHeight = height * 0.23;
+    final double cardAspectRatio = cardWidth / cardHeight;
+
     // Sort devices by consumption descending and take top 4
     final displayedDevices = List<dynamic>.from(devices);
     displayedDevices.sort((a, b) => _getConsumption(b).compareTo(_getConsumption(a)));
@@ -45,9 +51,9 @@ class DeviceCardListView extends StatelessWidget {
           physics: const NeverScrollableScrollPhysics(),
           gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
             crossAxisCount: 2,
-            crossAxisSpacing: 16.w,
-            mainAxisSpacing: 16.h,
-            childAspectRatio: 0.8,
+            crossAxisSpacing: 10.w,
+            mainAxisSpacing: 10.h,
+            childAspectRatio: cardAspectRatio,
           ),
           itemCount: topFourDevices.length,
           itemBuilder: (context, index) {

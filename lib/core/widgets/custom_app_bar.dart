@@ -3,6 +3,7 @@ import 'package:ecoshid/core/routing/app_router.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
+import '../../feature/plan/data/models/current_plan_response.dart';
 import '../constants/app_icons.dart';
 import 'icon_widget.dart';
 
@@ -15,6 +16,7 @@ class CustomAppBar extends StatelessWidget {
     this.showBackIcon = true,
     this.isDevices = false, this.onTap,
     this.isPlanScreen = false,
+    this.planResponse,
   });
 
   final String label;
@@ -22,6 +24,7 @@ class CustomAppBar extends StatelessWidget {
   final bool isDevices;
   final void Function()? onTap;
   final bool isPlanScreen;
+  final CurrentPlanResponse? planResponse;
 
   @override
   Widget build(BuildContext context) {
@@ -65,7 +68,7 @@ class CustomAppBar extends StatelessWidget {
           if (isDevices || isPlanScreen==true)
             GestureDetector(
               onTap: () {
-                isPlanScreen==true? context.push(AppRouter.kAddPlan):
+                isPlanScreen==true? context.push(AppRouter.kAddPlan,extra:planResponse ):
                 context.push('${AppRouter.kMainLayout}${AppRouter.kAddNewDevice}');
               },
               child: Container(

@@ -53,6 +53,11 @@ class AppTheme {
         fontSize: 20.sp,
         fontWeight: AppFontWeight.semiBold, // w600
       ),
+      headlineSmall: TextStyle(
+        color: AppColors.primaryTextColor,
+        fontSize: 18.sp,
+        fontWeight: AppFontWeight.semiBold, // w600
+      ),
       titleMedium: TextStyle(
         color: AppColors.primaryTextColor,
         fontSize: 16.sp,
@@ -74,7 +79,7 @@ class AppTheme {
         color: AppColors.secondaryTextColor,
       ),
       labelLarge: TextStyle(
-        fontSize: 15.sp,
+        fontSize: 20.sp,
         fontWeight: AppFontWeight.semiBold, // w600
         color: AppColors.primaryTextColor,
       ),

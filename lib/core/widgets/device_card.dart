@@ -47,7 +47,10 @@ class DeviceCard extends StatelessWidget {
           gradient: const LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
-            colors: [AppColors.kColor, AppColors.backGroundColor],
+            colors: [
+              AppColors.kColor,
+              AppColors.backGroundColor,
+            ],
           ),
           border: Border.all(
             color: Colors.white.withValues(alpha: 0.05),
@@ -59,34 +62,40 @@ class DeviceCard extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+              /// ICONS
               DeviceCardIcons(
-                isLoading: isLoading, 
-                leftIcon: leftIcon, 
-                rightIcon: rightIcon, 
+                isLoading: isLoading,
+                leftIcon: leftIcon,
+                rightIcon: rightIcon,
                 isOn: isOn,
               ),
 
-              SizedBox(height: 15.h),
+              SizedBox(height: 12.h),
 
-              DeviceCardText(
-                title: title,
-                consumption: consumption,
-                location: location,
-                isOn: isOn,
-                forHome: forHome,
-              ),
-
-              const Spacer(),
-
-              Padding(
-                padding: EdgeInsets.symmetric(vertical: 4.h),
-                child: Divider(
-                  color: Colors.white.withValues(alpha: 0.15),
-                  thickness: 1.2,
+              /// TEXTS
+              Flexible(
+                child: DeviceCardText(
+                  title: title,
+                  consumption: consumption,
+                  location: location,
+                  isOn: isOn,
+                  forHome: forHome,
                 ),
               ),
 
-              ToggleSwitch(isOn: isOn, onChanged: onStatusChanged),
+              SizedBox(height: 8.h),
+
+              /// DIVIDER
+              Divider(
+                color: Colors.white.withValues(alpha: 0.15),
+                thickness: 1.2,
+              ),
+
+              /// TOGGLE
+              ToggleSwitch(
+                isOn: isOn,
+                onChanged: onStatusChanged,
+              ),
             ],
           ),
         ),

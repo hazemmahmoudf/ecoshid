@@ -1,10 +1,11 @@
 // ignore_for_file: deprecated_member_use, use_build_context_synchronously, curly_braces_in_flow_control_structures
 
-
+import 'package:ecoshid/feature/profile/presentation/widgets/user_badges_section.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
 import '../../../../../core/constants/app_colors.dart';
 import '../../../../../core/constants/app_icons.dart';
@@ -13,12 +14,13 @@ import '../../../../../core/routing/app_router.dart';
 import '../../../../../core/widgets/custom_app_bar.dart';
 import '../../../../../core/widgets/custom_snackbar.dart';
 import '../../../../../core/widgets/show_confirm_dialog.dart';
-import '../../../../auth/logic/login_cubit/auth_cubit.dart';
-import '../../../../auth/logic/login_cubit/auth_state.dart';
-import '../../../data/model/tile_row_model.dart';
-import '../../../data/model/user_model.dart';
-import '../../../logic/profile_cubit/profile_cubit.dart';
-import '../../../logic/profile_cubit/profile_state.dart';
+import '../../../auth/logic/login_cubit/auth_cubit.dart';
+import '../../../auth/logic/login_cubit/auth_state.dart';
+import '../../data/model/badge_model.dart';
+import '../../data/model/tile_row_model.dart';
+import '../../data/model/user_model.dart';
+import '../../logic/profile_cubit/profile_cubit.dart';
+import '../../logic/profile_cubit/profile_state.dart';
 import 'help_center_card.dart';
 import 'settings_section.dart';
 
@@ -33,9 +35,13 @@ class _ProfileBodyState extends State<ProfileBody> {
   @override
   void initState() {
     super.initState();
-    final profileCubit = context.read<ProfileCubit>();
-    profileCubit.loadProfileFromCache();
-    profileCubit.fetchAndCacheProfile();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) {
+        final profileCubit = context.read<ProfileCubit>();
+        profileCubit.loadProfileFromCache();
+        profileCubit.fetchAndCacheProfile();
+      }
+    });
   }
 
   @override
@@ -48,11 +54,8 @@ class _ProfileBodyState extends State<ProfileBody> {
             padding: EdgeInsets.only(bottom: 40.h),
             child: Column(
               children: [
-                const CustomAppBar(
-                  label: 'Settings & Profile',
-                  showBackIcon: false,
-                ),
-                SizedBox(height: 26.h),
+                const CustomAppBar(label: 'Settings & Profile', showBackIcon: false),
+                SizedBox(height: 10.h),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
@@ -60,28 +63,33 @@ class _ProfileBodyState extends State<ProfileBody> {
                       'Hello ',
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: Theme.of(context).textTheme.headlineMedium!.copyWith(
-                        color: AppColors.primaryTextColor.withOpacity(0.8),
-                      ),
+                      style: Theme.of(
+                        context,
+                      ).textTheme.headlineMedium!.copyWith(color: AppColors.primaryTextColor.withOpacity(0.8)),
                     ),
                     BlocSelector<ProfileCubit, ProfileState, String?>(
                       selector: (state) {
-                        return state.maybeWhen(
-                          success: (data) => data.data?.username,
-                          orElse: () => null,
-                        );
+                        return state.maybeWhen(success: (data) => data.data?.username, orElse: () => null);
                       },
                       builder: (context, username) {
                         return Text(
                           username != null ? '@$username' : 'UserName',
-                          style: Theme.of(context).textTheme.headlineMedium!.copyWith(
-                            color: Colors.white,
-                            fontWeight: FontWeight.bold,
-                          ),
+                          style: Theme.of(
+                            context,
+                          ).textTheme.headlineMedium!.copyWith(color: Colors.white, fontWeight: FontWeight.bold),
                         );
                       },
                     ),
                   ],
+                ),
+                Gap(20),
+                BlocSelector<ProfileCubit, ProfileState, List<BadgeModel>?>(
+                  selector: (state) {
+                    return state.maybeWhen(success: (data) => data.data?.badges, orElse: () => []);
+                  },
+                  builder: (context, badges) {
+                    return UserBadgesSection(badges: badges ?? []);
+                  },
                 ),
                 SizedBox(height: 18.h),
                 BlocBuilder<ProfileCubit, ProfileState>(
@@ -93,9 +101,7 @@ class _ProfileBodyState extends State<ProfileBody> {
                           iconRight: AppIcons.edit,
                           actionType: TileActionType.navigation,
                           onTap: () async {
-                            final result = await context.push<UserModel>(
-                              AppRouter.kEditProfile,
-                            );
+                            final result = await context.push<UserModel>(AppRouter.kEditProfile);
                             if (result != null) {
                               final profileCubit = context.read<ProfileCubit>();
                               profileCubit.updateUsername(result.username ?? '');
@@ -135,14 +141,8 @@ class _ProfileBodyState extends State<ProfileBody> {
                                 result.when(
                                   success: (_) async {
                                     if (!context.mounted) return;
-                                    context.go(
-                                      AppRouter.kLogin,
-                                      extra: {'resetDone': true},
-                                    );
-                                    CustomSnackBar.showSuccess(
-                                      context,
-                                      "Account deleted successfully",
-                                    );
+                                    context.go(AppRouter.kLogin, extra: {'resetDone': true});
+                                    CustomSnackBar.showSuccess(context, "Account deleted successfully");
                                   },
                                   failure: (error) {
                                     CustomSnackBar.showError(
@@ -177,12 +177,7 @@ class _ProfileBodyState extends State<ProfileBody> {
                           iconRight: AppIcons.help,
                           iconLeft: AppIcons.arrowRigthWhite,
                           actionType: TileActionType.expand,
-                          expandContent: [
-                            HelpCenterCard(
-                              phone: '+20 120 274 8526',
-                              email: 'ssportify81@gmail.com',
-                            ),
-                          ],
+                          expandContent: [HelpCenterCard(phone: '+20 120 274 8526', email: 'ssportify81@gmail.com')],
                         ),
                         TileRowModel(
                           isLogOut: true,
@@ -208,14 +203,8 @@ class _ProfileBodyState extends State<ProfileBody> {
                                 result.when(
                                   success: (_) async {
                                     if (!context.mounted) return;
-                                    context.go(
-                                      AppRouter.kLogin,
-                                      extra: {'resetDone': true},
-                                    );
-                                    CustomSnackBar.showSuccess(
-                                      context,
-                                      "Logout successful",
-                                    );
+                                    context.go(AppRouter.kLogin, extra: {'resetDone': true});
+                                    CustomSnackBar.showSuccess(context, "Logout successful");
                                   },
                                   failure: (error) {
                                     CustomSnackBar.showError(

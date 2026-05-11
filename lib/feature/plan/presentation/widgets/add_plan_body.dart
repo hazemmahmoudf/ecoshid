@@ -13,20 +13,24 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 import 'package:gap/gap.dart';
+
 import '../../../../../core/di/dependency_injection.dart';
 import '../../../../../core/helper/functions/show_cupertino_date_picker.dart';
 import '../../../../../core/utils/validators.dart';
 import '../../../home/logic/home/home_cubit.dart';
+import '../../data/models/current_plan_response.dart';
 import '../../logic/add_plan/add_plan_cubit.dart';
 import '../../logic/add_plan/add_plan_state.dart';
 import '../../logic/plan/plan_cubit.dart';
 import '../../logic/plan/plan_state.dart';
+import 'no_active_plan_card.dart';
 import 'this_month_usage.dart';
 
 class AddPlanBody extends StatefulWidget {
   final GlobalKey<FormState> formKey;
+  final CurrentPlanResponse? planResponse;
 
-  const AddPlanBody({super.key, required this.formKey});
+  const AddPlanBody({super.key, required this.formKey, this.planResponse});
 
   @override
   State<AddPlanBody> createState() => _AddPlanBodyState();
@@ -36,14 +40,20 @@ class _AddPlanBodyState extends State<AddPlanBody> {
   @override
   void initState() {
     super.initState();
-    // Fetch current plan data when screen loads
+
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      context.read<PlanCubit>().getCurrentPlan();
+      if (widget.planResponse == null) {
+        context.read<PlanCubit>().getCurrentPlan();
+      }
     });
   }
 
   @override
   Widget build(BuildContext context) {
+    if (widget.planResponse != null) {
+      return _buildUI(context, widget.planResponse, isLoading: false);
+    }
+
     return BlocBuilder<PlanCubit, PlanState>(
       builder: (context, planState) {
         return planState.maybeWhen(
@@ -55,7 +65,7 @@ class _AddPlanBodyState extends State<AddPlanBody> {
     );
   }
 
-  Widget _buildUI(BuildContext context, dynamic planResponse, {bool isLoading = false}) {
+  Widget _buildUI(BuildContext context, CurrentPlanResponse? planResponse, {required bool isLoading}) {
     return Scaffold(
       resizeToAvoidBottomInset: true,
       body: AppBackground(
@@ -72,9 +82,9 @@ class _AddPlanBodyState extends State<AddPlanBody> {
     );
   }
 
-  Widget _buildFormContent(BuildContext context, dynamic planResponse, {bool isLoading = false}) {
+  Widget _buildFormContent(BuildContext context, CurrentPlanResponse? planResponse, {required bool isLoading}) {
     final addPlanCubit = context.read<AddPlanCubit>();
-    final bool showUsageCard = planResponse != null && planResponse.status != "No Plan";
+    final bool hasPlan = planResponse != null && planResponse.status != "No Plan";
 
     return BlocListener<AddPlanCubit, AddPlanState>(
       listener: (context, state) {
@@ -83,13 +93,13 @@ class _AddPlanBodyState extends State<AddPlanBody> {
           loading: () {},
           success: (plan) {
             CustomSnackBar.showSuccess(context, 'Plan added successfully!');
+
             getIt<HomeCubit>().getDashboard();
             context.read<PlanCubit>().getCurrentPlan();
+
             Future.delayed(const Duration(seconds: 1), () {
-              if (mounted) {
-                if (GoRouter.of(context).canPop()) {
-                  GoRouter.of(context).pop();
-                }
+              if (mounted && GoRouter.of(context).canPop()) {
+                GoRouter.of(context).pop();
               }
             });
           },
@@ -101,16 +111,21 @@ class _AddPlanBodyState extends State<AddPlanBody> {
         child: Column(
           children: [
             const CustomAppBar(label: 'Add Plan', showBackIcon: true, isPlanScreen: false),
-            Gap(48.h),
 
-            // Only usage card part is skeletonized
-            Skeletonizer(
-              enabled: isLoading,
-              child: ThisMonthUsage(planResponse: planResponse),
-            ),
+            Gap(20.h),
+            if (isLoading || hasPlan) ...[
+              SizedBox(
+                width: double.infinity,
+                child: Skeletonizer(
+                  enabled: isLoading,
+                  child: ThisMonthUsage(planResponse: planResponse),
+                ),
+              ),
+            ] else ...[
+             NoActivePlanCard()
+            ],
             Gap(32.h),
-
-            // Form Fields are not skeletonized and load instantly
+            /// 🔥 Form
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -132,9 +147,11 @@ class _AddPlanBodyState extends State<AddPlanBody> {
                   },
                   validator: (_) => Validators.planMonth(addPlanCubit.monthForApi),
                 ),
+
                 Gap(20.h),
 
                 Text('Choose your plan type', style: Theme.of(context).textTheme.headlineSmall),
+
                 Gap(12.h),
 
                 RadioListTile<LimitType>(
@@ -149,6 +166,7 @@ class _AddPlanBodyState extends State<AddPlanBody> {
                     });
                   },
                 ),
+
                 RadioListTile<LimitType>(
                   title: const Text("Set your limit (KWh)"),
                   activeColor: AppColors.primaryColor,
@@ -161,6 +179,7 @@ class _AddPlanBodyState extends State<AddPlanBody> {
                     });
                   },
                 ),
+
                 Gap(20.h),
 
                 if (addPlanCubit.selectedType == LimitType.cost)
@@ -179,13 +198,14 @@ class _AddPlanBodyState extends State<AddPlanBody> {
                     keyboardType: const TextInputType.numberWithOptions(decimal: true),
                     validator: (value) => Validators.positiveNumber(value, fieldName: 'Limit'),
                   ),
+
                 Gap(24.h),
 
                 BlocBuilder<AddPlanCubit, AddPlanState>(
                   builder: (context, state) {
                     final isSubmitting = state.maybeWhen(loading: () => true, orElse: () => false);
 
-                    final errorMessage = state.maybeWhen(error: (message) => message, orElse: () => null);
+                    final errorMessage = state.maybeWhen(error: (m) => m, orElse: () => null);
 
                     return Column(
                       children: [
@@ -196,24 +216,22 @@ class _AddPlanBodyState extends State<AddPlanBody> {
                               ? null
                               : () {
                                   context.read<AddPlanCubit>().clearError();
+
                                   if (!widget.formKey.currentState!.validate()) {
                                     return;
                                   }
+
                                   context.read<AddPlanCubit>().submitPlan();
                                 },
                           child: Text('Save Plan', style: Theme.of(context).textTheme.headlineMedium),
                         ),
-                        if (errorMessage != null)
-                          Column(
-                            children: [
-                              Gap(12.h),
-                              ErrorText(message: errorMessage),
-                            ],
-                          ),
+
+                        if (errorMessage != null) ...[Gap(12.h), ErrorText(message: errorMessage)],
                       ],
                     );
                   },
                 ),
+
                 Gap(60.h),
               ],
             ),

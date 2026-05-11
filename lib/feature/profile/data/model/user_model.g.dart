@@ -15,7 +15,9 @@ UserModel _$UserModelFromJson(Map<String, dynamic> json) => UserModel(
   gender: json['gender'] as String?,
   phone: json['phone'] as String?,
   role: json['role'] as String?,
-  badges: json['badges'] as List<dynamic>?,
+  badges: (json['badges'] as List<dynamic>?)
+      ?.map((e) => BadgeModel.fromJson(e as Map<String, dynamic>))
+      .toList(),
   dateOfBirth: json['date_of_birth'] == null
       ? null
       : DateTime.parse(json['date_of_birth'] as String),

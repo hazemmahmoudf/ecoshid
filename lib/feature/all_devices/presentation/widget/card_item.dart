@@ -8,7 +8,8 @@ class CardItem extends StatelessWidget {
     required this.label,
     required this.selected,
     this.onTap,
-   this.isLoading=false
+   this.isLoading=false,
+
   });
 
   final String label;
@@ -41,7 +42,9 @@ class CardItem extends StatelessWidget {
           Text(
             label,
             maxLines: 1,
-            style: Theme.of(context).textTheme.labelSmall?.copyWith( fontSize: 14.sp, ),
+            style: Theme.of(context).textTheme.labelSmall?.copyWith(
+              fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
+            ),
           ),
         ),
 

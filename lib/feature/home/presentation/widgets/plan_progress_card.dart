@@ -21,9 +21,9 @@ class PlanProgressCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final formattedLimit = maxKwh;
-    final formattedUsed = currentUsage.toStringAsFixed(4);
-    final formattedRemaining = remainingKwh.toStringAsFixed(4);
-    final formattedCost = usedCost.toStringAsFixed(4);
+    final formattedUsed = currentUsage.toStringAsFixed(2);
+    final formattedRemaining = remainingKwh.toStringAsFixed(2);
+    final formattedCost = usedCost.toStringAsFixed(2);
     final percentageDisplay = (percentageUsed * 100).toStringAsFixed(0);
 
     return Row(
@@ -55,7 +55,6 @@ class PlanProgressCard extends StatelessWidget {
             percent: percentageUsed.toDouble().clamp(0.0, 1.0),
             label: 'Complete',
             value: '$percentageDisplay%',
-            radius: 70,
           ),
         ),
       ],

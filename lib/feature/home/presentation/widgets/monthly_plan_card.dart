@@ -43,21 +43,21 @@ class MonthlyPlanCard extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.start,
           mainAxisSize: MainAxisSize.min,
           children: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Text(
-                  'Monthly Plan – ${DataConstants.months[DateTime.now().month - 1]} ${DateTime.now().year}',
-                  style: Theme.of(context).textTheme.bodyLarge?.copyWith(color: AppColors.primaryTextColor),
-                  overflow: TextOverflow.ellipsis,
-                  maxLines: 1,
-                ),
-              ],
-            ),
-            SizedBox(height: hasNoPlan ? 16.h : 32.h),
             if (hasNoPlan)
               _buildNoPlanContent(context)
             else ...[
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Text(
+                    'Monthly Plan – ${DataConstants.months[DateTime.now().month - 1]} ${DateTime.now().year}',
+                    style: Theme.of(context).textTheme.bodyLarge?.copyWith(color: AppColors.primaryTextColor),
+                    overflow: TextOverflow.ellipsis,
+                    maxLines: 1,
+                  ),
+                ],
+              ),
+              SizedBox(height: 32.h),
               PlanProgressCard(
                 maxKwh: maxKwh,
                 currentUsage: currentUsage,
@@ -87,39 +87,17 @@ class MonthlyPlanCard extends StatelessWidget {
   }
 
   Widget _buildNoPlanContent(BuildContext context) {
-    final int today = DateTime.now().day;
-    final String currentMonth = DataConstants.months[DateTime.now().month - 1];
-
     return Column(
       children: [
-        Image.asset(AppImages.plan, width: 200.w, height: 150.h),
-        SizedBox(height: 12.h),
+        Image.asset(AppImages.plan, width: 250.w, height: 250.h),
+        SizedBox(height: 20.h),
         Text(
-          today <= 5 ? 'Set Your $currentMonth Plan' : 'Plan for Upcoming Months',
+          "NO Plan Added",
           style: Theme.of(
             context,
-          ).textTheme.titleMedium?.copyWith(color: AppColors.primaryTextColor, fontWeight: FontWeight.bold),
+          ).textTheme.titleLarge?.copyWith(color: AppColors.primaryTextColor, fontWeight: FontWeight.bold),
         ),
         SizedBox(height: 8.h),
-        Padding(
-          padding: EdgeInsets.symmetric(horizontal: 12.w),
-          child: Text(
-            today <= 5
-                ? 'It\'s not too late! You can still set your energy consumption plan for this month until the 5th.'
-                : 'The deadline for $currentMonth has passed. You can still set plans for the next months to track your usage.',
-            textAlign: TextAlign.center,
-            style: Theme.of(
-              context,
-            ).textTheme.bodySmall?.copyWith(color: AppColors.primaryTextColor.withValues(alpha: 0.7), height: 1.4),
-          ),
-        ),
-        SizedBox(height: 24.h),
-        CustomButton(
-          onPressed: () {
-            context.push(AppRouter.kMainLayout, extra: {'initialIndex': 2});
-          },
-          child: Text('Go to Plan', style: Theme.of(context).textTheme.labelLarge),
-        ),
       ],
     );
   }

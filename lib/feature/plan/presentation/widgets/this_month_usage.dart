@@ -71,7 +71,6 @@ class ThisMonthUsage extends StatelessWidget {
                   percent: percentageUsed.toDouble(),
                   label: 'Complete',
                   value: '${(percentageUsed*100).toStringAsFixed(0)}%',
-                  radius: 80,
                 ),
               ],
             ),

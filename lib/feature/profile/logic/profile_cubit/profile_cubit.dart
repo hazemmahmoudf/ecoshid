@@ -1,9 +1,12 @@
 // ignore_for_file: avoid_print
 
+import 'dart:convert';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../../../core/constants/pref_keys.dart';
 import '../../../../core/networking/api_result.dart';
+import '../../data/model/badge_model.dart';
 import '../../data/model/profile_response.dart';
 import '../../data/repos/profile_repo.dart';
 import '../../data/model/user_model.dart';
@@ -50,10 +53,13 @@ class ProfileCubit extends Cubit<ProfileState> {
         await prefs.setString(PrefKeys.gender, user?.gender ?? '');
         await prefs.setString(PrefKeys.phone, user?.phone ?? '');
         await prefs.setString(PrefKeys.role, user?.role ?? '');
-        await prefs.setString(
-          PrefKeys.dateOfBirth,
-          user?.dateOfBirth?.toIso8601String() ?? '',
-        );
+        await prefs.setString(PrefKeys.dateOfBirth, user?.dateOfBirth?.toIso8601String() ?? '');
+
+        if (user?.badges?.isNotEmpty ?? false) {
+          final badgesJson = user!.badges!.map((e) => e.toJson()).toList();
+
+          await prefs.setString(PrefKeys.badges, jsonEncode(badgesJson));
+        }
 
         print('💾 Profile saved to cache');
 
@@ -62,11 +68,7 @@ class ProfileCubit extends Cubit<ProfileState> {
         }
       },
       failure: (error) {
-        emit(
-          ProfileState.error(
-            error.apiErrorModel,
-          ),
-        );
+        emit(ProfileState.error(error.apiErrorModel));
       },
     );
   }
@@ -86,6 +88,19 @@ class ProfileCubit extends Cubit<ProfileState> {
         parsedDate = DateTime.tryParse(cachedDate);
       }
 
+      final cachedBadges = prefs.getString(PrefKeys.badges);
+      List<BadgeModel>? parsedBadges;
+
+      if (cachedBadges != null && cachedBadges.isNotEmpty) {
+        try {
+          final List<dynamic> decoded = jsonDecode(cachedBadges);
+
+          parsedBadges = decoded.map((e) => BadgeModel.fromJson(e as Map<String, dynamic>)).toList();
+        } catch (e) {
+          print('Error parsing badges from cache: $e');
+        }
+      }
+
       _cachedProfile = ProfileResponse(
         data: UserModel(
           id: prefs.getString(PrefKeys.id),
@@ -97,18 +112,18 @@ class ProfileCubit extends Cubit<ProfileState> {
           phone: prefs.getString(PrefKeys.phone),
           role: prefs.getString(PrefKeys.role),
           dateOfBirth: parsedDate,
+          badges: parsedBadges,
         ),
       );
 
       emit(ProfileState.success(_cachedProfile!));
     }
   }
+
   void updateUsername(String newName) {
     if (isClosed) return;
 
-    _cachedProfile = _cachedProfile?.copyWith(
-      data: _cachedProfile!.data?.copyWith(username: newName),
-    );
+    _cachedProfile = _cachedProfile?.copyWith(data: _cachedProfile!.data?.copyWith(username: newName));
 
     if (isClosed) return;
 
@@ -116,18 +131,16 @@ class ProfileCubit extends Cubit<ProfileState> {
       emit(ProfileState.success(_cachedProfile!));
     }
   }
-   void updateName(String newName) {
+
+  void updateName(String newName) {
     if (isClosed) return;
 
-    _cachedProfile = _cachedProfile?.copyWith(
-      data: _cachedProfile!.data?.copyWith(name: newName),
-    );
+    _cachedProfile = _cachedProfile?.copyWith(data: _cachedProfile!.data?.copyWith(name: newName));
 
     if (isClosed) return;
 
     if (_cachedProfile != null) {
       emit(ProfileState.success(_cachedProfile!));
     }
-   }
-
+  }
 }

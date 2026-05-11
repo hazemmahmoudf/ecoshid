@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:gap/gap.dart';
 import '../../../core/constants/app_colors.dart';
 
 class DeviceCardText extends StatelessWidget {
@@ -22,28 +21,42 @@ class DeviceCardText extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Column(
+      mainAxisSize: MainAxisSize.min, // 👈 مهم جدًا
       crossAxisAlignment: CrossAxisAlignment.start,
-      mainAxisAlignment: MainAxisAlignment.start,
       children: [
         Text(
           title,
-          style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: AppColors.background2Color),
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
+          style: Theme.of(context)
+              .textTheme
+              .bodyMedium
+              ?.copyWith(color: AppColors.background2Color),
         ),
-        Gap(6.h),
+
+        SizedBox(height: 2.h),
+
         Text(
           consumption,
-          style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-            color: isOn ? AppColors.secondaryColorLight : AppColors.background2Color,
-            fontWeight: isOn ? FontWeight.bold : FontWeight.normal,
-          ),
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
+          style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+            color: isOn
+                ? AppColors.secondaryColorLight
+                : AppColors.background2Color,
+            fontWeight:
+            isOn ? FontWeight.bold : FontWeight.normal,
+          ),
         ),
+
         if (forHome) ...[
-          const Gap(4),
-          Text(location, style: Theme.of(context).textTheme.bodyMedium, maxLines: 1, overflow: TextOverflow.ellipsis),
+          SizedBox(height: 2.h),
+          Text(
+            location,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: Theme.of(context).textTheme.bodyMedium,
+          ),
         ],
       ],
     );

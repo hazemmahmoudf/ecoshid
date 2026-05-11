@@ -98,23 +98,12 @@ class EnergyPlanOverviewCard extends StatelessWidget {
 
                 Gap(12.w),
 
-                SizedBox(
-                  width: 155.w,
-                  height: 175.h,
-                  child: FittedBox(
-                    fit: BoxFit.contain,
-                    child: SizedBox(
-                      width: 155,
-                      height: 175,
-                      child: PresentIndicator(
+                 PresentIndicator(
                         percent: percentageUsed ,
                         label: 'Complete',
-                        value: '${(percentageUsed*100).toStringAsFixed(0)}%',
-                        radius: 65.r,
+                        value: '${(percentageUsed*100).toStringAsFixed(0)}%'
                       ),
-                    ),
-                  ),
-                ),
+
               ],
             ),
 

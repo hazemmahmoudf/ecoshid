@@ -15,10 +15,10 @@ import '../../../../../core/widgets/custom_app_bar.dart';
 import '../../../../../core/widgets/custom_button.dart';
 import '../../../../../core/widgets/custom_snackbar.dart';
 import '../../../../../core/widgets/error_text.dart';
-import '../../../../auth/presentation/cubit/new_password_form/new_password_form_cubit.dart';
-import '../../../../auth/presentation/ui/widgets/validation_item.dart';
-import '../../../logic/change_password_cubit/change_password_cubit.dart';
-import '../../../logic/change_password_cubit/change_password_state.dart';
+import '../../../auth/presentation/cubit/new_password_form/new_password_form_cubit.dart';
+import '../../../auth/presentation/ui/widgets/validation_item.dart';
+import '../../logic/change_password_cubit/change_password_cubit.dart';
+import '../../logic/change_password_cubit/change_password_state.dart';
 
 class ChangePasswordBody extends StatefulWidget {
   const ChangePasswordBody({super.key});

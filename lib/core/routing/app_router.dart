@@ -48,6 +48,7 @@ import '../../feature/device_form/presentation/screens/search_for_sensors_screen
 import '../../feature/onboarding/presentation/cubit/onboard_cubit.dart';
 import '../../feature/onboarding/presentation/ui/onboarding_screen.dart';
 
+import '../../feature/plan/data/models/current_plan_response.dart';
 import '../../feature/plan/presentation/screens/edit_plan_screen.dart';
 import '../../feature/profile/data/repos/profile_repo.dart';
 import '../../feature/profile/logic/change_password_cubit/change_password_cubit.dart';
@@ -341,11 +342,17 @@ abstract class AppRouter {
           ),
           GoRoute(
             path: kAddPlan,
-            pageBuilder: (context, state) => CustomTransitionPage(
-              key: state.pageKey,
-              child: const AddPlanScreen(),
-              transitionsBuilder: customNavigateAnimation,
-            ),
+            pageBuilder: (context, state) {
+              final planResponse =
+              state.extra as CurrentPlanResponse?;
+              return CustomTransitionPage(
+                key: state.pageKey,
+                child: AddPlanScreen(
+                  planResponse: planResponse,
+                ),
+                transitionsBuilder: customNavigateAnimation,
+              );
+            },
           ),
             GoRoute(
             path: kEditPlan,

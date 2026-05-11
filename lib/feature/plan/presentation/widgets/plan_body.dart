@@ -4,6 +4,7 @@ import 'package:ecoshid/core/widgets/no_device_widget.dart';
 import 'package:ecoshid/feature/all_devices/logic/all_devices/all_devices_cubit.dart'; // استيراد AllDevicesCubit
 import 'package:ecoshid/feature/all_devices/logic/all_devices/all_devices_state.dart';
 import 'package:ecoshid/feature/home/logic/home/home_cubit.dart';
+import 'package:ecoshid/feature/plan/data/models/current_plan_response.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -90,23 +91,25 @@ class _PlanBodyState extends State<PlanBody> {
 
 Widget _planBody(
     BuildContext context,
-    dynamic planResponse,
+    CurrentPlanResponse? planResponse,
     ApiErrorModel? error,
     ) {
   if (planResponse == null) {
     if (error?.code == 404) {
       return NoPlanWidget(
-        appBar: const CustomAppBar(
+        appBar: CustomAppBar(
           label: 'My Energy Plan',
           showBackIcon: false,
+          planResponse: planResponse,
         ),
       );
     } else {
       return Column(
         children: [
-          const CustomAppBar(
+          CustomAppBar(
             label: 'My Energy Plan',
             showBackIcon: false,
+            planResponse: planResponse,
           ),
           SizedBox(height: 100.h),
           WidgetFailure(
@@ -130,10 +133,11 @@ Widget _planBody(
       physics: const AlwaysScrollableScrollPhysics(),
       child: Column(
         children: [
-          const CustomAppBar(
+           CustomAppBar(
             label: 'My Energy Plan',
             showBackIcon: false,
             isPlanScreen: true,
+            planResponse: planResponse,
           ),
           SizedBox(height: 24.h),
           EnergyPlanOverviewCard(
@@ -143,7 +147,7 @@ Widget _planBody(
               context.read<PlanCubit>().getCurrentPlan();
             },
           ),
-          TipsWidget(messageRecommendation: planResponse.recommendation ?? ''),
+          TipsWidget(messageRecommendation: planResponse.recommendation ),
         ],
       ),
     ),

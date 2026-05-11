@@ -9,8 +9,8 @@ import '../../../../../core/widgets/app_Text_field.dart';
 import '../../../../../core/widgets/custom_app_bar.dart';
 import '../../../../../core/widgets/custom_button.dart';
 import '../../../../../core/widgets/error_text.dart';
-import '../../../logic/update_profile_cubit/edit_profile_cubit.dart';
-import '../../../logic/update_profile_cubit/edit_profile_state.dart';
+import '../../logic/update_profile_cubit/edit_profile_cubit.dart';
+import '../../logic/update_profile_cubit/edit_profile_state.dart';
 
 class EditProfileBody extends StatelessWidget {
   const EditProfileBody({super.key});

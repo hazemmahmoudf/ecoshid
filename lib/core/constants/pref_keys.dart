@@ -8,4 +8,5 @@ class PrefKeys {
   static const String phone = 'phone';
   static const String role = 'role';
   static const String dateOfBirth = 'date_of_birth';
+  static const String badges = 'badges';
 }

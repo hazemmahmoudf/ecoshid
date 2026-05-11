@@ -30,7 +30,7 @@ class FilterTypeButton extends StatelessWidget {
           alignment: Alignment.center,
           child: Text(
             label,
-            style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+            style: Theme.of(context).textTheme.labelLarge?.copyWith(
               color:AppColors.background2Color,
             ),
           ),

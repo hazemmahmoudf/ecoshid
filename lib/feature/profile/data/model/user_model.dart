@@ -2,6 +2,8 @@
 
 import 'package:json_annotation/json_annotation.dart';
 
+import 'badge_model.dart';
+
 part 'user_model.g.dart';
 
 @JsonSerializable()
@@ -17,7 +19,7 @@ class UserModel {
   final String? phone;
   final String? role;
 
-  final List<dynamic>? badges;
+  final List<BadgeModel>? badges;
 
   @JsonKey(name: 'date_of_birth')
   final DateTime? dateOfBirth;
@@ -61,7 +63,7 @@ class UserModel {
     String? gender,
     String? phone,
     String? role,
-    List<dynamic>? badges,
+    List<BadgeModel>? badges,
     DateTime? dateOfBirth,
     DateTime? createdAt,
     DateTime? updatedAt,

@@ -16,8 +16,8 @@ class DailyConsumptionCard extends StatelessWidget {
     final total = consumption?.today?.total ?? 0.0;
     final cost = consumption?.today?.cost ?? 0.0;
 
-    final formattedTotal = total.toStringAsFixed(4);
-    final formattedCost = cost.toStringAsFixed(4);
+    final formattedTotal = total.toStringAsFixed(2);
+    final formattedCost = cost.toStringAsFixed(2);
 
     return Container(
       decoration: BoxDecoration(
@@ -46,6 +46,7 @@ class DailyConsumptionCard extends StatelessWidget {
               child: const Divider(color: AppColors.borderLineColor, thickness: 1),
             ),
             Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Expanded(
                   child: ValueDisplayWidget(

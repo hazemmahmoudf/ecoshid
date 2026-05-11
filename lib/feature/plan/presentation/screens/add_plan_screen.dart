@@ -1,3 +1,4 @@
+import 'package:ecoshid/feature/plan/data/models/current_plan_response.dart';
 import 'package:ecoshid/feature/plan/logic/plan/plan_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -6,7 +7,8 @@ import '../../logic/add_plan/add_plan_cubit.dart';
 import '../widgets/add_plan_body.dart';
 
 class AddPlanScreen extends StatefulWidget {
-  const AddPlanScreen({super.key});
+  const AddPlanScreen({super.key,  this.planResponse});
+  final CurrentPlanResponse? planResponse;
 
   @override
   State<AddPlanScreen> createState() => _AddPlanScreenState();
@@ -22,7 +24,7 @@ class _AddPlanScreenState extends State<AddPlanScreen> {
         BlocProvider(create: (context) => getIt<AddPlanCubit>()),
         BlocProvider(create: (context) => getIt<PlanCubit>()),
       ],
-      child: AddPlanBody(formKey: _formKey),
+      child: AddPlanBody(formKey: _formKey, planResponse: widget.planResponse),
     );
   }
 }

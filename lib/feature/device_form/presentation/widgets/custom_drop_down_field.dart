@@ -104,7 +104,7 @@ class _CustomDropdownFieldState<T> extends State<CustomDropdownField<T>> {
               widget.hint ?? '',
               style: Theme.of(
                 context,
-              ).textTheme.bodySmall?.copyWith(color: AppColors.primaryTextColor.withOpacity(0.5), fontSize: 14.sp),
+              ).textTheme.bodySmall?.copyWith(color: AppColors.primaryTextColor.withValues(alpha: 0.5), fontSize: 14.sp),
             ),
             decoration: InputDecoration(
               filled: true,

@@ -71,7 +71,7 @@ class HomeBody extends StatelessWidget {
           WelcomeCard(),
           SizedBox(height: 32.h),
           DailyConsumptionCard(consumption: dashboardResponse?.consumption),
-          SizedBox(height: 32.h),
+          SizedBox(height: 20.h),
           // Show plan card or no-plan widget based on plan data
           MonthlyPlanCard(
             planLimit: dashboardResponse?.consumption.planLimit,

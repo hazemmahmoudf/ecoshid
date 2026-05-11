@@ -10,7 +10,6 @@ import '../../../../core/widgets/custom_button.dart';
 import '../../../../core/widgets/custom_snackbar.dart';
 
 import '../../../../core/widgets/error_text.dart';
-import '../../../all_devices/logic/all_devices/all_devices_cubit.dart';
 import '../../data/models/add_device_request.dart';
 import '../../data/models/update_device_request.dart';
 
