@@ -2,13 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../../core/constants/app_colors.dart';
 
+
 class CardItemDate extends StatelessWidget {
-  const CardItemDate({
-    super.key,
-    required this.label,
-    required this.selected,
-    this.onTap,
-  });
+  const CardItemDate({super.key, required this.label, required this.selected, this.onTap});
 
   final String label;
   final bool selected;
@@ -27,20 +23,11 @@ class CardItemDate extends StatelessWidget {
           duration: const Duration(milliseconds: 180),
           curve: Curves.easeInOut,
           margin: EdgeInsets.only(right: 10.w),
-          padding: EdgeInsets.symmetric(
-            vertical: 8.h,
-            horizontal: 25.w,
-          ),
-          decoration: BoxDecoration(
-            color: bgColor,
-            borderRadius: BorderRadius.circular(20.r),
-          ),
-          child: Text(
-              label,
-              style: Theme.of(context).textTheme.labelSmall
-          ),        ),
+          padding: EdgeInsets.symmetric(vertical: 8.h, horizontal: 25.w),
+          decoration: BoxDecoration(color: bgColor, borderRadius: BorderRadius.circular(20.r)),
+          child: Text(label, style: Theme.of(context).textTheme.labelSmall),
+        ),
       ),
     );
   }
-
 }

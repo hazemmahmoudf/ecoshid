@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
-
 import '../../../../../core/constants/app_colors.dart';
 import '../../../../../core/helper/functions/box_decoation.dart';
 import 'custom_bar_chart.dart';
@@ -13,27 +12,39 @@ class ConsumptionSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 16.h),
-      decoration: BoxDecoration(
-        color: Colors.white.withAlpha(10),
-        borderRadius: BorderRadius.circular(12),
-      ),
+      padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 18.h),
+      decoration: BoxDecoration(color: Colors.white.withValues(alpha: 0.03), borderRadius: BorderRadius.circular(22.r)),
+
       child: Column(
         children: [
+          /// HEADER
           Text(
             "Consumption",
-            style: Theme.of(context).textTheme.headlineMedium,
+            style: Theme.of(
+              context,
+            ).textTheme.titleMedium,
           ),
-          Gap(16.h),
+
+          Gap(18.h),
+
+          /// DATE SELECTOR
           const DateSelector(),
-          Gap(16.h),
+
+          Gap(18.h),
+
+          /// CHART CARD
           Container(
-            padding: const EdgeInsets.all(25),
-            decoration: kBoxDecoration(
-              boxShadowColor: AppColors.primaryColor.withValues(alpha: 0.1),
-              hasBoxShadow: true,
-              isGradient: true,
-            ).copyWith(border: Border.all(color: AppColors.borderLineColor)),
+            padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 18.h),
+            decoration:
+                kBoxDecoration(
+                  boxShadowColor: AppColors.primaryColor.withValues(alpha: 0.08),
+                  hasBoxShadow: true,
+                  isGradient: true,
+                ).copyWith(
+                  borderRadius: BorderRadius.circular(20.r),
+                  border: Border.all(color: AppColors.borderLineColor.withValues(alpha: 0.4)),
+                ),
+
             child: const CustomBarChart(),
           ),
         ],

@@ -6,10 +6,7 @@ class SemiCirclePainter extends CustomPainter {
   final double percentage;
   final int segments;
 
-  SemiCirclePainter({
-    required this.percentage,
-    required this.segments,
-  });
+  SemiCirclePainter({required this.percentage, required this.segments});
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -17,86 +14,68 @@ class SemiCirclePainter extends CustomPainter {
     final outerRadius = size.width / 2;
     final innerRadius = outerRadius * 0.65;
 
-    final bgPaint = Paint()..color = Colors.grey.shade300;
+    final bgPaint = Paint()
+      ..color = Colors.white.withValues(alpha: 0.7)
+      ..style = PaintingStyle.fill;
 
     final activePaint = Paint()
       ..shader = const SweepGradient(
         startAngle: pi,
         endAngle: 2 * pi,
-        colors: [
-          AppColors.kColor,
-          AppColors.primaryColor,
-        ],
-      ).createShader(
-        Rect.fromCircle(center: center, radius: outerRadius),
-      );
+        colors: [AppColors.kColor, AppColors.primaryColor],
+      ).createShader(Rect.fromCircle(center: center, radius: outerRadius))
+      ..style = PaintingStyle.fill;
 
     final segmentAngle = pi / segments;
     final totalFill = (percentage.clamp(0, 100) / 100) * segments;
-
     const gap = 0.03;
 
     for (int i = 0; i < segments; i++) {
-      // final startAngle = pi + i * segmentAngle + gap / 2;
-      //
-      // double sweepAngle;
-      // Paint paint;
+      final startAngle = pi + i * segmentAngle + gap / 2;
+      double sweepAngle = segmentAngle - gap;
 
-      for (int i = 0; i < segments; i++) {
-        final startAngle = pi + i * segmentAngle + gap / 2;
-        double sweepAngle = segmentAngle - gap;
-        Paint paint = bgPaint;
+      Paint paint = bgPaint;
 
-        if (i < totalFill) {
-          paint = activePaint;
-        } else if (i < totalFill.ceil()) {
-          // الجزء الأخير الجزئي
-          sweepAngle = (segmentAngle - gap) * (totalFill - i);
-          paint = activePaint;
-        }
-
-        _drawSegment(
-          canvas,
-          center,
-          innerRadius,
-          outerRadius,
-          startAngle,
-          sweepAngle,
-          paint,
-        );
+      // full active segments
+      if (i < totalFill.floor()) {
+        paint = activePaint;
       }
-    }}
+      // partially filled segment
+      else if (i < totalFill.ceil()) {
+        sweepAngle = (segmentAngle - gap) * (totalFill - i);
+        paint = activePaint;
+      }
 
+      _drawSegment(canvas, center, innerRadius, outerRadius, startAngle, sweepAngle, paint);
+    }
+  }
 
   void _drawSegment(
-      Canvas canvas,
-      Offset center,
-      double innerRadius,
-      double outerRadius,
-      double startAngle,
-      double sweepAngle,
-      Paint paint,
-      ) {
+    Canvas canvas,
+    Offset center,
+    double innerRadius,
+    double outerRadius,
+    double startAngle,
+    double sweepAngle,
+    Paint paint,
+  ) {
     if (sweepAngle <= 0) return;
 
     final path = Path();
 
-    final outerStart = Offset(
-      center.dx + outerRadius * cos(startAngle),
-      center.dy + outerRadius * sin(startAngle),
-    );
+    final outerStart = Offset(center.dx + outerRadius * cos(startAngle), center.dy + outerRadius * sin(startAngle));
+
     final outerEnd = Offset(
       center.dx + outerRadius * cos(startAngle + sweepAngle),
       center.dy + outerRadius * sin(startAngle + sweepAngle),
     );
+
     final innerEnd = Offset(
       center.dx + innerRadius * cos(startAngle + sweepAngle),
       center.dy + innerRadius * sin(startAngle + sweepAngle),
     );
-    final innerStart = Offset(
-      center.dx + innerRadius * cos(startAngle),
-      center.dy + innerRadius * sin(startAngle),
-    );
+
+    final innerStart = Offset(center.dx + innerRadius * cos(startAngle), center.dy + innerRadius * sin(startAngle));
 
     const radius = Radius.circular(8);
 
@@ -112,7 +91,6 @@ class SemiCirclePainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant SemiCirclePainter oldDelegate) {
-    return oldDelegate.percentage != percentage ||
-        oldDelegate.segments != segments;
+    return oldDelegate.percentage != percentage || oldDelegate.segments != segments;
   }
 }

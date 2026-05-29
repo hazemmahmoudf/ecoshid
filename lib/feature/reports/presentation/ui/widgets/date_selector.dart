@@ -1,38 +1,24 @@
 import 'package:ecoshid/feature/reports/presentation/cubit/reports_cubit.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-
 import '../../cubit/reports_state.dart';
 import 'card_item_date.dart';
-import 'package:flutter/material.dart';
 
 class DateSelector extends StatelessWidget {
-
-
-  const DateSelector({
-    super.key,
-
-  });
+  const DateSelector({super.key});
 
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<ReportsCubit, ReportsState>(
       builder: (context, state) {
-
-        final cubit=context.read<ReportsCubit>();
-        int selectedIndex = 0;
-
-          selectedIndex = state.selectedIndex;
+        final cubit = context.read<ReportsCubit>();
+        final selectedIndex = state.selectedIndex;
 
         return SingleChildScrollView(
           scrollDirection: Axis.horizontal,
           child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: List.generate(dates.length, (i) {
-              return CardItemDate(
-                label: dates[i],
-                selected: i == selectedIndex,
-                onTap: () => cubit.changeIndex(i),
-              );
+              return CardItemDate(label: dates[i], selected: i == selectedIndex, onTap: () => cubit.changeIndex(i));
             }),
           ),
         );
@@ -41,4 +27,4 @@ class DateSelector extends StatelessWidget {
   }
 }
 
-List<String> dates = ["Weekly", "Monthly", "Yearly"];
+const List<String> dates = ["Weekly", "Monthly", "Yearly"];

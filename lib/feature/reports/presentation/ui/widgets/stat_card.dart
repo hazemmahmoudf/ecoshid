@@ -1,57 +1,67 @@
-// ignore_for_file: unused_local_variable
-
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
-import '../../../../../core/constants/app_colors.dart';
+
 class StatCard extends StatelessWidget {
   final String label;
   final String value;
   final String iconPath;
+
   const StatCard({super.key, required this.label, required this.value, required this.iconPath});
 
   @override
   Widget build(BuildContext context) {
-    final scaler = MediaQuery.textScalerOf(context);
     return Container(
-      // width: 160.w,
-      padding: EdgeInsets.symmetric(vertical: 10.h,horizontal: 8.w),
-      decoration:BoxDecoration(
-        color: Colors.white.withValues(alpha: 0.04),
+      padding: EdgeInsets.symmetric(horizontal: 5.w, vertical: 10.h),
+      decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(20.r),
+
+        // Glass Effect
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [Colors.white.withValues(alpha: 0.08), Colors.white.withValues(alpha: 0.03)],
+        ),
+
+        boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.12), blurRadius: 18, offset: const Offset(0, 8))],
       ),
 
-      child:  Column(
-        mainAxisAlignment: MainAxisAlignment.center,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.center,
         mainAxisSize: MainAxisSize.min,
         children: [
-          Column(
-            mainAxisAlignment: MainAxisAlignment.center,
+          /// TOP ROW
+          Row(
             children: [
-              Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  SvgPicture.asset(iconPath),
-                  Flexible(
-                    child: Text(label,style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                        fontSize: 14.sp.clamp(5, 14),
-                        color: AppColors.secondaryTextColor
-                    ),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                  ),
-                ],
-              ),
-              Text(value,style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                  fontSize: 12.sp,
-                  color: AppColors.background2Color,
-                  fontWeight: FontWeight.w700
+              Center(
+                child: SvgPicture.asset(iconPath, width: 15.w, height: 15.h),
               ),
 
-                maxLines: 1,
-              )
+              SizedBox(width: 10.w),
+
+              Expanded(
+                child: Text(
+                  label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontSize:11.sp),
+                ),
+              ),
             ],
+          ),
+
+          SizedBox(height: 3.h),
+
+          /// VALUE
+          Center(
+            child: Text(
+              value,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: Theme.of(
+                context,
+              ).textTheme.titleMedium?.copyWith(fontSize: 13.sp, fontWeight: FontWeight.w600),
+            ),
           ),
         ],
       ),

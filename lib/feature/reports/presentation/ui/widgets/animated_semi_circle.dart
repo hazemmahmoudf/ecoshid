@@ -19,8 +19,7 @@ class AnimatedSemiCircle extends StatefulWidget {
   State<AnimatedSemiCircle> createState() => _AnimatedSemiCircleState();
 }
 
-class _AnimatedSemiCircleState extends State<AnimatedSemiCircle>
-    with SingleTickerProviderStateMixin {
+class _AnimatedSemiCircleState extends State<AnimatedSemiCircle> with SingleTickerProviderStateMixin {
   late AnimationController _controller;
   late Animation<double> _animation;
 
@@ -28,22 +27,17 @@ class _AnimatedSemiCircleState extends State<AnimatedSemiCircle>
   void initState() {
     super.initState();
 
-    _controller = AnimationController(
-      vsync: this,
-      duration: widget.duration,
-    );
+    _controller = AnimationController(vsync: this, duration: widget.duration);
 
-    _animation = Tween<double>(
+    _animation = _createAnimation();
+    _controller.forward();
+  }
+
+  Animation<double> _createAnimation() {
+    return Tween<double>(
       begin: 0,
       end: widget.percentage,
-    ).animate(
-      CurvedAnimation(
-        parent: _controller,
-        curve: Curves.easeOutCubic,
-      ),
-    );
-
-    _controller.forward();
+    ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeOutCubic));
   }
 
   @override
@@ -51,17 +45,13 @@ class _AnimatedSemiCircleState extends State<AnimatedSemiCircle>
     super.didUpdateWidget(oldWidget);
 
     if (oldWidget.percentage != widget.percentage) {
-      _animation = Tween<double>(
-        begin: 0,
-        end: widget.percentage,
-      ).animate(
-        CurvedAnimation(
-          parent: _controller,
-          curve: Curves.easeOutCubic,
-        ),
-      );
+      _controller
+        ..stop()
+        ..reset();
 
-      _controller.forward(from: 0);
+      _animation = _createAnimation();
+
+      _controller.forward();
     }
   }
 
@@ -72,10 +62,7 @@ class _AnimatedSemiCircleState extends State<AnimatedSemiCircle>
       builder: (context, _) {
         return CustomPaint(
           size: widget.size,
-          painter: SemiCirclePainter(
-            percentage: _animation.value,
-            segments: widget.segments,
-          ),
+          painter: SemiCirclePainter(percentage: _animation.value, segments: widget.segments),
         );
       },
     );
