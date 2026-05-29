@@ -54,6 +54,14 @@ class ApiConstants {
   static const String deletePlan = "plans/{id}";
   static const String putPlan = "plans/{id}";
 
+//   reports
+  static const String monthUsage = "reports/monthly-usage";
+  static const String weeklyConsumption = "reports/weekly";
+  static const String monthlyConsumption = "reports/monthly";
+  static const String yearConsumption = "reports/yearly";
+  static const String topDevices = "reports/top-devices";
+
+
 
 }
 

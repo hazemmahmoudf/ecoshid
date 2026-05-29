@@ -40,6 +40,11 @@ import '../../feature/profile/data/model/change_password_request.dart';
 import '../../feature/profile/data/model/change_password_response.dart';
 import '../../feature/profile/data/model/profile_response.dart';
 import '../../feature/profile/data/model/update_profile_request.dart';
+import '../../feature/reports/data/models/month_usage_response.dart';
+import '../../feature/reports/data/models/monthly_consumption_response.dart';
+import '../../feature/reports/data/models/top_devices_response.dart';
+import '../../feature/reports/data/models/weekly_consumption_response.dart';
+import '../../feature/reports/data/models/yearly_consumption_response.dart';
 import '../shared/models/device_status_response.dart';
 import 'api_constants.dart';
 part 'api_service.g.dart';
@@ -57,18 +62,12 @@ abstract class ApiService {
   Future<AuthResponse> signup(@Body() RegisterRequestBody registerRequestBody);
 
   @POST(ApiConstants.forgetPassword)
-  Future<ForgetPasswordResponse> forgetPassword(
-    @Body() ForgetPasswordRequestBody forgetPasswordRequestBody,
-  );
+  Future<ForgetPasswordResponse> forgetPassword(@Body() ForgetPasswordRequestBody forgetPasswordRequestBody);
 
   @POST(ApiConstants.resetCode)
-  Future<ResetCodeResponse> resetCode(
-    @Body() ResetCodeRequestBody resetCodeRequestBody,
-  );
+  Future<ResetCodeResponse> resetCode(@Body() ResetCodeRequestBody resetCodeRequestBody);
   @POST(ApiConstants.resetPassword)
-  Future<ResetPasswordResponse> resetPassword(
-    @Body() ResetPasswordRequestBody resetPasswordRequestBody,
-  );
+  Future<ResetPasswordResponse> resetPassword(@Body() ResetPasswordRequestBody resetPasswordRequestBody);
 
   // ================= PROFILE =================
 
@@ -79,9 +78,7 @@ abstract class ApiService {
   Future<ProfileResponse> updateProfile(@Body() UpdateProfileRequest request);
 
   @PUT(ApiConstants.changePassword)
-  Future<ChangePasswordResponse> changePassword(
-    @Body() ChangePasswordRequest request,
-  );
+  Future<ChangePasswordResponse> changePassword(@Body() ChangePasswordRequest request);
 
   // ================= GENERAL =================
 
@@ -91,7 +88,7 @@ abstract class ApiService {
   @POST(ApiConstants.logout)
   Future<DefaultResponse> logout();
 
-// ================= DEVICES =================
+  // ================= DEVICES =================
 
   @GET(ApiConstants.getDevices)
   Future<DevicesResponse> getDevices();
@@ -100,24 +97,17 @@ abstract class ApiService {
   Future<DeleteDeviceResponse> deleteDevice(@Path() String deviceId);
 
   @PUT(ApiConstants.updateDevice)
-  Future<UpdateDeviceResponse> updateDevice(
-    @Path() String deviceId,
-    @Body() UpdateDeviceRequest newDevice,
-  );
+  Future<UpdateDeviceResponse> updateDevice(@Path() String deviceId, @Body() UpdateDeviceRequest newDevice);
 
   @POST(ApiConstants.addDevice)
   Future<AddDeviceResponse> addDevice(@Body() AddDeviceRequest newDevice);
 
   @GET(ApiConstants.getDeviceHealth)
-  Future<DeviceHealthResponse> getDeviceHealth(
-    @Path() String deviceId,
-  );
+  Future<DeviceHealthResponse> getDeviceHealth(@Path() String deviceId);
   @PUT(ApiConstants.updateDeviceStatus)
-  Future<DeviceStatusResponse> updateDeviceStatus(
-    @Path() String deviceId,  @Body() Map<String, dynamic> body,
-      );
+  Future<DeviceStatusResponse> updateDeviceStatus(@Path() String deviceId, @Body() Map<String, dynamic> body);
 
-  // ================= CATEGORIES =================    
+  // ================= CATEGORIES =================
 
   @POST(ApiConstants.addCategory)
   @MultiPart()
@@ -134,10 +124,7 @@ abstract class ApiService {
 
   @PUT(ApiConstants.putCategory)
   @MultiPart()
-  Future<UpdateCategoryResponseBody> updateCategory(
-    @Path('id') String id,
-    @Body() FormData formData,
-  );
+  Future<UpdateCategoryResponseBody> updateCategory(@Path('id') String id, @Body() FormData formData);
 
   // ================= BADGES =================
 
@@ -156,16 +143,12 @@ abstract class ApiService {
 
   @PUT(ApiConstants.putBadge)
   @MultiPart()
-  Future<UpdateBadgeResponseBody> updateBadge(
-    @Path('id') String id,
-    @Body() FormData formData,
-  );
+  Future<UpdateBadgeResponseBody> updateBadge(@Path('id') String id, @Body() FormData formData);
 
   // ================= LOCATIONS =================
 
   @POST(ApiConstants.addLocation)
   Future<AddLocationResponseBody> addLocation(@Body() Map<String, dynamic> body);
-
 
   @GET(ApiConstants.getLocations)
   Future<LocationsResponseBody> getLocations();
@@ -177,16 +160,13 @@ abstract class ApiService {
   Future<DefaultResponse> deleteLocation(@Path('id') String id);
 
   @PUT(ApiConstants.putLocation)
-  Future<UpdateLocationResponseBody> updateLocation(
-    @Path('id') String id,
-    @Body() Map<String, dynamic> body,
-  );
+  Future<UpdateLocationResponseBody> updateLocation(@Path('id') String id, @Body() Map<String, dynamic> body);
 
-// ================= DASHBOARD =================
+  // ================= DASHBOARD =================
   @GET(ApiConstants.getDashboard)
   Future<DashboardResponse> getDashboard();
 
- // ================= PLAN =================
+  // ================= PLAN =================
   @GET(ApiConstants.getCurrentPlan)
   Future<CurrentPlanResponse> getCurrentPlan();
 
@@ -197,14 +177,26 @@ abstract class ApiService {
   Future<PlanResponse> addPlan(@Body() PlanRequestBody body);
 
   @PUT(ApiConstants.putPlan)
-  Future<PlanResponse> updatePlan(
-    @Path('id') String id,
-    @Body() EditPlanRequestBody body,
-  );
+  Future<PlanResponse> updatePlan(@Path('id') String id, @Body() EditPlanRequestBody body);
   @GET(ApiConstants.getPlan)
   Future<PlanResponse> getPlan(@Path('id') String id);
 
   @DELETE(ApiConstants.deletePlan)
   Future<DefaultResponse> deletePlan(@Path('id') String id);
- 
+
+  // reports
+  @GET(ApiConstants.monthUsage)
+  Future<MonthUsageResponse> getMonthUsage(@Query('year') int year, @Query('month') int month);
+
+  @GET(ApiConstants.weeklyConsumption)
+  Future<WeeklyConsumptionResponse> getWeeklyConsumption(@Query('year') int year, @Query('month') int month);
+
+  @GET(ApiConstants.monthlyConsumption)
+  Future<MonthlyConsumptionResponse> getMonthlyConsumption(@Query('year') int year);
+
+  @GET(ApiConstants.yearConsumption)
+  Future<YearlyConsumptionResponse> getYearConsumption(@Query('year') int year);
+
+  @GET(ApiConstants.topDevices)
+  Future<TopDevicesResponse> getTopDevices(@Query('year') int year, @Query('month') int month);
 }

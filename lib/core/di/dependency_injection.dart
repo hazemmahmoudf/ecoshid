@@ -49,6 +49,12 @@ import '../../feature/profile/data/repos/profile_repo.dart';
 import '../../feature/profile/logic/change_password_cubit/change_password_cubit.dart';
 import '../../feature/profile/logic/profile_cubit/profile_cubit.dart';
 import '../../feature/profile/logic/update_profile_cubit/edit_profile_cubit.dart';
+import '../../feature/reports/data/repos/reports_repo.dart';
+import '../../feature/reports/logic/month_usage/month_usage_cubit.dart';
+import '../../feature/reports/logic/monthly_consumption/monthly_consumption_cubit.dart';
+import '../../feature/reports/logic/top_device/top_device_cubit.dart';
+import '../../feature/reports/logic/weekly_consumption/weekly_consumption_cubit.dart';
+import '../../feature/reports/logic/yearly_consumption/yearly_consumption_cubit.dart';
 import '../../feature/reports/presentation/cubit/reports_cubit.dart';
 
 final getIt = GetIt.instance;
@@ -130,6 +136,14 @@ Future<void> setupGetIt() async {
   getIt.registerLazySingleton<AllDevicesRepo>(() => AllDevicesRepo(getIt()));
   getIt.registerLazySingleton<DeviceFormRepo>(()=> DeviceFormRepo(getIt()));
   getIt.registerLazySingleton<DeviceDetailsRepo>(()=> DeviceDetailsRepo(getIt()));
+
+//   reports
+  getIt.registerLazySingleton<ReportsRepo>(() => ReportsRepo(getIt()));
+  getIt.registerFactory<MonthUsageCubit>(() => MonthUsageCubit(getIt()));
+  getIt.registerFactory<TopDeviceCubit>(() => TopDeviceCubit(getIt()));
+  getIt.registerFactory<WeeklyConsumptionCubit>(() => WeeklyConsumptionCubit(getIt()));
+  getIt.registerFactory<MonthlyConsumptionCubit>(() => MonthlyConsumptionCubit(getIt()));
+  getIt.registerFactory<YearlyConsumptionCubit>(() => YearlyConsumptionCubit(getIt()));
 
 
 }

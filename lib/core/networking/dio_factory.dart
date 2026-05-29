@@ -1,13 +1,13 @@
 // ignore_for_file: avoid_print
 
 import 'dart:async';
-import 'dart:io';
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 import '../../feature/auth/logic/login_cubit/auth_cubit.dart';
 import '../di/dependency_injection.dart';
 import '../routing/app_router.dart';
+import '../routing/routes.dart';
 import 'network_state.dart';
 import 'secure_storage_service.dart';
 import 'api_constants.dart';
@@ -65,75 +65,77 @@ class DioFactory {
           }
           return handler.next(options);
         },
-        onError: (error, handler) async {
-          int retryCount = error.requestOptions.extra['retryCount'] ?? 0;
-          const maxRetries = 2;
+          onError: (error, handler) async {
+            int retryCount = error.requestOptions.extra['retryCount'] ?? 0;
+            const maxRetries = 2;
 
-          if (retryCount < maxRetries && _shouldRetry(error)) {
-            retryCount++;
-            error.requestOptions.extra['retryCount'] = retryCount;
+            if (retryCount < maxRetries && _shouldRetry(error)) {
+              retryCount++;
+              error.requestOptions.extra['retryCount'] = retryCount;
 
-            int delaySeconds = retryCount == 1 ? 1 : 2;
-            print("🔄 Retrying (${error.requestOptions.path}) - Attempt $retryCount");
+              int delaySeconds = retryCount == 1 ? 1 : 2;
 
-            await Future.delayed(Duration(seconds: delaySeconds));
+              print(
+                "🔄 Retrying (${error.requestOptions.path}) - Attempt $retryCount",
+              );
 
-            try {
-              final response = await dio!.fetch(error.requestOptions);
-              return handler.resolve(response);
-            } on DioException catch (e) {
-              error = e;
+              await Future.delayed(Duration(seconds: delaySeconds));
+
+              try {
+                final response = await dio!.fetch(error.requestOptions);
+                return handler.resolve(response);
+              } on DioException catch (e) {
+                error = e;
+              }
             }
-          }
 
-          bool canShowError = _lastErrorShownTime == null ||
-              DateTime.now().difference(_lastErrorShownTime!) > const Duration(seconds: 3);
+            bool canShowError =
+                _lastErrorShownTime == null ||
+                    DateTime.now().difference(_lastErrorShownTime!) >
+                        const Duration(seconds: 3);
 
-          bool isNetworkError = error.type == DioExceptionType.connectionError ||
-              error.type == DioExceptionType.connectionTimeout ||
-              error.type == DioExceptionType.sendTimeout ||
-              error.type == DioExceptionType.receiveTimeout ||
-              error.error is SocketException;
+            bool isTimeoutError =
+                error.type == DioExceptionType.connectionTimeout ||
+                    error.type == DioExceptionType.receiveTimeout ||
+                    error.type == DioExceptionType.sendTimeout;
 
-          if (isNetworkError) {
-            NetworkState.isConnectionError.value = true;
-            if (canShowError) {
-              _lastErrorShownTime = DateTime.now();
+            bool isGetRequest = error.requestOptions.method == 'GET';
+
+            if (error.response?.statusCode == 401) {
+              _handleForceLogout();
+              return handler.next(error);
             }
-          }
-          else if (error.response?.statusCode == 401) {
-            _handleForceLogout();
-          }
-          else if (error.response?.statusCode == 404 ) {
-          }
-          // else if ((error.response?.statusCode ?? 0) >= 500) {
-          //   NetworkState.serverErrorMessage.value = "Something went wrong.";
-          //   if (canShowError) {
-          //     _lastErrorShownTime = DateTime.now();
-          //   }
-          // }
-          else {
-            if (canShowError) {
-              _lastErrorShownTime = DateTime.now();
-            }
-          }
 
-          return handler.next(error);
-        },      ),
-    );
-  }
+            else if (isGetRequest && isTimeoutError) {
+              NetworkState.isConnectionError.value = true;
+
+              if (canShowError) {
+                _lastErrorShownTime = DateTime.now();
+              }
+
+              return handler.next(error);
+            }
+
+            else {
+              return handler.next(error);
+            }
+          },
+      ),
+    );  }
 
   static bool _shouldRetry(DioException error) {
-    return error.type == DioExceptionType.connectionTimeout ||
-        error.type == DioExceptionType.connectionError ||
-        (error.type == DioExceptionType.receiveTimeout &&
-            error.requestOptions.method == 'GET');
+    return error.requestOptions.method == 'GET' &&
+        (
+            error.type == DioExceptionType.connectionTimeout ||
+                error.type == DioExceptionType.connectionError ||
+                error.type == DioExceptionType.receiveTimeout
+        );
   }
 
   static void _handleForceLogout() async {
     await SecureStorageService.instance.clearTokens();
     getIt<AuthCubit>().resetState();
-    AppRouter.router.go(AppRouter.kLogin);
+    AppRouter.router.go(Routes.login);
     print("⛔ Session Expired - User Logged Out");
   }
 }
