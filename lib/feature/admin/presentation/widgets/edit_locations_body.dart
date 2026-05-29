@@ -1,4 +1,3 @@
-import 'package:ecoshid/core/utils/validators.dart';
 import 'package:ecoshid/core/widgets/app_Text_field.dart';
 import 'package:ecoshid/core/widgets/app_background.dart';
 import 'package:ecoshid/core/widgets/custom_app_bar.dart';
@@ -7,18 +6,18 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
-
-import '../../../../core/constants/app_colors.dart';
 import '../../../../core/widgets/custom_snackbar.dart';
-import '../../logic/get_location_cubit/get_location_cubit.dart';
+import '../../data/models/location_data.dart';
 import '../../logic/update_location_cubit/update_location_cubit.dart';
 
 class EditLocationsBody extends StatefulWidget {
   final String locationId;
+  final LocationData location;
 
   const EditLocationsBody({
     super.key,
     required this.locationId,
+    required this.location,
   });
 
   @override
@@ -26,25 +25,24 @@ class EditLocationsBody extends StatefulWidget {
 }
 
 class _EditLocationsBodyState extends State<EditLocationsBody> {
-  final TextEditingController locationController = TextEditingController();
+  late final TextEditingController locationController;
+  final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
 
   @override
   void initState() {
     super.initState();
-    context.read<GetLocationCubit>().getLocation(widget.locationId);
+    locationController = TextEditingController(
+      text: widget.location.name,
+    );
   }
 
   void _handleUpdate() {
-    if (locationController.text.isEmpty) {
-
-      CustomSnackBar.showError(context, 'Please enter location name');
-      return;
+    if (_formKey.currentState!.validate()) {
+      context.read<UpdateLocationCubit>().updateLocation(
+        id: widget.locationId,
+        name: locationController.text.trim(),
+      );
     }
-
-    context.read<UpdateLocationCubit>().updateLocation(
-          id: widget.locationId,
-          name: locationController.text,
-        );
   }
 
   @override
@@ -60,38 +58,31 @@ class _EditLocationsBodyState extends State<EditLocationsBody> {
         child: SafeArea(
           child: SingleChildScrollView(
             child: Padding(
-
-              padding: EdgeInsets.only(left: 16.w, right: 16.w, top: 60.h),
+              padding: EdgeInsets.only(
+                left: 16.w,
+                right: 16.w,
+                top: 10.h,
+              ),
               child: BlocListener<UpdateLocationCubit, UpdateLocationState>(
                 listener: (context, state) {
                   state.maybeWhen(
                     success: (response) {
-                      CustomSnackBar.showSuccess(context, response.message);
+                      CustomSnackBar.showSuccess(
+                        context,
+                        response.message,
+                      );
                       context.pop();
                     },
                     error: (message) {
-                      CustomSnackBar.showError(context, message);
+                      CustomSnackBar.showError(
+                        context,
+                        message,
+                      );
                     },
                     orElse: () {},
                   );
                 },
-                child: BlocBuilder<GetLocationCubit, GetLocationState>(
-                  builder: (context, state) {
-                    return state.maybeWhen(
-                      loading: () => _buildLoadingState(),
-                      success: (location) {
-                        // Pre-fill the name field if empty
-                        if (locationController.text.isEmpty && mounted) {
-                          locationController.text = location.name;
-                        }
-
-                        return _buildContent(context);
-                      },
-                      error: (message) => _buildErrorState(message),
-                      orElse: () => const SizedBox.shrink(),
-                    );
-                  },
-                ),
+                child: _buildContent(),
               ),
             ),
           ),
@@ -100,42 +91,7 @@ class _EditLocationsBodyState extends State<EditLocationsBody> {
     );
   }
 
-  Widget _buildLoadingState() {
-    return SingleChildScrollView(
-      child: Padding(
-        padding: EdgeInsets.only(left: 16.w, right: 16.w, top: 25.h),
-        child: Column(
-          children: [
-            const CustomAppBar(label: 'Edit Location'),
-            SizedBox(height: 60.h),
-            const Center(
-              child: CircularProgressIndicator(
-                color: AppColors.primaryColor,
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildErrorState(String message) {
-    return Column(
-      children: [
-        const CustomAppBar(label: 'Edit Location'),
-        SizedBox(height: 60.h),
-        Center(
-          child: Text(
-            message,
-            style: Theme.of(context).textTheme.bodyMedium,
-            textAlign: TextAlign.center,
-          ),
-        ),
-      ],
-    );
-  }
-
-  Widget _buildContent(BuildContext context) {
+  Widget _buildContent() {
     return BlocBuilder<UpdateLocationCubit, UpdateLocationState>(
       builder: (context, updateState) {
         final isLoading = updateState.maybeWhen(
@@ -143,26 +99,36 @@ class _EditLocationsBodyState extends State<EditLocationsBody> {
           orElse: () => false,
         );
 
-        return Column(
-          children: [
-            const CustomAppBar(label: 'Edit Location'),
-            SizedBox(height: 24.h),
-            AppTextField(
-              controller: locationController,
-              label: 'Location Name',
-              hint: 'Enter location name',
-              validator: Validators.title,
-            ),
-            SizedBox(height: 32.h),
-            CustomButton(
-              isLoading: isLoading,
-              onPressed: isLoading ? null : _handleUpdate,
-              child: Text(
-                'Update',
-                style: Theme.of(context).textTheme.labelMedium,
+        return Form(
+          key: _formKey,
+          child: Column(
+            children: [
+              const CustomAppBar(
+                label: 'Edit Location',
               ),
-            ),
-          ],
+
+              SizedBox(height: 50.h),
+
+              AppTextField(
+                controller: locationController,
+                label: 'Location Name',
+                hint: 'Enter location name',
+              ),
+
+              SizedBox(height: 32.h),
+
+              CustomButton(
+                isLoading: isLoading,
+                onPressed: isLoading ? null : _handleUpdate,
+                child: Text(
+                  'Update',
+                  style: Theme.of(context).textTheme.labelMedium,
+                ),
+              ),
+
+              SizedBox(height: 40.h),
+            ],
+          ),
         );
       },
     );

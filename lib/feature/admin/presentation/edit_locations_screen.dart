@@ -1,3 +1,4 @@
+import 'package:ecoshid/feature/admin/data/models/location_data.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../core/di/dependency_injection.dart';
@@ -7,10 +8,12 @@ import 'widgets/edit_locations_body.dart';
 
 class EditLocationsScreen extends StatelessWidget {
   final String locationId;
+  final LocationData location;
 
   const EditLocationsScreen({
     super.key,
     required this.locationId,
+    required this.location,
   });
 
   @override
@@ -18,7 +21,7 @@ class EditLocationsScreen extends StatelessWidget {
     return MultiBlocProvider(
       providers: [
         BlocProvider(
-          create: (_) => getIt<GetLocationCubit>()..getLocation(locationId),
+          create: (_) => getIt<GetLocationCubit>(),
         ),
         BlocProvider(
           create: (_) => getIt<UpdateLocationCubit>(),
@@ -26,6 +29,7 @@ class EditLocationsScreen extends StatelessWidget {
       ],
       child: EditLocationsBody(
         locationId: locationId,
+        location: location,
       ),
     );
   }

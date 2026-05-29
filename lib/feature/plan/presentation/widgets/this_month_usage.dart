@@ -1,10 +1,10 @@
+import 'package:ecoshid/feature/plan/data/models/current_plan_response.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import '../../../../../core/constants/app_colors.dart';
 import '../../../../../core/widgets/present_indicator.dart';
 
 class ThisMonthUsage extends StatelessWidget {
-  final dynamic planResponse;
+  final CurrentPlanResponse? planResponse;
 
   const ThisMonthUsage({
     super.key,
@@ -23,14 +23,18 @@ class ThisMonthUsage extends StatelessWidget {
         : 0;
     return Container(
       decoration: BoxDecoration(
-        color: Colors.white.withAlpha(10),
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: AppColors.borderLineColor, width: 0.1),
+        borderRadius: BorderRadius.circular(15.r),
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [Colors.white.withValues(alpha: 0.045), Colors.white.withValues(alpha: 0.015)],
+        ),
+        boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.12), blurRadius: 18, offset: const Offset(0, 10))],
       ),
       child: Padding(
-        padding: const EdgeInsets.symmetric(
-          vertical: 16.0,
-          horizontal: 10.0,
+        padding:  EdgeInsets.symmetric(
+          vertical: 16.0.h,
+          horizontal: 10.0.w,
         ),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.start,
@@ -38,7 +42,7 @@ class ThisMonthUsage extends StatelessWidget {
             Center(
               child: Text(
                 'This Month’s Usage',
-                style: Theme.of(context).textTheme.labelLarge,
+                style: Theme.of(context).textTheme.labelSmall
               ),
             ),
             SizedBox(height: 18.h),
@@ -50,21 +54,20 @@ class ThisMonthUsage extends StatelessWidget {
                   children: [
                     Text(
                       'Power Limit:',
-                      style: Theme.of(context).textTheme.bodyMedium,
+                      style: Theme.of(context).textTheme.bodySmall
                     ),
                     Text(
                       '${maxKwh.toStringAsFixed(2)} kWh',
-                      style: Theme.of(context).textTheme.headlineMedium,
+                      style: Theme.of(context).textTheme.titleSmall
                     ),
-                    SizedBox(height: 16.h),
+                    SizedBox(height: 10.h),
                     Text(
                       'Cost:',
-                      style: Theme.of(context).textTheme.bodyMedium,
+                      style: Theme.of(context).textTheme.bodySmall
                     ),
                     Text(
                       '${(maxCost).toStringAsFixed(2)} EGP',
-                      style: Theme.of(context).textTheme.headlineMedium,
-                    ),
+                      style: Theme.of(context).textTheme.titleSmall      ),
                   ],
                 ),
                 PresentIndicator(

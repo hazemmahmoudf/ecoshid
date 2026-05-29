@@ -1,4 +1,4 @@
-// ignore_for_file: deprecated_member_use
+import 'package:ecoshid/core/constants/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -46,15 +46,17 @@ class _SettingsItemRowState extends State<SettingsItemRow>
                   widget.item.iconRight,
                   width: 30.w,
                   height: 30.w,
-                  color: widget.item.isLogOut ? Colors.red : Colors.white,
+                  colorFilter:  ColorFilter.mode(
+                  widget.item.isLogOut?AppColors.errorColor : AppColors.background2Color,
+                    BlendMode.srcIn,
+                  ),
                 ),
                 SizedBox(width: 12.w),
                 Expanded(
                   child: Text(
                     widget.item.label,
-                    style: Theme.of(context).textTheme.labelLarge!.copyWith(
-                      fontSize: 20.sp,
-                      color: widget.item.isLogOut ? Colors.red : Colors.white,
+                    style: Theme.of(context).textTheme.labelMedium!.copyWith(
+                      color: widget.item.isLogOut ? AppColors.errorColor : AppColors.background2Color,
                     ),
                   ),
                 ),
@@ -75,7 +77,10 @@ class _SettingsItemRowState extends State<SettingsItemRow>
                             widget.item.iconLeft!,
                             width: 25.w,
                             height: 25.w,
-                            color: Colors.white,
+                      colorFilter: const ColorFilter.mode(
+                        AppColors.background2Color,
+                        BlendMode.srcIn,
+                      ),
                           )
                         : const SizedBox.shrink(),
                   ),

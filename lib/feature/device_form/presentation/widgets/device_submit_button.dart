@@ -1,14 +1,12 @@
+import 'package:ecoshid/core/routing/routes.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
-
-import '../../../../core/routing/app_router.dart';
 import '../../../../core/shared/models/threshold_model.dart';
 import '../../../../core/widgets/custom_button.dart';
 import '../../../../core/widgets/custom_snackbar.dart';
-
 import '../../../../core/widgets/error_text.dart';
 import '../../data/models/add_device_request.dart';
 import '../../data/models/update_device_request.dart';
@@ -57,9 +55,9 @@ class DeviceSubmitButton extends StatelessWidget {
       listener: (context, state) {
         if (state.isSuccess) {
           if (deviceId == null) {
-            context.pushReplacement("${AppRouter.kMainLayout}${AppRouter.kSearchForSensors}");
+            context.pushReplacement("${Routes.mainLayout}${Routes.searchForSensors}");
           } else {
-            context.go(AppRouter.kMainLayout, extra: {'initialIndex': 3});
+            context.go(Routes.mainLayout, extra: {'initialIndex': 3});
             CustomSnackBar.showSuccess(context, "Device updated successfully");
           }
         }

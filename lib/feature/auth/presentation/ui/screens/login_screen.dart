@@ -1,12 +1,11 @@
   
   
+import 'package:ecoshid/core/routing/routes.dart';
 import 'package:ecoshid/core/widgets/app_background.dart';
 import 'package:ecoshid/feature/auth/presentation/ui/widgets/auth_footer.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
-
-import '../../../../../core/routing/app_router.dart';
 import '../widgets/auth_header.dart';
 import '../widgets/login_form.dart';
 
@@ -22,10 +21,10 @@ class LoginScreen extends StatelessWidget {
         body: const SafeArea(
           child: Padding(
             padding: EdgeInsets.symmetric(horizontal: 16),
-            child: Column(
-              children: [
-                Expanded(
-                  child: Column(
+            child: SingleChildScrollView(
+              child: Column(
+                children: [
+                  Column(
                     children: [
                       AuthHeader(
                         title: "Welcome to ecoshid",
@@ -34,8 +33,8 @@ class LoginScreen extends StatelessWidget {
                       LoginForm(),
                     ],
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         ),
@@ -45,7 +44,7 @@ class LoginScreen extends StatelessWidget {
           text: "Sign up",
           onTap: () {
             HapticFeedback.heavyImpact();
-            context.go( AppRouter.kRegister);
+            context.go(Routes.register);
             
           },
         ),

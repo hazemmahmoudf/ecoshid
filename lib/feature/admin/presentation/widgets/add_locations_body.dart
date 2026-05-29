@@ -43,7 +43,7 @@ class _AddLocationsBodyState extends State<AddLocationsBody> {
           child: SingleChildScrollView(
             child: Padding(
 
-              padding: EdgeInsets.only(left: 16.w, right: 16.w, top: 60.h),
+              padding: EdgeInsets.only(left: 16.w, right: 16.w, top: 10.h),
               child: BlocListener<AddLocationCubit, AddLocationState>(
                 listener: (context, state) {
                   state.maybeWhen(
@@ -68,7 +68,7 @@ class _AddLocationsBodyState extends State<AddLocationsBody> {
                     return Column(
                       children: [
                         const CustomAppBar(label: 'Add Locations'),
-                        SizedBox(height: 24.h),
+                        SizedBox(height: 50.h),
                         AppTextField(
                           controller: locationController,
                           label: 'Location Name',

@@ -7,7 +7,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
-import '../../../../../core/routing/app_router.dart';
+import '../../../../../core/constants/app_colors.dart';
+import '../../../../../core/routing/routes.dart';
 import '../../../../../core/widgets/custom_button.dart';
 import '../../../logic/register_cubit/register_cubit.dart';
 import '../../../logic/register_cubit/register_state.dart';
@@ -91,7 +92,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 HapticFeedback.heavyImpact();
                 CustomSnackBar.showSuccess(context, "Account created successfully 🎉");
                 context.go(
-                  AppRouter.kMainLayout,
+                  Routes.mainLayout,
                   extra: {
                     'initialIndex': 0,
                     'fromLogin': true,
@@ -136,14 +137,14 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     },
                     child: Text(
                       "Signup",
-                      style: Theme.of(context).textTheme.labelLarge,
+                      style: Theme.of(context).textTheme.labelMedium
                     ),
                   ),
                   if (apiErrorMessage != null) ...[
-                    const SizedBox(height: 8),
+                     SizedBox(height: 8.h),
                     Text(
                       apiErrorMessage,
-                      style: const TextStyle(color: Colors.red),
+                      style: const TextStyle(color:AppColors.errorColor),
                     ),
                   ],
 
@@ -155,7 +156,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     text: "Sign in",
                     onTap: () {
                       HapticFeedback.heavyImpact();
-                      context.go(AppRouter.kLogin);
+                      context.go(Routes.login);
                     },
                   ),
                 ],

@@ -26,10 +26,7 @@ class CardWidget extends StatelessWidget {
       child: Container(
         padding: EdgeInsets.all(8.w),
         width: double.infinity,
-        decoration: BoxDecoration(
-          color: AppColors.bgCardColor,
-          borderRadius: BorderRadius.circular(8.r),
-        ),
+        decoration: BoxDecoration(color: AppColors.bgCardColor, borderRadius: BorderRadius.circular(8.r)),
         child: Row(
           children: [
             CircularIconWidget(icon: icon, iconSize: 30, isActive: true),
@@ -42,20 +39,13 @@ class CardWidget extends StatelessWidget {
                       children: [
                         Text(
                           title,
-                          style: TextStyle(
-                            fontSize: 16.sp,
-                            fontWeight: FontWeight.bold,
-                            color: Colors.white,
-                          ),
+                          style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w600),
                         ),
                         SizedBox(height: 4.h),
                         if (description != null)
                           Text(
                             description!,
-                            style: TextStyle(
-                              fontSize: 12.sp,
-                              color: Colors.white70,
-                            ),
+                            style: TextStyle(fontSize: 12.sp, color: Colors.white70),
                           ),
                       ],
                     ),
@@ -64,11 +54,7 @@ class CardWidget extends StatelessWidget {
                     child: Center(
                       child: Text(
                         title,
-                        style: TextStyle(
-                          fontSize: 18.sp,
-                          fontWeight: FontWeight.bold,
-                          color: Colors.white,
-                        ),
+                        style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w600),
                       ),
                     ),
                   ),

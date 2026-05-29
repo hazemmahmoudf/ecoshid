@@ -1,6 +1,5 @@
-// ignore_for_file: prefer_const_constructors
-
 import 'package:ecoshid/core/constants/app_colors.dart';
+import 'package:ecoshid/core/routing/routes.dart';
 import 'package:ecoshid/core/widgets/custom_button.dart';
 import 'package:ecoshid/core/widgets/widget_failure.dart';
 import 'package:flutter/material.dart';
@@ -8,7 +7,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:skeletonizer/skeletonizer.dart';
-import '../../../../../core/routing/app_router.dart';
 import '../../../../../core/widgets/no_device_widget.dart';
 import '../../data/models/dashboard_data.dart';
 import '../../logic/home/home_cubit.dart';
@@ -24,71 +22,128 @@ class HomeBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<HomeCubit, HomeState>(
-      builder: (context, homeState) {
-        return homeState.when(
-          initial: () => Skeletonizer(enabled: true, child: _buildHomeContent(context, null)),
-          loading: () => Skeletonizer(enabled: true, child: _buildHomeContent(context, null)),
-          success: (dashboard) {
-            if (dashboard.devices.isEmpty) {
-              return NoDeviceWidget(appBar: const WelcomeCard());
-            }
-            return RefreshIndicator(
-              color: AppColors.kColor,
-              onRefresh: () async {
-                await context.read<HomeCubit>().getDashboard();
-              },
-              child: _buildHomeContent(context, dashboard),
-            );
-          },
-          error: (errorModel) => SingleChildScrollView(
-            physics: const AlwaysScrollableScrollPhysics(),
-            child: Column(
-              children: [
-                const WelcomeCard(),
-                SizedBox(
-                  height: MediaQuery.of(context).size.height * 0.6,
-                  child: WidgetFailure(
-                    errorModel: errorModel,
-                    onRetry: () {
-                      context.read<HomeCubit>().getDashboard();
-                    },
-                  ),
-                ),
-              ],
-            ),
-          ),
-        );
+    return RefreshIndicator(
+      color: AppColors.kColor,
+      backgroundColor:AppColors.backGroundColor,
+      onRefresh: () async {
+        await context.read<HomeCubit>().getDashboard();
       },
+      child: SingleChildScrollView(
+        physics: const AlwaysScrollableScrollPhysics(),
+        padding: EdgeInsets.only(bottom: 24.h),
+        child: Column(
+          children: [
+            const WelcomeCard(),
+
+            SizedBox(height: 20.h),
+
+            BlocBuilder<HomeCubit, HomeState>(
+              builder: (context, state) {
+                final isLoading = state.maybeWhen(
+                  loading: () => true,
+                  initial: () => true,
+                  orElse: () => false,
+                );
+
+                return Skeletonizer(
+                  enabled: isLoading,
+                  child: state.when(
+                    initial: () => _buildContent(context, null, true),
+
+                    loading: () => _buildContent(context, null, true),
+
+                    success: (dashboard) {
+                      if (dashboard.devices.isEmpty) {
+                        return const NoDeviceWidget(appBar:SizedBox.shrink());
+                      }
+
+                      return _buildContent(
+                        context,
+                        dashboard,
+                        false,
+                      );
+                    },
+
+                    error: (errorModel) => _buildError(
+                      context,
+                      errorModel,
+                    ),
+                  ),
+                );
+              },
+            ),
+          ],
+        ),
+      ),
     );
   }
 
-  Widget _buildHomeContent(BuildContext context, DashboardData? dashboardResponse) {
-    return SingleChildScrollView(
-      physics: const AlwaysScrollableScrollPhysics(),
+  Widget _buildError(BuildContext context, errorModel) {
+    return SizedBox(
+      height: MediaQuery.of(context).size.height * 0.7,
+      child: Padding(
+        padding: EdgeInsets.only(top: 18.h),
+        child: WidgetFailure(
+          errorModel: errorModel,
+          onRetry: () => context.read<HomeCubit>().getDashboard(),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildContent(
+      BuildContext context,
+      DashboardData? dashboard,
+      bool isLoading,
+      ) {
+    return ConstrainedBox(
+      constraints: BoxConstraints(
+        minHeight: MediaQuery.of(context).size.height * 0.7,
+      ),
       child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          WelcomeCard(),
-          SizedBox(height: 32.h),
-          DailyConsumptionCard(consumption: dashboardResponse?.consumption),
-          SizedBox(height: 20.h),
-          // Show plan card or no-plan widget based on plan data
-          MonthlyPlanCard(
-            planLimit: dashboardResponse?.consumption.planLimit,
-            planProgress: dashboardResponse?.consumption.planProgress,
+          DailyConsumptionCard(
+            consumption: dashboard?.consumption,
           ),
-          SizedBox(height: 22.h),
-          const DeviceUsageHeader(),
+
           SizedBox(height: 10.h),
-          DeviceCardListView(devices: dashboardResponse?.devices ?? [null, null, null, null]),
-          SizedBox(height: 24.h),
+
+          MonthlyPlanCard(
+            planLimit: dashboard?.consumption.planLimit,
+            planProgress: dashboard?.consumption.planProgress,
+            monthlyConsumption: dashboard?.consumption.month,
+          ),
+
+          SizedBox(height: 16.h),
+
+          const DeviceUsageHeader(),
+
+          SizedBox(height: 10.h),
+
+          DeviceCardListView(
+            devices: dashboard?.devices ?? [],
+            isLoading: isLoading,
+          ),
+
+          SizedBox(height: 18.h),
+
           CustomButton(
             onPressed: () {
-              context.push('${AppRouter.kMainLayout}${AppRouter.kAddNewDevice}');
+              context.push(
+                '${Routes.mainLayout}${Routes.addNewDevice}',
+              );
             },
-            child: Text('Add New Device', style: Theme.of(context).textTheme.labelLarge),
+            child: Text(
+              'Add New Device',
+              style: Theme.of(context).textTheme.labelMedium?.copyWith(
+                fontSize: 14.sp,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
           ),
-          SizedBox(height: 50.h),
+
+          SizedBox(height: 30.h),
         ],
       ),
     );

@@ -67,7 +67,7 @@ class _AddCategoriesBodyState extends State<AddCategoriesBody> {
           child: SingleChildScrollView(
             child: Padding(
 
-              padding: EdgeInsets.only(left: 16.w, right: 16.w, top: 25.h),
+              padding: EdgeInsets.only(left: 16.w, right: 16.w, top: 10.h),
 
               child: BlocConsumer<AddCategoryCubit, AddCategoryState>(
                 listener: (context, state) {

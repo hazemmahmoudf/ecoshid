@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-
 import '../../../../core/constants/app_colors.dart';
+
 class FilterTypeButton extends StatelessWidget {
   const FilterTypeButton({super.key, required this.label, required this.isSelected, required this.onTap, required this.isLeft});
   final String label;
@@ -30,9 +30,7 @@ class FilterTypeButton extends StatelessWidget {
           alignment: Alignment.center,
           child: Text(
             label,
-            style: Theme.of(context).textTheme.labelLarge?.copyWith(
-              color:AppColors.background2Color,
-            ),
+            style: Theme.of(context).textTheme.titleMedium
           ),
         ),
       ),

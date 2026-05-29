@@ -1,4 +1,3 @@
-// lib/feature/all_devices/presentation/screens/all_devices_screen.dart
 import 'package:ecoshid/core/constants/app_colors.dart';
 import 'package:ecoshid/core/widgets/custom_app_bar.dart';
 import 'package:ecoshid/core/widgets/no_device_widget.dart';
@@ -8,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
+
 import '../../../admin/logic/categories_cubit/categories_cubit.dart';
 import '../../../admin/logic/locations_cubit/locations_cubit.dart';
 import '../../logic/all_devices/all_devices_cubit.dart';
@@ -58,42 +58,31 @@ class _AllDevicesScreenState extends State<AllDevicesScreen> {
           orElse: () => false,
         );
 
+        final appBar = const CustomAppBar(label: 'Devices', showBackIcon: false, isDevices: true);
+
         return RefreshIndicator(
           color: AppColors.kColor,
-          onRefresh: () async {
-            _loadData();
-          },
-          child: showNoDevice
-              ? SingleChildScrollView(
-                  physics: const AlwaysScrollableScrollPhysics(),
-                  child: NoDeviceWidget(
-                    appBar: const CustomAppBar(label: 'Devices', showBackIcon: false, isDevices: true),
-                  ),
-                )
-              : CustomScrollView(
-                  cacheExtent: 100,
-                  physics: const AlwaysScrollableScrollPhysics(),
-                  slivers: [
-                    const SliverToBoxAdapter(
-                      child: CustomAppBar(label: 'Devices', showBackIcon: false, isDevices: true),
-                    ),
-                    state.maybeWhen(
-                      error: (errorModel) => SliverFillRemaining(
-                        hasScrollBody: false,
-                        child: WidgetFailure(errorModel: errorModel, onRetry: _loadData),
-                      ),
-                      orElse: () => SliverMainAxisGroup(
-                        slivers: [
-                          SliverToBoxAdapter(child: Gap(10.h)),
-                          const SliverToBoxAdapter(child: FilterSection()),
-                          SliverToBoxAdapter(child: Gap(20.h)),
-                          const DeviceGridSection(),
-                          const SliverToBoxAdapter(child: Gap(20)),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
+          onRefresh: () async => _loadData(),
+
+          child: CustomScrollView(
+            physics: const AlwaysScrollableScrollPhysics(),
+            slivers: [
+              SliverList(
+                delegate: SliverChildListDelegate([
+                  if (showNoDevice) NoDeviceWidget(appBar: appBar)
+                  else...[ appBar,
+                  Gap(10.h),
+                  const FilterSection(),
+                  Gap(15.h),
+                  state.maybeWhen(
+                    error: (errorModel) => WidgetFailure(errorModel: errorModel, onRetry: _loadData),
+
+                    orElse: () => const DeviceGridSection(),
+                  ),]
+                ]),
+              ),
+            ],
+          ),
         );
       },
     );

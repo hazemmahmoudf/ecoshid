@@ -7,14 +7,13 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
 import '../../../../../core/constants/app_colors.dart';
-import '../../../../../core/routing/app_router.dart';
 import '../../../../../core/utils/validators.dart';
 import '../../../../../core/widgets/app_Text_field.dart';
-
 import '../../../../../core/widgets/custom_app_bar.dart';
 import '../../../../../core/widgets/custom_button.dart';
 import '../../../../../core/widgets/custom_snackbar.dart';
 import '../../../../../core/widgets/error_text.dart';
+import '../../../../core/routing/routes.dart';
 import '../../../auth/presentation/cubit/new_password_form/new_password_form_cubit.dart';
 import '../../../auth/presentation/ui/widgets/validation_item.dart';
 import '../../logic/change_password_cubit/change_password_cubit.dart';
@@ -59,7 +58,7 @@ class _ChangePasswordBodyState extends State<ChangePasswordBody> {
               GestureDetector(
                 onTap: () {
                   HapticFeedback.lightImpact();
-                  context.push(AppRouter.kForgot);
+                  context.push(Routes.forgotPassword);
                 },
                 child: Align(
                   alignment: Alignment.centerRight,
@@ -147,7 +146,7 @@ class _ChangePasswordBodyState extends State<ChangePasswordBody> {
                 listener: (context, state) {
                   state.maybeWhen(
                     success: (response) async {
-                      context.go(AppRouter.kLogin);
+                      context.go(Routes.login);
                       CustomSnackBar.showSuccess(
                         context,
                       response.message ?? "Password changed successfully",

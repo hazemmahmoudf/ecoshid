@@ -19,10 +19,24 @@ class DeviceCardIcons extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        IconWidget(isLoading: isLoading, icon: leftIcon, borderRadius: 25, width: 25.w, height: 25.h, isActive: isOn),
-        const Spacer(),
-        IconWidget(isLoading: isLoading, icon: rightIcon, borderRadius: 25, width: 25.w, height: 25.h, isActive: isOn),
+        IconWidget(
+          isLoading: isLoading,
+          icon: leftIcon,
+          borderRadius: 10.r,
+          width: 22.r,
+          height: 22.r,
+          isActive: isOn,
+        ),
+        IconWidget(
+          isLoading: isLoading,
+          icon: rightIcon,
+          borderRadius: 10.r,
+          width: 22.r,
+          height: 22.r,
+          isActive: isOn,
+        ),
       ],
     );
   }

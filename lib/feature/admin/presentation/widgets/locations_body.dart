@@ -1,12 +1,13 @@
+import 'package:ecoshid/feature/admin/data/models/location_data.dart';
 import 'package:ecoshid/feature/admin/presentation/widgets/no_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
-
+import 'package:skeletonizer/skeletonizer.dart';
 import '../../../../core/constants/app_colors.dart';
 import '../../../../core/constants/app_icons.dart';
-import '../../../../core/routing/app_router.dart';
+import '../../../../core/routing/routes.dart';
 import '../../../../core/widgets/app_background.dart';
 import '../../../../core/widgets/custom_snackbar.dart';
 import '../../../../core/widgets/show_confirm_dialog.dart';
@@ -58,13 +59,13 @@ class _LocationsBodyState extends State<LocationsBody> {
         child: SafeArea(
           child: SingleChildScrollView(
             child: Padding(
-              padding: EdgeInsets.only(top: 40.h, left: 16.w, right: 16.w),
+              padding: EdgeInsets.only(top: 10.h, left: 16.w, right: 16.w),
               child: Column(
                 children: [
                   AdminAppbar(
                     text: 'Locations',
                     onTap: () {
-                      context.push(AppRouter.kAddLocations);
+                      context.push(Routes.addLocations);
                     },
                   ),
                   SizedBox(height: 40.h),
@@ -90,57 +91,7 @@ class _LocationsBodyState extends State<LocationsBody> {
                         return state.maybeWhen(
                           loading: () => _buildLoadingState(),
                           success: (locations) {
-                            if (locations.isEmpty) {
-                              return const NoWidget(
-                                text: 'No locations available yet',
-                                secondryText: 'location',
-                              );
-                            }
-                            return Column(
-                              children: List.generate(locations.length, (
-                                index,
-                              ) {
-                                final location = locations[index];
-                                return Padding(
-                                  padding: EdgeInsets.only(bottom: 20.h),
-                                  child: CardWidget(
-                                    title: location.name,
-                                    icon: AppIcons.location,
-                                    onTap: () {
-                                      CardOptionsSheet.show(
-                                        context,
-                                        title: location.name,
-                                        iconPath: AppIcons.location,
-                                        onEdit: () {
-                                          context.pop();
-                                          context.push('${AppRouter.kEditLocations}/${location.id}');
-                                        },
-                                        onDelete: () {
-                                          showConfirmDialog(
-                                            context: context,
-                                            title:
-                                                'Are you sure you want to delete this location ?',
-                                            cancelText: 'Cancel',
-                                            confirmText: 'Confirm',
-                                            confirmButtonColor:
-                                                AppColors.errorColor,
-                                            titleAlign: TextAlign.center,
-                                            onCancel: () => context.pop(),
-                                            onConfirm: () {
-                                              context
-                                                  .read<DeleteLocationCubit>()
-                                                  .deleteLocation(location.id);
-                                              context.pop(); // close dialog
-                                              context.pop(); // close sheet
-                                            },
-                                          );
-                                        },
-                                      );
-                                    },
-                                  ),
-                                );
-                              }),
-                            );
+                          return _buildCategoriesList(context, locations);
                           },
                           error: (message) => _buildErrorState(message),
                           orElse: () => const SizedBox.shrink(),
@@ -158,12 +109,9 @@ class _LocationsBodyState extends State<LocationsBody> {
   }
 
   Widget _buildLoadingState() {
-    return Center(
-      child: Padding(
-        padding: EdgeInsets.only(top: 50.h),
-        child: const CircularProgressIndicator(color: AppColors.primaryColor),
-      ),
-    );
+    return Skeletonizer(
+        enabled: true,
+        child: _buildCategoriesList(context, locationsLoading));
   }
 
   Widget _buildErrorState(String message) {
@@ -190,3 +138,58 @@ class _LocationsBodyState extends State<LocationsBody> {
     );
   }
 }
+Widget _buildCategoriesList(BuildContext context, List locations) {
+  if (locations.isEmpty) {
+    return const NoWidget(
+      text: 'No locations available yet',
+      secondryText: 'location',
+    );
+  }
+  return Column(
+    children: List.generate(locations.length, (
+        index,
+        ) {
+      final location = locations[index];
+      return Padding(
+        padding: EdgeInsets.only(bottom: 20.h),
+        child: CardWidget(
+          title: location.name,
+          icon: AppIcons.location,
+          onTap: () {
+            CardOptionsSheet.show(
+              context,
+              title: location.name,
+              iconPath: AppIcons.location,
+              onEdit: () {
+                context.pop();
+                context.push('${Routes.editLocations}/${location.id}',
+                extra: location);
+              },
+              onDelete: () {
+                showConfirmDialog(
+                  context: context,
+                  title:
+                  'Are you sure you want to delete this location ?',
+                  cancelText: 'Cancel',
+                  confirmText: 'Confirm',
+                  confirmButtonColor:
+                  AppColors.errorColor,
+                  titleAlign: TextAlign.center,
+                  onCancel: () => context.pop(),
+                  onConfirm: () {
+                    context
+                        .read<DeleteLocationCubit>()
+                        .deleteLocation(location.id);
+                    context.pop(); // close dialog
+                    context.pop(); // close sheet
+                  },
+                );
+              },
+            );
+          },
+        ),
+      );
+    }),
+  );
+}
+List locationsLoading=List.generate(10, (_)=>LocationData(id: "", name: "Location", createdAt: "", updatedAt: "", version: 1));

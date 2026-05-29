@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
-
 import '../../../../../core/constants/app_colors.dart';
 
 class AuthFooter extends StatelessWidget {
@@ -27,9 +26,6 @@ class AuthFooter extends StatelessWidget {
         child: Container(
           decoration: const BoxDecoration(
             color: Colors.transparent,
-            // border: Border(
-            //   top: BorderSide(color: AppColors.borderLineColor, width: 0.2),
-            // ),
           ),
           padding: EdgeInsets.only(
             bottom: 20.h,
@@ -56,7 +52,6 @@ class AuthFooter extends StatelessWidget {
                   child: Text(
                     text,
                     style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                      fontSize: 18,
                       decorationColor: AppColors.primaryColor,
                       color: AppColors.primaryColor,
                       decoration: TextDecoration.underline,

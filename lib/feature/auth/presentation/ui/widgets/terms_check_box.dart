@@ -2,6 +2,7 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:url_launcher/url_launcher.dart';
+
 import '../../../../../core/constants/app_colors.dart';
 
 class TermsCheckbox extends StatelessWidget {
@@ -17,9 +18,15 @@ class TermsCheckbox extends StatelessWidget {
   });
 
   Future<void> _launchUrl(String url) async {
-    final uri = Uri.parse(url);
-    if (await canLaunchUrl(uri)) {
-      await launchUrl(uri, mode: LaunchMode.externalApplication);
+    final Uri uri = Uri.parse(url);
+
+    try {
+      await launchUrl(
+        uri,
+        mode: LaunchMode.externalApplication,
+      );
+    } catch (e) {
+      debugPrint("Could not launch url: $e");
     }
   }
 
@@ -28,38 +35,56 @@ class TermsCheckbox extends StatelessWidget {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        GestureDetector(
-          onTap: () {
-            if (onChanged != null) onChanged!(!value);
-          },
-          child: Container(
-            width: 24.w,
-            height: 24.w,
+        InkWell(
+          onTap: () => onChanged?.call(!value),
+          borderRadius: BorderRadius.circular(6.r),
+          child: AnimatedContainer(
+            duration: const Duration(milliseconds: 180),
+            width: 22.w,
+            height: 22.w,
             decoration: BoxDecoration(
               color: value ? AppColors.primaryColor : Colors.transparent,
               borderRadius: BorderRadius.circular(6.r),
               border: Border.all(
-                color: showError && !value ? Colors.red : Colors.grey,
-                width: 1.w,
+                color: showError && !value
+                    ? Colors.red
+                    : value
+                    ? AppColors.primaryColor
+                    : AppColors.secondaryTextColor,
+                width: 1.5.w,
               ),
             ),
             child: value
-                ? const Icon(Icons.check, size: 18, color: Colors.white)
+                ? Icon(
+              Icons.check_rounded,
+              size: 16.w,
+              color: Colors.white,
+            )
                 : null,
           ),
         ),
         SizedBox(width: 12.w),
         Expanded(
           child: RichText(
+            textAlign: TextAlign.start,
+            textScaler: const TextScaler.linear(1.0),
             text: TextSpan(
-              style: TextStyle(fontSize: 14.sp, color: Colors.white),
+              style: TextStyle(
+                fontSize: 14.sp,
+                color: Colors.white,
+                fontFamily: 'Inter',
+                height: 1.4,
+              ),
               children: [
-                const TextSpan(text: 'I agree to the '),
+                const TextSpan(
+                  text: 'I agree to the ',
+                ),
                 TextSpan(
                   text: 'Terms & Conditions',
                   style: const TextStyle(
                     color: AppColors.primaryColor,
                     decoration: TextDecoration.underline,
+                    decorationColor: AppColors.primaryColor,
                     fontWeight: FontWeight.w600,
                   ),
                   recognizer: TapGestureRecognizer()

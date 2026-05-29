@@ -1,4 +1,5 @@
 import 'package:ecoshid/core/widgets/app_background.dart';
+import 'package:ecoshid/core/widgets/custom_loader.dart';
 import 'package:ecoshid/core/widgets/custom_snackbar.dart';
 import 'package:ecoshid/core/widgets/widget_failure.dart';
 import 'package:ecoshid/feature/device_details/logic/delete_device/delete_device_cubit.dart';
@@ -7,9 +8,9 @@ import 'package:ecoshid/feature/device_details/logic/update_status/update_status
 import 'package:ecoshid/feature/device_details/logic/update_status/update_status_state.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:go_router/go_router.dart';
 import 'package:skeletonizer/skeletonizer.dart';
+import '../../../../core/constants/app_colors.dart';
 import '../../../../core/di/dependency_injection.dart';
 import '../../../../core/widgets/custom_app_bar.dart';
 import '../../logic/device_details/device_details_cubit.dart';
@@ -33,20 +34,16 @@ class DeviceDetailsScreen extends StatelessWidget {
         child: Scaffold(
           body: AppBackground(
             child: SafeArea(
-              child: Padding(
-                padding: const EdgeInsets.only(top: 24),
-                child: Column(
-                  children: [
-                    const Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 16),
-                      child: CustomAppBar(label: 'Device Details'),
-                    ),
-
-                    Expanded(
-                      child: BlocBuilder<DeviceDetailsCubit, DeviceDetailsState>(
-                        builder: (context, state) {
-                          return state.maybeWhen(
-                            loading: () => Skeletonizer(
+              child: BlocBuilder<DeviceDetailsCubit, DeviceDetailsState>(
+                builder: (context, state) {
+                  return state.maybeWhen(
+                    loading: () => Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 16),
+                      child: SingleChildScrollView(
+                        child: Column(
+                          children: [
+                            CustomAppBar(label: 'Device Details'),
+                            Skeletonizer(
                               enabled: true,
                               child: BuildDetailsContent(
                                 isLoading: true,
@@ -57,28 +54,53 @@ class DeviceDetailsScreen extends StatelessWidget {
                                 device: null,
                               ),
                             ),
-                            success: (device, health, analyzeReading, recommendation) => BuildDetailsContent(
-                              isLoading: false,
-                              deviceId: deviceId,
-                              analyzeReading: analyzeReading,
-                              recommendation: recommendation,
-                              health: health,
-                              device: device,
-                            ),
-                            error: (errorModel) => Padding(
-                              padding: const EdgeInsets.symmetric(horizontal: 16),
-                              child: WidgetFailure(
-                                errorModel: errorModel,
-                                onRetry: () => context.read<DeviceDetailsCubit>().getDeviceDetails(deviceId),
-                              ),
-                            ),
-                            orElse: () => const SizedBox.shrink(),
-                          );
-                        },
+                          ],
+                        ),
                       ),
                     ),
-                  ],
-                ),
+                    success: (device, health, analyzeReading, recommendation) =>
+                        RefreshIndicator(
+                          color: AppColors.kColor,
+                          onRefresh: () async {
+                            context.read<DeviceDetailsCubit>().getDeviceDetails(deviceId);
+                          },
+                          child: SingleChildScrollView(
+                            physics: const AlwaysScrollableScrollPhysics(),
+                            child: Padding(
+                              padding: const EdgeInsets.symmetric(horizontal: 16),
+                              child: Column(
+                                children: [
+                                  CustomAppBar(label: 'Device Details'),
+
+                                  BuildDetailsContent(
+                                    isLoading: false,
+                                    deviceId: deviceId,
+                                    analyzeReading: analyzeReading,
+                                    recommendation: recommendation,
+                                    health: health,
+                                    device: device,
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ),
+                    error: (errorModel) => Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 16),
+                      child: Column(
+                        children: [
+                          const CustomAppBar(label: 'Device Details'),
+                          const SizedBox(height: 16),
+                          WidgetFailure(
+                            errorModel: errorModel,
+                            onRetry: () => context.read<DeviceDetailsCubit>().getDeviceDetails(deviceId),
+                          ),
+                        ],
+                      ),
+                    ),
+                    orElse: () => const SizedBox.shrink(),
+                  );
+                },
               ),
             ),
           ),
@@ -92,14 +114,14 @@ class DeviceDetailsScreen extends StatelessWidget {
       BlocListener<DeleteDeviceCubit, DeleteDeviceState>(
         listener: (context, state) {
           state.whenOrNull(
-            loading: () => EasyLoading.show(status: 'Deleting...'),
+            loading: () => CustomLoader.show(context),
             success: (message) {
-              EasyLoading.dismiss();
+              CustomLoader.dismiss();
               CustomSnackBar.showSuccess(context, message);
               context.pop();
             },
             error: (message) {
-              EasyLoading.dismiss();
+              CustomLoader.dismiss();
               CustomSnackBar.showError(context, message);
             },
           );
@@ -110,7 +132,7 @@ class DeviceDetailsScreen extends StatelessWidget {
         listener: (context, state) {
           state.whenOrNull(
             success: () {
-              EasyLoading.dismiss();
+              CustomLoader.dismiss();
               final cubit = context.read<DeviceDetailsCubit>();
               cubit.state.whenOrNull(
                 success: (device, health, analyzeReading, recommendation) {
@@ -120,7 +142,7 @@ class DeviceDetailsScreen extends StatelessWidget {
               );
             },
             failure: (message) {
-              EasyLoading.dismiss();
+              CustomLoader.dismiss();
               CustomSnackBar.showError(context, message);
             },
           );

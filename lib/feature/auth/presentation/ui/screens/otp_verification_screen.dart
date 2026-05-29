@@ -1,6 +1,7 @@
 
   // ignore_for_file: use_build_context_synchronously
   
+import 'package:ecoshid/core/routing/routes.dart';
 import 'package:ecoshid/core/widgets/app_background.dart';
 import 'package:ecoshid/core/widgets/custom_button.dart';
 import 'package:ecoshid/feature/auth/presentation/ui/widgets/otp_resend_section.dart';
@@ -8,12 +9,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
-import '../../../../../core/routing/app_router.dart';
 import '../../../../../core/widgets/error_text.dart';
 import '../../../logic/reset_code_cubit/reset_code_cubit.dart';
 import '../../../logic/reset_code_cubit/reset_code_state.dart';
 import '../../cubit/otp_form/otp_form_cubit.dart';
-import '../widgets/header_forgot.dart';
+import '../widgets/flow_header.dart';
 import '../widgets/otp_code_field.dart';
 
 class OtpVerificationScreen extends StatefulWidget {
@@ -56,7 +56,7 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
                     loading: () {},
                     success: (response) {
                       Future.microtask(() {
-                        context.go(AppRouter.kResetPassword, extra: email);
+                        context.push(Routes.resetPassword, extra: email);
                       });
                     },
                     error: (message) {},
@@ -66,7 +66,7 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    HeaderForgot(
+                    FlowHeader(
                       title: 'Please check your email or spam\nfolder',
                       des: 'We have sent the code to $email',
                       onTap: () {
@@ -107,6 +107,7 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
                                 } else {
                                   otpCubit.validateForSubmit();
                                 }
+
                               },
                               child: Text(
                                 'Verification',

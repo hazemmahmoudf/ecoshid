@@ -6,8 +6,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
-
-import '../../../../../core/routing/app_router.dart';
+import '../../../../../core/routing/routes.dart';
 import '../../../../../core/widgets/error_text.dart';
 import '../../../logic/reset_password_cubit/reset_password_cubit.dart';
 import '../../../logic/reset_password_cubit/reset_password_state.dart';
@@ -33,7 +32,7 @@ class _CreatePasswordFormState extends State<CreatePasswordForm> {
       listener: (context, state) {
         state.whenOrNull(
           success: (data) {
-            context.go(AppRouter.kSuccess);
+            context.go(Routes.success);
           },
         );
       },

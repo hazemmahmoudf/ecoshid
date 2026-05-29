@@ -1,4 +1,5 @@
 import 'package:ecoshid/core/constants/app_colors.dart';
+import 'package:ecoshid/core/routing/routes.dart';
 import 'package:ecoshid/core/utils/validators.dart';
 import 'package:ecoshid/core/widgets/custom_button.dart';
 import 'package:ecoshid/core/widgets/custom_snackbar.dart';
@@ -8,7 +9,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
-import '../../../../../core/routing/app_router.dart';
 import '../../../../../core/widgets/app_text_field.dart';
 import '../../../../../core/widgets/error_text.dart';
 import '../../../data/model/login_request_body.dart';
@@ -48,11 +48,11 @@ class LoginForm extends StatelessWidget {
             // Redirect to MainLayout
             if (role != 'admin') {
               context.pushReplacement(
-                AppRouter.kMainLayout,
+               Routes.mainLayout,
                 extra: {'initialIndex': 0, 'fromLogin': true},
               );
             } else if (role == 'admin') {
-              context.go(AppRouter.kAdminHome);
+              context.go(Routes.adminHome);
             }
           },
           orElse: () {},
@@ -85,7 +85,7 @@ class LoginForm extends StatelessWidget {
             GestureDetector(
               onTap: () {
                 HapticFeedback.lightImpact();
-                context.push(AppRouter.kForgot);
+                context.push(Routes.forgotPassword);
               },
               child: Text(
                 "forgot password?",
@@ -122,7 +122,7 @@ class LoginForm extends StatelessWidget {
                   },
                   child: Text(
                     "Sign in",
-                    style: Theme.of(context).textTheme.labelMedium,
+                      style: Theme.of(context).textTheme.labelMedium
                   ),
                 );
               },

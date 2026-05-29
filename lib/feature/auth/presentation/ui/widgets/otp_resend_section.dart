@@ -60,7 +60,9 @@ class _OtpResendSectionState extends State<OtpResendSection> {
               children: [
                 Text(
                   "Reset code in ",
-                  style: Theme.of(context).textTheme.bodySmall,
+                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                    color: AppColors.primaryTextColor,
+                  ),
                 ),
                 CountdownTimerText(key: timerKey, totalMinutes: 10),
               ],
@@ -74,6 +76,7 @@ class _OtpResendSectionState extends State<OtpResendSection> {
                 style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                   color: AppColors.primaryColor,
                   decoration: TextDecoration.underline,
+                  decorationColor: AppColors.primaryColor,
                 ),
               ),
             ),

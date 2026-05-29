@@ -1,9 +1,10 @@
 import 'package:ecoshid/core/constants/app_images.dart';
+import 'package:ecoshid/core/routing/routes.dart';
 import 'package:ecoshid/core/widgets/custom_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
-import '../../../../../core/routing/app_router.dart';
+
 
 class NoPlanWidget extends StatelessWidget {
   final Widget appBar;
@@ -52,7 +53,7 @@ class NoPlanWidget extends StatelessWidget {
               SizedBox(height: 12.h),
               CustomButton(
                 onPressed: () {
-                  context.push(AppRouter.kAddPlan);
+                  context.push(Routes.addPlan);
                 },
                 child: Text(
                   'Add Plan',
@@ -83,7 +84,7 @@ class NoPlanWidget extends StatelessWidget {
                 SizedBox(height: 24.h),
                 CustomButton(
                   onPressed: () {
-                    context.push(AppRouter.kAddPlan);
+                    context.push(Routes.addPlan);
                   },
                   child: Text(
                     'Add Plan',

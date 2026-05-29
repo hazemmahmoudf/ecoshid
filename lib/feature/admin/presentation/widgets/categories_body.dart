@@ -3,12 +3,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 import '../../../../core/constants/app_colors.dart';
-import '../../../../core/routing/app_router.dart';
+import '../../../../core/routing/routes.dart';
 import '../../../../core/widgets/app_background.dart';
 import '../../../../core/widgets/custom_snackbar.dart';
 import '../../../../core/widgets/error_text.dart';
 import '../../../../core/widgets/show_confirm_dialog.dart';
+import '../../data/models/category_data.dart';
 import '../../logic/categories_cubit/categories_cubit.dart';
 import '../../logic/delete_category_cubit/delete_category_cubit.dart';
 import 'card_options_sheet.dart';
@@ -36,10 +38,7 @@ class _CategoriesBodyState extends State<CategoriesBody> {
     if (isRouteCurrent && !_wasRouteCurrent) {
       final cubit = context.read<CategoriesCubit>();
       // Check if not already loading to avoid duplicate API calls
-      final isLoading = cubit.state.maybeWhen(
-        loading: () => true,
-        orElse: () => false,
-      );
+      final isLoading = cubit.state.maybeWhen(loading: () => true, orElse: () => false);
       if (!isLoading) {
         cubit.fetchCategories();
       }
@@ -61,7 +60,6 @@ class _CategoriesBodyState extends State<CategoriesBody> {
                   context.read<CategoriesCubit>().fetchCategories();
                 },
                 error: (message) {
-
                   CustomSnackBar.showError(context, message);
                 },
                 orElse: () {},
@@ -69,13 +67,13 @@ class _CategoriesBodyState extends State<CategoriesBody> {
             },
             child: SingleChildScrollView(
               child: Padding(
-                padding: EdgeInsets.only(top: 40.h, left: 16.w, right: 16.w),
+                padding: EdgeInsets.only(top: 10.h, left: 16.w, right: 16.w),
                 child: Column(
                   children: [
                     AdminAppbar(
                       text: 'Categories',
                       onTap: () {
-                        context.push(AppRouter.kAddCategories);
+                        context.push(Routes.addCategories);
                       },
                     ),
                     SizedBox(height: 40.h),
@@ -83,10 +81,7 @@ class _CategoriesBodyState extends State<CategoriesBody> {
                       builder: (context, state) {
                         return state.maybeWhen(
                           loading: () => _buildLoadingIndicator(),
-                          success: (categories) => _buildCategoriesList(
-                            context,
-                            categories,
-                          ),
+                          success: (categories) => _buildCategoriesList(context, categories),
                           error: (message) => _buildErrorWidget(message),
                           orElse: () => const SizedBox.shrink(),
                         );
@@ -103,12 +98,7 @@ class _CategoriesBodyState extends State<CategoriesBody> {
   }
 
   Widget _buildLoadingIndicator() {
-    return Padding(
-      padding: EdgeInsets.symmetric(vertical: 40.h),
-      child: const CircularProgressIndicator(
-        color: AppColors.primaryColor,
-      ),
-    );
+    return Skeletonizer(enabled: true, child: _buildCategoriesList(context, categoriesLoading));
   }
 
   Widget _buildErrorWidget(String message) {
@@ -124,47 +114,49 @@ class _CategoriesBodyState extends State<CategoriesBody> {
     }
 
     return Column(
-      children: List.generate(
-        categories.length,
-        (index) {
-          final category = categories[index];
-          return Padding(
-            padding: EdgeInsets.only(bottom: 20.h),
-            child: CardWidget(
-              title: category.name,
-              icon: category.categoryIcon,
-              onTap: () {
-                CardOptionsSheet.show(
-                  context,
-                  title: category.name,
-                  iconPath: category.categoryIcon,
-                  onEdit: () {
-                    context.pop();
-                    context.push('${AppRouter.kEditCategories}/${category.id}');
-                  },
-                  onDelete: () {
-                    showConfirmDialog(
-                      context: context,
-                      title:
-                          'Are you sure you want to delete this category ?',
-                      cancelText: 'Cancel',
-                      confirmText: 'Confirm',
-                      confirmButtonColor: AppColors.errorColor,
-                      titleAlign: TextAlign.center,
-                      onCancel: () => context.pop(),
-                      onConfirm: () {
+      children: List.generate(categories.length, (index) {
+        final category = categories[index];
+        return Padding(
+          padding: EdgeInsets.only(bottom: 20.h),
+          child: CardWidget(
+            title: category.name,
+            icon: category.categoryIcon,
+            onTap: () {
+              CardOptionsSheet.show(
+                context,
+                title: category.name,
+                iconPath: category.categoryIcon,
+                onEdit: () {
+                  context.pop();
+                  context.push('${Routes.editCategories}/${category.id}',
+                  extra: category);
+                },
+                onDelete: () {
+                  showConfirmDialog(
+                    context: context,
+                    title: 'Are you sure you want to delete this category ?',
+                    cancelText: 'Cancel',
+                    confirmText: 'Confirm',
+                    confirmButtonColor: AppColors.errorColor,
+                    titleAlign: TextAlign.center,
+                    onCancel: () => context.pop(),
+                    onConfirm: () {
                       context.read<DeleteCategoryCubit>().deleteCategory(category.id);
-                        context.pop(); // close dialog
-                        context.pop(); // close sheet
-                      },
-                    );
-                  },
-                );
-              },
-            ),
-          );
-        },
-      ),
+                      context.pop(); // close dialog
+                      context.pop(); // close sheet
+                    },
+                  );
+                },
+              );
+            },
+          ),
+        );
+      }),
     );
   }
 }
+
+List categoriesLoading = List.generate(
+  10,
+  (_) => CategoryData(id: '', name: 'Category', categoryIcon: '', createdAt: '', updatedAt: '', version: 1),
+);

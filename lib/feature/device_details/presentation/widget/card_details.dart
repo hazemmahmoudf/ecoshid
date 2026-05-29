@@ -1,6 +1,6 @@
+import 'package:ecoshid/core/utils/date_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-
 import '../../../../core/constants/app_colors.dart';
 import '../../../../core/constants/app_icons.dart';
 import '../../../../core/helper/functions/box_decoation.dart';
@@ -42,12 +42,8 @@ class CardDetails extends StatelessWidget {
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         Text(
-                          device?.name ?? "Device Name",
-                          style: Theme.of(context).textTheme.bodyMedium!.copyWith(
-                            fontSize: 14.sp,
-                            fontWeight: FontWeight.w500,
-                            color: Colors.white,
-                          ),
+                          device?.name.toTitleCase() ?? "Device Name",
+                          style: Theme.of(context).textTheme.bodyMedium!.copyWith(color: AppColors.background2Color),
                           overflow: TextOverflow.ellipsis,
                           maxLines: 1,
                         ),
@@ -55,9 +51,8 @@ class CardDetails extends StatelessWidget {
                         SizedBox(height: 4.h),
 
                         Text(
-                          device?.location.name ?? "Location",
-                          style: Theme.of(context).textTheme.labelSmall!.copyWith(
-                            fontWeight: FontWeight.w700,
+                          device?.location.name.toTitleCase() ?? "Location",
+                          style: Theme.of(context).textTheme.bodyMedium!.copyWith(
                             color: isDeviceOn ? AppColors.secondaryColor : AppColors.labelsColor,
                           ),
                         ),
@@ -65,7 +60,7 @@ class CardDetails extends StatelessWidget {
                         SizedBox(height: 2.h),
 
                         Text(
-                          device?.category.name ?? "Category",
+                          device?.category.name.toTitleCase() ?? "Category",
                           style: Theme.of(context).textTheme.bodyMedium!.copyWith(color: AppColors.background2Color),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,

@@ -1,9 +1,15 @@
 import 'package:flutter/material.dart';
-import 'package:ecoshid/core/constants/app_colors.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import 'package:ecoshid/core/constants/app_colors.dart';
+
 class ToggleSwitch extends StatefulWidget {
-  const ToggleSwitch({super.key, this.isOn = false, this.onChanged, this.hasText = true});
+  const ToggleSwitch({
+    super.key,
+    this.isOn = false,
+    this.onChanged,
+    this.hasText = true,
+  });
 
   final bool isOn;
   final ValueChanged<bool>? onChanged;
@@ -13,7 +19,8 @@ class ToggleSwitch extends StatefulWidget {
   State<ToggleSwitch> createState() => _ToggleSwitchState();
 }
 
-class _ToggleSwitchState extends State<ToggleSwitch> {
+class _ToggleSwitchState extends State<ToggleSwitch>
+    with SingleTickerProviderStateMixin {
   late bool _isOn;
 
   @override
@@ -26,39 +33,64 @@ class _ToggleSwitchState extends State<ToggleSwitch> {
     setState(() {
       _isOn = !_isOn;
     });
-    if (widget.onChanged != null) {
-      widget.onChanged!(_isOn);
-    }
+    widget.onChanged?.call(_isOn);
   }
 
   @override
   Widget build(BuildContext context) {
     return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      mainAxisSize: MainAxisSize.min,
       children: [
         GestureDetector(
           onTap: _toggle,
-          child: Container(
-            width: 65.w,
-            // height: 28.h,
+          child: AnimatedContainer(
+            duration: const Duration(milliseconds: 200),
+            curve: Curves.easeInOut,
+
+            width: 60.w,
+            height: 28.h,
+
+            padding: const EdgeInsets.all(3),
+
             decoration: BoxDecoration(
-              color: _isOn ? AppColors.primaryColor : AppColors.labelsColor,
-              borderRadius: BorderRadius.circular(14),
+              borderRadius: BorderRadius.circular(20.r),
+              color: _isOn
+                  ? AppColors.primaryColor
+                  : AppColors.labelsColor.withValues(alpha: 0.3),
             ),
-            child: Align(
-              alignment: _isOn ? Alignment.centerRight : Alignment.centerLeft,
+
+            child: AnimatedAlign(
+              duration: const Duration(milliseconds: 200),
+              curve: Curves.easeInOut,
+
+              alignment:
+              _isOn ? Alignment.centerRight : Alignment.centerLeft,
+
               child: Container(
-                width: 35.w,
-                height: 26.h,
-                decoration: BoxDecoration(borderRadius: BorderRadius.circular(30.r), color: Colors.white),
+                width: 22.w,
+                height: 22.w,
+                decoration: const BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: Colors.white,
+                ),
               ),
             ),
           ),
         ),
+
         if (widget.hasText) ...[
+          SizedBox(width: 8.w),
+
           Text(
             _isOn ? 'ON' : 'OFF',
-            style: TextStyle(color: _isOn ? AppColors.orangeColor : AppColors.labelsColor, fontWeight: FontWeight.w800),
+            style: TextStyle(
+              fontSize: 12.sp,
+              fontWeight: FontWeight.w700,
+              color: _isOn
+                  ? AppColors.primaryColor
+                  : AppColors.secondaryTextColor,
+              height: 1.2,
+            ),
           ),
         ],
       ],

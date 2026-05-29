@@ -1,5 +1,6 @@
 // ignore_for_file: unused_field
 
+import 'package:ecoshid/core/routing/routes.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
@@ -7,7 +8,7 @@ import 'package:ecoshid/core/constants/app_images.dart';
 import 'package:ecoshid/core/widgets/app_background.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../../../core/networking/secure_storage_service.dart';
-import '../../../../core/routing/app_router.dart';
+
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -21,7 +22,8 @@ class _SplashScreenState extends State<SplashScreen>
   late AnimationController _controller;
   late Animation<double> _logoScale;
   late Animation<double> _logoOpacity;
-  late Animation<double> _blurEffect;
+
+  String _nextRoute = Routes.onboarding;
 
   @override
   void initState() {
@@ -29,70 +31,50 @@ class _SplashScreenState extends State<SplashScreen>
 
     _controller = AnimationController(
       vsync: this,
-      duration: const Duration(milliseconds: 1500),
+      duration: const Duration(milliseconds: 1200),
     );
 
     _logoScale = Tween<double>(begin: 0.5, end: 1.0).animate(
-      CurvedAnimation(
-        parent: _controller,
-        curve: const Interval(0.0, 0.8, curve: Curves.easeInOut),
-      ),
+      CurvedAnimation(parent: _controller, curve: Curves.easeOutBack),
     );
 
     _logoOpacity = Tween<double>(begin: 0.0, end: 1.0).animate(
-      CurvedAnimation(
-        parent: _controller,
-        curve: const Interval(0.0, 0.5, curve: Curves.easeIn),
-      ),
+      CurvedAnimation(parent: _controller, curve: Curves.easeIn),
     );
 
-    _blurEffect = Tween<double>(begin: 10.0, end: 0.0).animate(
-      CurvedAnimation(
-        parent: _controller,
-        curve: const Interval(0.2, 0.8, curve: Curves.easeInOut),
-      ),
-    );
-
-    _controller.forward();
-    _navigateToNext();
+    _startFlow();
   }
 
-  Future<void> _navigateToNext() async {
-    await Future.delayed(const Duration(milliseconds: 2500));
-    if (!mounted) return;
+  Future<void> _startFlow() async {
+    // تشغيل الأنيميشن والتحقق من الوجهة بالتوازي لتحسين سرعة الإقلاع
+    await Future.wait([
+      _controller.forward().orCancel,
+      _checkNavigationDestination(),
+      Future.delayed(const Duration(milliseconds: 1800)), // ضمان الحد الأدنى لظهور الشعار
+    ]);
 
+    if (!mounted) return;
+    context.go(_nextRoute);
+  }
+
+  Future<void> _checkNavigationDestination() async {
     final token = await SecureStorageService.instance.readAccessToken();
     final prefs = await SharedPreferences.getInstance();
     final role = prefs.getString('role');
-    String nextRoute;
 
-    // Check if token exists and is not empty/whitespace
     final hasValidToken = token != null && token.trim().isNotEmpty;
 
     if (hasValidToken) {
-      // User is logged in - go to home
-      nextRoute = (role == 'admin')
-          ? AppRouter.kAdminHome
-          : AppRouter.kMainLayout;
+      _nextRoute = (role == 'admin') ? Routes.adminHome : Routes.mainLayout;
     } else {
-      // No token = user is not logged in
-      // If there's NO role, it's a FIRST INSTALL (never logged in before)
-      // Otherwise, user has logged in before but token expired
       if (role == null || role.isEmpty) {
-        // TRUE first install - show onboarding
-        nextRoute = AppRouter.kOnboarding;
-        // Reset onboarding flag to ensure clean state
+        _nextRoute = Routes.onboarding;
         await prefs.setBool('has_seen_onboarding', false);
       } else {
-        // User has logged in before - show login (token expired)
-        nextRoute = AppRouter.kLogin;
+        _nextRoute = Routes.login;
       }
     }
-
-    debugPrint('[Splash] Navigating to: $nextRoute');
-
-    if (!mounted) return;
-    context.go(nextRoute);
+    debugPrint('[Splash] Navigating to: $_nextRoute');
   }
 
   @override
@@ -105,33 +87,22 @@ class _SplashScreenState extends State<SplashScreen>
   Widget build(BuildContext context) {
     return Scaffold(
       body: AppBackground(
-        child: AnimatedBuilder(
-          animation: _controller,
-          builder: (context, child) {
-            return Center(
-              child: Opacity(
+        child: Center(
+          child: AnimatedBuilder(
+            animation: _controller,
+            builder: (context, child) {
+              return Opacity(
                 opacity: _logoOpacity.value,
                 child: Transform.scale(
                   scale: _logoScale.value,
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      ImageFiltered(
-                        imageFilter: const ColorFilter.mode(
-                          Colors.transparent,
-                          BlendMode.multiply,
-                        ),
-                        child: Hero(
-                          tag: 'app_logo',
-                          child: Image.asset(AppImages.logo, width: 180.w),
-                        ),
-                      ),
-                    ],
+                  child: Hero(
+                    tag: 'app_logo',
+                    child: Image.asset(AppImages.logo, width: 180.w),
                   ),
                 ),
-              ),
-            );
-          },
+              );
+            },
+          ),
         ),
       ),
     );

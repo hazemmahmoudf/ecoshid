@@ -3,18 +3,23 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
-import '../../../../../core/helper/functions/show_cupertino_date_picker.dart';
 import '../../../../../core/utils/validators.dart';
 import '../../../../../core/widgets/app_Text_field.dart';
 import '../../../../../core/widgets/custom_app_bar.dart';
 import '../../../../../core/widgets/custom_button.dart';
 import '../../../../../core/widgets/error_text.dart';
+import '../../../../core/helper/functions/show_custom_date_picker.dart';
 import '../../logic/update_profile_cubit/edit_profile_cubit.dart';
 import '../../logic/update_profile_cubit/edit_profile_state.dart';
 
-class EditProfileBody extends StatelessWidget {
+class EditProfileBody extends StatefulWidget {
   const EditProfileBody({super.key});
 
+  @override
+  State<EditProfileBody> createState() => _EditProfileBodyState();
+}
+
+class _EditProfileBodyState extends State<EditProfileBody> {
   @override
   Widget build(BuildContext context) {
     final cubit = context.read<EditProfileCubit>();
@@ -84,12 +89,16 @@ class EditProfileBody extends StatelessWidget {
                     controller: cubit.dobController,
                     readOnly: true,
                     onTap: () {
-                      showCupertinoDatePickerFlexible(
+                      showCustomDatePicker(
                         context: context,
                         controller: cubit.dobController,
+                        title: 'Date of Birth',
                         initialDateIso: cubit.dobForApi,
-                        onDateSelected: (isoDate) {
-                          cubit.dobForApi = isoDate;
+                        yearsBack: 70,
+                        yearsForward: 0,
+                        onDateSelected: (date) {
+                          cubit.dobForApi = date;
+                          setState(() {});
                         },
                       );
                     },

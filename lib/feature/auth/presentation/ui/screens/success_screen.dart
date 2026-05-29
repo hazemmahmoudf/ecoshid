@@ -6,8 +6,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lottie/lottie.dart';
-
-import '../../../../../core/routing/app_router.dart';
+import '../../../../../core/routing/routes.dart';
 
 class SuccessScreen extends StatelessWidget {
   const SuccessScreen({super.key});
@@ -38,7 +37,7 @@ class SuccessScreen extends StatelessWidget {
                 padding: EdgeInsets.symmetric(horizontal: 16.h),
                 child: CustomButton(
                   onPressed: () {
-                    context.go(AppRouter.kLogin);
+                    context.go(Routes.login);
                   },
                   child: Text(
                     "Continue",

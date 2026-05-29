@@ -8,11 +8,13 @@ import 'value_display_widget.dart';
 class DailyConsumptionCard extends StatelessWidget {
   final dynamic consumption;
 
-  const DailyConsumptionCard({super.key, this.consumption});
+  const DailyConsumptionCard({
+    super.key,
+    this.consumption,
+  });
 
   @override
   Widget build(BuildContext context) {
-    // Format numbers to 4 decimal places
     final total = consumption?.today?.total ?? 0.0;
     final cost = consumption?.today?.cost ?? 0.0;
 
@@ -22,31 +24,44 @@ class DailyConsumptionCard extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         color: Colors.white.withAlpha(10),
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: AppColors.borderLineColor, width: 0.1),
+        borderRadius: BorderRadius.circular(16.r),
       ),
       child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 16.0, horizontal: 8.0),
+        padding: EdgeInsets.symmetric(
+          vertical: 16.h,
+          horizontal: 16.w,
+        ),
         child: Column(
+          mainAxisSize: MainAxisSize.min,
           children: [
             Row(
               children: [
-                Text('Today', style: Theme.of(context).textTheme.headlineMedium),
-                const Spacer(),
                 Text(
-                  "${DateTime.now().day} ${DataConstants.months[DateTime.now().month - 1]} , ${DateTime.now().year}",
-                  style: Theme.of(
-                    context,
-                  ).textTheme.bodyLarge?.copyWith(color: AppColors.primaryTextColor, fontSize: 14.sp),
+                  'Today',
+                  style: Theme.of(context).textTheme.titleMedium
+                ),
+
+                const Spacer(),
+
+                Text(
+                  "${DateTime.now().day} ${DataConstants.months[DateTime.now().month - 1]}, ${DateTime.now().year}",
+                  style: Theme.of(context).textTheme.bodySmall
                 ),
               ],
             ),
-            Padding(
-              padding: EdgeInsets.symmetric(vertical: 6.h),
-              child: const Divider(color: AppColors.borderLineColor, thickness: 1),
+
+            SizedBox(height: 12.h),
+
+            Divider(
+              color: AppColors.borderLineColor,
+              thickness: 1,
+              height: 1.h,
             ),
+
+            SizedBox(height: 12.h),
+
             Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.center,
               children: [
                 Expanded(
                   child: ValueDisplayWidget(
@@ -57,21 +72,25 @@ class DailyConsumptionCard extends StatelessWidget {
                     consumption: '$formattedCost EGP',
                   ),
                 ),
+
                 SizedBox(
-                  height: 60.h,
-                  child: const VerticalDivider(
-                    indent: 12,
-                    endIndent: 12,
+                  height: 45.h,
+                  child: VerticalDivider(
+                    indent: 2.h,
+                    endIndent: 2.h,
                     color: AppColors.borderLineColor,
-                    thickness: 1.5,
+                    thickness: 1,
                   ),
                 ),
+
                 Expanded(
-                  child: const ValueDisplayWidget(
+                  child: ValueDisplayWidget(
                     iconName: AppIcons.temp,
                     label: 'Temperature',
-                    value: '24 C',
+                    value: '24°C',
                     isWhiteIcon: true,
+                    consumption: "",
+                    isConsumption: true,
                   ),
                 ),
               ],

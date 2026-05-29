@@ -1,5 +1,5 @@
 import 'package:ecoshid/core/constants/app_colors.dart';
-import 'package:ecoshid/core/routing/app_router.dart';
+import 'package:ecoshid/core/routing/routes.dart';
 import 'package:ecoshid/core/widgets/app_background.dart';
 import 'package:ecoshid/core/widgets/custom_button.dart';
 import 'package:ecoshid/feature/admin/presentation/widgets/admin_appbar.dart';
@@ -18,7 +18,7 @@ class HomeAdminBody extends StatelessWidget {
           child: SingleChildScrollView(
             child: Padding(
               padding: EdgeInsets.only(
-                top: 40.h,
+                top: 0.h,
                 left: 16.w,
                 right: 16.w,
               ),
@@ -31,15 +31,11 @@ class HomeAdminBody extends StatelessWidget {
                     borderWidth: 1,
                     color: AppColors.bgCardColor,
                     onPressed: () {
-                    context.push(AppRouter.kAdminCategories);
+                    context.push(Routes.adminCategories);
                     },
                     child: Text(
                       'Manage Categories',
-                      style: TextStyle(
-                        fontSize: 18.sp,
-                        fontWeight: FontWeight.bold,
-                        color: Colors.white,
-                      ),
+                      style:Theme.of(context).textTheme.titleLarge
                     ),
                   ),
                   SizedBox(height: 40.h),
@@ -48,16 +44,13 @@ class HomeAdminBody extends StatelessWidget {
                     borderWidth: 1,
                     color: AppColors.bgCardColor,
                     onPressed: () {
-                      context.push(AppRouter.kAdminLocations);
+                      context.push(Routes.adminLocations);
                     },
                     child: Text(
                       'Manage Locations',
-                      style: TextStyle(
-                        fontSize: 18.sp,
-                        fontWeight: FontWeight.bold,
-                        color: Colors.white,
-                      ),
-                    ),
+                        style:Theme.of(context).textTheme.titleLarge
+
+                  ),
                   ),
                   SizedBox(height: 40.h),
                   CustomButton(
@@ -65,15 +58,12 @@ class HomeAdminBody extends StatelessWidget {
                     borderWidth: 1,
                     color: AppColors.bgCardColor,
                     onPressed: () {
-                    context.push(AppRouter.kAdminBadges);
+                    context.push(Routes.adminBadges);
                     },
                     child: Text(
                       'Manage Badges',
-                      style: TextStyle(
-                        fontSize: 18.sp,
-                        fontWeight: FontWeight.bold,
-                        color: Colors.white,
-                      ),
+                        style:Theme.of(context).textTheme.titleLarge
+
                     ),
                   ),
                   SizedBox(height: 40.h),

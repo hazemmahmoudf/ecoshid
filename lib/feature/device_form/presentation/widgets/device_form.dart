@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../core/shared/models/device_model.dart';
+import '../../../../core/widgets/custom_app_bar.dart';
 import '../../logic/device_form/device_form_cubit.dart';
 import '../../logic/device_form/device_form_state.dart';
 import 'device_basic_info_section.dart';
@@ -93,6 +95,8 @@ class _DeviceFormState extends State<DeviceForm> {
               padding: const EdgeInsets.symmetric(horizontal: 16),
               child: Column(
                 children: [
+                  CustomAppBar(label: widget.deviceId != null ? "Update Device" : "Add New Device"),
+                  SizedBox(height: 30.h),
                   DeviceBasicInfoSection(
                     deviceNameController: _deviceNameController,
                     descriptionController: _descriptionController,

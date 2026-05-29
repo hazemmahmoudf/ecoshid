@@ -2,12 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
+import '../../../../../core/helper/functions/show_custom_date_picker.dart';
 import '../../../../../core/widgets/app_text_field.dart';
 import '../../../logic/register_cubit/register_cubit.dart';
 import '../../cubit/register_form/register_form_cubit.dart';
 import 'gender_selector.dart';
 import '../../../../../core/utils/validators.dart';
-import '../../../../../core/helper/functions/show_cupertino_date_picker.dart';
 import 'terms_check_box.dart';
 
 class RegisterForm extends StatefulWidget {
@@ -135,17 +135,21 @@ class _RegisterFormState extends State<RegisterForm> {
             controller: cubit.dateOfBirthController,
             readOnly: true,
             onTap: () {
-              showCupertinoDatePickerFlexible(
+              showCustomDatePicker(
                 context: context,
                 controller: cubit.dateOfBirthController,
+                title: 'Date of Birth',
                 initialDateIso: cubit.dateOfBirthForApi,
-                onDateSelected: (isoDate) {
-                  cubit.dateOfBirthForApi = isoDate;
+                yearsBack: 70,
+                yearsForward: 0,
+                onDateSelected: (date) {
+                  cubit.dateOfBirthForApi = date;
+                  setState(() {}); 
                 },
               );
             },
             validator: (_) => Validators.dateOfBirth(cubit.dateOfBirthForApi),
-         focusNode: dobFocus,
+            focusNode: dobFocus,
             onFieldSubmitted: (_) {
               FocusScope.of(context).requestFocus(passwordFocus);
             },
@@ -194,23 +198,28 @@ class _RegisterFormState extends State<RegisterForm> {
               return Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  GenderSelector(
-                    title: 'Male',
-                    value: Gender.male,
-                    selectedGender: selectedGender,
-                    onChanged: (Gender gender) {
-                      context.read<RegisterFormCubit>().changeGender(gender);
-                      cubit.selectedGender = gender;
-                    },
+                  Expanded(
+                    child: GenderSelector(
+                      title: 'Male',
+                      value: Gender.male,
+                      selectedGender: selectedGender,
+                      onChanged: (Gender gender) {
+                        context.read<RegisterFormCubit>().changeGender(gender);
+                        cubit.selectedGender = gender;
+                      },
+                    ),
                   ),
-                  GenderSelector(
-                    title: 'Female',
-                    value: Gender.female,
-                    selectedGender: selectedGender,
-                    onChanged: (Gender gender) {
-                      context.read<RegisterFormCubit>().changeGender(gender);
-                      cubit.selectedGender = gender;
-                    },
+                  Gap(10.w),
+                  Expanded(
+                    child: GenderSelector(
+                      title: 'Female',
+                      value: Gender.female,
+                      selectedGender: selectedGender,
+                      onChanged: (Gender gender) {
+                        context.read<RegisterFormCubit>().changeGender(gender);
+                        cubit.selectedGender = gender;
+                      },
+                    ),
                   ),
                 ],
               );

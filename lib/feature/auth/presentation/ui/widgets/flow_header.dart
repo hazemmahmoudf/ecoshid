@@ -8,12 +8,12 @@ import 'package:go_router/go_router.dart';
 
   
 
-class HeaderForgot extends StatelessWidget {
+class FlowHeader extends StatelessWidget {
   final String title;
   final String des;
   final void Function()? onTap;
 
-  const HeaderForgot({
+  const FlowHeader({
     super.key,
     required this.title,
     required this.des,
@@ -35,19 +35,20 @@ class HeaderForgot extends StatelessWidget {
               isDevice: false,
               icon: AppIcons.lightArrowLeft,
               borderRadius: 12,
-              width: 20.w,
-              height: 20.h,
+              width: 25.w,
+              height: 25.h,
             ),
             const Spacer(),
             Image.asset(AppImages.logo, width: 106.w),
           ],
         ),
-        Gap(40.h),
+        Gap(20.h),
 
         Text(
           title,
           style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-            fontWeight: FontWeight.bold,
+            fontSize: 16.sp,
+            fontWeight: FontWeight.w700,
           ),
           maxLines: 2,
           overflow: TextOverflow.ellipsis,

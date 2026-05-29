@@ -1,19 +1,19 @@
 // ignore_for_file: deprecated_member_use, use_build_context_synchronously, curly_braces_in_flow_control_structures
 
+import 'package:ecoshid/core/widgets/custom_loader.dart';
 import 'package:ecoshid/feature/profile/presentation/widgets/user_badges_section.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
 import '../../../../../core/constants/app_colors.dart';
 import '../../../../../core/constants/app_icons.dart';
 import '../../../../../core/networking/api_result.dart';
-import '../../../../../core/routing/app_router.dart';
 import '../../../../../core/widgets/custom_app_bar.dart';
 import '../../../../../core/widgets/custom_snackbar.dart';
 import '../../../../../core/widgets/show_confirm_dialog.dart';
+import '../../../../core/routing/routes.dart';
 import '../../../auth/logic/login_cubit/auth_cubit.dart';
 import '../../../auth/logic/login_cubit/auth_state.dart';
 import '../../data/model/badge_model.dart';
@@ -55,7 +55,7 @@ class _ProfileBodyState extends State<ProfileBody> {
             child: Column(
               children: [
                 const CustomAppBar(label: 'Settings & Profile', showBackIcon: false),
-                SizedBox(height: 10.h),
+                SizedBox(height: 20.h),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
@@ -76,7 +76,8 @@ class _ProfileBodyState extends State<ProfileBody> {
                           username != null ? '@$username' : 'UserName',
                           style: Theme.of(
                             context,
-                          ).textTheme.headlineMedium!.copyWith(color: Colors.white, fontWeight: FontWeight.bold),
+                          ).textTheme.headlineMedium!.copyWith(color: Colors.white, fontWeight: FontWeight.bold,
+                          fontSize: 16.sp,)
                         );
                       },
                     ),
@@ -101,7 +102,7 @@ class _ProfileBodyState extends State<ProfileBody> {
                           iconRight: AppIcons.edit,
                           actionType: TileActionType.navigation,
                           onTap: () async {
-                            final result = await context.push<UserModel>(AppRouter.kEditProfile);
+                            final result = await context.push<UserModel>(Routes.editProfile);
                             if (result != null) {
                               final profileCubit = context.read<ProfileCubit>();
                               profileCubit.updateUsername(result.username ?? '');
@@ -114,7 +115,7 @@ class _ProfileBodyState extends State<ProfileBody> {
                           iconRight: AppIcons.password2,
                           actionType: TileActionType.navigation,
                           onTap: () {
-                            context.push(AppRouter.kChangePassword);
+                            context.push(Routes.changePassword);
                           },
                         ),
                         TileRowModel(
@@ -131,17 +132,19 @@ class _ProfileBodyState extends State<ProfileBody> {
                               onCancel: () => context.pop(),
                               onConfirm: () async {
                                 context.pop();
-                                EasyLoading.show(status: 'Deleting Account...');
+                                CustomLoader.show(context,);
 
                                 final authCubit = context.read<AuthCubit>();
                                 final result = await authCubit.deleteUser();
 
-                                EasyLoading.dismiss();
+                                CustomLoader.dismiss();
 
                                 result.when(
                                   success: (_) async {
                                     if (!context.mounted) return;
-                                    context.go(AppRouter.kLogin, extra: {'resetDone': true});
+                                    context.go(Routes.login
+
+                                        , extra: {'resetDone': true});
                                     CustomSnackBar.showSuccess(context, "Account deleted successfully");
                                   },
                                   failure: (error) {
@@ -169,7 +172,7 @@ class _ProfileBodyState extends State<ProfileBody> {
                           iconRight: AppIcons.privacy3,
                           actionType: TileActionType.navigation,
                           onTap: () {
-                            GoRouter.of(context).push(AppRouter.kPrivacyPolicy);
+                            GoRouter.of(context).push(Routes.privacyPolicy);
                           },
                         ),
                         const TileRowModel(
@@ -193,17 +196,17 @@ class _ProfileBodyState extends State<ProfileBody> {
                               onCancel: () => context.pop(),
                               onConfirm: () async {
                                 context.pop();
-                                EasyLoading.show(status: 'Logging out...');
+                                CustomLoader.show(context);
 
                                 final authCubit = context.read<AuthCubit>();
                                 final result = await authCubit.logout();
 
-                                EasyLoading.dismiss();
+                                CustomLoader.dismiss();
 
                                 result.when(
                                   success: (_) async {
                                     if (!context.mounted) return;
-                                    context.go(AppRouter.kLogin, extra: {'resetDone': true});
+                                    context.go(Routes.login, extra: {'resetDone': true});
                                     CustomSnackBar.showSuccess(context, "Logout successful");
                                   },
                                   failure: (error) {

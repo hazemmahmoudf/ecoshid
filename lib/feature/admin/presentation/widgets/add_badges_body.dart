@@ -1,5 +1,3 @@
-// ignore_for_file: deprecated_member_use
-
 import 'dart:io';
 
 import 'package:ecoshid/core/constants/app_colors.dart';
@@ -85,7 +83,7 @@ class _AddBadgesBodyState extends State<AddBadgesBody> {
         child: SafeArea(
           child: SingleChildScrollView(
             child: Padding(
-              padding: EdgeInsets.only(left: 16.w, right: 16.w, top: 25.h),
+              padding: EdgeInsets.only(left: 16.w, right: 16.w, top: 10.h),
               child: BlocConsumer<AddBadgeCubit, AddBadgeState>(
                 listener: (context, state) {
                   state.maybeWhen(
@@ -144,7 +142,7 @@ class _AddBadgesBodyState extends State<AddBadgesBody> {
                                 color: AppColors.kColor,
                                 borderRadius: BorderRadius.circular(16.r),
                                 border: Border.all(
-                                  color: AppColors.primaryColor.withOpacity(0.3),
+                                  color: AppColors.primaryColor.withValues(alpha: 0.3),
                                   width: 2,
                                 ),
                               ),

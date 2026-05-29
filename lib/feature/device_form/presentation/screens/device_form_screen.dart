@@ -1,10 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-
 import 'package:ecoshid/core/widgets/app_background.dart';
-import 'package:ecoshid/core/widgets/custom_app_bar.dart';
-
 import '../../../../core/di/dependency_injection.dart';
 import '../../../../core/shared/models/device_model.dart';
 import '../../../admin/logic/categories_cubit/categories_cubit.dart';
@@ -31,18 +27,7 @@ class DeviceFormScreen extends StatelessWidget {
       child: Scaffold(
         body: AppBackground(
           child: SafeArea(
-            child: Column(
-              children: [
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 16),
-                  child: CustomAppBar(label: id != null ? "Update Device" : "Add New Device"),
-                ),
-                SizedBox(height: 30.h),
-                Expanded(
-                  child: DeviceForm(deviceId: id, device: device),
-                ),
-              ],
-            ),
+            child: DeviceForm(deviceId: id, device: device),
           ),
         ),
       ),

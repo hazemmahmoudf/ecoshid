@@ -8,7 +8,8 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import '../../../../core/constants/app_colors.dart';
 import '../../../../core/networking/api_result.dart';
-import '../../../../core/routing/app_router.dart';
+import '../../../../core/routing/routes.dart';
+import '../../../../core/widgets/custom_loader.dart';
 import '../../../../core/widgets/custom_snackbar.dart';
 import '../../../../core/widgets/icon_widget.dart';
 import '../../../../core/widgets/show_confirm_dialog.dart';
@@ -30,13 +31,14 @@ class AdminAppbar extends StatelessWidget {
       onCancel: () => context.pop(),
       onConfirm: () async {
         context.pop();
+        CustomLoader.show(context);
         final authCubit = context.read<AuthCubit>();
         final result = await authCubit.logout();
-
+        CustomLoader.dismiss();
         result.when(
           success: (_) async {
             if (!context.mounted) return;
-            context.go(AppRouter.kLogin, extra: {'resetDone': true});
+            context.go(Routes.login, extra: {'resetDone': true});
 
             CustomSnackBar.showSuccess(
               context,
@@ -77,10 +79,9 @@ class AdminAppbar extends StatelessWidget {
               ),
         Text(
           text,
-          style: TextStyle(
-            fontSize: 24.sp,
-            fontWeight: FontWeight.bold,
-            color: Colors.white,
+          style: Theme.of(context).textTheme.headlineLarge?.copyWith(
+            color: AppColors.primaryTextColor,
+            height: 1.2,
           ),
         ),
         isHome

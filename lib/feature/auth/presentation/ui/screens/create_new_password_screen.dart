@@ -6,7 +6,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
 import '../widgets/create_password_form.dart';
-import '../widgets/header_forgot.dart';
+import '../widgets/flow_header.dart';
 
 class CreateNewPasswordScreen extends StatelessWidget {
   const CreateNewPasswordScreen({super.key});
@@ -21,7 +21,7 @@ class CreateNewPasswordScreen extends StatelessWidget {
             child: SingleChildScrollView(
               child: Column(
                 children: [
-                  HeaderForgot(onTap: (){
+                  FlowHeader(onTap: (){
                     context.pop();
                   },title: 'Create New password', des: 'This password should be different from the previous password.',)
                  , const CreatePasswordForm(),

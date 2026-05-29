@@ -1,5 +1,3 @@
-// ignore_for_file: deprecated_member_use
-
 import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -20,7 +18,7 @@ class CardOptionsSheet {
       context: context,
       barrierLabel: "Options",
       barrierDismissible: false,
-      barrierColor: Colors.black.withOpacity(0.3),
+      barrierColor: Colors.black.withValues(alpha: 0.3),
       transitionDuration: const Duration(milliseconds: 300),
       pageBuilder: (_, _, _) {
         return BackdropFilter(
@@ -54,12 +52,15 @@ class CardOptionsSheet {
                             height: 28.h,
                             color: AppColors.primaryColor,
                           ),
-                          Text(
-                            title,
-                            style: TextStyle(
-                              fontSize: 18.sp,
-                              fontWeight: FontWeight.bold,
-                              color: Colors.white,
+                          Expanded(
+                            child: Text(
+                              title,
+                              style: TextStyle(
+                                fontSize: 16.sp,
+                                fontWeight: FontWeight.bold,
+                                color: Colors.white,
+                                overflow: TextOverflow.ellipsis,
+                              ),
                             ),
                           ),
                           GestureDetector(

@@ -1,5 +1,3 @@
-// ignore_for_file: deprecated_member_use
-
 import 'package:ecoshid/core/constants/app_colors.dart';
 import 'package:ecoshid/core/constants/app_icons.dart';
 import 'package:ecoshid/core/helper/functions/box_decoation.dart';
@@ -7,7 +5,7 @@ import 'package:ecoshid/core/widgets/info_tile.dart';
 import 'package:ecoshid/feature/device_details/presentation/widget/performance_guage.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-
+import 'package:gap/gap.dart';
 import '../../../../core/shared/models/device_model.dart';
 import '../../data/models/analyze_reading_model.dart';
 import '../../data/models/health_model.dart';
@@ -45,7 +43,7 @@ class UsageSummary extends StatelessWidget {
     }
 
     return Container(
-      decoration: kBoxDecoration(boxShadowColor: AppColors.primaryColor.withOpacity(0.1), hasBoxShadow: true),
+      decoration: kBoxDecoration(boxShadowColor: AppColors.primaryColor.withValues(alpha: 0.1), hasBoxShadow: true),
       child: Padding(
         padding: EdgeInsets.symmetric(vertical: 16.0.h, horizontal: 8.w),
         child: Column(
@@ -55,21 +53,21 @@ class UsageSummary extends StatelessWidget {
             Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Text('Usage Summary', style: Theme.of(context).textTheme.headlineMedium),
+                Text('Usage Summary', style: Theme.of(context).textTheme.bodyLarge),
 
-                SizedBox(height: 8.h),
+               Gap( 8.h),
 
                 Text('Track your device’s daily performance.', style: Theme.of(context).textTheme.bodySmall),
               ],
             ),
 
-            SizedBox(height: 24.h),
+            Gap( 24.h),
 
             Column(
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
                 isLoading
-                    ? const SizedBox(height: 100)
+                    ?   Gap( 120.h)
                     : PerformanceGauge(
                         value: getStateDevice(health?.lastReading?.power ?? 0, device?.thresholds?.maxPower ?? 0),
                       ),

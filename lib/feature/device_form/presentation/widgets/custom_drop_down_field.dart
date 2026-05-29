@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
 import 'package:dropdown_button2/dropdown_button2.dart';
-
 import '../../../../core/constants/app_colors.dart';
+
 
 class CustomDropdownField<T> extends StatefulWidget {
   final List<T> items;
@@ -72,13 +72,12 @@ class _CustomDropdownFieldState<T> extends State<CustomDropdownField<T>> {
       children: [
         Text(
           widget.label,
-          style: Theme.of(context).textTheme.bodySmall?.copyWith(
+          style: Theme.of(context).textTheme.bodyMedium?.copyWith(
             color: AppColors.primaryTextColor,
-            fontSize: 14.sp,
             fontWeight: FontWeight.w600,
           ),
         ),
-        Gap(4.h),
+        Gap(5.h),
         AnimatedContainer(
           duration: const Duration(milliseconds: 200),
           curve: Curves.easeOut,
@@ -86,12 +85,19 @@ class _CustomDropdownFieldState<T> extends State<CustomDropdownField<T>> {
             borderRadius: BorderRadius.circular(12.r),
             boxShadow: showGlow
                 ? [
-                    BoxShadow(
-                      color: glowColor.withValues(alpha: 0.3),
-                      blurRadius: 12,
-                      spreadRadius: 2.5,
-                      offset: Offset.zero,
-                    ),
+                    hasError
+                        ? BoxShadow(
+                            color: glowColor.withValues(alpha: 0.4),
+                            blurRadius: 5,
+                            spreadRadius: 0.1,
+                            offset: const Offset(0, -2),
+                          )
+                        : BoxShadow(
+                            color: glowColor.withValues(alpha: 0.2),
+                            blurRadius: 5,
+                            spreadRadius: 2,
+                            offset: Offset.zero,
+                          ),
                   ]
                 : [],
           ),
@@ -101,15 +107,18 @@ class _CustomDropdownFieldState<T> extends State<CustomDropdownField<T>> {
             isExpanded: true,
             isDense: true,
             hint: Text(
-              widget.hint ?? '',
-              style: Theme.of(
-                context,
-              ).textTheme.bodySmall?.copyWith(color: AppColors.primaryTextColor.withValues(alpha: 0.5), fontSize: 14.sp),
-            ),
+              widget.hint ?? "",
+              style: Theme.of(context)
+                  .textTheme
+                  .bodySmall
+                  ?.copyWith(
+                color: AppColors.labelsColor,
+              ),),
+
             decoration: InputDecoration(
               filled: true,
               fillColor: AppColors.backGroundColor,
-              contentPadding: EdgeInsets.symmetric(horizontal: 6.w, vertical: 12.h),
+              contentPadding: EdgeInsets.symmetric(horizontal: 0.w, vertical: 4.h),
               enabledBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(12.r),
                 borderSide: const BorderSide(color: AppColors.secondaryTextColor),
@@ -152,7 +161,7 @@ class _CustomDropdownFieldState<T> extends State<CustomDropdownField<T>> {
                       widget.itemLabel(item),
                       style: Theme.of(
                         context,
-                      ).textTheme.bodySmall?.copyWith(color: AppColors.primaryTextColor, fontSize: 14.sp),
+                      ).textTheme.bodySmall?.copyWith(color: AppColors.primaryTextColor),
                     ),
                   ),
                 )
@@ -195,7 +204,7 @@ class _CustomDropdownFieldState<T> extends State<CustomDropdownField<T>> {
             width: double.infinity,
             child: (hasError && _errorText != null)
                 ? Padding(
-                    padding: EdgeInsets.only(top: 4.h, left: 8.w),
+                    padding: EdgeInsets.only(top: 1.h, left: 8.w),
                     child: Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
@@ -203,10 +212,9 @@ class _CustomDropdownFieldState<T> extends State<CustomDropdownField<T>> {
                           child: Text(
                             _errorText!,
                             style: TextStyle(
-                              fontSize: 12.sp,
+                              fontSize:10.sp,
                               color: AppColors.errorColor,
                               fontWeight: FontWeight.w500,
-                              height: 1.2,
                             ),
                           ),
                         ),

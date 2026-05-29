@@ -16,31 +16,23 @@ class AllDevicesCubit extends Cubit<AllDevicesState> {
   String? selectedCategory;
   String? selectedLocation;
 
-  bool isCategoryFilter = false;
+  bool isCategoryFilter = true;
 
   Future<void> getAllDevices() async {
     if (isClosed) return;
 
-    allDevices = [];
-
     emit(const AllDevicesState.loading());
 
-    final result =
-    await _allDevicesRepo.getAllDevices();
+    final result = await _allDevicesRepo.getAllDevices();
 
     if (isClosed) return;
 
     result.when(
       success: (devices) {
         allDevices = devices;
-
-        if (isClosed) return;
-
         _applyFilter();
       },
       failure: (error) {
-        if (isClosed) return;
-
         emit(
           AllDevicesState.error(
             errorModel: error.apiErrorModel,
@@ -50,33 +42,30 @@ class AllDevicesCubit extends Cubit<AllDevicesState> {
     );
   }
 
-  void filterByCategory(String categoryId) {
+  void filterByCategory(String? categoryId) {
     selectedCategory = categoryId;
+    _applyFilter();
+  }
 
+  void filterByLocation(String? locationId) {
+    selectedLocation = locationId;
     _applyFilter();
   }
 
   void clearCategory() {
     selectedCategory = null;
-
-    _applyFilter();
-  }
-
-  void filterByLocation(String locationId) {
-    selectedLocation = locationId;
-
     _applyFilter();
   }
 
   void clearLocation() {
     selectedLocation = null;
-
     _applyFilter();
   }
 
   void toggleFilterType(bool isCategory) {
-    isCategoryFilter = isCategory;
+    if (isCategoryFilter == isCategory) return;
 
+    isCategoryFilter = isCategory;
     _applyFilter();
   }
 
@@ -90,17 +79,6 @@ class AllDevicesCubit extends Cubit<AllDevicesState> {
     return allDevices.any(
           (device) => device.location.id == locationId,
     );
-  }
-
-  void reset() {
-    allDevices = [];
-
-    selectedCategory = null;
-    selectedLocation = null;
-
-    isCategoryFilter = true;
-
-    emit(const AllDevicesState.initial());
   }
 
   void updateDeviceStatusLocally(
@@ -120,54 +98,40 @@ class AllDevicesCubit extends Cubit<AllDevicesState> {
     _applyFilter();
   }
 
+  void reset() {
+    allDevices.clear();
+
+    selectedCategory = null;
+    selectedLocation = null;
+
+    isCategoryFilter = true;
+
+    emit(const AllDevicesState.initial());
+  }
+
   void _applyFilter() {
-    List<DeviceModel> filtered = allDevices;
+    List<DeviceModel> filtered = List.from(allDevices);
 
-    if (isCategoryFilter) {
-      if (selectedCategory != null) {
-        filtered = allDevices
-            .where(
-              (d) =>
-          d.category.id ==
-              selectedCategory,
-        )
-            .toList();
+    /// CATEGORY FILTER
+    if (isCategoryFilter && selectedCategory != null) {
+      filtered = filtered.where(
+            (device) => device.category.id == selectedCategory,
+      ).toList();
+    }
 
-        // 🟢 FIX: If after editing, the current filter returns NO devices 
-        // but there ARE devices in total, revert to showing 'All'
-        if (filtered.isEmpty && allDevices.isNotEmpty) {
-          selectedCategory = null;
-          filtered = allDevices;
-        }
-      }
-    } else {
-      if (selectedLocation != null) {
-        filtered = allDevices
-            .where(
-              (d) =>
-          d.location.id ==
-              selectedLocation,
-        )
-            .toList();
-
-        // 🟢 FIX: If after editing, the current filter returns NO devices
-        // but there ARE devices in total, revert to showing 'All'
-        if (filtered.isEmpty && allDevices.isNotEmpty) {
-          selectedLocation = null;
-          filtered = allDevices;
-        }
-      }
+    /// LOCATION FILTER
+    if (!isCategoryFilter && selectedLocation != null) {
+      filtered = filtered.where(
+            (device) => device.location.id == selectedLocation,
+      ).toList();
     }
 
     emit(
       AllDevicesState.success(
         devices: filtered,
-        selectedCategory:
-        selectedCategory ?? 'All',
-        selectedLocation:
-        selectedLocation ?? 'All',
-        isCategoryFilter:
-        isCategoryFilter,
+        selectedCategory: selectedCategory ?? 'All',
+        selectedLocation: selectedLocation ?? 'All',
+        isCategoryFilter: isCategoryFilter,
       ),
     );
   }
