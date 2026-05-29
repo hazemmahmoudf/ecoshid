@@ -2,112 +2,81 @@ import 'package:flutter/material.dart';
 import 'package:ecoshid/core/constants/app_colors.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+
 class ToggleSwitch extends StatelessWidget {
   const ToggleSwitch({
     super.key,
     this.isOn = false,
     this.onChanged,
     this.hasText = true,
+    this.isLoading = false,
   });
 
   final bool isOn;
-
   final ValueChanged<bool>? onChanged;
-
   final bool hasText;
+  final bool isLoading;
 
   @override
   Widget build(BuildContext context) {
-    return Row(
-      mainAxisAlignment:
-      MainAxisAlignment.spaceBetween,
+    final double trackW = 44.r;
+    final double trackH = 24.r;
+    final double thumbSize = 18.r;
 
+    return Row(
       children: [
         GestureDetector(
           onTap: () {
-            if (onChanged != null) {
+            if (onChanged != null && !isLoading) {
               onChanged!(!isOn);
             }
           },
-
           child: Container(
-            width: 52.w,
-            height: 28.h,
-
+            width: trackW,
+            height: trackH,
             decoration: BoxDecoration(
-              color: isOn
-                  ? AppColors.primaryColor
-                  : AppColors.labelsColor,
-
-              borderRadius:
-              BorderRadius.circular(
-                14.r,
-              ),
+              color: isOn ? AppColors.primaryColor : AppColors.labelsColor,
+              borderRadius: BorderRadius.circular(trackH / 2),
             ),
-
             child: AnimatedAlign(
-              duration:
-              const Duration(
-                milliseconds: 200,
-              ),
-
-              alignment: isOn
-                  ? Alignment.centerRight
-                  : Alignment.centerLeft,
-
+              duration: const Duration(milliseconds: 200),
+              alignment: isOn ? Alignment.centerRight : Alignment.centerLeft,
               child: Padding(
-                padding:
-                EdgeInsets.symmetric(
-                  horizontal: 2.w,
-                ),
-
+                padding: EdgeInsets.symmetric(horizontal: 3.r),
                 child: Container(
-                  width: 22.w,
-                  height: 22.h,
-
-                  decoration: BoxDecoration(
-                    borderRadius:
-                    BorderRadius.circular(
-                      30.r,
-                    ),
-
+                  width: thumbSize,
+                  height: thumbSize,
+                  decoration: const BoxDecoration(
+                    shape: BoxShape.circle,
                     color: Colors.white,
                   ),
+                  child: isLoading
+                      ? Padding(
+                    padding: EdgeInsets.all(3.r),
+                    child: CircularProgressIndicator(
+                      strokeWidth: 1.5,
+                      color: isOn
+                          ? AppColors.primaryColor
+                          : AppColors.labelsColor,
+                    ),
+                  )
+                      : null,
                 ),
               ),
             ),
           ),
         ),
 
-        if (hasText)
-          Flexible(
-            child: Padding(
-              padding:
-              EdgeInsets.only(
-                left: 8.w,
-              ),
-
-              child: Text(
-                isOn ? "ON" : "OFF",
-
-                maxLines: 1,
-
-                overflow:
-                TextOverflow.ellipsis,
-
-                style: TextStyle(
-                  color: isOn
-                      ? AppColors.orangeColor
-                      : AppColors.labelsColor,
-
-                  fontWeight:
-                  FontWeight.w800,
-
-                  fontSize: 16.sp,
-                ),
-              ),
+        if (hasText) ...[
+          Spacer(),
+          Text(
+            isOn ? "ON" : "OFF",
+            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+              color: isOn ? AppColors.orangeColor : AppColors.labelsColor,
+              fontWeight: FontWeight.w800,
             ),
           ),
+        ],
       ],
     );
   }

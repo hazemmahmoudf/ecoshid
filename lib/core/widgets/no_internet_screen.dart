@@ -4,6 +4,7 @@ import 'package:ecoshid/core/widgets/app_background.dart';
 import 'package:ecoshid/core/widgets/retry_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:gap/gap.dart';
 import '../constants/app_colors.dart';
 
 class NoInternetScreen extends StatelessWidget {
@@ -36,7 +37,7 @@ class NoInternetScreen extends StatelessWidget {
                   ),
                   textAlign: TextAlign.center,
                 ),
-                SizedBox(height: 16.h),
+                Gap( 16.h),
         
                 Text(
                   'Please check your internet connection and try again',
@@ -47,7 +48,7 @@ class NoInternetScreen extends StatelessWidget {
                   ),
                   textAlign: TextAlign.center,
                 ),
-                SizedBox(height: 48.h),
+                Gap( 48.h),
                 RetryButton(
                   text: 'Retry',
                   borderColor: AppColors.primaryColor,
@@ -56,7 +57,7 @@ class NoInternetScreen extends StatelessWidget {
                   icon: Icons.refresh_rounded,
                   iconColor: AppColors.secondaryColor,
                 ),
-                SizedBox(height: 16.h),
+                Gap( 16.h),
         
                 Container(
                   padding: EdgeInsets.all(16.w),
@@ -78,11 +79,11 @@ class NoInternetScreen extends StatelessWidget {
                           color: AppColors.primaryColor,
                         ),
                       ),
-                      SizedBox(height: 12.h),
+                      Gap( 12.h),
                       _buildTip('Turn on Wi-Fi or mobile data'),
-                      SizedBox(height: 8.h),
+                      Gap( 8.h),
                       _buildTip('Check airplane mode is off'),
-                      SizedBox(height: 8.h),
+                      Gap( 8.h),
                       _buildTip('Check your network settings'),
                     ],
                   ),
@@ -103,7 +104,7 @@ class NoInternetScreen extends StatelessWidget {
           size: 16.sp,
           color: AppColors.labelsColor,
         ),
-        SizedBox(width: 8.w),
+        Gap(8.w),
         Expanded(
           child: Text(
             text,

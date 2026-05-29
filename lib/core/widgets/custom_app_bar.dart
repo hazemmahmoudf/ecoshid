@@ -1,20 +1,20 @@
 import 'package:ecoshid/core/constants/app_colors.dart';
-import 'package:ecoshid/core/routing/app_router.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
 import '../../feature/plan/data/models/current_plan_response.dart';
 import '../constants/app_icons.dart';
+import '../routing/routes.dart';
 import 'icon_widget.dart';
-
-
 
 class CustomAppBar extends StatelessWidget {
   const CustomAppBar({
-    required this.label,
     super.key,
+    required this.label,
     this.showBackIcon = true,
-    this.isDevices = false, this.onTap,
+    this.isDevices = false,
+    this.onTap,
     this.isPlanScreen = false,
     this.planResponse,
   });
@@ -22,71 +22,77 @@ class CustomAppBar extends StatelessWidget {
   final String label;
   final bool showBackIcon;
   final bool isDevices;
-  final void Function()? onTap;
+  final VoidCallback? onTap;
   final bool isPlanScreen;
   final CurrentPlanResponse? planResponse;
 
   @override
   Widget build(BuildContext context) {
-    return Container(
+    return SizedBox(
       height: kToolbarHeight,
-      alignment: Alignment.center,
       child: Row(
         children: [
-          /// Back Icon
           if (showBackIcon)
             IconWidget(
               onTap: () {
                 if (GoRouter.of(context).canPop()) {
                   GoRouter.of(context).pop();
                 } else {
-                  GoRouter.of(context).go(AppRouter.kMainLayout);
+                  GoRouter.of(context).go(Routes.mainLayout);
                 }
               },
               isDevice: false,
               icon: AppIcons.lightArrowLeft,
-              borderRadius: 12,
-              width: 25,
-              height: 25,
+              borderRadius: 10,
+              width: 20,
+              height: 20,
+              padding: 10,
             )
           else
-            SizedBox(width: 36.w),
+            Gap(40.w),
 
-          /// Title
           Expanded(
             child: Center(
               child: Text(
                 label,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: Theme.of(context).textTheme.headlineMedium,
+                textAlign: TextAlign.center,
+                style: Theme.of(context).textTheme.titleLarge
               ),
             ),
           ),
 
-          /// Add Button
-          if (isDevices || isPlanScreen==true)
+          if (isDevices || isPlanScreen)
             GestureDetector(
               onTap: () {
-                isPlanScreen==true? context.push(AppRouter.kAddPlan,extra:planResponse ):
-                context.push('${AppRouter.kMainLayout}${AppRouter.kAddNewDevice}');
+                if (isPlanScreen) {
+                  context.push(
+                    Routes.addPlan,
+                    extra: planResponse,
+                  );
+                } else {
+                  context.push(
+                    '${Routes.mainLayout}${Routes.addNewDevice}',
+                  );
+                }
               },
               child: Container(
-                width: 45.w,
-                height: 45.h,
+                width: 40.w,
+                height: 40.h,
                 decoration: const BoxDecoration(
                   color: AppColors.primaryColor,
                   shape: BoxShape.circle,
                 ),
                 child: Icon(
                   Icons.add,
-                  size: 35.sp,
+                  size: 26.sp,
                   color: Colors.white,
                 ),
               ),
             )
           else
-            SizedBox(width: 40.w),
+            Gap( 40.w),
         ],
       ),
     );

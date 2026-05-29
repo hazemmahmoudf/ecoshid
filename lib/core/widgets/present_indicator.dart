@@ -1,8 +1,8 @@
 import 'dart:math';
-
 import 'package:ecoshid/core/constants/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:gap/gap.dart';
 
 class PresentIndicator extends StatefulWidget {
   const PresentIndicator({
@@ -68,46 +68,50 @@ class _PresentIndicatorState extends State<PresentIndicator> with SingleTickerPr
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      width: widget.size.w,
-      height: widget.size.w,
-      child: AnimatedBuilder(
-        animation: _animation,
-        builder: (context, child) {
-          return Stack(
-            alignment: Alignment.center,
-            children: [
-              CustomPaint(
-                size: Size(widget.size.w, widget.size.w),
-                painter: _CirclePainter(percent: _animation.value, strokeWidth: widget.strokeWidth.w),
-              ),
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final double responsiveSize = constraints.maxWidth.isFinite && constraints.maxWidth > 0
+            ? constraints.maxWidth
+            : widget.size.w;
 
-              Column(
-                mainAxisSize: MainAxisSize.min,
+        final double responsiveStroke = responsiveSize * 0.09;
+
+        return SizedBox(
+          width: responsiveSize,
+          height: responsiveSize,
+          child: AnimatedBuilder(
+            animation: _animation,
+            builder: (context, child) {
+              return Stack(
+                alignment: Alignment.center,
                 children: [
-                  Text(
-                    widget.label,
-                    style: Theme.of(
-                      context,
-                    ).textTheme.bodySmall?.copyWith(color: AppColors.secondaryTextColor, fontSize: 10.sp),
+                  CustomPaint(
+                    size: Size(responsiveSize, responsiveSize),
+                    painter: _CirclePainter(percent: _animation.value, strokeWidth: responsiveStroke),
                   ),
 
-                  SizedBox(height: 4.h),
+                  Padding(
+                    padding: EdgeInsets.all(responsiveSize * 0.12),
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(widget.label, textAlign: TextAlign.center, style: Theme.of(context).textTheme.bodySmall),
 
-                  Text(
-                    '${(_animation.value * 100).toInt()}%',
-                    style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                      color: AppColors.primaryTextColor,
-                      fontWeight: FontWeight.bold,
-                      fontSize: 20.sp,
+                          Gap(responsiveSize * 0.03),
+
+                          Text('${(_animation.value * 100).toInt()}%', style: Theme.of(context).textTheme.titleLarge),
+                        ],
+                      ),
                     ),
                   ),
                 ],
-              ),
-            ],
-          );
-        },
-      ),
+              );
+            },
+          ),
+        );
+      },
     );
   }
 }
@@ -122,10 +126,10 @@ class _CirclePainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final center = Offset(size.width / 2, size.height / 2);
 
-    final radius = (size.width / 2) - strokeWidth;
+    final radius = (size.width / 2) - (strokeWidth / 2);
 
     final backgroundPaint = Paint()
-      ..color = Colors.white
+      ..color = AppColors.background2Color
       ..style = PaintingStyle.stroke
       ..strokeWidth = strokeWidth;
 
@@ -144,6 +148,6 @@ class _CirclePainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _CirclePainter oldDelegate) {
-    return oldDelegate.percent != percent;
+    return oldDelegate.percent != percent || oldDelegate.strokeWidth != strokeWidth;
   }
 }

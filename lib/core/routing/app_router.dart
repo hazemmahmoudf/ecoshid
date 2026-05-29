@@ -1,4 +1,6 @@
 import 'package:ecoshid/core/di/dependency_injection.dart';
+import 'package:ecoshid/core/routing/routes.dart';
+import 'package:ecoshid/core/routing/transitions.dart';
 import 'package:ecoshid/feature/admin/presentation/badges_screen.dart';
 import 'package:ecoshid/feature/admin/presentation/categories_screen.dart';
 import 'package:ecoshid/feature/admin/presentation/edit_badges_screen.dart';
@@ -12,6 +14,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/shared/models/device_model.dart';
+import '../../feature/admin/data/models/badge_data.dart';
+import '../../feature/admin/data/models/category_data.dart';
+import '../../feature/admin/data/models/location_data.dart';
 import '../../feature/admin/logic/add_badge_cubit/add_badge_cubit.dart';
 import '../../feature/admin/logic/add_category_cubit/add_category_cubit.dart';
 import '../../feature/admin/logic/badges_cubit/badges_cubit.dart';
@@ -62,65 +67,33 @@ import '../../feature/notification/presentation/ui/notification_screen.dart';
 import '../widgets/main_layout.dart';
 
 abstract class AppRouter {
-  static const kSplash = '/';
-  static const kOnboarding = '/onboarding';
-  static const kLogin = '/login';
-  static const kRegister = '/register';
-  static const kForgot = '/forgot';
-  static const kOtp = '/otp';
-  static const kResetPassword = '/rest_password';
-  static const kSuccess = '/success';
-  static const kMainLayout = '/mainLayout';
-  static const kDeviceDetails = '/deviceDetails';
-  static const kAddPlan = '/addPlan';
-  static const kEditPlan = '/editPlan';
-  static const kEditProfile = '/edit-profile';
-  static const kChangePassword = '/change-password';
-  static const kPrivacyPolicy = '/privacy-policy';
-  static const kAddNewDevice = '/addNewDevice';
-  static const kSearchForSensors = '/searchForSensors';
-  static const kDeviceNearby = '/deviceNearby';
-  static const kConnecting = '/connecting';
-  static const kAddedDevice = '/addedDevice';
-  static const kNotification = '/notification';
-  static const kAdminHome = '/adminHome';
-  static const kAdminCategories = '/adminCategories';
-  static const kAddCategories = '/addCategories';
-  static const kEditCategories = '/editCategories';
-  static const kAdminBadges = '/adminBadges';
-  static const kAddBadges = '/addBadges';
-  static const kEditBadges = '/editBadges';
-  static const kAdminLocations = '/adminLocations';
-  static const kAddLocations = '/addLocations';
-  static const kEditLocations = '/editLocations';
-
   static final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
 
   static final router = GoRouter(
     navigatorKey: navigatorKey,
-    initialLocation: kSplash,
+    initialLocation: Routes.splash,
     routes: [
       GoRoute(
-        path: kSplash,
+        path: Routes.splash,
         pageBuilder: (context, state) => CustomTransitionPage(
           key: state.pageKey,
+          transitionDuration: const Duration(milliseconds: 600),
           child: const SplashScreen(),
-          transitionsBuilder: customNavigateAnimation,
+          transitionsBuilder: (context, animation, secondaryAnimation, child) {
+            return FadeTransition(opacity: animation, child: child);
+          },
         ),
       ),
       GoRoute(
-        path: kOnboarding,
+        path: Routes.onboarding,
         pageBuilder: (context, state) => CustomTransitionPage(
           key: state.pageKey,
-          child: BlocProvider(
-            create: (_) => OnboardCubit(),
-            child: const OnboardingScreen(),
-          ),
+          child: BlocProvider(create: (_) => OnboardCubit(), child: const OnboardingScreen()),
           transitionsBuilder: customNavigateAnimation,
         ),
       ),
       GoRoute(
-        path: kLogin,
+        path: Routes.login,
         pageBuilder: (context, state) => CustomTransitionPage(
           key: state.pageKey,
           child: MultiBlocProvider(
@@ -142,30 +115,26 @@ abstract class AppRouter {
         },
         routes: [
           GoRoute(
-            path: kRegister,
+            path: Routes.register,
             pageBuilder: (context, state) => CustomTransitionPage(
               key: state.pageKey,
-              child: BlocProvider(
-                create: (context) => RegisterFormCubit(),
-                child: const RegisterScreen(),
-              ),
+              child: BlocProvider(create: (context) => RegisterFormCubit(), child: const RegisterScreen()),
               transitionsBuilder: customNavigateAnimation,
             ),
           ),
           GoRoute(
-            path: kForgot,
+            path: Routes.forgotPassword,
             pageBuilder: (context, state) => CustomTransitionPage(
               key: state.pageKey,
               child: BlocProvider(
-                create: (context) =>
-                    ForgetPasswordCubit(getIt<ForgetPasswordRepo>()),
+                create: (context) => ForgetPasswordCubit(getIt<ForgetPasswordRepo>()),
                 child: const ForgotPasswordScreen(),
               ),
               transitionsBuilder: customNavigateAnimation,
             ),
           ),
           GoRoute(
-            path: kOtp,
+            path: Routes.otp,
             pageBuilder: (context, state) => CustomTransitionPage(
               key: state.pageKey,
               child: MultiBlocProvider(
@@ -180,15 +149,13 @@ abstract class AppRouter {
             ),
           ),
           GoRoute(
-            path: kResetPassword,
+            path: Routes.resetPassword,
             pageBuilder: (context, state) => CustomTransitionPage(
               key: state.pageKey,
               child: MultiBlocProvider(
                 providers: [
                   BlocProvider(create: (_) => NewPasswordFormCubit()),
-                  BlocProvider(
-                    create: (context) => getIt<ResetPasswordCubit>(),
-                  ),
+                  BlocProvider(create: (context) => getIt<ResetPasswordCubit>()),
                 ],
                 child: const CreateNewPasswordScreen(),
               ),
@@ -196,7 +163,7 @@ abstract class AppRouter {
             ),
           ),
           GoRoute(
-            path: kSuccess,
+            path: Routes.success,
             pageBuilder: (context, state) => CustomTransitionPage(
               key: state.pageKey,
               child: const SuccessScreen(),
@@ -204,7 +171,7 @@ abstract class AppRouter {
             ),
           ),
           GoRoute(
-            path: kMainLayout,
+            path: Routes.mainLayout,
             pageBuilder: (context, state) {
               final extra = state.extra as Map<String, dynamic>?;
               final initialIndex = extra?['initialIndex'] ?? 0;
@@ -225,15 +192,13 @@ abstract class AppRouter {
             },
             routes: [
               GoRoute(
-                path: '$kDeviceDetails/:id',
+                path: '${Routes.deviceDetails}/:id',
                 builder: (context, state) {
-                  return DeviceDetailsScreen(
-                      deviceId: state.pathParameters['id']!,
-                  );
+                  return DeviceDetailsScreen(deviceId: state.pathParameters['id']!);
                 },
               ),
               GoRoute(
-                path: kAddNewDevice,
+                path: Routes.addNewDevice,
                 pageBuilder: (context, state) {
                   String? deviceId;
                   DeviceModel? device;
@@ -250,73 +215,30 @@ abstract class AppRouter {
                     key: state.pageKey,
                     transitionDuration: const Duration(milliseconds: 450),
                     reverseTransitionDuration: const Duration(milliseconds: 450),
-                      child: DeviceFormScreen(id: deviceId, device: device),
-
-                    transitionsBuilder:
-                        (context, animation, secondaryAnimation, child) {
-                          final curved = CurvedAnimation(
-                            parent: animation,
-                            curve: Curves.easeOutCubic,
-                            reverseCurve: Curves.easeOutCubic,
-                          );
-
-                          return FadeTransition(
-                            opacity: Tween<double>(
-                              begin: 0.0,
-                              end: 1.0,
-                            ).animate(curved),
-
-                            child: SlideTransition(
-                              position: Tween<Offset>(
-                                begin: const Offset(
-                                  0,
-                                  0.08,
-                                ),
-                                end: Offset.zero,
-                              ).animate(curved),
-
-                              child: child,
-                            ),
-                          );
-                        },
+                    child: DeviceFormScreen(id: deviceId, device: device),
+                    transitionsBuilder: deviceFormTransition,
                   );
                 },
               ),
+              GoRoute(path: Routes.connecting, builder: (context, state) => const ConnectingScreen()),
+              GoRoute(path: Routes.searchForSensors, builder: (context, state) => const SearchForSensorsScreen()),
               GoRoute(
-                path: kConnecting,
-                builder: (context, state) {
-                  return  const ConnectingScreen();
-                },
-              ),
-              GoRoute(
-                path: kSearchForSensors,
-                builder: (context, state) {
-                  return  const SearchForSensorsScreen();
-                },
-              ),
-
-              GoRoute(
-                path: kAddedDevice,
-                pageBuilder: (context, state) {
-                  return CustomTransitionPage(
-                    key: state.pageKey,
-                      child: const AddedDeviceScreen(),
-                    transitionsBuilder: customNavigateAnimation,
-                  );
-                },
+                path: Routes.addedDevice,
+                pageBuilder: (context, state) => CustomTransitionPage(
+                  key: state.pageKey,
+                  child: const AddedDeviceScreen(),
+                  transitionsBuilder: customNavigateAnimation,
+                ),
               ),
             ],
           ),
           GoRoute(
-            path: AppRouter.kEditProfile,
+            path: Routes.editProfile,
             pageBuilder: (context, state) => CustomTransitionPage(
               key: state.pageKey,
               child: MultiBlocProvider(
                 providers: [
-                  BlocProvider(
-                    create: (context) =>
-                        EditProfileCubit(getIt<ProfileRepo>())..loadFromCache(),
-                  ),
+                  BlocProvider(create: (context) => EditProfileCubit(getIt<ProfileRepo>())..loadFromCache()),
                   BlocProvider(create: (context) => getIt<ProfileCubit>()),
                 ],
                 child: const EditProfileScreen(),
@@ -325,14 +247,12 @@ abstract class AppRouter {
             ),
           ),
           GoRoute(
-            path: kChangePassword,
+            path: Routes.changePassword,
             pageBuilder: (context, state) => CustomTransitionPage(
               key: state.pageKey,
               child: MultiBlocProvider(
                 providers: [
-                  BlocProvider(
-                    create: (context) => getIt<ChangePasswordCubit>(),
-                  ),
+                  BlocProvider(create: (context) => getIt<ChangePasswordCubit>()),
                   BlocProvider(create: (_) => NewPasswordFormCubit()),
                 ],
                 child: const ChangePasswordScreen(),
@@ -341,21 +261,23 @@ abstract class AppRouter {
             ),
           ),
           GoRoute(
-            path: kAddPlan,
+            path: Routes.addPlan,
             pageBuilder: (context, state) {
-              final planResponse =
-              state.extra as CurrentPlanResponse?;
+              CurrentPlanResponse? planResponse;
+              if (state.extra is CurrentPlanResponse) {
+                planResponse = state.extra as CurrentPlanResponse;
+              } else if (state.extra is Map<String, dynamic>) {
+                planResponse = CurrentPlanResponse.fromJson(state.extra as Map<String, dynamic>);
+              }
               return CustomTransitionPage(
                 key: state.pageKey,
-                child: AddPlanScreen(
-                  planResponse: planResponse,
-                ),
+                child: AddPlanScreen(planResponse: planResponse),
                 transitionsBuilder: customNavigateAnimation,
               );
             },
           ),
-            GoRoute(
-            path: kEditPlan,
+          GoRoute(
+            path: Routes.editPlan,
             pageBuilder: (context, state) => CustomTransitionPage(
               key: state.pageKey,
               child: const EditPlanScreen(),
@@ -363,7 +285,7 @@ abstract class AppRouter {
             ),
           ),
           GoRoute(
-            path: kPrivacyPolicy,
+            path: Routes.privacyPolicy,
             pageBuilder: (context, state) => CustomTransitionPage(
               key: state.pageKey,
               child: const PrivacyPolicyScreen(),
@@ -371,32 +293,27 @@ abstract class AppRouter {
             ),
           ),
           GoRoute(
-            path: kNotification,
+            path: Routes.notification,
             pageBuilder: (context, state) => CustomTransitionPage(
               key: state.pageKey,
               child: const NotificationScreen(),
               transitionsBuilder: customNavigateAnimation,
             ),
           ),
-
           GoRoute(
-            path: kAdminHome,
+            path: Routes.adminHome,
             pageBuilder: (context, state) => CustomTransitionPage(
               key: state.pageKey,
-              child: BlocProvider(
-                create: (context) => getIt<AuthCubit>(),
-                child: const AdminHomeScreen(),
-              ),
+              child: BlocProvider(create: (context) => getIt<AuthCubit>(), child: const AdminHomeScreen()),
               transitionsBuilder: customNavigateAnimation,
             ),
           ),
           GoRoute(
-            path: kAdminCategories,
+            path: Routes.adminCategories,
             pageBuilder: (context, state) => CustomTransitionPage(
               key: state.pageKey,
               child: MultiBlocProvider(
                 providers: [
-
                   BlocProvider(create: (_) => getIt<CategoriesCubit>()),
                   BlocProvider(create: (_) => getIt<DeleteCategoryCubit>()),
                 ],
@@ -406,28 +323,26 @@ abstract class AppRouter {
             ),
           ),
           GoRoute(
-            path: kAddCategories,
+            path: Routes.addCategories,
             pageBuilder: (context, state) => CustomTransitionPage(
               key: state.pageKey,
-              child: BlocProvider(
-                create: (context) => AddCategoryCubit(getIt()),
-                child: const AddCategoriesScreen(),
-              ),
+              child: BlocProvider(create: (context) => AddCategoryCubit(getIt()), child: const AddCategoriesScreen()),
               transitionsBuilder: customNavigateAnimation,
             ),
           ),
           GoRoute(
-            path: '$kEditCategories/:categoryId',
+            path: '${Routes.editCategories}/:categoryId',
             pageBuilder: (context, state) => CustomTransitionPage(
               key: state.pageKey,
               child: EditCategoriesScreen(
+                category: state.extra as CategoryData,
                 categoryId: state.pathParameters['categoryId'] ?? '',
               ),
               transitionsBuilder: customNavigateAnimation,
             ),
           ),
           GoRoute(
-            path: kAdminBadges,
+            path: Routes.adminBadges,
             pageBuilder: (context, state) => CustomTransitionPage(
               key: state.pageKey,
               child: MultiBlocProvider(
@@ -441,28 +356,23 @@ abstract class AppRouter {
             ),
           ),
           GoRoute(
-            path: kAddBadges,
+            path: Routes.addBadges,
             pageBuilder: (context, state) => CustomTransitionPage(
               key: state.pageKey,
-              child: BlocProvider(
-                create: (context) => AddBadgeCubit(getIt()),
-                child: const AddBadgesScreen(),
-              ),
+              child: BlocProvider(create: (context) => AddBadgeCubit(getIt()), child: const AddBadgesScreen()),
               transitionsBuilder: customNavigateAnimation,
             ),
           ),
           GoRoute(
-            path: '$kEditBadges/:badgeId',
+            path: '${Routes.editBadges}/:badgeId',
             pageBuilder: (context, state) => CustomTransitionPage(
               key: state.pageKey,
-              child: EditBadgesScreen(
-                badgeId: state.pathParameters['badgeId'] ?? '',
-              ),
+              child: EditBadgesScreen(badge: state.extra as BadgeData, badgeId: state.pathParameters['badgeId'] ?? ''),
               transitionsBuilder: customNavigateAnimation,
             ),
           ),
           GoRoute(
-            path: kAdminLocations,
+            path: Routes.adminLocations,
             pageBuilder: (context, state) => CustomTransitionPage(
               key: state.pageKey,
               child: MultiBlocProvider(
@@ -476,22 +386,20 @@ abstract class AppRouter {
             ),
           ),
           GoRoute(
-            path: kAddLocations,
+            path: Routes.addLocations,
             pageBuilder: (context, state) => CustomTransitionPage(
               key: state.pageKey,
-              child: BlocProvider(
-                create: (context) => getIt<AddLocationCubit>(),
-                child: const AddLocationsScreen(),
-              ),
+              child: BlocProvider(create: (context) => getIt<AddLocationCubit>(), child: const AddLocationsScreen()),
               transitionsBuilder: customNavigateAnimation,
             ),
           ),
           GoRoute(
-            path: '$kEditLocations/:locationId',
+            path: '${Routes.editLocations}/:locationId',
             pageBuilder: (context, state) => CustomTransitionPage(
               key: state.pageKey,
               child: EditLocationsScreen(
                 locationId: state.pathParameters['locationId'] ?? '',
+                location: state.extra as LocationData,
               ),
               transitionsBuilder: customNavigateAnimation,
             ),
@@ -499,24 +407,5 @@ abstract class AppRouter {
         ],
       ),
     ],
-  );
-}
-
-Widget customNavigateAnimation(
-  BuildContext context,
-  Animation<double> animation,
-  Animation<double> secondaryAnimation,
-  Widget child,
-) {
-  const begin = Offset(1.0, 0.0);
-  const end = Offset.zero;
-  const curve = Curves.easeInOutCubic;
-
-  final tween = Tween(begin: begin, end: end).chain(CurveTween(curve: curve));
-  final offsetAnimation = animation.drive(tween);
-
-  return SlideTransition(
-    position: offsetAnimation,
-    child: FadeTransition(opacity: animation, child: child),
   );
 }

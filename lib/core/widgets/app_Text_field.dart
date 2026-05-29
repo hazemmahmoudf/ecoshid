@@ -79,6 +79,7 @@ class _AppTextFieldState extends State<AppTextField> {
     final bool isFocused = _focusNode.hasFocus;
     final bool hasError = _errorText != null;
     final bool showGlow = isFocused || hasError;
+
     final Color glowColor = hasError ? AppColors.errorColor : AppColors.primaryColor;
 
     return Column(
@@ -86,32 +87,49 @@ class _AppTextFieldState extends State<AppTextField> {
       children: [
         Text(
           widget.label,
-          style: Theme.of(context).textTheme.bodySmall?.copyWith(
+          style: Theme.of(context).textTheme.bodyMedium?.copyWith(
             color: AppColors.primaryTextColor,
-            fontSize: 14.sp,
             fontWeight: FontWeight.w600,
           ),
         ),
-        Gap(4.h),
 
+        Gap(6.h),
         AnimatedContainer(
           duration: const Duration(milliseconds: 200),
-          curve: Curves.easeOut,
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(12.r),
             boxShadow: showGlow
-                ? [BoxShadow(color: glowColor.withOpacity(0.3), blurRadius: 12, spreadRadius: 2.5, offset: Offset.zero)]
+                ? [
+                    hasError
+                        ? BoxShadow(
+                            color: glowColor.withOpacity(0.4),
+                            blurRadius: 5,
+                            spreadRadius: 0.1,
+                            offset: const Offset(0, -2),
+                          )
+                        : BoxShadow(
+                            color: glowColor.withOpacity(0.2),
+                            blurRadius: 5,
+                            spreadRadius: 2,
+                            offset: Offset.zero,
+                          ),
+                  ]
                 : [],
           ),
+
           child: TextFormField(
             key: _fieldKey,
             focusNode: _focusNode,
             controller: widget.controller,
             obscureText: hidePassword,
             keyboardType: widget.keyboardType,
+            textAlignVertical: TextAlignVertical.center,
+
             scrollPadding: EdgeInsets.only(bottom: 120.h),
+
             validator: (value) {
               final result = widget.validator?.call(value);
+
               if (_errorText != result) {
                 WidgetsBinding.instance.addPostFrameCallback((_) {
                   if (mounted) {
@@ -121,12 +139,15 @@ class _AppTextFieldState extends State<AppTextField> {
                   }
                 });
               }
+
               return result;
             },
+
             onChanged: (value) {
               _fieldKey.currentState?.validate();
-              if (widget.onChanged != null) widget.onChanged!(value);
+              widget.onChanged?.call(value);
             },
+
             textInputAction: widget.textInputAction,
             onFieldSubmitted: widget.onFieldSubmitted,
             readOnly: widget.readOnly ?? false,
@@ -145,29 +166,36 @@ class _AppTextFieldState extends State<AppTextField> {
                         widget.label == "Badge Description")
                     ? []
                     : [FilteringTextInputFormatter.deny(RegExp(r'\s'))]),
+
             onTap: () {
-              if (widget.onTap != null) {
-                FocusScope.of(context).unfocus();
-                widget.onTap!();
-              }
+              FocusScope.of(context).unfocus();
+              widget.onTap?.call();
             },
+
             onTapOutside: (_) => FocusScope.of(context).unfocus(),
-            style: Theme.of(context).textTheme.bodySmall?.copyWith(color: AppColors.primaryTextColor),
+cursorColor: AppColors.background2Color,
+            style: Theme.of(context).textTheme.bodySmall?.copyWith(color: AppColors.primaryTextColor, fontSize: 12.sp),
             decoration: InputDecoration(
               filled: true,
               fillColor: widget.fillColor,
+
+              contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: (widget.maxLines ?? 1) > 1 ? 12.h : 8.h),
+
               enabledBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(12.r),
-                borderSide: const BorderSide(color: AppColors.secondaryTextColor),
+                borderSide: const BorderSide(color: AppColors.secondaryTextColor, width: 1),
               ),
+
               focusedBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(12.r),
-                borderSide: const BorderSide(color: AppColors.primaryColor, width: 1.2),
+                borderSide: const BorderSide(color: AppColors.primaryColor, width: 1.5),
               ),
+
               errorBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(12.r),
-                borderSide: const BorderSide(color: AppColors.errorColor),
+                borderSide: const BorderSide(color: AppColors.errorColor, width: 1.5),
               ),
+
               focusedErrorBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(12.r),
                 borderSide: const BorderSide(color: AppColors.errorColor, width: 1.2),
@@ -181,6 +209,7 @@ class _AppTextFieldState extends State<AppTextField> {
                       icon: Icon(
                         hidePassword ? Icons.visibility_off : Icons.visibility,
                         color: AppColors.primaryTextColor,
+                        size: 18.sp,
                       ),
                       onPressed: () {
                         setState(() {
@@ -191,43 +220,19 @@ class _AppTextFieldState extends State<AppTextField> {
                   : null,
 
               hintText: widget.hint,
-              hintStyle: Theme.of(
-                context,
-              ).textTheme.bodySmall?.copyWith(color: AppColors.primaryTextColor.withOpacity(0.5), fontSize: 14.sp),
-
-              contentPadding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 14.h),
+              hintStyle: Theme.of(context).textTheme.bodySmall?.copyWith(color: AppColors.labelsColor, fontSize: 13.sp),
             ),
           ),
         ),
 
-        AnimatedSize(
-          duration: const Duration(milliseconds: 200),
-          curve: Curves.easeInOut,
-          child: SizedBox(
-            width: double.infinity,
-            child: (hasError && _errorText != null)
-                ? Padding(
-                    padding: EdgeInsets.only(top: 4.h, left: 8.w),
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Expanded(
-                          child: Text(
-                            _errorText!,
-                            style: TextStyle(
-                              fontSize: 12.sp,
-                              color: AppColors.errorColor,
-                              fontWeight: FontWeight.w500,
-                              height: 1.2,
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  )
-                : const SizedBox.shrink(),
+        if (hasError)
+          Padding(
+            padding: EdgeInsets.only(top: 4.h, left: 8.w),
+            child: Text(
+              _errorText!,
+              style: Theme.of(context).textTheme.bodySmall?.copyWith(color: AppColors.errorColor, fontSize: 11.sp),
+            ),
           ),
-        ),
       ],
     );
   }

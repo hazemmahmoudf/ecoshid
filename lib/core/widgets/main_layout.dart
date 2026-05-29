@@ -2,12 +2,16 @@ import 'package:ecoshid/feature/admin/logic/categories_cubit/categories_cubit.da
 import 'package:ecoshid/feature/home/logic/home/home_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-
 import '../../feature/admin/logic/locations_cubit/locations_cubit.dart';
 import '../../feature/all_devices/logic/all_devices/all_devices_cubit.dart';
 import '../../feature/auth/logic/login_cubit/auth_cubit.dart';
 import '../../feature/plan/logic/plan/plan_cubit.dart';
 import '../../feature/profile/logic/profile_cubit/profile_cubit.dart';
+import '../../feature/reports/logic/month_usage/month_usage_cubit.dart';
+import '../../feature/reports/logic/monthly_consumption/monthly_consumption_cubit.dart';
+import '../../feature/reports/logic/top_device/top_device_cubit.dart';
+import '../../feature/reports/logic/weekly_consumption/weekly_consumption_cubit.dart';
+import '../../feature/reports/logic/yearly_consumption/yearly_consumption_cubit.dart';
 import '../../feature/reports/presentation/cubit/reports_cubit.dart';
 import '../di/dependency_injection.dart';
 import 'main_layout_view.dart';
@@ -39,6 +43,12 @@ class _MainLayoutState extends State<MainLayout> {
   late final AllDevicesCubit _allDevicesCubit;
   late final CategoriesCubit _categoriesCubit;
   late final LocationsCubit _locationsCubit;
+  late final MonthlyConsumptionCubit _monthlyConsumptionCubit;
+  late final WeeklyConsumptionCubit _weeklyConsumptionCubit;
+  late final YearlyConsumptionCubit _yearlyConsumptionCubit;
+  late final TopDeviceCubit _topDeviceCubit;
+  late final MonthUsageCubit _monthUsageCubit;
+
 
 
   @override
@@ -52,6 +62,11 @@ class _MainLayoutState extends State<MainLayout> {
     _allDevicesCubit = getIt<AllDevicesCubit>();
     _categoriesCubit = getIt<CategoriesCubit>();
     _locationsCubit = getIt<LocationsCubit>();
+    _monthlyConsumptionCubit = getIt<MonthlyConsumptionCubit>();
+    _weeklyConsumptionCubit = getIt<WeeklyConsumptionCubit>();
+    _yearlyConsumptionCubit = getIt<YearlyConsumptionCubit>();
+    _topDeviceCubit = getIt<TopDeviceCubit>();
+    _monthUsageCubit = getIt<MonthUsageCubit>();
 
   }
 
@@ -65,6 +80,11 @@ class _MainLayoutState extends State<MainLayout> {
     _allDevicesCubit.close();
     _categoriesCubit.close();
     _locationsCubit.close();
+    _monthlyConsumptionCubit.close();
+    _weeklyConsumptionCubit.close();
+    _yearlyConsumptionCubit.close();
+    _topDeviceCubit.close();
+    _monthUsageCubit.close();
 
     super.dispose();
   }
@@ -81,6 +101,11 @@ class _MainLayoutState extends State<MainLayout> {
         BlocProvider.value(value: _allDevicesCubit),
         BlocProvider.value(value: _categoriesCubit),
         BlocProvider.value(value: _locationsCubit),
+        BlocProvider.value(value: _monthlyConsumptionCubit),
+        BlocProvider.value(value: _weeklyConsumptionCubit),
+        BlocProvider.value(value: _yearlyConsumptionCubit),
+        BlocProvider.value(value: _topDeviceCubit),
+        BlocProvider.value(value: _monthUsageCubit),
       ],
       child: MainLayoutView(
         initialIndex: widget.initialIndex,

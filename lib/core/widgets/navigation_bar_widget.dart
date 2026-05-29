@@ -1,58 +1,69 @@
-// ignore_for_file: deprecated_member_use
-
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_svg/svg.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+
 import '../constants/app_colors.dart';
 import '../constants/app_icons.dart';
 
 class NavigationBarWidget extends StatelessWidget {
   final int currentIndex;
-  final Function(int) onTap; 
+  final Function(int) onTap;
 
-  const NavigationBarWidget({
-    super.key,
-    required this.currentIndex,
-    required this.onTap, 
-  });
+  const NavigationBarWidget({super.key, required this.currentIndex, required this.onTap});
 
   @override
   Widget build(BuildContext context) {
     final labels = ['Home', 'Reports', 'Plan', 'Devices', 'Profile'];
-    final icons = [
-      AppIcons.home,
-      AppIcons.reports,
-      AppIcons.plan2,
-      AppIcons.devices,
-      AppIcons.profile,
-    ]; Color selectedColor = AppColors.primaryColor;
-    Color unselectedColor = AppColors.primaryTextColor;
+    final icons = [AppIcons.home, AppIcons.reports, AppIcons.plan2, AppIcons.devices, AppIcons.profile];
 
-    return ClipRRect(
-      borderRadius: const BorderRadius.only(
-        topLeft: Radius.circular(26),
-        topRight: Radius.circular(26),
+    return Container(
+      decoration: BoxDecoration(
+        color: AppColors.bgCardColor,
+
+        borderRadius: const BorderRadius.only(topLeft: Radius.circular(26), topRight: Radius.circular(26)),
+
+        boxShadow: [
+          BoxShadow(
+            color: AppColors.backGroundColor.withValues(alpha: 0.05),
+            blurRadius: 15,
+            offset: const Offset(0, -3),
+          ),
+        ],
       ),
+
       child: BottomNavigationBar(
         type: BottomNavigationBarType.fixed,
-        backgroundColor: AppColors.bgCardColor,
+
+        backgroundColor: Colors.transparent,
+
         elevation: 0,
+
         currentIndex: currentIndex,
-        onTap: (index) {
-          HapticFeedback.heavyImpact();
-          if (index == currentIndex) return;
-          onTap(index); 
-        },
-        selectedItemColor: selectedColor,
-        unselectedItemColor: unselectedColor,
+
+        selectedItemColor: AppColors.primaryColor,
+        unselectedItemColor: AppColors.primaryTextColor,
+
         showUnselectedLabels: true,
+
+        onTap: (index) {
+          HapticFeedback.lightImpact();
+          if (index == currentIndex) return;
+          onTap(index);
+        },
+
         items: List.generate(labels.length, (index) {
+          final isActive = currentIndex == index;
+
           return BottomNavigationBarItem(
             icon: SvgPicture.asset(
               icons[index],
-              width: 30,
-              height: 30,
-              color: currentIndex == index ? selectedColor : unselectedColor,
+              width: 25.w,
+              height: 25.h,
+              colorFilter: ColorFilter.mode(
+                isActive ? AppColors.primaryColor : AppColors.primaryTextColor,
+                BlendMode.srcIn,
+              ),
             ),
             label: labels[index],
           );

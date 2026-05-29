@@ -1,11 +1,10 @@
-// ignore_for_file: deprecated_member_use
-
 import 'package:flutter/material.dart';
+import 'package:flutter_markdown/flutter_markdown.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/svg.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:gap/gap.dart';
 import '../constants/app_colors.dart';
 import '../constants/app_icons.dart';
-import 'package:flutter_markdown/flutter_markdown.dart';
 
 class TipsWidget extends StatefulWidget {
   const TipsWidget({super.key, this.messageRecommendation});
@@ -17,146 +16,105 @@ class TipsWidget extends StatefulWidget {
 
 class _TipsWidgetState extends State<TipsWidget> {
   bool _isExpanded = false;
+  late final String fullText;
+  late final bool isComplex;
+
+  @override
+  void initState() {
+    super.initState();
+    final rawText = widget.messageRecommendation ?? 'Turning off unused devices can help reduce your total energy cost.';
+    fullText = rawText.trim();
+
+    isComplex = fullText.contains('|') || fullText.contains('\n') || fullText.length > 80;
+  }
+
+  void _toggle() {
+    if (!isComplex) return;
+    setState(() => _isExpanded = !_isExpanded);
+  }
 
   @override
   Widget build(BuildContext context) {
-    final String fullText = (widget.messageRecommendation ??
-        'AI Insight: No recommendations available. We are currently analyzing your device performance.')
-        .replaceAll(r'\n', '\n')
-        .trim();
-
-    final bool isLongText = fullText.length > 160;
-
-    return Container(
-      margin: EdgeInsets.symmetric(vertical: 12.h),
-      width: double.infinity,
+    return AnimatedContainer(
+      duration: const Duration(milliseconds: 350),
+      curve: Curves.easeInOut,
+      margin: EdgeInsets.symmetric(vertical: 8.h),
       decoration: BoxDecoration(
-        color: AppColors.bgCardColor,
-        borderRadius: BorderRadius.circular(16.r),
+        color: _isExpanded ? const Color(0xFF1A1A1A) : const Color(0xFF141414),
+        borderRadius: BorderRadius.circular(20.r),
         border: Border.all(
-          color: Colors.white.withOpacity(0.05),
-          width: 1,
+          color: _isExpanded ? AppColors.primaryColor.withValues(alpha: 0.2) :AppColors.background2Color.withValues(alpha:0.06),
+          width: 1.2,
         ),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(0.2),
-            blurRadius: 10,
-            offset: const Offset(0, 4),
-          ),
-        ],
+        boxShadow: _isExpanded ? [BoxShadow(color:AppColors.backGroundColor.withValues(alpha:0.3), blurRadius: 15, offset: const Offset(0, 6))] : [],
       ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          // Header: AI Badge
-          Padding(
-            padding: EdgeInsets.fromLTRB(16.w, 16.h, 16.w, 10.h),
-            child: Row(
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          borderRadius: BorderRadius.circular(20.r),
+          onTap: _toggle,
+          child: Padding(
+            padding: EdgeInsets.all(16.r),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Container(
-                  padding: EdgeInsets.all(8.w),
-                  decoration: BoxDecoration(
-                    color: AppColors.primaryColor.withOpacity(0.1),
-                    borderRadius: BorderRadius.circular(10.r),
-                  ),
-                  child: SvgPicture.asset(
-                    AppIcons.lamp,
-                    width: 20.w,
-                    height: 20.h,
-                    color: AppColors.primaryColor,
-                  ),
+                Row(
+                  children: [
+                    Container(
+                      padding: EdgeInsets.all(10.r),
+                      decoration: BoxDecoration(color: AppColors.primaryColor.withValues(alpha:0.1), shape: BoxShape.circle),
+                      child: SvgPicture.asset(AppIcons.lamp, width: 18.w, height:18.h, colorFilter: ColorFilter.mode(AppColors.primaryColor, BlendMode.srcIn)),
+                    ),
+                    Gap(12.w),
+                    Expanded(
+                      child: Text(
+                        _isExpanded ? 'AI Analysis' : 'AI Tip',
+                        style: TextStyle(color: AppColors.background2Color, fontSize: 14.sp, fontWeight: FontWeight.w600),
+                      ),
+                    ),
+                    if (isComplex)
+                      AnimatedRotation(
+                        turns: _isExpanded ? 0.5 : 0,
+                        duration: const Duration(milliseconds: 300),
+                        child: Icon(Icons.keyboard_arrow_down_rounded, color: AppColors.primaryColor, size: 24.sp),
+                      ),
+                  ],
                 ),
-                SizedBox(width: 12.w),
-                Text(
-                  'AI Smart Analysis',
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontWeight: FontWeight.bold,
-                    fontSize: 15.sp,
-                    letterSpacing: 0.5,
+                AnimatedCrossFade(
+                  firstChild: Padding(
+                    padding: EdgeInsets.only(top: 10.h),
+                    child: Text(
+                      fullText.split('\n').first.replaceAll(RegExp(r'[*_#<br>]'), ''),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(color: AppColors.background2Color.withValues(alpha: 0.6), fontSize: 12.sp),
+                    ),
                   ),
+                  secondChild: Column(
+                    children: [
+                      Gap(12.h),
+                      Divider(color: AppColors.background2Color.withValues(alpha: 0.08)),
+                      Gap(8.h),
+                      MarkdownBody(
+                        data: fullText,
+                        styleSheet: MarkdownStyleSheet(
+                          p: TextStyle(color: AppColors.background2Color.withValues(alpha:0.85), height: 1.6, fontSize:12.sp),
+                          strong: TextStyle(color: AppColors.primaryColor, fontWeight: FontWeight.w600),
+                          listBullet: TextStyle(color: AppColors.primaryColor, fontSize:14.sp),
+                          tableHead: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize:12.sp),
+                          tableBody: TextStyle(color: Colors.white70, fontSize: 11.sp),
+                          tableCellsPadding: EdgeInsets.all(4.sp),
+                        ),
+                      ),
+                    ],
+                  ),
+                  crossFadeState: _isExpanded ? CrossFadeState.showSecond : CrossFadeState.showFirst,
+                  duration: const Duration(milliseconds: 300),
                 ),
               ],
             ),
           ),
-
-          // Content Section (Markdown)
-          Padding(
-            padding: EdgeInsets.symmetric(horizontal: 16.w),
-            child: MarkdownBody(
-              data: _isExpanded
-                  ? fullText
-                  : (isLongText ? '${fullText.substring(0, 140).trim()}...' : fullText),
-              styleSheet: MarkdownStyleSheet(
-                p: TextStyle(
-                  color: Colors.white.withOpacity(0.85),
-                  height: 1.6,
-                  fontSize: 13.sp,
-                ),
-                strong: const TextStyle(
-                  color: Colors.white,
-                  fontWeight: FontWeight.w800,
-                ),
-                listBullet: const TextStyle(
-                  color: AppColors.primaryColor,
-                ),
-                tableBorder: TableBorder.all(
-                  color: Colors.white.withOpacity(0.1),
-                  width: 1,
-                ),
-                tableHead: TextStyle(
-                  color: AppColors.primaryColor,
-                  fontWeight: FontWeight.bold,
-                  fontSize: 12.sp,
-                ),
-                tableCellsPadding: EdgeInsets.all(8.w),
-                tableBody: TextStyle(
-                  color: Colors.white.withOpacity(0.8),
-                  fontSize: 12.sp,
-                ),
-              ),
-            ),
-          ),
-
-          // Action: Read More / Less Button
-          if (isLongText)
-            Padding(
-              padding: EdgeInsets.all(12.w),
-              child: InkWell(
-                onTap: () => setState(() => _isExpanded = !_isExpanded),
-                borderRadius: BorderRadius.circular(10.r),
-                child: Container(
-                  padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 6.h),
-                  decoration: BoxDecoration(
-                    color: AppColors.primaryColor.withOpacity(0.08),
-                    borderRadius: BorderRadius.circular(10.r),
-                  ),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text(
-                        _isExpanded ? 'Show less' : 'Read more',
-                        style: TextStyle(
-                          color: AppColors.primaryColor,
-                          fontWeight: FontWeight.bold,
-                          fontSize: 12.sp,
-                        ),
-                      ),
-                      Icon(
-                        _isExpanded
-                            ? Icons.keyboard_arrow_up
-                            : Icons.keyboard_arrow_down,
-                        color: AppColors.primaryColor,
-                        size: 20.sp,
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            )
-          else
-            SizedBox(height: 16.h),
-        ],
+        ),
       ),
     );
   }

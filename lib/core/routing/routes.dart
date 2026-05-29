@@ -1,0 +1,32 @@
+class Routes {
+  static const String splash = '/';
+  static const String onboarding = '/onboarding';
+  static const String login = '/login';
+  static const String register = '/register';
+  static const String forgotPassword = '/forgot';
+  static const String otp = '/otp';
+  static const String resetPassword = '/rest_password';
+  static const String success = '/success';
+  static const String mainLayout = '/mainLayout';
+  static const String deviceDetails = '/deviceDetails';
+  static const String addPlan = '/addPlan';
+  static const String editPlan = '/editPlan';
+  static const String editProfile = '/edit-profile';
+  static const String changePassword = '/change-password';
+  static const String privacyPolicy = '/privacy-policy';
+  static const String addNewDevice = '/addNewDevice';
+  static const String searchForSensors = '/searchForSensors';
+  static const String connecting = '/connecting';
+  static const String addedDevice = '/addedDevice';
+  static const String notification = '/notification';
+  static const String adminHome = '/adminHome';
+  static const String adminCategories = '/adminCategories';
+  static const String addCategories = '/addCategories';
+  static const String editCategories = '/editCategories';
+  static const String adminBadges = '/adminBadges';
+  static const String addBadges = '/addBadges';
+  static const String editBadges = '/editBadges';
+  static const String adminLocations = '/adminLocations';
+  static const String addLocations = '/addLocations';
+  static const String editLocations = '/editLocations';
+}

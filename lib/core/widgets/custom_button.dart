@@ -31,13 +31,6 @@ class CustomButton extends StatelessWidget {
   final double? borderWidth;
   final bool isLoading;
 
-  double _responsiveSize(double baseSize) {
-    if (ScreenUtil().screenWidth > 400) {
-      return baseSize * (ScreenUtil().screenWidth / 375);
-    }
-    return baseSize;
-  }
-
   @override
   Widget build(BuildContext context) {
     final buttonColor = isLoading
@@ -50,33 +43,38 @@ class CustomButton extends StatelessWidget {
       colors: [AppColors.primaryColor, AppColors.kColor],
     );
 
+    final double resHeight = height.w;
+    final double resBorderRadius = borderRadius.w;
+    final double resMinWidth = minWidth.w;
+
     final button = Material(
       color: Colors.transparent,
-      borderRadius: BorderRadius.circular(_responsiveSize(borderRadius).r),
+      borderRadius: BorderRadius.circular(resBorderRadius),
       child: Ink(
         decoration: BoxDecoration(
           color: isActive
               ? (isLoading ? buttonColor : null)
               : (color ?? AppColors.borderLineColor),
           gradient: isActive && !isLoading ? defaultGradient : null,
-          borderRadius: BorderRadius.circular(_responsiveSize(borderRadius).r),
+          borderRadius: BorderRadius.circular(resBorderRadius),
           border: borderWidth != null
               ? Border.all(
-                  width: _responsiveSize(borderWidth!).w,
+                  width: borderWidth!.w,
                   color: AppColors.labelsColor,
                 )
               : null,
         ),
         child: InkWell(
           onTap: isLoading ? null : onPressed,
-          borderRadius: BorderRadius.circular(_responsiveSize(borderRadius).r),
+          borderRadius: BorderRadius.circular(resBorderRadius),
           child: Container(
-            height: _responsiveSize(height).h,
+            constraints: BoxConstraints(
+              minHeight: resHeight,
+              minWidth: resMinWidth,
+            ),
             padding: EdgeInsets.symmetric(
-              horizontal: _responsiveSize(
-                (padding as EdgeInsets).horizontal / 2,
-              ),
-              vertical: _responsiveSize((padding as EdgeInsets).vertical / 2),
+              horizontal: (padding as EdgeInsets).left.w,
+              vertical:(padding as EdgeInsets).top.w,
             ),
             alignment: Alignment.center,
             child: isLoading
@@ -87,9 +85,12 @@ class CustomButton extends StatelessWidget {
                       to: Colors.white54,
                       duration: Duration(milliseconds: 800),
                     ),
-                    child: Bone.circle(size: 20.w),
+                    child: Bone.circle(size: 20.r),
                   )
-                : FittedBox(fit: BoxFit.scaleDown, child: child),
+                : FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: child,
+                  ),
           ),
         ),
       ),
@@ -107,7 +108,7 @@ class CustomButton extends StatelessWidget {
           return SizedBox(width: constraints.maxWidth, child: button);
         } else {
           return ConstrainedBox(
-            constraints: BoxConstraints(minWidth: _responsiveSize(minWidth).w),
+            constraints: BoxConstraints(minWidth: resMinWidth),
             child: button,
           );
         }

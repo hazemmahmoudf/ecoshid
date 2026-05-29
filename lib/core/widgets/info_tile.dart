@@ -1,6 +1,9 @@
+import 'package:ecoshid/core/constants/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:gap/gap.dart';
+
 
 class InfoTile extends StatelessWidget {
   const InfoTile({
@@ -30,7 +33,7 @@ class InfoTile extends StatelessWidget {
                 ' $label :',
                 style: Theme.of(
                   context,
-                ).textTheme.bodyMedium,
+                ).textTheme.bodySmall,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
               ),
@@ -43,13 +46,14 @@ class InfoTile extends StatelessWidget {
                 child: Text(
                   type,
                   style: Theme.of(context).textTheme.bodySmall!.copyWith(
-                    color: Colors.red,
-                    fontSize: 11,
+                    color: AppColors.errorColor,
+                    overflow: TextOverflow.ellipsis,
+                    fontSize:10.sp,
                   ),
                 ),
               )
-            : const SizedBox(height: 0),
-        SizedBox(height: 4.h),
+            : const SizedBox.shrink(),
+        Gap( 4.h),
         Text(
           value,
           style: Theme.of(context).textTheme.titleMedium

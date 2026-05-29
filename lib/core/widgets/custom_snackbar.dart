@@ -1,85 +1,57 @@
 import 'package:flutter/material.dart';
+import 'package:gap/gap.dart';
 import 'package:toastification/toastification.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import '../constants/app_colors.dart';
 import '../routing/app_router.dart';
 
 class CustomSnackBar {
-  static void showSuccess(BuildContext? context, String message) {
-    _show(
-      context,
-      message: message,
-      type: ToastificationType.success,
-      color: const Color(0xFF4CD964),
-      icon: Icons.check_circle_rounded,
-    );
-  }
+  static void showSuccess(BuildContext? context, String message) => _show(context, message, AppColors.primaryColor);
 
-  static void showError(BuildContext? context, String message) {
-    _show(
-      context,
-      message: message,
-      type: ToastificationType.error,
-      color: const Color(0xFFFF6B6B),
-      icon: Icons.error_rounded,
-    );
-  }
+  static void showError(BuildContext? context, String message) => _show(context, message, AppColors.errorColor);
 
-  static void showInfo(BuildContext? context, String message) {
-    _show(
-      context,
-      message: message,
-      type: ToastificationType.info,
-      color: const Color(0xFF5AC8FA),
-      icon: Icons.info_rounded,
-    );
-  }
-
-  static void _show(
-    BuildContext? context, {
-    required String message,
-    required ToastificationType type,
-    required Color color,
-    required IconData icon,
-  }) {
+  static void _show(BuildContext? context, String message, Color color) {
     final ctx = context ?? AppRouter.navigatorKey.currentContext;
     if (ctx == null) return;
 
-    toastification.show(
+    toastification.showCustom(
       context: ctx,
-      type: type,
-      style: ToastificationStyle.flatColored,
       alignment: Alignment.topCenter,
       autoCloseDuration: const Duration(seconds: 4),
-      animationDuration: const Duration(milliseconds: 400),
-      showProgressBar: false,
-      dragToClose: true,
-      pauseOnHover: true,
-
-      icon: Container(
-        padding: EdgeInsets.all(6.w),
-        decoration: BoxDecoration(color: color.withValues(alpha: 0.15), shape: BoxShape.circle),
-        child: Icon(icon, color: color, size: 20.sp),
-      ),
-
-      title: null,
-
-      description: Text(
-        message,
-        softWrap: true,
-        maxLines: 5,
-        overflow: TextOverflow.ellipsis,
-        style: TextStyle(color: Colors.white, fontSize: 13.sp, fontWeight: FontWeight.w600, height: 1.3),
-      ),
-
-      backgroundColor: const Color(0xFF1E1E1E).withValues(alpha: 0.98),
-      primaryColor: color,
-
-      padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 12.h),
-      margin: EdgeInsets.only(top: 12.h, left: 16.w, right: 16.w),
-      borderRadius: BorderRadius.circular(20.r),
-
-      closeButtonShowType: CloseButtonShowType.none,
-      applyBlurEffect: true,
+      builder: (context, item) {
+        return Align(
+          alignment: Alignment.topCenter,
+          child: Container(
+            constraints: BoxConstraints(maxWidth: 0.9.sw),
+            margin: EdgeInsets.only(top: 10.h),
+            padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 12.h),
+            decoration: BoxDecoration(
+              color: AppColors.bgCardColor,
+              borderRadius: BorderRadius.circular(10.r),
+              boxShadow: [
+                BoxShadow(
+                  color: AppColors.backGroundColor.withValues(alpha: 0.2),
+                  blurRadius: 10,
+                  offset: const Offset(0, 4),
+                ),
+              ],
+            ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(Icons.circle, color: color, size: 10.sp),
+                Gap(10.w),
+                Flexible(
+                  child: Text(
+                    message,
+                    style: TextStyle(color: AppColors.background2Color, fontSize: 13.sp, fontWeight: FontWeight.w500),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        );
+      },
     );
   }
 }
