@@ -39,10 +39,6 @@ class DeviceCardListView extends StatelessWidget {
 
     return LayoutBuilder(
       builder: (context, constraints) {
-
-        final itemWidth = (constraints.maxWidth - 10.w) / 2;
-        final itemHeight =  170.h;
-
         return GridView.builder(
           padding: EdgeInsets.zero,
           shrinkWrap: true,
@@ -51,7 +47,7 @@ class DeviceCardListView extends StatelessWidget {
             crossAxisCount: 2,
             crossAxisSpacing: 10.w,
             mainAxisSpacing: 10.h,
-            childAspectRatio: itemWidth / itemHeight,
+            mainAxisExtent: 160.h,
           ),
           itemCount: topFourDevices.length,
           itemBuilder: (context, index) {

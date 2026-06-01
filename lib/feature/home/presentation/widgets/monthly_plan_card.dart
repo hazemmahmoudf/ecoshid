@@ -30,7 +30,7 @@ class MonthlyPlanCard extends StatelessWidget {
     final maxKwh = (planLimit?.maxKwh ?? 350).toDouble();
     final currentUsage = (planLimit?.currentUsage ?? 0).toDouble();
     final remainingKwh = (planLimit?.remainingKwh ?? 350).toDouble();
-    final usedCost = (monthlyConsumption?.cost ?? 0).toDouble();
+    final usedCost = (planLimit?.currentCost ?? 0).toDouble();
 
     final double percentage = (currentUsage / maxKwh *100).toDouble();
     final percentageUsed =percentage / 100.0;
@@ -57,7 +57,7 @@ class MonthlyPlanCard extends StatelessWidget {
               textAlign: TextAlign.center,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: Theme.of(context).textTheme.titleSmall
+              style: Theme.of(context).textTheme.titleMedium
             ),
 
             SizedBox(height: 14.h),

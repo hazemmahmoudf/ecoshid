@@ -88,11 +88,9 @@ class PlanProgressCard extends StatelessWidget {
 
         Text(
           value,
-          style: Theme.of(context).textTheme.titleMedium?.copyWith(
-            fontSize:14.sp,
-            fontWeight: FontWeight.w600,
-            color: AppColors.primaryTextColor,
-          ),
+            style: Theme.of(
+              context,
+            ).textTheme.titleMedium
         ),
 
         if (subValue != null) ...[
@@ -100,8 +98,7 @@ class PlanProgressCard extends StatelessWidget {
 
           Text(
             subValue,
-            style: Theme.of(context).textTheme.bodySmall?.copyWith(
-              fontSize:13.sp,
+            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
               color: AppColors.background2Color,
               fontWeight: FontWeight.w600,
               height: 1.2,

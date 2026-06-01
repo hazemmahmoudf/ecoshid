@@ -30,6 +30,7 @@ class WelcomeCard extends StatelessWidget {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     // SMALL LABEL
+                    // SMALL LABEL
                     Text(
                       'Welcome',
                       style: Theme.of(context).textTheme.bodySmall
@@ -37,6 +38,7 @@ class WelcomeCard extends StatelessWidget {
 
                     const SizedBox(height: 2),
 
+                    // NAME (MAIN TEXT)
                     // NAME (MAIN TEXT)
                     BlocBuilder<ProfileCubit, ProfileState>(
                       builder: (context, state) {
@@ -81,4 +83,5 @@ class WelcomeCard extends StatelessWidget {
     );
   }
 }
+
 
