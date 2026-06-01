@@ -18,8 +18,7 @@ class EditPlanCubit extends Cubit<EditPlanState> {
   // -------- State Variables --------
   LimitType selectedType = LimitType.cost;
 
-  EditPlanCubit(this._planRepo, {required this.planId})
-      : super(const EditPlanState.initial());
+  EditPlanCubit(this._planRepo, {required this.planId}) : super(const EditPlanState.initial());
 
   // -------- Change Plan Type --------
   void changePlanType(LimitType type) {
@@ -48,12 +47,8 @@ class EditPlanCubit extends Cubit<EditPlanState> {
 
     // Build request body based on selected type
     final requestBody = selectedType == LimitType.cost
-        ? EditPlanRequestBody.withCost(
-            maxCost: costController.text.trim(),
-          )
-        : EditPlanRequestBody.withKwh(
-            maxKwh: limitController.text.trim(),
-          );
+        ? EditPlanRequestBody.withCost(maxCost: costController.text.trim())
+        : EditPlanRequestBody.withKwh(maxKwh: limitController.text.trim());
 
     final result = await _planRepo.editPlan(planId, requestBody);
 
@@ -66,11 +61,7 @@ class EditPlanCubit extends Cubit<EditPlanState> {
       },
       failure: (error) {
         if (isClosed) return;
-        emit(
-          EditPlanState.error(
-            message: error.apiErrorModel.message ?? 'Failed to edit plan',
-          ),
-        );
+        emit(EditPlanState.error(message: error.apiErrorModel.message ?? 'Failed to edit plan'));
       },
     );
   }

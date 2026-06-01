@@ -18,9 +18,10 @@ class ThisMonthUsage extends StatelessWidget {
     final maxKwh = planData?.maxKwh ?? 350.0;
     final maxCost = planData?.maxCost ?? 750.0;
     final currentUsage = planData?.currentUsage ?? 0.0;
-    final num percentageUsed = maxKwh > 0
-        ? ((currentUsage / maxKwh))
-        : 0;
+    final double percentageUsed = maxKwh == 0
+        ? 0.0
+        : (currentUsage / maxKwh).clamp(0.0, 1.0);
+    final percentText = (percentageUsed * 100).toStringAsFixed(0);
     return Container(
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(15.r),
@@ -62,7 +63,7 @@ class ThisMonthUsage extends StatelessWidget {
                     ),
                     SizedBox(height: 10.h),
                     Text(
-                      'Cost:',
+                      'Max Cost:',
                       style: Theme.of(context).textTheme.bodySmall
                     ),
                     Text(
@@ -73,7 +74,7 @@ class ThisMonthUsage extends StatelessWidget {
                 PresentIndicator(
                   percent: percentageUsed.toDouble(),
                   label: 'Complete',
-                  value: '${(percentageUsed*100).toStringAsFixed(0)}%',
+                  value: '$percentText%',
                 ),
               ],
             ),

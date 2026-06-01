@@ -114,9 +114,13 @@ class _AddPlanBodyState extends State<AddPlanBody> {
             CustomSnackBar.showSuccess(context, 'Plan added successfully!');
             getIt<HomeCubit>().getDashboard();
             context.read<PlanCubit>().getCurrentPlan();
+            final navigator = GoRouter.of(context);
+            final isMounted = mounted;
+
             Future.delayed(const Duration(milliseconds: 600), () {
-              if (mounted && GoRouter.of(context).canPop()) {
-                GoRouter.of(context).pop();
+              if (!isMounted) return;
+              if (navigator.canPop()) {
+                navigator.pop();
               }
             });
           },

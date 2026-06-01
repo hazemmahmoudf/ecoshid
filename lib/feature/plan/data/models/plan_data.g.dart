@@ -19,6 +19,7 @@ PlanData _$PlanDataFromJson(Map<String, dynamic> json) => PlanData(
   updatedAt: json['updatedAt'] as String,
   v: (json['__v'] as num).toInt(),
   userId: json['userId'] as String,
+  currentCost: (json['current_cost'] as num).toDouble(),
 );
 
 Map<String, dynamic> _$PlanDataToJson(PlanData instance) => <String, dynamic>{
@@ -27,6 +28,7 @@ Map<String, dynamic> _$PlanDataToJson(PlanData instance) => <String, dynamic>{
   'max_kwh': instance.maxKwh,
   'max_cost': instance.maxCost,
   'current_usage': instance.currentUsage,
+  'current_cost': instance.currentCost,
   'progress': instance.progress,
   'status': instance.status,
   'isCompleted': instance.isCompleted,

@@ -17,6 +17,8 @@ class PlanData {
 
   @JsonKey(name: 'current_usage')
   final double currentUsage;
+  @JsonKey(name: 'current_cost')
+  final double currentCost;
 
   final double progress;
   final String status;
@@ -43,10 +45,10 @@ class PlanData {
     required this.updatedAt,
     required this.v,
     required this.userId,
+    required this.currentCost,
   });
 
-  factory PlanData.fromJson(Map<String, dynamic> json) =>
-      _$PlanDataFromJson(json);
+  factory PlanData.fromJson(Map<String, dynamic> json) => _$PlanDataFromJson(json);
 
   Map<String, dynamic> toJson() => _$PlanDataToJson(this);
 }
