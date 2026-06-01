@@ -225,7 +225,7 @@ class _OtpCodeFieldState extends State<OtpCodeField>
                         ),
                         Gap(8.w),
                         Text(
-                          errorMessage!,
+                          errorMessage,
                           style: Theme.of(context)
                               .textTheme
                               .bodyMedium
