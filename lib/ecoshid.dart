@@ -23,23 +23,23 @@ class Ecoshid extends StatelessWidget {
             locale: DevicePreview.locale(context),
             theme: AppTheme.darkTheme,
             routerConfig: AppRouter.router,
-            builder: (context, child) {
+              builder: (context, child) {
+                final mediaQuery = MediaQuery.of(context);
 
-              final mediaQuery = MediaQuery.of(context);
-              return MediaQuery(
-                data: mediaQuery.copyWith(
-                  textScaler: TextScaler.linear(
-                    mediaQuery.textScaler.scale(1).clamp(1, 1.1),
+                final clampedScale = mediaQuery.textScaler.scale(1).clamp(1.0, 1.1);
+
+                return MediaQuery(
+                  data: mediaQuery.copyWith(
+                    textScaler: TextScaler.linear(clampedScale),
                   ),
-                ),
-                child: DevicePreview.appBuilder(
-                  context,
-                  ConnectivityWrapper(
-                    child: child ?? const SizedBox(),
+                  child: DevicePreview.appBuilder(
+                    context,
+                    ConnectivityWrapper(
+                      child: child ?? const SizedBox(),
+                    ),
                   ),
-                ),
-              );
-            },
+                );
+              }
           );
         },
       ),

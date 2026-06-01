@@ -42,17 +42,15 @@ class _MainLayoutViewState extends State<MainLayoutView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      extendBody: true,
-
-      body: AppBackground(
+    extendBody: false,
+    body: AppBackground(
+      child: SafeArea(
+        bottom: false,
         child: Padding(
           padding: EdgeInsets.only(
             left: 16.w,
             right: 16.w,
-            top: 40.h,
-            bottom: kBottomNavigationBarHeight + 16.h,
           ),
-
           child: PageView(
             controller: _pageController,
             onPageChanged: (index) {
@@ -62,13 +60,13 @@ class _MainLayoutViewState extends State<MainLayoutView> {
           ),
         ),
       ),
-
-      bottomNavigationBar: NavigationBarWidget(
-        currentIndex: currentIndex,
-        onTap: (index) {
-          _pageController.jumpToPage(index);
-        },
-      ),
+    ),
+    bottomNavigationBar: NavigationBarWidget(
+      currentIndex: currentIndex,
+      onTap: (index) {
+        _pageController.jumpToPage(index);
+      },
+    ),
     );
   }
 }

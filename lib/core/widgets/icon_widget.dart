@@ -1,6 +1,5 @@
 import 'package:ecoshid/core/constants/app_colors.dart';
 import 'package:ecoshid/core/networking/api_constants.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -137,6 +136,6 @@ class IconWidget extends StatelessWidget {
   }
 
   Widget _buildFallbackIcon(Color iconColor, double finalWidth, double finalHeight) {
-    return Icon(CupertinoIcons.photo_on_rectangle, color: iconColor, size: finalWidth);
+    return Icon(Icons.image_not_supported_outlined, color: iconColor, size: finalWidth);
   }
 }

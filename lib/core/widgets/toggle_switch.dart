@@ -23,7 +23,8 @@ class ToggleSwitch extends StatelessWidget {
     final double trackH = 24.r;
     final double thumbSize = 18.r;
 
-    return Row(
+    return  Row(
+      mainAxisSize: MainAxisSize.min,
       children: [
         GestureDetector(
           onTap: () {
@@ -42,7 +43,7 @@ class ToggleSwitch extends StatelessWidget {
               duration: const Duration(milliseconds: 200),
               alignment: isOn ? Alignment.centerRight : Alignment.centerLeft,
               child: Padding(
-                padding: EdgeInsets.symmetric(horizontal: 3.r),
+                padding: EdgeInsets.symmetric(horizontal: 3.w),
                 child: Container(
                   width: thumbSize,
                   height: thumbSize,
@@ -51,13 +52,16 @@ class ToggleSwitch extends StatelessWidget {
                     color: Colors.white,
                   ),
                   child: isLoading
-                      ? Padding(
-                    padding: EdgeInsets.all(3.r),
-                    child: CircularProgressIndicator(
-                      strokeWidth: 1.5,
-                      color: isOn
-                          ? AppColors.primaryColor
-                          : AppColors.labelsColor,
+                      ? Center(
+                    child: SizedBox(
+                      width: 10.w,
+                      height: 10.w,
+                      child: CircularProgressIndicator(
+                        strokeWidth: 1.5,
+                        color: isOn
+                            ? AppColors.primaryColor
+                            : AppColors.labelsColor,
+                      ),
                     ),
                   )
                       : null,
