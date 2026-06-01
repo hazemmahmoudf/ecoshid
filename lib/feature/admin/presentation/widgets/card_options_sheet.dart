@@ -50,8 +50,10 @@ class CardOptionsSheet {
                             iconPath,
                             width: 28.w,
                             height: 28.h,
-                            color: AppColors.primaryColor,
-                          ),
+                            colorFilter: ColorFilter.mode(
+                              AppColors.primaryColor,
+                              BlendMode.srcIn,
+                            ),                          ),
                           Expanded(
                             child: Text(
                               title,

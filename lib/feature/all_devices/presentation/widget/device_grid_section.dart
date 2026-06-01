@@ -47,8 +47,7 @@ class DeviceGridSection extends StatelessWidget {
 
     return LayoutBuilder(
       builder: (context, constraints) {
-        final itemWidth = (constraints.maxWidth - 10.w) / 2;
-        final itemHeight = 155.h;
+
         return GridView.builder(
           padding: EdgeInsets.only(bottom: 10.h),
           shrinkWrap: true,
@@ -58,7 +57,7 @@ class DeviceGridSection extends StatelessWidget {
             crossAxisCount: 2,
             crossAxisSpacing: 10.w,
             mainAxisSpacing: 10.h,
-            childAspectRatio: itemWidth / itemHeight,
+            mainAxisExtent: 150.h,
           ),
           itemCount: items.length,
           itemBuilder: (context, index) {
