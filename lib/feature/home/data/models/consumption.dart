@@ -31,7 +31,7 @@ class Consumption {
       json == null ? Usage(total: 0, cost: 0) : Usage.fromJson(json as Map<String, dynamic>);
 
   static PlanLimit _planLimitFromJson(dynamic json) =>
-      json == null ? PlanLimit(maxKwh: 0, maxCost: 0, currentUsage: 0, remainingKwh: 0, remainingCost: 0) 
+      json == null ? PlanLimit(maxKwh: 0, maxCost: 0, currentUsage: 0, remainingKwh: 0, remainingCost: 0, currentCost: 0) 
       : PlanLimit.fromJson(json as Map<String, dynamic>);
 
   static PlanProgress _planProgressFromJson(dynamic json) =>

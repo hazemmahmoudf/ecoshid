@@ -11,6 +11,8 @@ class PlanLimit {
   @JsonKey(defaultValue: 0)
   final num currentUsage;
   @JsonKey(defaultValue: 0)
+  final num currentCost;
+  @JsonKey(defaultValue: 0)
   final num remainingKwh;
   @JsonKey(defaultValue: 0)
   final num remainingCost;
@@ -19,6 +21,7 @@ class PlanLimit {
     required this.maxKwh,
     required this.maxCost,
     required this.currentUsage,
+    required this.currentCost,
     required this.remainingKwh,
     required this.remainingCost,
   });
