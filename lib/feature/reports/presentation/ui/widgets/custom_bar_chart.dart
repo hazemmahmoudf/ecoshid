@@ -106,7 +106,7 @@ class CustomBarChart extends StatelessWidget {
       }
     }
 
-    return maxVal > 0 ? (maxVal * 1.2) : 100;
+    return maxVal > 0 ? (maxVal * 1.5) : 100;
   }
 
   FlGridData _getGridData({bool horizontal = true}) {

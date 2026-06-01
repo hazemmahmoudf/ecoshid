@@ -81,7 +81,6 @@ class PeriodSelector extends StatelessWidget {
                             Text(
                               "Period",
                               style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                                fontSize:11.sp,
                                 fontWeight: FontWeight.w500,
                                 color: AppColors.secondaryTextColor,
                                 height: 1,

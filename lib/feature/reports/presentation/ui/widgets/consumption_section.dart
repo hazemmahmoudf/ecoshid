@@ -45,7 +45,7 @@ class ConsumptionSection extends StatelessWidget {
                   border: Border.all(color: AppColors.borderLineColor.withValues(alpha: 0.4)),
                 ),
 
-            child: const CustomBarChart(),
+            child:  CustomBarChart(),
           ),
         ],
       ),

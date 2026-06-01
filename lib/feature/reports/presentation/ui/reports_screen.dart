@@ -88,9 +88,20 @@ class _ReportsScreenState extends State<ReportsScreen> {
               return RefreshIndicator(
                 color: AppColors.kColor,
                 onRefresh: () async {
-                  final currentDate = context.read<ReportsCubit>().state.selectedDate;
-                  await context.read<AllDevicesCubit>().getAllDevices();
-                  _fetchReports(context, year: currentDate.year, month: currentDate.month);
+                  final reportsCubit = context.read<ReportsCubit>();
+                  final allDevicesCubit = context.read<AllDevicesCubit>();
+
+                  final currentDate = reportsCubit.state.selectedDate;
+
+                  await allDevicesCubit.getAllDevices();
+
+                  if (!context.mounted) return;
+
+                  _fetchReports(
+                    context,
+                    year: currentDate.year,
+                    month: currentDate.month,
+                  );
                 },
                 child: _reportsBody(context),
               );
