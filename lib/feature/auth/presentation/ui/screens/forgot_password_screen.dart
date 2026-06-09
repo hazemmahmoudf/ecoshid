@@ -68,7 +68,7 @@ class ForgotPasswordScreen extends StatelessWidget {
                               cubit.forgetPassword(email: cubit.emailController.text.trim());
                             }
                           },
-                          child: Text('Send Code', style: Theme.of(context).textTheme.labelMedium),
+                          child: Text('Send Code', style: Theme.of(context).textTheme.labelLarge),
                         ),
 
                         /// Error Message

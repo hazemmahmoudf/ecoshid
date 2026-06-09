@@ -22,15 +22,13 @@ class WelcomeCard extends StatelessWidget {
           child: Row(
             children: [
               Icon(Icons.person, size: 40.r, color: AppColors.labelsColor),
-              const SizedBox(width: 12),
+               SizedBox(width: 12.w),
 
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    // SMALL LABEL
-                    // SMALL LABEL
                     Text(
                       'Welcome',
                       style: Theme.of(context).textTheme.bodySmall

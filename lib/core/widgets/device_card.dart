@@ -66,7 +66,9 @@ class DeviceCard extends StatelessWidget {
               title,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: TextStyle(fontSize: 12.sp, fontWeight: FontWeight.w600, color: AppColors.primaryTextColor),
+              style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                fontSize: 11.sp,
+              ),
             ),
 
             if (forHome) ...[
@@ -75,7 +77,9 @@ class DeviceCard extends StatelessWidget {
                 location,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: TextStyle(fontSize: 10.sp, color: AppColors.secondaryTextColor),
+                style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                  fontSize: 11.sp,
+                ),
               ),
             ],
 
@@ -87,7 +91,7 @@ class DeviceCard extends StatelessWidget {
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: TextStyle(
-                fontSize: 12.sp,
+                fontSize: 11.sp,
                 fontWeight: FontWeight.w700,
                 color: isOn ? AppColors.primaryColor : AppColors.secondaryTextColor,
               ),

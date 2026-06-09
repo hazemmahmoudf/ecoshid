@@ -34,7 +34,7 @@ class StatCard extends StatelessWidget {
           Row(
             children: [
               Center(
-                child: SvgPicture.asset(iconPath, width: 15.w, height: 15.h),
+                child: SvgPicture.asset(iconPath, width: 20.w, height: 20.h),
               ),
 
               SizedBox(width: 10.w),
@@ -60,7 +60,7 @@ class StatCard extends StatelessWidget {
               overflow: TextOverflow.ellipsis,
               style: Theme.of(
                 context,
-              ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600),
+              ).textTheme.titleMedium,
             ),
           ),
         ],

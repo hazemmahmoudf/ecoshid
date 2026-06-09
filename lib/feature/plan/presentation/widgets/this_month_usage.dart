@@ -2,6 +2,7 @@ import 'package:ecoshid/feature/plan/data/models/current_plan_response.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../../core/widgets/present_indicator.dart';
+import '../../../../core/constants/app_colors.dart';
 
 class ThisMonthUsage extends StatelessWidget {
   final CurrentPlanResponse? planResponse;
@@ -43,7 +44,11 @@ class ThisMonthUsage extends StatelessWidget {
             Center(
               child: Text(
                 'This Month’s Usage',
-                style: Theme.of(context).textTheme.labelSmall
+                style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                  color: AppColors.background2Color,
+                  fontWeight: FontWeight.w500,
+                  fontSize: 13.sp,
+                ),
               ),
             ),
             SizedBox(height: 18.h),

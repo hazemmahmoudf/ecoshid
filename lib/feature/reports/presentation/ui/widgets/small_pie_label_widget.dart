@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
 
+import '../../../../../core/constants/app_font_weight.dart';
+
 class SmallPieLabelWidget extends StatelessWidget {
   final int percent;
   final String title;
@@ -17,7 +19,9 @@ class SmallPieLabelWidget extends StatelessWidget {
         Expanded(
           child: Text(
             "$title $percent%",
-            style: Theme.of(context).textTheme.bodySmall?.copyWith(color: Colors.white, fontSize: 11.sp),
+            style: Theme.of(context).textTheme.labelSmall?.copyWith(
+              fontWeight: AppFontWeight.regular,
+            ),
             overflow: TextOverflow.ellipsis,
             maxLines: 1,
           ),

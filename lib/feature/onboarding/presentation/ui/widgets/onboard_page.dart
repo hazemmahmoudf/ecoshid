@@ -45,7 +45,7 @@ class OnboardPage extends StatelessWidget {
               title,
               textAlign: TextAlign.center,
               style: Theme.of(context).textTheme.headlineLarge?.copyWith(
-                fontSize: isSmall ? 18.sp :22.sp,
+                fontSize: isSmall ? 18.sp :20.sp,
               ),
             ),
           ),
@@ -58,7 +58,7 @@ class OnboardPage extends StatelessWidget {
               des,
               textAlign: TextAlign.center,
               style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                fontSize: isSmall ?12.sp : 14.sp,
+                fontSize: isSmall ?10.sp : 12.sp,
                 color: AppColors.secondaryTextColor,
                 height: 1.4,
               ),

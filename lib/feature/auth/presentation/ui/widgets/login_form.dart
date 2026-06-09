@@ -122,7 +122,7 @@ class LoginForm extends StatelessWidget {
                   },
                   child: Text(
                     "Sign in",
-                      style: Theme.of(context).textTheme.labelMedium
+                      style: Theme.of(context).textTheme.labelLarge
                   ),
                 );
               },

@@ -80,10 +80,7 @@ class NoPlanCardCustom extends StatelessWidget {
               SizedBox(width: 8.w),
               Text(
                 'Set My Monthly Goal',
-                style: Theme.of(context).textTheme.labelMedium?.copyWith(
-                  fontSize: 13.sp,
-                  fontWeight: FontWeight.w600,
-                ),
+                style: Theme.of(context).textTheme.labelMedium
               ),
             ],
           ),

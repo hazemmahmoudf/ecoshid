@@ -38,7 +38,7 @@ class OnboardActionButton extends StatelessWidget {
           },
           child: Text(
             state.title,
-            style: Theme.of(context).textTheme.labelSmall)
+              style: Theme.of(context).textTheme.labelLarge)
         );
       },
     );

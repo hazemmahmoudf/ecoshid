@@ -69,7 +69,9 @@ Widget _reportSummaryCardCustom(
           Text(
             "You've consumed ${percentage.toStringAsFixed(1)}% of your monthly electricity plan.",
             textAlign: TextAlign.center,
-            style: Theme.of(context).textTheme.bodySmall,
+            style: Theme.of(context).textTheme.labelSmall?.copyWith(
+              color: AppColors.secondaryTextColor),
+
           ),
           Gap(10.h),
           Row(

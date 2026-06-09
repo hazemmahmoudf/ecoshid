@@ -44,7 +44,9 @@ class CustomSnackBar {
                 Flexible(
                   child: Text(
                     message,
-                    style: TextStyle(color: AppColors.background2Color, fontSize: 13.sp, fontWeight: FontWeight.w500),
+                    style:Theme.of(context).textTheme.bodySmall?.copyWith(
+                      color: AppColors.background2Color
+                    ),
                   ),
                 ),
               ],

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
 import '../../../../../../core/constants/app_images.dart';
+import '../../../../../core/constants/app_font_weight.dart';
 
 class AuthHeader extends StatelessWidget {
   final String title;
@@ -25,11 +26,9 @@ class AuthHeader extends StatelessWidget {
         Text(
           title,
           textAlign: TextAlign.center,
-          style: Theme.of(context).textTheme.headlineLarge?.copyWith(
-            fontWeight: FontWeight.w600,
-            letterSpacing: -0.3,
-            height: 1.2,
-          ),
+          style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+            fontWeight:AppFontWeight.bold
+          )
         ),
 
         Gap(5.h),
@@ -39,7 +38,7 @@ class AuthHeader extends StatelessWidget {
           child: Text(
             subtitle,
             textAlign: TextAlign.center,
-            style: Theme.of(context).textTheme.bodyMedium
+            style: Theme.of(context).textTheme.bodySmall
           ),
         ),
       ],

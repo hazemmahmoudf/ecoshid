@@ -89,10 +89,7 @@ class MonthlyPlanCard extends StatelessWidget {
               },
               child: Text(
                 'View Details',
-                style: Theme.of(context).textTheme.labelMedium?.copyWith(
-                  fontSize: 14.sp,
-                  fontWeight: FontWeight.w600,
-                ),
+                style: Theme.of(context).textTheme.labelMedium
               ),
             ),
           ],

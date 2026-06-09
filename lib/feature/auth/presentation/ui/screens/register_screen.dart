@@ -53,8 +53,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
     return AppBackground(
       child: Scaffold(
         backgroundColor: Colors.transparent,
-        extendBody: true,
-        resizeToAvoidBottomInset: true,
+        extendBody: false,
+        resizeToAvoidBottomInset: false,
         body: SafeArea(
           child: Stack(
             children: [
@@ -137,7 +137,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     },
                     child: Text(
                       "Signup",
-                      style: Theme.of(context).textTheme.labelMedium
+                      style: Theme.of(context).textTheme.labelLarge
                     ),
                   ),
                   if (apiErrorMessage != null) ...[
