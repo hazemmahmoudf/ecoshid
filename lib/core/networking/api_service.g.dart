@@ -12,7 +12,7 @@ part of 'api_service.dart';
 
 class _ApiService implements ApiService {
   _ApiService(this._dio, {this.baseUrl, this.errorLogger}) {
-    baseUrl ??= 'https://ecoshid-apis-production-414f.up.railway.app/api/';
+    baseUrl ??= 'https://ecoshid-apis-production-065f.up.railway.app/api/';
   }
 
   final Dio _dio;

@@ -1,6 +1,6 @@
 class ApiConstants {
   static const String apiBaseUrl =
-      "https://ecoshid-apis-production-414f.up.railway.app/api/";
+      "https://ecoshid-apis-production-065f.up.railway.app/api/";
   static const String login = "auth/login";
   static const String signup = "auth/signup";
   static const String forgetPassword = "auth/forgot-password";
