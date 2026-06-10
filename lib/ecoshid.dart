@@ -25,7 +25,7 @@ class Ecoshid extends StatelessWidget {
               builder: (context, child) {
                 final mediaQuery = MediaQuery.of(context);
 
-                final clampedScale = mediaQuery.textScaler.scale(1).clamp(1.0, 1.1);
+                final clampedScale = mediaQuery.textScaler.scale(1).clamp(1.2, 1.8);
 
                 return MediaQuery(
                   data: mediaQuery.copyWith(

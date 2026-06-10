@@ -20,7 +20,6 @@ class PlanData {
   @JsonKey(name: 'current_cost')
   final double currentCost;
 
-  final double progress;
   final String status;
   final bool isCompleted;
 
@@ -38,7 +37,6 @@ class PlanData {
     required this.maxKwh,
     required this.maxCost,
     required this.currentUsage,
-    required this.progress,
     required this.status,
     required this.isCompleted,
     required this.createdAt,
