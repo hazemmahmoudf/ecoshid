@@ -2,6 +2,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import '../../../../core/helper/fcm_token_helper.dart';
 import '../../../../core/networking/api_result.dart';
 import '../../../../core/networking/secure_storage_service.dart';
 import '../../data/model/register_request_body.dart';
@@ -80,6 +81,12 @@ class RegisterCubit extends Cubit<RegisterState> {
           final prefs = await SharedPreferences.getInstance();
           await prefs.setString('role', role);
         }
+
+        // Register FCM token (works whether permission granted or denied)
+        await FcmTokenHelper.registerFcmToken();
+
+        // Sync notification state with backend based on OS permission
+        await FcmTokenHelper.syncNotificationStateWithBackend();
 
         emit(RegisterState.success(authResponse));
       },

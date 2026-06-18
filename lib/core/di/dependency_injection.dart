@@ -41,6 +41,7 @@ import '../../feature/device_form/data/repos/device_form_repo.dart';
 import '../../feature/device_form/logic/device_form/device_form_cubit.dart';
 import '../../feature/home/data/repos/home_repo.dart';
 import '../../feature/home/logic/home/home_cubit.dart';
+import '../../feature/notification/data/repos/notification_repo.dart';
 import '../../feature/plan/data/repos/plan_repo.dart';
 import '../../feature/plan/logic/add_plan/add_plan_cubit.dart';
 import '../../feature/plan/logic/edit_plan/edit_plan_cubit.dart';
@@ -144,6 +145,12 @@ Future<void> setupGetIt() async {
   getIt.registerFactory<WeeklyConsumptionCubit>(() => WeeklyConsumptionCubit(getIt()));
   getIt.registerFactory<MonthlyConsumptionCubit>(() => MonthlyConsumptionCubit(getIt()));
   getIt.registerFactory<YearlyConsumptionCubit>(() => YearlyConsumptionCubit(getIt()));
+
+  // Notifications
+  getIt.registerLazySingleton<NotificationRepo>(
+    () => NotificationRepo(getIt()),
+  );
+  //getIt.registerFactory<NotificationCubit>(() => NotificationCubit(getIt()));
 
 
 }

@@ -3,6 +3,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import '../../../../core/helper/fcm_token_helper.dart';
 import '../../../../core/networking/api_result.dart';
 import '../../../../core/networking/secure_storage_service.dart';
 import '../../data/model/login_request_body.dart';
@@ -40,6 +41,13 @@ class AuthCubit extends Cubit<AuthState> {
           final prefs = await SharedPreferences.getInstance();
           await prefs.setString('role', role);
         }
+        
+        // Register FCM token (works whether permission granted or denied)
+        await FcmTokenHelper.registerFcmToken();
+
+        // Sync notification state with backend based on OS permission
+        await FcmTokenHelper.syncNotificationStateWithBackend();
+
         if (!isClosed) {
           emit(AuthState.success(role));
         }

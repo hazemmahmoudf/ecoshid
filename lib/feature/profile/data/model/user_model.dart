@@ -29,9 +29,9 @@ class UserModel {
 
   @JsonKey(name: '__v')
   final int? v;
-
   final DateTime? passwordChangedAt;
-
+  final bool? notificationEnabled;
+final List<String>?fcmTokens;
   UserModel({
     this.id,
     this.name,
@@ -47,6 +47,8 @@ class UserModel {
     this.updatedAt,
     this.v,
     this.passwordChangedAt,
+    this.notificationEnabled,
+    this.fcmTokens,
   });
 
   factory UserModel.fromJson(Map<String, dynamic> json) =>
@@ -69,6 +71,8 @@ class UserModel {
     DateTime? updatedAt,
     int? v,
     DateTime? passwordChangedAt,
+    bool? notificationEnabled,
+    List<String>? fcmTokens,
   }) {
     return UserModel(
       id: id ?? this.id,
@@ -85,6 +89,8 @@ class UserModel {
       updatedAt: updatedAt ?? this.updatedAt,
       v: v ?? this.v,
       passwordChangedAt: passwordChangedAt ?? this.passwordChangedAt,
+      notificationEnabled: notificationEnabled ?? this.notificationEnabled,
+      fcmTokens: fcmTokens ?? this.fcmTokens,
     );
   }
 }

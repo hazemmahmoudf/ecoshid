@@ -1,3 +1,5 @@
+// ignore_for_file: use_build_context_synchronously
+
 import 'package:ecoshid/core/constants/app_colors.dart';
 import 'package:ecoshid/core/routing/routes.dart';
 import 'package:ecoshid/core/utils/validators.dart';
@@ -9,15 +11,27 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
+import '../../../../../core/helper/notification_service.dart';
 import '../../../../../core/widgets/app_text_field.dart';
 import '../../../../../core/widgets/error_text.dart';
 import '../../../data/model/login_request_body.dart';
 import '../../../logic/login_cubit/auth_cubit.dart';
 import '../../../logic/login_cubit/auth_state.dart';
 
-class LoginForm extends StatelessWidget {
+// Request notification permissions and register token after login
+Future<void> _requestNotificationPermissions() async {
+  final notificationService = NotificationService();
+  await notificationService.requestPermissionsAndRegisterToken();
+}
+
+class LoginForm extends StatefulWidget {
   const LoginForm({super.key});
 
+  @override
+  State<LoginForm> createState() => _LoginFormState();
+}
+
+class _LoginFormState extends State<LoginForm> {
   @override
   Widget build(BuildContext context) {
     final cubit = context.read<AuthCubit>();
@@ -41,14 +55,22 @@ class LoginForm extends StatelessWidget {
     });
 
     return BlocListener<AuthCubit, AuthState>(
-      listener: (context, state) {
+      listener: (context, state) async {
         state.maybeWhen(
-          success: (role) {
-            CustomSnackBar.showSuccess(context, "Welcome back! Login successful 🎉");
+          success: (role) async {
+            CustomSnackBar.showSuccess(
+              context,
+              "Welcome back! Login successful 🎉",
+            );
+            // Request notification permissions and register FCM token after successful login
+            await _requestNotificationPermissions();
+            // Small delay to ensure permission dialog has time to show
+            await Future.delayed(const Duration(milliseconds: 500));
+
             // Redirect to MainLayout
             if (role != 'admin') {
               context.pushReplacement(
-               Routes.mainLayout,
+                Routes.mainLayout,
                 extra: {'initialIndex': 0, 'fromLogin': true},
               );
             } else if (role == 'admin') {
@@ -122,7 +144,7 @@ class LoginForm extends StatelessWidget {
                   },
                   child: Text(
                     "Sign in",
-                      style: Theme.of(context).textTheme.labelLarge
+                    style: Theme.of(context).textTheme.labelLarge,
                   ),
                 );
               },

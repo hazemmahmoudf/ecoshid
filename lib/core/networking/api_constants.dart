@@ -61,8 +61,12 @@ class ApiConstants {
   static const String yearConsumption = "reports/yearly";
   static const String topDevices = "reports/top-devices";
 
-
-
+//notifications
+  static const String registerToken = "notifications/register-token";
+  static const String myNotifications = "notifications/my-notifications";
+  static const String markAsRead = "notifications/{id}/mark-as-read";
+  static const String toggleNotifications =
+      "notifications/toggle-notifications";
 }
 
 class ApiErrors {

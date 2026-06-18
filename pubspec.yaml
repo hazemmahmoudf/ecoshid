@@ -52,6 +52,9 @@ dependencies:
   flutter_markdown: ^0.7.7+1
   toastification: ^2.3.0
   syncfusion_flutter_gauges: ^32.2.7
+  firebase_core: ^4.10.0
+  firebase_messaging: ^16.3.0
+  flutter_local_notifications: ^22.0.1
 
 dev_dependencies:
   flutter_test:

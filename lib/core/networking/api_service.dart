@@ -33,6 +33,11 @@ import '../../feature/device_form/data/models/add_device_response.dart';
 import '../../feature/device_form/data/models/update_device_request.dart';
 import '../../feature/device_form/data/models/update_device_response.dart';
 import '../../feature/home/data/models/dashboard_response.dart';
+import '../../feature/notification/data/models/mark_read_response_body.dart';
+import '../../feature/notification/data/models/notifications_response_body.dart';
+import '../../feature/notification/data/models/register_token_request_body.dart';
+import '../../feature/notification/data/models/register_token_response_body.dart';
+import '../../feature/notification/data/models/toggle_notifications_response.dart';
 import '../../feature/plan/data/models/all_plans_response.dart';
 import '../../feature/plan/data/models/current_plan_response.dart';
 import '../../feature/plan/data/models/plan_response.dart';
@@ -199,4 +204,24 @@ abstract class ApiService {
 
   @GET(ApiConstants.topDevices)
   Future<TopDevicesResponse> getTopDevices(@Query('year') int year, @Query('month') int month);
+
+  
+  // ================= NOTIFICATIONS =================
+
+  @POST(ApiConstants.registerToken)
+  Future<RegisterTokenResponseBody> registerToken(
+    @Body() RegisterTokenRequestBody requestBody,
+  );
+
+  @GET(ApiConstants.myNotifications)
+  Future<NotificationsResponseBody> getMyNotifications();
+
+  @PUT(ApiConstants.markAsRead)
+  Future<MarkReadResponseBody> markNotificationAsRead(
+    @Path("id") String notificationId,
+  );
+
+  @PUT(ApiConstants.toggleNotifications)
+  Future<ToggleNotificationsResponse> toggleNotifications();
+
 }
