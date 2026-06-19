@@ -2,6 +2,7 @@
 
 import 'package:json_annotation/json_annotation.dart';
 
+import '../../../notification/data/models/fcm_tokens_model.dart';
 import 'badge_model.dart';
 
 part 'user_model.g.dart';
@@ -10,7 +11,6 @@ part 'user_model.g.dart';
 class UserModel {
   @JsonKey(name: '_id')
   final String? id;
-
   final String? name;
   final String? username;
   final String? email;
@@ -29,9 +29,11 @@ class UserModel {
 
   @JsonKey(name: '__v')
   final int? v;
+
   final DateTime? passwordChangedAt;
   final bool? notificationEnabled;
-final List<String>?fcmTokens;
+  final List<FcmTokenModel>? fcmTokens;
+  
   UserModel({
     this.id,
     this.name,
@@ -72,7 +74,7 @@ final List<String>?fcmTokens;
     int? v,
     DateTime? passwordChangedAt,
     bool? notificationEnabled,
-    List<String>? fcmTokens,
+    List<FcmTokenModel>? fcmTokens,
   }) {
     return UserModel(
       id: id ?? this.id,

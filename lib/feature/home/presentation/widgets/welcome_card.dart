@@ -73,7 +73,7 @@ class WelcomeCard extends StatelessWidget {
           width: 22,
           height: 22,
           onTap: () {
-            context.push(Routes.notification);
+            context.push(Routes.notifications);
             HapticFeedback.mediumImpact();
           },
         ),

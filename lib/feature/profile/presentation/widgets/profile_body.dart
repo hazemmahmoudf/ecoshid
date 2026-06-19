@@ -1,4 +1,4 @@
-// ignore_for_file: deprecated_member_use, use_build_context_synchronously, curly_braces_in_flow_control_structures
+// ignore_for_file: deprecated_member_use, use_build_context_synchronously, curly_braces_in_flow_control_structures, non_constant_identifier_names, strict_top_level_inference
 
 import 'package:ecoshid/core/widgets/custom_loader.dart';
 import 'package:ecoshid/feature/profile/presentation/widgets/user_badges_section.dart';
@@ -13,6 +13,7 @@ import '../../../../../core/networking/api_result.dart';
 import '../../../../../core/widgets/custom_app_bar.dart';
 import '../../../../../core/widgets/custom_snackbar.dart';
 import '../../../../../core/widgets/show_confirm_dialog.dart';
+import '../../../../core/helper/functions/notification_permission.dart';
 import '../../../../core/routing/routes.dart';
 import '../../../auth/logic/login_cubit/auth_cubit.dart';
 import '../../../auth/logic/login_cubit/auth_state.dart';
@@ -32,6 +33,8 @@ class ProfileBody extends StatefulWidget {
 }
 
 class _ProfileBodyState extends State<ProfileBody> {
+  get CustomSnackbar => null;
+
   @override
   void initState() {
     super.initState();
@@ -95,6 +98,10 @@ class _ProfileBodyState extends State<ProfileBody> {
                 SizedBox(height: 18.h),
                 BlocBuilder<ProfileCubit, ProfileState>(
                   builder: (context, state) {
+                    final notificationEnabled = state.maybeWhen(
+                  success: (data) => data.data?.notificationEnabled ?? false,
+                  orElse: () => false,
+                );
                     return SettingsSection(
                       items: [
                         TileRowModel(
@@ -164,9 +171,90 @@ class _ProfileBodyState extends State<ProfileBody> {
                           label: 'Notifications',
                           iconRight: AppIcons.notification,
                           isToggle: true,
+                          toggleValue: notificationEnabled,
                           actionType: TileActionType.toggle,
-                          onToggle: (value) async {},
-                        ),
+   onToggle: (value) async {
+                        final profileCubit = context.read<ProfileCubit>();
+                        final isEnabling = !notificationEnabled;
+
+                        // If user is trying to ENABLE notifications, check/request permission
+                        if (isEnabling) {
+                          // Check current permission status
+                          var permissionStatus =
+                              await NotificationPermissionHelper.checkPermissionStatus();
+
+                          // If not granted, request permission
+                          if (permissionStatus !=
+                              NotificationPermissionStatus.granted) {
+                            permissionStatus =
+                                await NotificationPermissionHelper.requestPermission();
+
+                            // If still not granted after request, show settings dialog
+                            if (permissionStatus !=
+                                NotificationPermissionStatus.granted) {
+                              if (!context.mounted) return;
+
+                              // Show snackbar indicating permission is required
+                              CustomSnackbar.showError(
+                                context,
+                                'Notification permission is required',
+                              );
+
+                              // Show settings dialog
+                              await NotificationPermissionHelper.showSettingsDialog(
+                                context,
+                              );
+
+                              // Don't call the API or update state - just return
+                              return;
+                            }
+                          }
+
+                          // Permission granted, proceed with toggle
+                          final result = await profileCubit.toggleNotifications(
+                            isEnabling: true,
+                            permissionStatus: permissionStatus,
+                          );
+
+                          if (!context.mounted) return;
+
+                          result.when(
+                            success: (message) {
+                              CustomSnackbar.showSuccess(context, message);
+                            },
+                            failure: (error) {
+                              CustomSnackbar.showError(
+                                context,
+                                error.apiErrorModel.message ??
+                                    'Failed to toggle notifications',
+                              );
+                            },
+                          );
+                        } else {
+                          // User is DISABLING notifications, no permission check needed
+                          final result = await profileCubit.toggleNotifications(
+                            isEnabling: false,
+                            permissionStatus:
+                                NotificationPermissionStatus.granted,
+                          );
+
+                          if (!context.mounted) return;
+
+                          result.when(
+                            success: (message) {
+                              CustomSnackbar.showSuccess(context, message);
+                            },
+                            failure: (error) {
+                              CustomSnackbar.showError(
+                                context,
+                                error.apiErrorModel.message ??
+                                    'Failed to toggle notifications',
+                              );
+                            },
+                          );
+                        }
+                      },
+                                           ),
                         TileRowModel(
                           label: 'Privacy Policy',
                           iconRight: AppIcons.privacy3,

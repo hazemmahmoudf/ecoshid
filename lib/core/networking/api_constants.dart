@@ -66,7 +66,7 @@ class ApiConstants {
   static const String myNotifications = "notifications/my-notifications";
   static const String markAsRead = "notifications/{id}/mark-as-read";
   static const String toggleNotifications =
-      "notifications/toggle-notifications";
+      "notifications/toggle";
 }
 
 class ApiErrors {

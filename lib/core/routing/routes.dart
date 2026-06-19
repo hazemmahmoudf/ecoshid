@@ -18,7 +18,7 @@ class Routes {
   static const String searchForSensors = '/searchForSensors';
   static const String connecting = '/connecting';
   static const String addedDevice = '/addedDevice';
-  static const String notification = '/notification';
+  static const String notifications = '/notifications';
   static const String adminHome = '/adminHome';
   static const String adminCategories = '/adminCategories';
   static const String addCategories = '/addCategories';

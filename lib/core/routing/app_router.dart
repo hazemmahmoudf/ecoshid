@@ -50,6 +50,8 @@ import '../../feature/device_form/presentation/screens/added_device_screen.dart'
 import '../../feature/device_form/presentation/screens/connecting_screen.dart';
 import '../../feature/device_form/presentation/screens/device_form_screen.dart';
 import '../../feature/device_form/presentation/screens/search_for_sensors_screen.dart';
+import '../../feature/notification/logic/notification_cubit.dart';
+import '../../feature/notification/presentation/ui/notification_screen.dart';
 import '../../feature/onboarding/presentation/cubit/onboard_cubit.dart';
 import '../../feature/onboarding/presentation/ui/onboarding_screen.dart';
 
@@ -63,7 +65,6 @@ import '../../feature/profile/presentation/screens/change_password_screen.dart';
 import '../../feature/profile/presentation/screens/edit_profile_screen.dart';
 import '../../feature/splash/presentation/ui/splash_screen.dart';
 import '../../feature/plan/presentation/screens/add_plan_screen.dart';
-import '../../feature/notification/presentation/ui/notification_screen.dart';
 import '../widgets/main_layout.dart';
 
 abstract class AppRouter {
@@ -292,14 +293,19 @@ abstract class AppRouter {
               transitionsBuilder: customNavigateAnimation,
             ),
           ),
+          
           GoRoute(
-            path: Routes.notification,
+            path: Routes.notifications,
             pageBuilder: (context, state) => CustomTransitionPage(
               key: state.pageKey,
-              child: const NotificationScreen(),
-              transitionsBuilder: customNavigateAnimation,
+                child: BlocProvider(
+                  create: (_) => getIt<NotificationCubit>(),
+                  child: const NotificationScreen(),
+                ),
+                transitionsBuilder: customNavigateAnimation,
+              ),
             ),
-          ),
+          
           GoRoute(
             path: Routes.adminHome,
             pageBuilder: (context, state) => CustomTransitionPage(

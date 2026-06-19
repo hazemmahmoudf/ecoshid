@@ -31,6 +31,10 @@ UserModel _$UserModelFromJson(Map<String, dynamic> json) => UserModel(
   passwordChangedAt: json['passwordChangedAt'] == null
       ? null
       : DateTime.parse(json['passwordChangedAt'] as String),
+  notificationEnabled: json['notificationEnabled'] as bool?,
+  fcmTokens: (json['fcmTokens'] as List<dynamic>?)
+      ?.map((e) => FcmTokenModel.fromJson(e as Map<String, dynamic>))
+      .toList(),
 );
 
 Map<String, dynamic> _$UserModelToJson(UserModel instance) => <String, dynamic>{
@@ -48,4 +52,6 @@ Map<String, dynamic> _$UserModelToJson(UserModel instance) => <String, dynamic>{
   'updatedAt': instance.updatedAt?.toIso8601String(),
   '__v': instance.v,
   'passwordChangedAt': instance.passwordChangedAt?.toIso8601String(),
+  'notificationEnabled': instance.notificationEnabled,
+  'fcmTokens': instance.fcmTokens,
 };

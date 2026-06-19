@@ -1,5 +1,7 @@
 import 'package:json_annotation/json_annotation.dart';
 
+import '../../../notification/data/models/fcm_tokens_model.dart';
+
 part 'user.g.dart';
 
 @JsonSerializable()
@@ -26,6 +28,9 @@ class User {
   @JsonKey(name: '__v')
   final int? v;
 
+  final bool? notificationEnabled;
+final List<FcmTokenModel>?fcmTokens;
+
   User({
     this.name,
     this.username,
@@ -40,6 +45,8 @@ class User {
     this.createdAt,
     this.updatedAt,
     this.v,
+    this.notificationEnabled,
+    this.fcmTokens,
   });
 
   factory User.fromJson(Map<String, dynamic> json) =>

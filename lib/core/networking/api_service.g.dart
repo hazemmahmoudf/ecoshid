@@ -1338,7 +1338,7 @@ class _ApiService implements ApiService {
       Options(method: 'PUT', headers: _headers, extra: _extra)
           .compose(
             _dio.options,
-            'notifications/toggle-notifications',
+            'notifications/toggle',
             queryParameters: queryParameters,
             data: _data,
           )

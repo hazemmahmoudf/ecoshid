@@ -20,6 +20,10 @@ User _$UserFromJson(Map<String, dynamic> json) => User(
   createdAt: json['createdAt'] as String?,
   updatedAt: json['updatedAt'] as String?,
   v: (json['__v'] as num?)?.toInt(),
+  notificationEnabled: json['notificationEnabled'] as bool?,
+  fcmTokens: (json['fcmTokens'] as List<dynamic>?)
+      ?.map((e) => FcmTokenModel.fromJson(e as Map<String, dynamic>))
+      .toList(),
 );
 
 Map<String, dynamic> _$UserToJson(User instance) => <String, dynamic>{
@@ -36,4 +40,6 @@ Map<String, dynamic> _$UserToJson(User instance) => <String, dynamic>{
   'createdAt': instance.createdAt,
   'updatedAt': instance.updatedAt,
   '__v': instance.v,
+  'notificationEnabled': instance.notificationEnabled,
+  'fcmTokens': instance.fcmTokens,
 };

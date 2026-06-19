@@ -1,14 +1,13 @@
 {
   "project_info": {
-    "project_number": "624103429256",
-    "firebase_url": "https://ecoshid-328fd-default-rtdb.firebaseio.com",
-    "project_id": "ecoshid-328fd",
-    "storage_bucket": "ecoshid-328fd.firebasestorage.app"
+    "project_number": "840010788462",
+    "project_id": "ecoshid-3b22c",
+    "storage_bucket": "ecoshid-3b22c.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:624103429256:android:a9118d3179aa6cfae9bb3d",
+        "mobilesdk_app_id": "1:840010788462:android:8237c2f4abef6e6c69c07f",
         "android_client_info": {
           "package_name": "com.example.ecoshid"
         }
@@ -16,7 +15,7 @@
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyB6X8mn7OXx9EuXb4Y7K7rnCQEhdze0XiI"
+          "current_key": "AIzaSyCWLB5HmWuqifJsRW7lMvaV3FuVS2fPg6c"
         }
       ],
       "services": {

@@ -1,82 +1,89 @@
 import 'package:flutter/material.dart';
-import 'package:ecoshid/core/constants/app_colors.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import '../constants/app_colors.dart';
 
-class ToggleSwitch extends StatelessWidget {
+class ToggleSwitch extends StatefulWidget {
   const ToggleSwitch({
     super.key,
     this.isOn = false,
     this.onChanged,
     this.hasText = true,
-    this.isLoading = false,
   });
 
   final bool isOn;
   final ValueChanged<bool>? onChanged;
   final bool hasText;
-  final bool isLoading;
+
+  @override
+  State<ToggleSwitch> createState() => _ToggleSwitchState();
+}
+
+class _ToggleSwitchState extends State<ToggleSwitch> {
+  late bool _isOn;
+
+  @override
+  void initState() {
+    super.initState();
+    _isOn = widget.isOn;
+  }
+
+  @override
+  void didUpdateWidget(ToggleSwitch oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    // Update internal state when parent passes new value
+    if (oldWidget.isOn != widget.isOn) {
+      setState(() {
+        _isOn = widget.isOn;
+      });
+    }
+  }
+
+  void _toggle() {
+    setState(() {
+      _isOn = !_isOn;
+    });
+    if (widget.onChanged != null) {
+      widget.onChanged!(_isOn);
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
-    final double trackW = 44.r;
-    final double trackH = 24.r;
-    final double thumbSize = 18.r;
-
-    return  Row(
-      mainAxisSize: MainAxisSize.min,
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         GestureDetector(
-          onTap: () {
-            if (onChanged != null && !isLoading) {
-              onChanged!(!isOn);
-            }
-          },
+          onTap: _toggle,
           child: Container(
-            width: trackW,
-            height: trackH,
+            width: 52.w,
+            height: 28.h,
             decoration: BoxDecoration(
-              color: isOn ? AppColors.primaryColor : AppColors.labelsColor,
-              borderRadius: BorderRadius.circular(trackH / 2),
+              color: _isOn ? AppColors.primaryColor : AppColors.labelsColor,
+              borderRadius: BorderRadius.circular(55),
             ),
-            child: AnimatedAlign(
-              duration: const Duration(milliseconds: 200),
-              alignment: isOn ? Alignment.centerRight : Alignment.centerLeft,
+            child: Align(
+              alignment: _isOn ? Alignment.centerRight : Alignment.centerLeft,
               child: Padding(
-                padding: EdgeInsets.symmetric(horizontal: 3.w),
+                padding: EdgeInsets.symmetric(horizontal: 4.w),
                 child: Container(
-                  width: thumbSize,
-                  height: thumbSize,
-                  decoration: const BoxDecoration(
-                    shape: BoxShape.circle,
+                  width: 22.w,
+                  height: 22.h,
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(30.r),
                     color: Colors.white,
                   ),
-                  child: isLoading
-                      ? Center(
-                    child: SizedBox(
-                      width: 10.w,
-                      height: 10.w,
-                      child: CircularProgressIndicator(
-                        strokeWidth: 1.5,
-                        color: isOn
-                            ? AppColors.primaryColor
-                            : AppColors.labelsColor,
-                      ),
-                    ),
-                  )
-                      : null,
                 ),
               ),
             ),
           ),
         ),
-
-        if (hasText) ...[
-          Spacer(),
+        if (widget.hasText) ...[
           Text(
-            isOn ? "ON" : "OFF",
-            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-              color: isOn ? AppColors.orangeColor : AppColors.labelsColor,
+            _isOn ? 'ON' : 'OFF',
+            style: Theme.of(context).textTheme.bodySmall?.copyWith(
+              color: _isOn
+                ? AppColors.orangeColor : AppColors.labelsColor,
               fontWeight: FontWeight.w800,
             ),
           ),

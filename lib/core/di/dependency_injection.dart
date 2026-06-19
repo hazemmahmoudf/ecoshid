@@ -42,6 +42,7 @@ import '../../feature/device_form/logic/device_form/device_form_cubit.dart';
 import '../../feature/home/data/repos/home_repo.dart';
 import '../../feature/home/logic/home/home_cubit.dart';
 import '../../feature/notification/data/repos/notification_repo.dart';
+import '../../feature/notification/logic/notification_cubit.dart';
 import '../../feature/plan/data/repos/plan_repo.dart';
 import '../../feature/plan/logic/add_plan/add_plan_cubit.dart';
 import '../../feature/plan/logic/edit_plan/edit_plan_cubit.dart';
@@ -150,7 +151,7 @@ Future<void> setupGetIt() async {
   getIt.registerLazySingleton<NotificationRepo>(
     () => NotificationRepo(getIt()),
   );
-  //getIt.registerFactory<NotificationCubit>(() => NotificationCubit(getIt()));
+  getIt.registerFactory<NotificationCubit>(() => NotificationCubit(getIt()));
 
 
 }
