@@ -67,6 +67,7 @@ class DailyConsumptionCard extends StatelessWidget {
                   child: ValueDisplayWidget(
                     iconName: AppIcons.power,
                     label: 'Consumption',
+                      isWhiteIcon: true,
                     value: '$formattedTotal kWh',
                     isConsumption: true,
                     consumption: '$formattedCost EGP',

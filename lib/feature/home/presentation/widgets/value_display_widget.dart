@@ -24,35 +24,33 @@ class ValueDisplayWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
+      crossAxisAlignment: CrossAxisAlignment.center,
       children: [
         Container(
           height: 42.h,
           alignment: Alignment.center,
           child: SvgPicture.asset(
             iconName,
-            width: 22.w,
-            height: 22.h,
+            width: 25.w,
+            height: 25.h,
             colorFilter: ColorFilter.mode(
               isWhiteIcon ? AppColors.secondaryColor:Colors.transparent,BlendMode.srcIn,
             )
           ),
         ),
 
-        SizedBox(width: 10.w),
-
         Expanded(
           child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.center,
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Text(
-                label,
+                "$label:",
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: Theme.of(
                   context,
-                ).textTheme.bodySmall,
+                ).textTheme.bodyMedium,
               ),
 
               SizedBox(height: 4.h),

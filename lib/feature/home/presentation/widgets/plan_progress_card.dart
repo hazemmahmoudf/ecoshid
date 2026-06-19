@@ -37,13 +37,13 @@ class PlanProgressCard extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                _buildInfo(context, label: 'Limit', value: '$formattedLimit kWh'),
+                _buildInfo(context, label: '   Limit:', value: '$formattedLimit kWh'),
 
                 SizedBox(height: 12.h),
 
                 _buildInfo(
                   context,
-                  label: 'Used',
+                  label: 'Used:',
                   value: '$formattedUsed kWh',
                   subValue: '$formattedCost EGP',
                   isHighlighted: true,
@@ -51,7 +51,7 @@ class PlanProgressCard extends StatelessWidget {
 
                 SizedBox(height: 12.h),
 
-                _buildInfo(context, label: 'Remaining', value: '$formattedRemaining kWh'),
+                _buildInfo(context, label: 'Remaining:', value: '$formattedRemaining kWh'),
               ],
             ),
           ),
@@ -61,7 +61,7 @@ class PlanProgressCard extends StatelessWidget {
           PresentIndicator(
             percent: percentageUsed.toDouble().clamp(0.0, 1.0),
 
-            label: 'Used',
+            label: 'Used:',
             value: '$percentageDisplay%',
           ),
         ],
@@ -77,7 +77,7 @@ class PlanProgressCard extends StatelessWidget {
     bool isHighlighted = false,
   }) {
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+      crossAxisAlignment: CrossAxisAlignment.center,
       children: [
         Text(
           label,

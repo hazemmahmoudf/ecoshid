@@ -53,7 +53,7 @@ class MonthlyPlanCard extends StatelessWidget {
           else ...[
             // HEADER
             Text(
-              'Monthly Plan • ${DataConstants.months[DateTime.now().month - 1]} ${DateTime.now().year}',
+              'Monthly Plan - ${DataConstants.months[DateTime.now().month - 1]} ${DateTime.now().year}',
               textAlign: TextAlign.center,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
