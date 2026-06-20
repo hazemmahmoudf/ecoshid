@@ -1,5 +1,5 @@
+import 'package:ecoshid/feature/notification/data/models/notification_data.dart';
 import 'package:json_annotation/json_annotation.dart';
-import 'notification_model.dart';
 
 part 'notifications_response_body.g.dart';
 
@@ -7,12 +7,14 @@ part 'notifications_response_body.g.dart';
 class NotificationsResponseBody {
   final String? status;
   final String? message;
-  final List<NotificationModel>? data;
+  final NotificationsData? data;
 
-  NotificationsResponseBody({this.status, this.message, this.data});
+  NotificationsResponseBody({
+    this.status,
+    this.message,
+    this.data,
+  });
 
   factory NotificationsResponseBody.fromJson(Map<String, dynamic> json) =>
       _$NotificationsResponseBodyFromJson(json);
-
-  Map<String, dynamic> toJson() => _$NotificationsResponseBodyToJson(this);
 }

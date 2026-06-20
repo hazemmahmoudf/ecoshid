@@ -6,11 +6,13 @@ part 'notification_model.g.dart';
 class NotificationModel {
   @JsonKey(name: '_id')
   final String? id;
+
   final String? userId;
   final String? type;
   final String? title;
   final String? body;
   final bool? isRead;
+
   final String? sentAt;
   final String? createdAt;
   final String? updatedAt;
@@ -27,8 +29,22 @@ class NotificationModel {
     this.updatedAt,
   });
 
+NotificationModel copyWith({
+  bool? isRead,
+}) {
+  return NotificationModel(
+    id: id,
+    userId: userId,
+    type: type,
+    title: title,
+    body: body,
+    isRead: isRead ?? this.isRead,
+    sentAt: sentAt,
+    createdAt: createdAt,
+    updatedAt: updatedAt,
+  );
+}
+
   factory NotificationModel.fromJson(Map<String, dynamic> json) =>
       _$NotificationModelFromJson(json);
-
-  Map<String, dynamic> toJson() => _$NotificationModelToJson(this);
 }

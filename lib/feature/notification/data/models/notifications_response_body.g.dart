@@ -11,9 +11,9 @@ NotificationsResponseBody _$NotificationsResponseBodyFromJson(
 ) => NotificationsResponseBody(
   status: json['status'] as String?,
   message: json['message'] as String?,
-  data: (json['data'] as List<dynamic>?)
-      ?.map((e) => NotificationModel.fromJson(e as Map<String, dynamic>))
-      .toList(),
+  data: json['data'] == null
+      ? null
+      : NotificationsData.fromJson(json['data'] as Map<String, dynamic>),
 );
 
 Map<String, dynamic> _$NotificationsResponseBodyToJson(

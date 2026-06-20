@@ -51,7 +51,7 @@ import '../../feature/device_form/presentation/screens/connecting_screen.dart';
 import '../../feature/device_form/presentation/screens/device_form_screen.dart';
 import '../../feature/device_form/presentation/screens/search_for_sensors_screen.dart';
 import '../../feature/notification/logic/notification_cubit.dart';
-import '../../feature/notification/presentation/ui/notification_screen.dart';
+import '../../feature/notification/presentation/ui/notifications_screen.dart';
 import '../../feature/onboarding/presentation/cubit/onboard_cubit.dart';
 import '../../feature/onboarding/presentation/ui/onboarding_screen.dart';
 
@@ -300,7 +300,7 @@ abstract class AppRouter {
               key: state.pageKey,
                 child: BlocProvider(
                   create: (_) => getIt<NotificationCubit>(),
-                  child: const NotificationScreen(),
+                  child: const NotificationsScreen(),
                 ),
                 transitionsBuilder: customNavigateAnimation,
               ),

@@ -20,7 +20,7 @@ class NotificationCubit extends Cubit<NotificationState> {
 
     result.when(
       success: (data) {
-        emit(NotificationState.success(data.data ?? []));
+        emit(NotificationState.success(data.data?.notifications ?? []));
       },
       failure: (error) {
         emit(
@@ -32,28 +32,25 @@ class NotificationCubit extends Cubit<NotificationState> {
     );
   }
 
-  Future<void> markNotificationAsRead(String notificationId) async {
-    if (isClosed) return;
+Future<void> markNotificationAsRead(String notificationId) async {
+  if (isClosed) return;
 
-    final result = await _repo.markNotificationAsRead(notificationId);
+  state.maybeWhen(
+    success: (notifications) {
+      final updatedNotifications = notifications.map((notification) {
+        if (notification.id == notificationId) {
+          return notification.copyWith(isRead: true);
+        }
+        return notification;
+      }).toList();
 
-    if (isClosed) return;
+      emit(NotificationState.success(updatedNotifications));
+    },
+    orElse: () {},
+  );
 
-    result.when(
-      success: (data) {
-        // Refresh notifications after marking as read
-        getMyNotifications();
-      },
-      failure: (error) {
-        emit(
-          NotificationState.error(
-            error.apiErrorModel.message ?? 'Failed to mark as read',
-          ),
-        );
-      },
-    );
-  }
-
+  await _repo.markNotificationAsRead(notificationId);
+}
   int getUnreadCount() {
     return state.maybeWhen(
       success: (notifications) =>
