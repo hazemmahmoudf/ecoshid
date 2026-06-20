@@ -331,14 +331,14 @@ class NotificationService {
   }) async {
     try {
       const androidDetails = AndroidNotificationDetails(
-        'sportify_channel',
-        'Sportify Notifications',
-        channelDescription: 'Notifications for bookings and updates',
+        'Echoshid_channel',
+        'Echoshid Notifications',
+        channelDescription: 'Notifications for Echoshid app',
         importance: Importance.max,
         priority: Priority.max,
         showWhen: true,
-        icon: '@mipmap/ic_launcher',
-        color: Color(0xFF6C63FF),
+        icon: '@drawable/ic_launcher',
+        color: Color.fromARGB(255, 26, 112, 23),
         playSound: true,
         enableVibration: true,
         fullScreenIntent: true,

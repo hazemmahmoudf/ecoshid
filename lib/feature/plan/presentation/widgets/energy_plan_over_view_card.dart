@@ -105,16 +105,17 @@ class _EnergyPlanOverviewCardState extends State<EnergyPlanOverviewCard> {
             ),
             Gap(24.h),
             Row(
-              mainAxisAlignment: MainAxisAlignment.spaceAround,
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.center,
               children: [
                 Expanded(
-                  child: LabelValueColumn(label: 'Limit', value: '${maxKwh.toStringAsFixed(0)} kWh'),
+                  child: LabelValueColumn(label: 'Limit', value: '${maxKwh.toStringAsFixed(0)} '),
                 ),
                 Expanded(
-                  child: LabelValueColumn(label: 'Used', value: '${currentUsage.toStringAsFixed(2)} kWh'),
+                  child: LabelValueColumn(label: 'Used', value: '${currentUsage.toStringAsFixed(2)} '),
                 ),
                 Expanded(
-                  child: LabelValueColumn(label: 'Remaining', value: '${remainingKwh.toStringAsFixed(2)} kWh'),
+                  child: LabelValueColumn(label: 'Remaining', value: '${remainingKwh.toStringAsFixed(2)} '),
                 ),
               ],
             ),

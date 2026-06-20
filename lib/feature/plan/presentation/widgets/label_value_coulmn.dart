@@ -19,6 +19,8 @@ class LabelValueColumn extends StatelessWidget {
         )),
         SizedBox(height: 6.h,),
         Text(value, style: Theme.of(context).textTheme.titleMedium),
+        Text('kWh', style: Theme.of(context).textTheme.titleMedium),
+
       ],
     );
   }
