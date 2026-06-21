@@ -41,48 +41,51 @@ class DefaultFirebaseOptions {
   }
 
   static const FirebaseOptions web = FirebaseOptions(
-    apiKey: 'AIzaSyDYmcHb00xGY0WMOZ03ofUrFxhF7Qir-rQ',
-    appId: '1:840010788462:web:0d9f434ec7033b9769c07f',
-    messagingSenderId: '840010788462',
-    projectId: 'ecoshid-3b22c',
-    authDomain: 'ecoshid-3b22c.firebaseapp.com',
-    storageBucket: 'ecoshid-3b22c.firebasestorage.app',
-    measurementId: 'G-R5MY5F9NGF',
+    apiKey: 'AIzaSyADFXd6TwkXpSe2nVB5kVeI7td7uzMqkGA',
+    appId: '1:624103429256:web:d9f20611bededdc4e9bb3d',
+    messagingSenderId: '624103429256',
+    projectId: 'ecoshid-328fd',
+    authDomain: 'ecoshid-328fd.firebaseapp.com',
+    databaseURL: 'https://ecoshid-328fd-default-rtdb.firebaseio.com',
+    storageBucket: 'ecoshid-328fd.firebasestorage.app',
+    measurementId: 'G-T18TTWGC96',
   );
 
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'AIzaSyCWLB5HmWuqifJsRW7lMvaV3FuVS2fPg6c',
-    appId: '1:840010788462:android:8237c2f4abef6e6c69c07f',
-    messagingSenderId: '840010788462',
-    projectId: 'ecoshid-3b22c',
-    storageBucket: 'ecoshid-3b22c.firebasestorage.app',
+    apiKey: 'AIzaSyB6X8mn7OXx9EuXb4Y7K7rnCQEhdze0XiI',
+    appId: '1:624103429256:android:a9118d3179aa6cfae9bb3d',
+    messagingSenderId: '624103429256',
+    projectId: 'ecoshid-328fd',
+    databaseURL: 'https://ecoshid-328fd-default-rtdb.firebaseio.com',
+    storageBucket: 'ecoshid-328fd.firebasestorage.app',
   );
-
   static const FirebaseOptions ios = FirebaseOptions(
-    apiKey: 'AIzaSyBc0rBt1QkaszUXIRzXSiRXneGi28YN_XI',
-    appId: '1:840010788462:ios:9aca1d8d7003d8f969c07f',
-    messagingSenderId: '840010788462',
-    projectId: 'ecoshid-3b22c',
-    storageBucket: 'ecoshid-3b22c.firebasestorage.app',
+    apiKey: 'AIzaSyDh7LXFVH-_uk81C_IjycnLZrLjaX3RARw',
+    appId: '1:624103429256:ios:3d866cc9cd31b7afe9bb3d',
+    messagingSenderId: '624103429256',
+    projectId: 'ecoshid-328fd',
+    databaseURL: 'https://ecoshid-328fd-default-rtdb.firebaseio.com',
+    storageBucket: 'ecoshid-328fd.firebasestorage.app',
     iosBundleId: 'com.example.ecoshid',
   );
-
   static const FirebaseOptions macos = FirebaseOptions(
-    apiKey: 'AIzaSyBc0rBt1QkaszUXIRzXSiRXneGi28YN_XI',
-    appId: '1:840010788462:ios:9aca1d8d7003d8f969c07f',
-    messagingSenderId: '840010788462',
-    projectId: 'ecoshid-3b22c',
-    storageBucket: 'ecoshid-3b22c.firebasestorage.app',
+    apiKey: 'AIzaSyDh7LXFVH-_uk81C_IjycnLZrLjaX3RARw',
+    appId: '1:624103429256:ios:3d866cc9cd31b7afe9bb3d',
+    messagingSenderId: '624103429256',
+    projectId: 'ecoshid-328fd',
+    databaseURL: 'https://ecoshid-328fd-default-rtdb.firebaseio.com',
+    storageBucket: 'ecoshid-328fd.firebasestorage.app',
     iosBundleId: 'com.example.ecoshid',
   );
 
   static const FirebaseOptions windows = FirebaseOptions(
-    apiKey: 'AIzaSyDYmcHb00xGY0WMOZ03ofUrFxhF7Qir-rQ',
-    appId: '1:840010788462:web:8794c5ff057be56969c07f',
-    messagingSenderId: '840010788462',
-    projectId: 'ecoshid-3b22c',
-    authDomain: 'ecoshid-3b22c.firebaseapp.com',
-    storageBucket: 'ecoshid-3b22c.firebasestorage.app',
-    measurementId: 'G-T92TMYHVXX',
+    apiKey: 'AIzaSyADFXd6TwkXpSe2nVB5kVeI7td7uzMqkGA',
+    appId: '1:624103429256:web:f621504291f3aca6e9bb3d',
+    messagingSenderId: '624103429256',
+    projectId: 'ecoshid-328fd',
+    authDomain: 'ecoshid-328fd.firebaseapp.com',
+    databaseURL: 'https://ecoshid-328fd-default-rtdb.firebaseio.com',
+    storageBucket: 'ecoshid-328fd.firebasestorage.app',
+    measurementId: 'G-5QK6XNWVY5',
   );
 }
