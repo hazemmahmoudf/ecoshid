@@ -170,34 +170,47 @@ class CustomBarChart extends StatelessWidget {
             bottomTitles: AxisTitles(
               sideTitles: SideTitles(
                 showTitles: true,
-                reservedSize: 30.sp,
+                reservedSize: 20.sp,
+                interval: 1,
                 getTitlesWidget: (v, m) {
-                  return Padding(
-                    padding: EdgeInsets.only(top: 6.sp),
-                    child: Text(
-                      hasData
-                          ? 'Week ${weeks[v.toInt()].week}'
-                          : 'Week ${v.toInt() + 1}',
-                      style: TextStyle(
-                        color: AppColors.secondaryTextColor,
-                        fontSize: 11.sp,
+                  final index = v.toInt();
+                  final isValidIndex = hasData && index >= 0 && index < weeks.length;
+
+                  return SideTitleWidget(
+                    space: 6.sp,
+                     meta: m,
+                    child: SizedBox(
+                      width: 50.sp,
+                      child: Text(
+                        isValidIndex ? 'Week ${weeks[index].week}' : 'Week ${index + 1}',
+                        textAlign: TextAlign.center,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          color: AppColors.secondaryTextColor,
+                          fontSize: 11.sp,
+                        ),
                       ),
                     ),
                   );
                 },
               ),
             ),
+
             leftTitles: AxisTitles(
               sideTitles: SideTitles(
                 showTitles: true,
                 reservedSize: 42.sp,
+                interval: _getMaxY(weeks) / 4,
                 getTitlesWidget: (v, m) {
                   return Text(
                     '${v.toInt()}K',
                     style: TextStyle(
                       color: AppColors.secondaryTextColor,
-                      fontSize: 10.sp,
+                      fontSize: 9.sp,
                     ),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                   );
                 },
               ),
@@ -242,8 +255,11 @@ class CustomBarChart extends StatelessWidget {
       "Sep",
       "Oct",
       "Nov",
-      "Dec"
+      "Dec",
     ];
+
+    final double maxY = _getMaxY(months);
+    final double interval = (maxY / 2).ceilToDouble();
 
     return RotatedBox(
       quarterTurns: 1,
@@ -251,7 +267,7 @@ class CustomBarChart extends StatelessWidget {
         aspectRatio: 1.4,
         child: BarChart(
           BarChartData(
-            maxY: _getMaxY(months),
+            maxY: maxY,
             borderData: FlBorderData(show: false),
             gridData: _getGridData(horizontal: false),
             barTouchData: _getBarTouchData(),
@@ -262,22 +278,29 @@ class CustomBarChart extends StatelessWidget {
               topTitles: const AxisTitles(
                 sideTitles: SideTitles(showTitles: false),
               ),
+
               bottomTitles: AxisTitles(
                 sideTitles: SideTitles(
                   showTitles: true,
-                  reservedSize: 32.sp,
-                  getTitlesWidget: (v, m) {
-                    return Padding(
-                      padding: EdgeInsets.only(top: 6.h),
-                      child: Transform.rotate(
-                        angle: -1.57,
-                        child: Text(
-                          hasData
-                              ? (months[v.toInt()].month ?? "")
-                              : monthLabels[v.toInt()],
-                          style: TextStyle(
-                            color: AppColors.secondaryTextColor,
-                            fontSize: 10.sp,
+                  reservedSize: 55.sp,
+                  getTitlesWidget: (value, meta) {
+                    return SideTitleWidget(
+                      meta: meta,
+                      space: 8,
+                      child: RotatedBox(
+                        quarterTurns: -1,
+                        child: SizedBox(
+                          width: 35.w,
+                          child: Text(
+                            hasData
+                                ? (months[value.toInt()].month ?? "")
+                                : monthLabels[value.toInt()],
+                            textAlign: TextAlign.center,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              color: AppColors.secondaryTextColor,
+                              fontSize: 10.sp,
+                            ),
                           ),
                         ),
                       ),
@@ -285,25 +308,38 @@ class CustomBarChart extends StatelessWidget {
                   },
                 ),
               ),
-              rightTitles: AxisTitles(
-                sideTitles: SideTitles(
-                  showTitles: true,
-                  reservedSize: 36.sp,
-                  getTitlesWidget: (v, m) {
-                    return Transform.rotate(
-                      angle: -1.57,
-                      child: Text(
-                        '${v.toInt()}K',
-                        style: TextStyle(
-                          color: AppColors.secondaryTextColor,
-                          fontSize: 10.sp,
-                        ),
-                      ),
-                    );
-                  },
+          rightTitles: AxisTitles(
+          sideTitles: SideTitles(
+          showTitles: true,
+          reservedSize: 38.sp,
+          interval: interval,
+          getTitlesWidget: (value, meta) {
+            return SideTitleWidget(
+              meta: meta,
+              fitInside: SideTitleFitInsideData(
+                enabled: true,
+                distanceFromEdge: 0,
+                parentAxisSize: meta.parentAxisSize,
+                axisPosition: meta.axisPosition,
+              ),
+              space: 4,
+              child: RotatedBox(
+                quarterTurns: -1,
+                child: Text(
+                  '${value.toInt()}K',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    color: AppColors.secondaryTextColor,
+                    fontSize: 10.sp,
+                  ),
                 ),
               ),
+            );
+          },
+        ),
+      ),
             ),
+
             barGroups: List.generate(
               hasData ? months.length : 12,
                   (i) => BarChartGroupData(
@@ -325,7 +361,6 @@ class CustomBarChart extends StatelessWidget {
       ),
     );
   }
-
   Widget _buildYearlyChart(
       List years, {
         bool showZero = false,
@@ -371,13 +406,16 @@ class CustomBarChart extends StatelessWidget {
               sideTitles: SideTitles(
                 showTitles: true,
                 reservedSize: 42.sp,
+                interval: _getMaxY(years) / 4,
                 getTitlesWidget: (v, m) {
                   return Text(
                     '${v.toInt()}K',
                     style: TextStyle(
                       color: AppColors.secondaryTextColor,
-                      fontSize: 10.sp,
+                      fontSize: 9.sp,
                     ),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                   );
                 },
               ),

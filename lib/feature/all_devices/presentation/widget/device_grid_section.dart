@@ -77,6 +77,7 @@ class DeviceGridSection extends StatelessWidget {
                     enabled: isLoading,
                     child: DeviceCard(
                       id: device.id,
+                      iconName: device.category.name,
                       isLoading: isLoading || isSwitchLoading,
                       title: device.name.toString().toTitleCase(),
                       consumption: "${(device.lastReading?.todayConsumption ?? 0).toDouble().toStringAsFixed(2)} kwh",

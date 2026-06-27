@@ -26,7 +26,7 @@ class _EcoshidState extends State<Ecoshid> {
   Future<void> _initializeNotifications() async {
     await NotificationService().initialize(
       onMessageTapped: (message) async {
-           AppRouter.router.push(Routes.mainLayout, extra: {'initialIndex': 0});
+           AppRouter.router.push(Routes.notifications,);
 
       },
       onNewNotification: () {
@@ -51,7 +51,7 @@ class _EcoshidState extends State<Ecoshid> {
               builder: (context, child) {
                 final mediaQuery = MediaQuery.of(context);
 
-                final clampedScale = mediaQuery.textScaler.scale(1).clamp(1.2, 1.8);
+                final clampedScale = mediaQuery.textScaler.scale(1).clamp(1.0, 1.5);
 
                 return MediaQuery(
                   data: mediaQuery.copyWith(
