@@ -1,10 +1,13 @@
 // ignore_for_file: deprecated_member_use
 
+import 'package:ecoshid/core/constants/app_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl/intl.dart';
 
 import '../../../../../core/constants/app_colors.dart';
+import '../../../../../core/helper/functions/box_decoation.dart';
+import '../../../../../core/widgets/icon_widget.dart';
 import '../../../data/models/notification_model.dart';
 
 class NotificationItem extends StatelessWidget {
@@ -26,14 +29,15 @@ class NotificationItem extends StatelessWidget {
       onTap: onTap,
       borderRadius: BorderRadius.circular(12.r),
       child: Container(
-        padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 16.h),
-        decoration: BoxDecoration(
-          color: AppColors.backGroundColor.withOpacity(0.23),
-          borderRadius: BorderRadius.circular(22.r),
+        padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 14.h),
+        decoration: kBoxDecoration(hasBoxShadow: false).copyWith(
+          borderRadius: BorderRadius.circular(20.r),
           border: Border.all(
-            color: !isRead? AppColors.primaryColor.withOpacity(0.5) : Colors.transparent,
-            width: 1,
+            color: isRead
+                ? AppColors.borderLineColor.withOpacity(0.25)
+                : _getIconBackgroundColor(type).withOpacity(0.4),
           ),
+          color: AppColors.bgCardColor.withOpacity(0.12),
         ),
         child: Stack(
           children: [
@@ -44,18 +48,15 @@ class NotificationItem extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     // Notification icon
-                    Container(
-                      padding: EdgeInsets.all(10.w),
-                      decoration: BoxDecoration(
-                        color: _getIconBackgroundColor(type),
-                        borderRadius: BorderRadius.circular(22.r),
-                      ),
-                      child: Icon(
-                        _getIconForType(type),
-                        color: _getIconColor(type),
-                        size: 24.sp,
-                      ),
+                    IconWidget(
+                      icon: _getIconForType(type),
+                      borderRadius: 50.r,
+                      width: 24.w,
+                      height: 24.h,
+                      bgColor: _getIconBackgroundColor(type),
                     ),
+
+
                     SizedBox(width: 12.w),
                     // Notification content
                     Expanded(
@@ -68,7 +69,7 @@ class NotificationItem extends StatelessWidget {
                                 child: Text(
                                   notification.title ?? 'Notification',
                                   style: TextStyle(
-                                    fontSize: 13.sp,
+                                    fontSize: 12.sp,
                                     fontWeight: FontWeight.w600,
                                     color: AppColors.primaryTextColor,
                                   ),
@@ -83,7 +84,7 @@ class NotificationItem extends StatelessWidget {
                                       '',
                                 ),
                                 style: TextStyle(
-                                  fontSize: 12.sp,
+                                  fontSize: 10.sp,
                                   color: AppColors.secondaryTextColor,
                                 ),
                               ),
@@ -91,9 +92,9 @@ class NotificationItem extends StatelessWidget {
                           ),
                           SizedBox(height: 6.h),
                           Text(
-                            notification.body ?? '',
+                            notification.body ??"",
                             style: TextStyle(
-                              fontSize: 14.sp,
+                              fontSize: 11.sp,
                               color: AppColors.secondaryTextColor,
                               height: 1.4,
                             ),
@@ -124,28 +125,28 @@ class NotificationItem extends StatelessWidget {
     );
   }
 
-  IconData _getIconForType(String type) {
+  String _getIconForType(String type) {
     switch (type) {
       case 'READING_ALERT':
-        return Icons.menu_book;
+        return AppIcons.reading;
 
       case 'PLAN_LIMIT_REACHED':
-        return Icons.block;
+        return AppIcons.warning;
 
       case 'PLAN_LIMIT_APPROACHING':
-        return Icons.warning_amber_rounded;
+        return AppIcons.warning;
 
       case 'ABNORMAL_USAGE':
-        return Icons.trending_up;
+        return AppIcons.trendingUp;
 
       case 'DEVICE_OFF':
-        return Icons.power_off;
+        return AppIcons.turnOff;
 
       case 'DEVICE_ON':
-        return Icons.power;
+        return AppIcons.turnOn;
 
       default:
-        return Icons.notifications;
+        return AppIcons.notification;
     }
   }
 
