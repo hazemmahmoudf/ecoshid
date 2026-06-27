@@ -32,6 +32,7 @@ class CardDetails extends StatelessWidget {
                     borderRadius: 50.r,
                     width: 38.w,
                     height: 38.h,
+                    iconName: device?.category.name,
                   ),
 
                   SizedBox(width: 12.w),
@@ -43,7 +44,7 @@ class CardDetails extends StatelessWidget {
                       children: [
                         Text(
                           device?.name.toTitleCase() ?? "Device Name",
-                          style: Theme.of(context).textTheme.bodyMedium!.copyWith(color: AppColors.background2Color),
+                          style: Theme.of(context).textTheme.bodySmall!.copyWith(color: AppColors.background2Color,fontWeight: FontWeight.w600),
                           overflow: TextOverflow.ellipsis,
                           maxLines: 1,
                         ),
@@ -52,7 +53,7 @@ class CardDetails extends StatelessWidget {
 
                         Text(
                           device?.location.name.toTitleCase() ?? "Location",
-                          style: Theme.of(context).textTheme.bodyMedium!.copyWith(
+                          style: Theme.of(context).textTheme.bodySmall!.copyWith(
                             color: isDeviceOn ? AppColors.secondaryColor : AppColors.labelsColor,
                           ),
                         ),
@@ -61,7 +62,7 @@ class CardDetails extends StatelessWidget {
 
                         Text(
                           device?.category.name.toTitleCase() ?? "Category",
-                          style: Theme.of(context).textTheme.bodyMedium!.copyWith(color: AppColors.background2Color),
+                          style: Theme.of(context).textTheme.bodySmall!.copyWith(color: AppColors.background2Color),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                         ),

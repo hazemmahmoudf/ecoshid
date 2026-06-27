@@ -25,7 +25,7 @@ class ActionButton extends StatelessWidget {
       onPressed: onPressed,
       child: Text(
         label,
-        style: Theme.of(context).textTheme.labelMedium?.copyWith(color: Colors.white, fontWeight: FontWeight.bold),
+        style: Theme.of(context).textTheme.labelMedium?.copyWith(color: Colors.white, fontWeight: FontWeight.w600),
       ),
     );
   }

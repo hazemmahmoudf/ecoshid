@@ -6,6 +6,7 @@ import 'package:ecoshid/feature/device_details/presentation/widget/performance_g
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
+import '../../../../core/constants/data_constants.dart';
 import '../../../../core/shared/models/device_model.dart';
 import '../../data/models/analyze_reading_model.dart';
 import '../../data/models/health_model.dart';
@@ -26,19 +27,30 @@ class UsageSummary extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final String voltage = health?.lastReading?.voltage.toString() ?? '0';
-    final String ampere = health?.lastReading?.current.toString() ?? '0';
-    final String lastUpdateText = health?.lastReading?.timestamp ?? 'Never';
+    final String? lastUpdate = health?.lastReading?.timestamp;
+
+
     final String cost = health?.lastReading?.todayEstimatedCost.toString() ?? '0';
-    String typeAmpere = "";
-    String typeVoltage = "";
-    if (analyzeReadings.isNotEmpty) {
-      typeAmpere = analyzeReadings[0].type!;
-      typeVoltage = analyzeReadings[1].type!;
+    AnalyzeReadingModel? currentReading;
+    AnalyzeReadingModel? powerReading;
+
+    for (final reading in analyzeReadings) {
+      final type = reading.type?.toLowerCase() ?? '';
+
+      if (type.contains('current')) {
+        currentReading = reading;
+      } else if (type.contains('power')) {
+        powerReading = reading;
+      }
     }
+
+    final num currentValue = currentReading?.value ?? 0;
+    final num powerValue = powerReading?.value ?? 0;
+
 
     double getStateDevice(num currentPower, num maxPower) {
       if (maxPower == 0) return 0;
+
       return (currentPower / maxPower) * 100;
     }
 
@@ -53,7 +65,9 @@ class UsageSummary extends StatelessWidget {
             Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Text('Usage Summary', style: Theme.of(context).textTheme.bodyLarge),
+                Text('Usage Summary', style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                  fontWeight: FontWeight.w600,
+                )),
 
                Gap( 8.h),
 
@@ -80,20 +94,16 @@ class UsageSummary extends StatelessWidget {
                     Expanded(
                       child: InfoTile(
                         label: 'Current Ampere',
-                        value: '$ampere A',
-                        isPower: true,
+                        value: '${DataConstants.formatDouble(currentValue)} A',
                         icon: AppIcons.power_2,
-                        type: typeAmpere ,
                       ),
                     ),
 
                     Expanded(
                       child: InfoTile(
-                        label: 'Current Voltage',
-                        value: '$voltage V',
-                        isPower: true,
+                        label: 'Current Power',
+                        value: '${DataConstants.formatDouble(powerValue)} W',
                         icon: AppIcons.power,
-                        type: typeVoltage,
                       ),
                     ),
                   ],
@@ -105,11 +115,11 @@ class UsageSummary extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Expanded(
-                      child: InfoTile(label: 'Last Update', value: lastUpdateText, icon: AppIcons.timer2, type: ''),
+                      child: InfoTile(label: 'Last Update', value:DataConstants.formatDuration(lastUpdate), icon: AppIcons.timer2,),
                     ),
 
                     Expanded(
-                      child: InfoTile(label: 'Estimated Cost', value: '$cost EGP', icon: AppIcons.money, type: ''),
+                      child: InfoTile(label: 'Estimated Cost', value: '$cost EGP', icon: AppIcons.money,),
                     ),
                   ],
                 ),
