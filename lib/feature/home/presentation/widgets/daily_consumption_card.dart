@@ -66,11 +66,9 @@ class DailyConsumptionCard extends StatelessWidget {
                 Expanded(
                   child: ValueDisplayWidget(
                     iconName: AppIcons.power,
-                    label: 'Consumption',
+                    label: 'Consumed',
                       isWhiteIcon: true,
                     value: '$formattedTotal kWh',
-                    isConsumption: true,
-                    consumption: '$formattedCost EGP',
                   ),
                 ),
 
@@ -86,12 +84,10 @@ class DailyConsumptionCard extends StatelessWidget {
 
                 Expanded(
                   child: ValueDisplayWidget(
-                    iconName: AppIcons.temp,
-                    label: 'Temperature',
-                    value: '24°C',
+                    iconName: AppIcons.money,
+                    label: 'ُEstimated Cost',
+                    value: '$formattedCost EGP',
                     isWhiteIcon: true,
-                    consumption: "",
-                    isConsumption: true,
                   ),
                 ),
               ],

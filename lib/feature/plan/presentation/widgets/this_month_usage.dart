@@ -1,3 +1,4 @@
+import 'package:ecoshid/core/constants/data_constants.dart';
 import 'package:ecoshid/feature/plan/data/models/current_plan_response.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -63,7 +64,7 @@ class ThisMonthUsage extends StatelessWidget {
                       style: Theme.of(context).textTheme.bodySmall
                     ),
                     Text(
-                      '${maxKwh.toStringAsFixed(2)} kWh',
+                      '${DataConstants.formatDouble(maxKwh)} kWh',
                       style: Theme.of(context).textTheme.titleSmall
                     ),
                     SizedBox(height: 10.h),
@@ -72,7 +73,7 @@ class ThisMonthUsage extends StatelessWidget {
                       style: Theme.of(context).textTheme.bodySmall
                     ),
                     Text(
-                      '${(maxCost).toStringAsFixed(2)} EGP',
+                      '${DataConstants.formatDouble(maxCost)} EGP',
                       style: Theme.of(context).textTheme.titleSmall      ),
                   ],
                 ),

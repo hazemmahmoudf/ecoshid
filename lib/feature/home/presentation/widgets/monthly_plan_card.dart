@@ -34,6 +34,29 @@ class MonthlyPlanCard extends StatelessWidget {
 
     final double percentage = (currentUsage / maxKwh *100).toDouble();
     final percentageUsed =percentage / 100.0;
+    List<String> tips;
+
+    if (percentage >= 100) {
+      tips = [
+        'Your monthly limit has been exceeded.',
+        'Reduce the use of high-power appliances to avoid additional costs.',
+      ];
+    } else if (percentage >= 80) {
+      tips = [
+        'You are close to reaching your monthly limit.',
+        'Try to reduce unnecessary electricity usage.',
+      ];
+    } else if (percentage >= 50) {
+      tips = [
+        'Your energy usage is on track.',
+        'Continue monitoring your daily consumption.',
+      ];
+    } else {
+      tips = [
+        'Your energy consumption is well within the monthly plan.',
+        'Maintain your current usage to maximize savings.',
+      ];
+    }
 
     return Container(
       width: double.infinity,
@@ -57,7 +80,9 @@ class MonthlyPlanCard extends StatelessWidget {
               textAlign: TextAlign.center,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: Theme.of(context).textTheme.titleMedium
+              style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                fontSize: 13.sp
+              )
             ),
 
             SizedBox(height: 14.h),
@@ -73,11 +98,7 @@ class MonthlyPlanCard extends StatelessWidget {
 
             // TIPS
             UsageTipsCard(
-              tips: [
-                '${percentage
-                    .toInt()}% used this month',
-                'Stay within limit to avoid extra charges',
-              ],
+              tips:tips
             ),
 
             CustomButton(

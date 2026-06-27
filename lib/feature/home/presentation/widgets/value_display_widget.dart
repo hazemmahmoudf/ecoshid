@@ -10,16 +10,12 @@ class ValueDisplayWidget extends StatelessWidget {
     required this.label,
     required this.value,
     this.isWhiteIcon = false,
-    this.isConsumption = false,
-    this.consumption = '',
   });
 
   final String iconName;
   final String label;
   final String value;
   final bool isWhiteIcon;
-  final bool isConsumption;
-  final String consumption;
 
   @override
   Widget build(BuildContext context) {
@@ -33,9 +29,6 @@ class ValueDisplayWidget extends StatelessWidget {
             iconName,
             width: 25.w,
             height: 25.h,
-            colorFilter: ColorFilter.mode(
-              isWhiteIcon ? AppColors.secondaryColor:Colors.transparent,BlendMode.srcIn,
-            )
           ),
         ),
 
@@ -50,7 +43,7 @@ class ValueDisplayWidget extends StatelessWidget {
                 overflow: TextOverflow.ellipsis,
                 style: Theme.of(
                   context,
-                ).textTheme.bodyMedium,
+                ).textTheme.bodySmall,
               ),
 
               SizedBox(height: 4.h),
@@ -61,22 +54,8 @@ class ValueDisplayWidget extends StatelessWidget {
                 overflow: TextOverflow.ellipsis,
                 style: Theme.of(
                   context,
-                ).textTheme.titleMedium),
+                ).textTheme.titleSmall),
 
-              if (isConsumption) ...[
-                SizedBox(height: 3.h),
-
-                Text(
-                  consumption,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    color: AppColors.background2Color,
-                    fontWeight: FontWeight.w600,
-                    height: 1.2,
-                  ),
-                ),
-              ],
             ],
           ),
         ),

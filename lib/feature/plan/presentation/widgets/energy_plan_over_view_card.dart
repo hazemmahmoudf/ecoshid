@@ -73,21 +73,18 @@ class _EnergyPlanOverviewCardState extends State<EnergyPlanOverviewCard> {
                   child: Column(
                     children: [
                       InfoTile(
-                        type: "",
                         label: 'Average Daily Use',
                         value: '${dailyAverage.toStringAsFixed(2)} kWh',
                         icon: AppIcons.power,
                       ),
                       Gap(10.h),
                       InfoTile(
-                        type: "",
                         label: 'Estimated Cost',
                         value: '${planData?.currentCost.toStringAsFixed(2)?? '0.0'} EGP',
                         icon: AppIcons.money,
                       ),
                       Gap(10.h),
                       InfoTile(
-                        type: "",
                         label: 'Billing Cycle',
                         value:
                             '${DateTime.now().day - (DateTime.now().day - 1)} ${DataConstants.months[DateTime.now().month - 1]} – ${DateTime(DateTime.now().year, DateTime.now().month + 1, 0).day} ${DataConstants.months[DateTime.now().month - 1]}',
@@ -156,23 +153,35 @@ class _EnergyPlanOverviewCardState extends State<EnergyPlanOverviewCard> {
     );
   }
 
-  List<String> _buildDynamicTips(PlanData? planData, Projection? projection, Alerts? alerts) {
-    final List<String> tips = [];
-    final currentUsage = planData?.currentUsage ?? 0.0;
-    final maxKwh = planData?.maxKwh ?? 350.0;
-    final progress = maxKwh == 0 ? 0 : (currentUsage / maxKwh) * 100;
-    final progressPercent = progress.toInt();
-    tips.add('You\'ve used $progressPercent% of your monthly limit.');
+  List<String> _buildDynamicTips(
+      PlanData? planData,
+      Projection? projection,
+      Alerts? alerts,
+      ) {
     if (alerts?.exceedingLimit == true) {
-      tips.add('⚠️ Warning: You\'re exceeding your monthly limit. Reduce usage to avoid extra charges.');
-    } else if (alerts?.nearLimit == true) {
-      tips.add('⚠️ Caution: You\'re approaching your monthly limit. Monitor usages carefully.');
-    } else if (alerts?.completedEarly == true) {
-      tips.add('✓ Great job! You completed your plan early this month.');
-    } else {
-      tips.add('Keep saving to avoid extra charges.');
+      return [
+        'You have exceeded your monthly limit.',
+        'Reduce high-power device usage or upgrade your plan.',
+      ];
     }
-    tips.add('Current Plan: (${maxKwh.toStringAsFixed(0)} kWh / month).');
-    return tips;
+
+    if (alerts?.completedEarly == true) {
+      return [
+        'Your monthly plan has ended early.',
+        'Save energy or switch to a higher plan.',
+      ];
+    }
+
+    if (alerts?.nearLimit == true) {
+      return [
+        'You are close to your monthly limit.',
+        'Use electricity wisely for the rest of the month.',
+      ];
+    }
+
+    return [
+      'Your energy usage is on track.',
+      'Keep your current usage habits.',
+    ];
   }
 }

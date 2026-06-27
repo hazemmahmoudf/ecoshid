@@ -9,12 +9,14 @@ class DeviceCardIcons extends StatelessWidget {
     required this.rightIcon,
     required this.isOn,
     this.isLoading = false,
+    this.iconName,
   });
 
   final String leftIcon;
   final String rightIcon;
   final bool isOn;
   final bool isLoading;
+  final String? iconName;
 
   @override
   Widget build(BuildContext context) {
@@ -28,6 +30,7 @@ class DeviceCardIcons extends StatelessWidget {
           width: 22,
           height: 22,
           isActive: isOn,
+          iconName: iconName,
         ),
         IconWidget(
           isLoading: isLoading,

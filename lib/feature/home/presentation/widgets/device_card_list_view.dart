@@ -72,6 +72,7 @@ class DeviceCardListView extends StatelessWidget {
 
                   return DeviceCard(
                     id: isLoading ? "loading_$index" : (device?.id ?? ""),
+                    iconName: isLoading ? "" : (device?.category?.name ?? ""),
                     isLoading: isLoading || isSwitchLoading,
                     forHome: true,
                     title: isLoading

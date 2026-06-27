@@ -54,7 +54,9 @@ class WelcomeCard extends StatelessWidget {
                             name ?? 'User',
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
-                            style: Theme.of(context).textTheme.titleMedium
+                              style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                                  fontSize: 13.sp
+                              )
                           ),
                         );
                       },

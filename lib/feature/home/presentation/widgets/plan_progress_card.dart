@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../../core/constants/app_colors.dart';
 import '../../../../../core/widgets/present_indicator.dart';
+import '../../../../core/constants/data_constants.dart';
 
 class PlanProgressCard extends StatelessWidget {
   final num maxKwh;
@@ -12,19 +13,19 @@ class PlanProgressCard extends StatelessWidget {
 
   const PlanProgressCard({
     super.key,
-    this.maxKwh = 0.0,
-    this.currentUsage = 0.0,
-    this.remainingKwh = 0.0,
-    this.usedCost = 0.0,
-    this.percentageUsed = 0.0,
+    this.maxKwh = 0,
+    this.currentUsage = 0,
+    this.remainingKwh = 0,
+    this.usedCost = 0,
+    this.percentageUsed = 0,
   });
 
   @override
   Widget build(BuildContext context) {
-    final formattedLimit = maxKwh.toStringAsFixed(0);
-    final formattedUsed = currentUsage.toStringAsFixed(2);
-    final formattedRemaining = remainingKwh.toStringAsFixed(2);
-    final formattedCost = usedCost.toStringAsFixed(2);
+    final formattedLimit = DataConstants.formatDouble(maxKwh);
+    final formattedUsed = DataConstants.formatDouble(currentUsage);
+    final formattedRemaining =DataConstants.formatDouble(remainingKwh);
+    final formattedCost= DataConstants.formatDouble(usedCost);
 
     final percentageDisplay = (percentageUsed * 100).toStringAsFixed(0);
 
@@ -37,7 +38,7 @@ class PlanProgressCard extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                _buildInfo(context, label: '   Limit:', value: '$formattedLimit kWh'),
+                _buildInfo(context, label: 'Limit:', value: '$formattedLimit kWh'),
 
                 SizedBox(height: 12.h),
 
@@ -77,7 +78,7 @@ class PlanProgressCard extends StatelessWidget {
     bool isHighlighted = false,
   }) {
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.center,
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
           label,
