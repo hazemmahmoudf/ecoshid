@@ -44,8 +44,8 @@ class UsageSummary extends StatelessWidget {
       }
     }
 
-    final num currentValue = currentReading?.value ?? 0;
-    final num powerValue = powerReading?.value ?? 0;
+    final num currentValue = health?.lastReading?.current ?? 0;
+    final num powerValue = health?.lastReading?.voltage ?? 0;
 
 
     double getStateDevice(num currentPower, num maxPower) {
@@ -101,8 +101,8 @@ class UsageSummary extends StatelessWidget {
 
                     Expanded(
                       child: InfoTile(
-                        label: 'Current Power',
-                        value: '${DataConstants.formatDouble(powerValue)} W',
+                        label: 'Current Voltage',
+                        value: '${DataConstants.formatDouble(powerValue)} V',
                         icon: AppIcons.power,
                       ),
                     ),
