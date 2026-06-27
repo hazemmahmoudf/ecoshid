@@ -18,6 +18,7 @@ class DeviceCard extends StatelessWidget {
     this.isLoading = false,
     this.isSwitchLoading = false,
     this.forHome = false,
+    this.iconName,
   });
 
   final String id;
@@ -30,7 +31,7 @@ class DeviceCard extends StatelessWidget {
 
   final VoidCallback? onTap;
   final Function(bool)? onStatusChanged;
-
+  final String? iconName;
   final bool isLoading;
   final bool isSwitchLoading;
   final bool forHome;
@@ -57,7 +58,7 @@ class DeviceCard extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             /// ICONS
-            DeviceCardIcons(isLoading: isLoading, leftIcon: leftIcon, rightIcon: rightIcon, isOn: isOn),
+            DeviceCardIcons(isLoading: isLoading,iconName: iconName, leftIcon: leftIcon, rightIcon: rightIcon, isOn: isOn),
 
             SizedBox(height: 10.h),
 

@@ -4,10 +4,11 @@ class DataConstants {
     "July", "August", "September", "October", "November", "December",
   ];
 
- static String formatDuration(DateTime? timestamp) {
+  static String formatDuration(String? timestamp) {
     if (timestamp == null) return 'Never';
 
-    final diff = DateTime.now().difference(timestamp);
+    final date = DateTime.parse(timestamp);
+    final diff = DateTime.now().difference(date);
 
     if (diff.inSeconds < 60) {
       return '${diff.inSeconds} sec ago';
@@ -23,6 +24,15 @@ class DataConstants {
       return '${(diff.inDays / 365).floor()} year ago';
     }
   }
+  static String formatDouble(num value) {
+    if (value % 1 == 0) {
+      return value.toInt().toString();
+    }
 
+    return value
+        .toStringAsFixed(2)
+        .replaceFirst(RegExp(r'0+$'), '')
+        .replaceFirst(RegExp(r'\.$'), '');
+  }
 
 }

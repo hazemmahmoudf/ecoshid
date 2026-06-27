@@ -55,7 +55,10 @@ class AppIcons {
   static const String signal = "assets/icons/signal.svg";
   static const String tvNews = "assets/icons/tv_news.svg";
   static const String lackstarter = "assets/icons/air_conditioner.svg";
-
-  static const String noIconCategory = "assets/icons/no_icon_category.svg";
+  static const String warning = "assets/icons/warning.svg";
+  static const String turnOn = "assets/icons/turn-on.svg";
+  static const String turnOff = "assets/icons/power-off.svg";
+  static const String reading = "assets/icons/reading.svg";
+  static const String trendingUp = "assets/icons/trending-up.svg";
 
 }

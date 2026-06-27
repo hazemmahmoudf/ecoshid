@@ -1,9 +1,8 @@
 import 'package:ecoshid/core/constants/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/svg.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:gap/gap.dart';
-
 
 class InfoTile extends StatelessWidget {
   const InfoTile({
@@ -11,52 +10,52 @@ class InfoTile extends StatelessWidget {
     required this.label,
     required this.value,
     required this.icon,
-    this.isPower = false, required this.type,
   });
+
   final String label;
   final String value;
-  final String type;
   final String icon;
-  final bool isPower;
 
   @override
   Widget build(BuildContext context) {
-    return Column(
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            SvgPicture.asset(icon, width: 22.w, height: 22.h),
-            Expanded(
-              child: Text(
-                ' $label :',
-                style: Theme.of(
-                  context,
-                ).textTheme.bodySmall,
+        Center(
+          child: SvgPicture.asset(
+            icon,
+            width: 18.w,
+            height: 18.h,
+          ),
+        ),
+
+        Gap(12.w),
+
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                label,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-              ),
-            ),
-          ],
-        ),
-        isPower
-            ? Padding(
-                padding: const EdgeInsets.symmetric(vertical: 2.0),
-                child: Text(
-                  type,
-                  style: Theme.of(context).textTheme.bodySmall!.copyWith(
-                    color: AppColors.errorColor,
-                    overflow: TextOverflow.ellipsis,
-                    fontSize:10.sp,
-                  ),
+                style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                  color: Colors.white70,
                 ),
-              )
-            : const SizedBox.shrink(),
-        Gap( 4.h),
-        Text(
-          value,
-          style: Theme.of(context).textTheme.titleMedium
+              ),
+
+              Gap(4.h),
+
+              Text(
+                value,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ],
+          ),
         ),
       ],
     );

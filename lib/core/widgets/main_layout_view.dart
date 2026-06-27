@@ -48,7 +48,7 @@ class _MainLayoutViewState extends State<MainLayoutView> {
         bottom: false,
         child: Padding(
           padding: EdgeInsets.only(
-            top: 30.h,
+            top: 16.h,
             left: 16.w,
             right: 16.w,
           ),

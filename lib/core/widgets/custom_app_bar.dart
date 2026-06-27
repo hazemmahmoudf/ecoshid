@@ -58,7 +58,7 @@ class CustomAppBar extends StatelessWidget {
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 textAlign: TextAlign.center,
-                style: Theme.of(context).textTheme.titleLarge
+                style: Theme.of(context).textTheme.titleMedium
               ),
             ),
           ),
