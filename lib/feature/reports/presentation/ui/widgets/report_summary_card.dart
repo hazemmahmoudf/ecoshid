@@ -69,8 +69,11 @@ Widget _reportSummaryCardCustom(
           Text(
             "You've consumed ${percentage.toStringAsFixed(1)}% of your monthly electricity plan.",
             textAlign: TextAlign.center,
-            style: Theme.of(context).textTheme.labelSmall?.copyWith(
-              color: AppColors.secondaryTextColor),
+            style: Theme.of(context).textTheme.titleSmall?.copyWith(
+              color: AppColors.secondaryTextColor
+            ,
+              fontWeight: FontWeight.w500,
+            fontSize: 10.sp),
 
           ),
           Gap(10.h),
@@ -113,7 +116,7 @@ Widget _buildMainContent(BuildContext context, double percentage) {
             ),
             SizedBox(height: 2.h),
             Text(
-              '${percentage.toStringAsFixed(0)}%',
+              '${percentage.toStringAsFixed(1)}%',
               style: Theme.of(context).textTheme.headlineSmall
             ),
           ],

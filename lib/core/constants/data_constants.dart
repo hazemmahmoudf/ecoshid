@@ -36,3 +36,10 @@ class DataConstants {
   }
 
 }
+
+enum UsageStatus {
+  excellent,
+  normal,
+  warning,
+  danger,
+}

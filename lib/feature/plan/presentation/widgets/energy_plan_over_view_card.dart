@@ -117,7 +117,10 @@ class _EnergyPlanOverviewCardState extends State<EnergyPlanOverviewCard> {
               ],
             ),
             Gap(15.h),
-            UsageTipsCard(tips: _buildDynamicTips(planData, projection, alerts)),
+            UsageTipsCard(
+              tips: _buildDynamicTips(planData, projection, alerts),
+              status: _getStatus(alerts),
+            ),
             Gap(20.h),
             CustomButton(
               height: 45.h,
@@ -184,4 +187,20 @@ class _EnergyPlanOverviewCardState extends State<EnergyPlanOverviewCard> {
       'Keep your current usage habits.',
     ];
   }
+}
+
+UsageStatus _getStatus(Alerts? alerts) {
+  if (alerts?.exceedingLimit == true) {
+    return UsageStatus.danger;
+  }
+
+  if (alerts?.completedEarly == true) {
+    return UsageStatus.danger;
+  }
+
+  if (alerts?.nearLimit == true) {
+    return UsageStatus.warning;
+  }
+
+  return UsageStatus.excellent;
 }

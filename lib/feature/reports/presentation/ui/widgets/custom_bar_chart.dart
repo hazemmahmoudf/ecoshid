@@ -282,7 +282,7 @@ class CustomBarChart extends StatelessWidget {
               bottomTitles: AxisTitles(
                 sideTitles: SideTitles(
                   showTitles: true,
-                  reservedSize: 55.sp,
+                  reservedSize: 35.sp,
                   getTitlesWidget: (value, meta) {
                     return SideTitleWidget(
                       meta: meta,

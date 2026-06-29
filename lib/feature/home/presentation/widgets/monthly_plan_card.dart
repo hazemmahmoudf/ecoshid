@@ -34,30 +34,22 @@ class MonthlyPlanCard extends StatelessWidget {
 
     final double percentage = (currentUsage / maxKwh *100).toDouble();
     final percentageUsed =percentage / 100.0;
-    List<String> tips;
 
-    if (percentage >= 100) {
-      tips = [
-        'Your monthly limit has been exceeded.',
-        'Reduce the use of high-power appliances to avoid additional costs.',
-      ];
-    } else if (percentage >= 80) {
-      tips = [
-        'You are close to reaching your monthly limit.',
-        'Try to reduce unnecessary electricity usage.',
-      ];
-    } else if (percentage >= 50) {
-      tips = [
-        'Your energy usage is on track.',
-        'Continue monitoring your daily consumption.',
-      ];
-    } else {
-      tips = [
-        'Your energy consumption is well within the monthly plan.',
-        'Maintain your current usage to maximize savings.',
-      ];
+    Map<String, String> getTips(double percentage) {
+      if (percentage >= 100) return { "title": "Limit exceeded!", "body": "Please reduce your consumption immediately." };
+      if (percentage >= 80) return { "title": "Approaching the limit!", "body": "Turn off unnecessary appliances." };
+      if (percentage >= 50) return { "title": "Usage is on track", "body": "Keep monitoring your daily usage." };
+      return { "title": "Excellent usage", "body": "Keep up the good work!" };
+    }
+    UsageStatus getStatus(double percentage) {
+      if (percentage >= 100) return UsageStatus.danger;
+      if (percentage >= 80) return UsageStatus.warning;
+      if (percentage >= 50) return UsageStatus.normal;
+      return UsageStatus.excellent;
     }
 
+    final tipsData = getTips(percentage);
+    final status = getStatus(percentage);
     return Container(
       width: double.infinity,
       padding: EdgeInsets.all(14.r),
@@ -98,7 +90,7 @@ class MonthlyPlanCard extends StatelessWidget {
 
             // TIPS
             UsageTipsCard(
-              tips:tips
+              tips: [tipsData["title"]!, tipsData["body"]!], status: status,
             ),
 
             CustomButton(

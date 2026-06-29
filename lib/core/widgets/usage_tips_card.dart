@@ -1,10 +1,32 @@
 import 'package:flutter/material.dart';
 import '../../../core/constants/app_colors.dart';
+import '../constants/data_constants.dart';
 
 class UsageTipsCard extends StatelessWidget {
   final List<String> tips;
+  final UsageStatus status;
 
-  const UsageTipsCard({super.key, required this.tips});
+  const UsageTipsCard({
+    super.key,
+    required this.tips,
+    required this.status,
+  });
+
+  Color get _color {
+    switch (status) {
+      case UsageStatus.excellent:
+        return AppColors.primaryColor;
+
+      case UsageStatus.normal:
+        return const Color(0xFF7DD3FC);
+
+      case UsageStatus.warning:
+        return const Color(0xFFFACC15);
+
+      case UsageStatus.danger:
+        return const Color(0xFFFB7185);
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -12,7 +34,14 @@ class UsageTipsCard extends StatelessWidget {
       alignment: Alignment.centerLeft,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
-        children: tips.map((tip) => _TipRow(text: tip)).toList(),
+        children: tips
+            .map(
+              (tip) => _TipRow(
+            text: tip,
+            color: _color,
+          ),
+        )
+            .toList(),
       ),
     );
   }
@@ -20,28 +49,37 @@ class UsageTipsCard extends StatelessWidget {
 
 class _TipRow extends StatelessWidget {
   final String text;
+  final Color color;
 
-  const _TipRow({required this.text});
+  const _TipRow({
+    required this.text,
+    required this.color,
+  });
 
   @override
   Widget build(BuildContext context) {
-    final style = Theme.of(context).textTheme.bodySmall?.copyWith(
+    final textStyle = Theme.of(context).textTheme.bodySmall?.copyWith(
       color: AppColors.primaryTextColor,
+      height: 1.4,
     );
 
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
       child: Row(
-        crossAxisAlignment: CrossAxisAlignment.baseline,
-        textBaseline: TextBaseline.alphabetic,
+        crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          Text(
-              '•',
-              style: style
+          Icon(
+            Icons.circle,
+            color: color,
+            size: 9,
           ),
-          const SizedBox(width: 6),
-          Expanded(child: Text(text, style: style,
-          ),)
+          const SizedBox(width: 10),
+          Expanded(
+            child: Text(
+              text,
+              style: textStyle,
+            ),
+          ),
         ],
       ),
     );

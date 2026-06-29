@@ -101,7 +101,7 @@ class _PresentIndicatorState extends State<PresentIndicator> with SingleTickerPr
 
                           Gap(responsiveSize * 0.03),
 
-                          Text('${(_animation.value * 100).toInt()}%', style: Theme.of(context).textTheme.titleLarge),
+                          Text('${(_animation.value * 100).toStringAsFixed(1)}%', style: Theme.of(context).textTheme.titleLarge),
                         ],
                       ),
                     ),
